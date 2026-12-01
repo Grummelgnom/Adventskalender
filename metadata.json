@@ -1,0 +1,6 @@
+{
+  "name": "3D Adventskalender",
+  "description": "Ein interaktiver 3D-Adventskalender mit drehbarem Weihnachtsbaum, 24 animierten Türchen, Datumsprüfung, Schneefall und Weihnachtsmusik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

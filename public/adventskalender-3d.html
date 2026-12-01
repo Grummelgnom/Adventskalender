@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Adventskalender – Einzeldatei-Version</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Three.js direkt per CDN (Importmap für saubere Modul-Imports) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg-night: #091326;
+        --panel-bg: rgba(11, 21, 41, 0.92);
+        --panel-border: rgba(231, 193, 114, 0.35);
+        --gold: #f4c767;
+        --text-main: #fdf6e7;
+        --text-muted: #cbd7ec;
+        --crimson: #9b1c2c;
+        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: var(--bg-night);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        user-select: none;
+      }
+
+      #canvas-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Dezentes HUD oben */
+      .hud-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 24px;
+        pointer-events: none;
+      }
+
+      .hud-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1.1;
+      }
+
+      .hud-meta {
+        margin-top: 4px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .hover-badge {
+        display: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--panel-bg);
+        border: 1px solid var(--panel-border);
+        font-size: 0.8rem;
+        color: var(--text-main);
+      }
+
+      .hover-badge.visible {
+        display: block;
+      }
+
+      .hover-badge strong {
+        color: var(--gold);
+      }
+
+      /* Hinweisfenster bei gesperrten Türchen */
+      .notice-banner {
+        position: fixed;
+        top: 84px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        display: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: rgba(17, 30, 56, 0.96);
+        border: 1px solid rgba(231, 193, 114, 0.5);
+        color: var(--text-main);
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+      }
+
+      .notice-banner.visible {
+        display: block;
+      }
+
+      /* Überraschungskarte bei geöffnetem Türchen */
+      .surprise-card {
+        position: fixed;
+        bottom: 92px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        width: min(460px, 92vw);
+        display: none;
+        padding: 16px 20px;
+        border-radius: 12px;
+        background: rgba(12, 23, 46, 0.96);
+        border: 1px solid rgba(231, 193, 114, 0.45);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      }
+
+      .surprise-card.visible {
+        display: block;
+      }
+
+      .surprise-card.dock-hidden {
+        bottom: 60px;
+      }
+
+      .surprise-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .surprise-kicker {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--gold);
+      }
+
+      .surprise-title {
+        margin: 2px 0 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .surprise-text {
+        margin: 8px 0 0;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        color: #dbe5f5;
+      }
+
+      .icon-close {
+        background: transparent;
+        border: none;
+        color: #a9bad6;
+        font-size: 1.15rem;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+
+      .icon-close:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      /* Einklappbares Bottom-Control-Dock */
+      .dock-wrapper {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 30;
+        width: min(860px, 94vw);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .dock-toggle {
+        pointer-events: auto;
+        margin-bottom: 6px;
+        padding: 5px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: var(--panel-bg);
+        color: #d8e2f3;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .dock-toggle:hover {
+        border-color: var(--panel-border);
+        color: #ffffff;
+      }
+
+      .control-dock {
+        pointer-events: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--panel-bg);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .control-dock.hidden {
+        display: none;
+      }
+
+      .btn {
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #13223f;
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        border-color: rgba(231, 193, 114, 0.65);
+      }
+
+      /* Modale Rätsel- und Belohnungs-Overlays */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(4, 9, 20, 0.75);
+      }
+
+      .modal-backdrop.visible {
+        display: flex;
+      }
+
+      .modal-box {
+        width: min(470px, 94vw);
+        padding: 22px 24px;
+        border-radius: 12px;
+        background: #0b1529;
+        border: 1px solid rgba(231, 193, 114, 0.5);
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      }
+
+      .modal-question {
+        margin: 12px 0 0;
+        font-size: 0.96rem;
+        line-height: 1.55;
+        color: #e8eef8;
+      }
+
+      .riddle-options {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .riddle-option-btn {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #142442;
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .riddle-option-btn:hover {
+        border-color: rgba(244, 199, 103, 0.7);
+        background: #1a2f56;
+      }
+
+      .riddle-feedback {
+        display: none;
+        margin: 14px 0 0;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(224, 123, 123, 0.45);
+        background: rgba(74, 24, 34, 0.78);
+        color: #ffdada;
+        font-size: 0.86rem;
+        font-weight: 500;
+      }
+
+      .riddle-feedback.visible {
+        display: block;
+      }
+
+      .reward-audio-box {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: #12203b;
+      }
+
+      .reward-audio-box audio {
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      .reward-actions {
+        margin-top: 16px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .btn-primary {
+        height: 38px;
+        padding: 0 16px;
+        border-radius: 8px;
+        border: 1px solid rgba(231, 193, 114, 0.5);
+        background: var(--crimson);
+        color: #fffaf0;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: #b52336;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas-container" aria-label="Interaktiver 3D-Weihnachtsbaum"></div>
+
+    <header class="hud-header">
+      <div>
+        <h1 class="hud-title">3D Adventskalender</h1>
+        <div class="hud-meta">
+          <span id="date-label"></span>
+          <span aria-hidden="true">·</span>
+          <span id="open-count-label">0 von 24 geöffnet</span>
+          <span aria-hidden="true">·</span>
+          <span>Drehen &amp; Zoomen mit der Maus</span>
+        </div>
+      </div>
+      <div id="hover-badge" class="hover-badge" role="status"></div>
+    </header>
+
+    <div id="notice-banner" class="notice-banner" role="alert"></div>
+
+    <!-- Modales Rätsel-Fenster (z.B. für Türchen 1) -->
+    <div id="riddle-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="riddle-title">
+      <div class="modal-box">
+        <div class="surprise-header">
+          <div>
+            <p id="riddle-kicker" class="surprise-kicker"></p>
+            <h2 id="riddle-title" class="surprise-title">Kleines Rätsel vor dem Öffnen</h2>
+          </div>
+          <button id="riddle-close" class="icon-close" type="button" aria-label="Rätsel schließen">✕</button>
+        </div>
+        <p id="riddle-question" class="modal-question"></p>
+        <div id="riddle-options" class="riddle-options"></div>
+        <p id="riddle-feedback" class="riddle-feedback" role="alert"></p>
+      </div>
+    </div>
+
+    <!-- Belohnungs-Fenster nach gelöstem Rätsel -->
+    <div id="reward-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+      <div class="modal-box">
+        <div class="surprise-header">
+          <div>
+            <p id="reward-kicker" class="surprise-kicker"></p>
+            <h2 id="reward-title" class="surprise-title"></h2>
+          </div>
+          <button id="reward-close" class="icon-close" type="button" aria-label="Belohnung schließen">✕</button>
+        </div>
+        <p id="reward-greeting" class="modal-question"></p>
+        <div class="reward-audio-box">
+          <p id="reward-audio-label" class="surprise-kicker">Weihnachtslied</p>
+          <audio id="reward-audio" controls preload="metadata"></audio>
+        </div>
+        <div class="reward-actions">
+          <button id="reward-done-btn" class="btn-primary" type="button">Überraschung im Baum ansehen</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="surprise-card" class="surprise-card">
+      <div class="surprise-header">
+        <div>
+          <p id="surprise-kicker" class="surprise-kicker"></p>
+          <h2 id="surprise-title" class="surprise-title"></h2>
+        </div>
+        <button id="surprise-close" class="icon-close" type="button" aria-label="Schließen">
+          ✕
+        </button>
+      </div>
+      <p id="surprise-text" class="surprise-text"></p>
+    </aside>
+
+    <div class="dock-wrapper">
+      <button id="dock-toggle" class="dock-toggle" type="button">
+        ▾ Steuerung ausblenden
+      </button>
+      <nav id="control-dock" class="control-dock" aria-label="Kalender-Steuerung">
+        <button id="mute-btn" class="btn" type="button">Musik: An</button>
+        <button id="reset-cam-btn" class="btn" type="button">Ansicht zurücksetzen</button>
+        <button id="close-all-btn" class="btn" type="button">Alle schließen</button>
+      </nav>
+    </div>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+      /* =========================================================================
+       * 1. KONFIGURATION & MODULARE TÜRCHEN-INHALTE
+       *    Hier kannst du später ganz einfach das Testdatum setzen oder neue
+       *    Überraschungen/Texte für jedes der 24 Türchen eintragen.
+       * ========================================================================= */
+
+      // Setze z.B. '2026-12-15', um direkt im Code ein festes Testdatum zu nutzen,
+      // oder belasse `null` für die automatische Prüfung mit `new Date()`.
+      let TEST_DATE = null;
+
+      // Verfügbare 3D-Überraschungstypen:
+      // 'gift' | 'candle' | 'snowman' | 'candycane' | 'bell' | 'bauble' | 'minitree' | 'drum'
+      // Verfügbare Tür-Farbthemen: 'crimson' | 'spruce' | 'midnight' | 'gold'
+      // Jedes Türchen kann optional `riddle` und `reward` enthalten (siehe Türchen 1).
+      const doorsContent = {
+        1: {
+          day: 1,
+          title: 'Der erste Adventstag',
+          message: 'Willkommen im Dezember! Möge der erste Lichterglanz deinen Winter erhellen.',
+          surpriseType: 'candle',
+          theme: 'crimson',
+          riddle: {
+            question: 'Ich trage einen langen Bart, bin aber kein Zausel-Bär. Ich packe Geschenke ein und reise quer durchs Meer. Wer bin ich?',
+            options: [
+              { id: 'A', label: 'A: Ein verirrter Pinguin' },
+              { id: 'B', label: 'B: Der Weihnachtsmann' },
+              { id: 'C', label: 'C: Gockel auf Abwegen' },
+            ],
+            correctOptionId: 'B',
+            wrongHint: 'Knapp daneben! Versuch es noch einmal.',
+          },
+          reward: {
+            title: 'Belohnung für Türchen 1',
+            greeting: 'Richtig geraten! Frohen 1. Dezember — genieße das warme Kerzenlicht, starte ganz entspannt in die Adventszeit und lausche deiner ersten kleinen Weihnachtsüberraschung.',
+            audioUrl: '/assets/aistudio/1-12-2026_0e8300e2.mp3',
+          },
+        },
+        2: { day: 2, title: 'Süße Vorfreude', message: 'Platzhalter-Überraschung für Tag 2: Eine festliche Zuckerstange für zwischendurch.', surpriseType: 'candycane', theme: 'spruce' },
+        3: { day: 3, title: 'Kleiner Wintergruß', message: 'Platzhalter-Überraschung für Tag 3: Ein fröhlicher Schneemann winkt dir zu.', surpriseType: 'snowman', theme: 'midnight' },
+        4: { day: 4, title: 'Glanzvolle Kugel', message: 'Platzhalter-Überraschung für Tag 4: Eine handverzierte Christbaumkugel funkelt im Licht.', surpriseType: 'bauble', theme: 'gold' },
+        5: { day: 5, title: 'Klingende Vorzeit', message: 'Platzhalter-Überraschung für Tag 5: Ein kleines goldenes Glöckchen läutet den Abend ein.', surpriseType: 'bell', theme: 'crimson' },
+        6: { day: 6, title: 'Nikolaustag', message: 'Fröhlichen Nikolaustag! Ein liebevoll verpacktes Päckchen wartet hinter dieser Tür.', surpriseType: 'gift', theme: 'spruce' },
+        7: { day: 7, title: 'Tannengrün', message: 'Platzhalter-Überraschung für Tag 7: Ein winziges Bäumchen als Symbol für Gemütlichkeit.', surpriseType: 'minitree', theme: 'midnight' },
+        8: { day: 8, title: 'Festlicher Takt', message: 'Platzhalter-Überraschung für Tag 8: Eine kleine Weihnachtstrommel spielt eine leise Melodie.', surpriseType: 'drum', theme: 'gold' },
+        9: { day: 9, title: 'Kerzenschein', message: 'Platzhalter-Überraschung für Tag 9: Nimm dir heute fünf Minuten Ruhe bei warmem Kerzenlicht.', surpriseType: 'candle', theme: 'crimson' },
+        10: { day: 10, title: 'Zuckersüßes Detail', message: 'Platzhalter-Überraschung für Tag 10: Eine gestreifte Zuckerstange als kleiner Glücksbringer.', surpriseType: 'candycane', theme: 'spruce' },
+        11: { day: 11, title: 'Winterwunder', message: 'Platzhalter-Überraschung für Tag 11: Draußen tanzen die Schneeflocken im Abendwind.', surpriseType: 'snowman', theme: 'midnight' },
+        12: { day: 12, title: 'Halbzeit im Advent', message: 'Schon die Hälfte der Türchen! Ein funkelnder Schmuck feiert die Mitte des Dezembers.', surpriseType: 'bauble', theme: 'gold' },
+        13: { day: 13, title: 'Silberner Klang', message: 'Platzhalter-Überraschung für Tag 13: Ein zarter Glockenklang begleitet dich durch den Tag.', surpriseType: 'bell', theme: 'crimson' },
+        14: { day: 14, title: 'Kleine Aufmerksamkeit', message: 'Platzhalter-Überraschung für Tag 14: Hinter der Tür verbirgt sich ein festliches Geschenk.', surpriseType: 'gift', theme: 'spruce' },
+        15: { day: 15, title: 'Winterwald', message: 'Platzhalter-Überraschung für Tag 15: Der Duft von frischen Tannennadeln liegt in der Luft.', surpriseType: 'minitree', theme: 'midnight' },
+        16: { day: 16, title: 'Rhythmus des Winters', message: 'Platzhalter-Überraschung für Tag 16: Eine Spielzeugtrommel aus der Weihnachtswerkstatt.', surpriseType: 'drum', theme: 'gold' },
+        17: { day: 17, title: 'Warmes Licht', message: 'Platzhalter-Überraschung für Tag 17: Eine flackernde Kerze spendet Geborgenheit.', surpriseType: 'candle', theme: 'crimson' },
+        18: { day: 18, title: 'Pfefferminzzauber', message: 'Platzhalter-Überraschung für Tag 18: Eine klassische Zuckerstange wartet auf dich.', surpriseType: 'candycane', theme: 'spruce' },
+        19: { day: 19, title: 'Frostiger Freund', message: 'Platzhalter-Überraschung für Tag 19: Ein kleiner Schneemann mit Zylinder und Schal.', surpriseType: 'snowman', theme: 'midnight' },
+        20: { day: 20, title: 'Festtagsglanz', message: 'Platzhalter-Überraschung für Tag 20: Eine tiefrote Glaskugel reflektiert die Lichter.', surpriseType: 'bauble', theme: 'gold' },
+        21: { day: 21, title: 'Wintersonnenwende', message: 'Ab heute werden die Tage wieder länger. Ein goldenes Glöckchen begrüßt das neue Licht.', surpriseType: 'bell', theme: 'crimson' },
+        22: { day: 22, title: 'Vorbereitungen', message: 'Platzhalter-Überraschung für Tag 22: Bald ist Bescherung – noch ein kleines Päckchen vorab.', surpriseType: 'gift', theme: 'spruce' },
+        23: { day: 23, title: 'Morgen Kinder wird’s was geben', message: 'Platzhalter-Überraschung für Tag 23: Ein kleines geschmücktes Bäumchen voller Vorfreude.', surpriseType: 'minitree', theme: 'midnight' },
+        24: { day: 24, title: 'Heiligabend', message: 'Frohe Weihnachten! Alle Lichter erstrahlen – ein festliches Geschenk zum Heiligen Abend.', surpriseType: 'gift', theme: 'gold' },
+      };
+
+      function getDoorContent(day) {
+        return doorsContent[day] || doorsContent[1];
+      }
+
+      /* =========================================================================
+       * 2. DATUMS-LOGIK (new Date() + optionales TEST_DATE)
+       * ========================================================================= */
+
+      function getActiveDate() {
+        if (TEST_DATE) {
+          const parsed = new Date(`${TEST_DATE}T12:00:00`);
+          if (!Number.isNaN(parsed.getTime())) return parsed;
+        }
+        return new Date();
+      }
+
+      function checkDoorUnlock(day, refDate) {
+        const month = refDate.getMonth(); // 11 = Dezember
+        const currentDay = refDate.getDate();
+        if (month < 11 || currentDay < day) {
+          return {
+            unlocked: false,
+            message: `Noch ein bisschen Geduld! Türchen ${day} öffnet sich am ${day}. Dezember.`,
+          };
+        }
+        return { unlocked: true, message: `Türchen ${day} ist geöffnet.` };
+      }
+
+      /* =========================================================================
+       * 3. SANFTE WEIHNACHTSMELODIE („O Tannenbaum“, prozedurale Web Audio Loop)
+       * ========================================================================= */
+
+      const NOTES = {
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0,
+        Bb4: 466.16, C5: 523.25, D5: 587.33, F5: 698.46, C3: 130.81, F3: 174.61,
+        G3: 196.0, A3: 220.0, Bb3: 233.08,
+      };
+
+      const MELODY = [
+        { f: NOTES.C4, b: 1, bass: NOTES.F3 },
+        { f: NOTES.F4, b: 1.5, bass: NOTES.F3 },
+        { f: NOTES.F4, b: 0.5 },
+        { f: NOTES.F4, b: 2, bass: NOTES.C3 },
+        { f: NOTES.G4, b: 1 },
+        { f: NOTES.A4, b: 1.5, bass: NOTES.F3 },
+        { f: NOTES.A4, b: 0.5 },
+        { f: NOTES.A4, b: 2, bass: NOTES.A3 },
+        { f: NOTES.A4, b: 1 },
+        { f: NOTES.G4, b: 1, bass: NOTES.G3 },
+        { f: NOTES.A4, b: 1 },
+        { f: NOTES.Bb4, b: 2, bass: NOTES.Bb3 },
+        { f: NOTES.E4, b: 1, bass: NOTES.C3 },
+        { f: NOTES.G4, b: 1.5 },
+        { f: NOTES.F4, b: 2.5, bass: NOTES.F3 },
+        { f: NOTES.C5, b: 0.75, bass: NOTES.C3 },
+        { f: NOTES.C5, b: 0.25 },
+        { f: NOTES.A4, b: 1 },
+        { f: NOTES.D5, b: 1.5, bass: NOTES.Bb3 },
+        { f: NOTES.C5, b: 0.5 },
+        { f: NOTES.C5, b: 1, bass: NOTES.F3 },
+        { f: NOTES.Bb4, b: 1.5 },
+        { f: NOTES.Bb4, b: 0.5 },
+        { f: NOTES.Bb4, b: 1.5, bass: NOTES.G3 },
+        { f: NOTES.G4, b: 0.5 },
+        { f: NOTES.C5, b: 1.5, bass: NOTES.C3 },
+        { f: NOTES.Bb4, b: 0.5 },
+        { f: NOTES.Bb4, b: 1 },
+        { f: NOTES.A4, b: 2, bass: NOTES.F3 },
+      ];
+
+      class MusicBox {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.delay = null;
+          this.muted = false;
+          this.step = 0;
+          this.nextTime = 0;
+          this.beatDur = 0.54;
+        }
+
+        init() {
+          if (this.ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.master = this.ctx.createGain();
+          this.master.gain.value = this.muted ? 0 : 0.22;
+
+          this.delay = this.ctx.createDelay(1.0);
+          this.delay.delayTime.value = 0.28;
+          const fb = this.ctx.createGain();
+          fb.gain.value = 0.26;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 2100;
+
+          this.delay.connect(filter);
+          filter.connect(fb);
+          fb.connect(this.delay);
+          filter.connect(this.master);
+          this.master.connect(this.ctx.destination);
+        }
+
+        start() {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          const unlock = () => {
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+          };
+          window.addEventListener('pointerdown', unlock, { passive: true });
+          window.addEventListener('keydown', unlock, { passive: true });
+
+          this.nextTime = this.ctx.currentTime + 0.08;
+          const tick = () => {
+            if (this.ctx && this.ctx.state === 'running') {
+              while (this.nextTime < this.ctx.currentTime + 0.25) {
+                const s = MELODY[this.step];
+                if (!this.muted) {
+                  const dur = Math.max(0.25, s.b * this.beatDur);
+                  if (s.f) this.playNote(s.f, this.nextTime, dur * 1.15, 0.32);
+                  if (s.bass) this.playNote(s.bass, this.nextTime, dur * 1.3, 0.12);
+                }
+                this.nextTime += s.b * this.beatDur;
+                this.step = (this.step + 1) % MELODY.length;
+              }
+            } else if (this.ctx) {
+              this.nextTime = this.ctx.currentTime + 0.08;
+            }
+            setTimeout(tick, 80);
+          };
+          tick();
+        }
+
+        playNote(freq, time, dur, peak) {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(peak, time + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+          osc.connect(gain);
+          gain.connect(this.master);
+          gain.connect(this.delay);
+          osc.start(time);
+          osc.stop(time + dur + 0.04);
+        }
+
+        playOpenChime() {
+          if (this.muted || !this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const now = this.ctx.currentTime;
+          this.playNote(NOTES.F5, now, 0.55, 0.25);
+          this.playNote(NOTES.A4 * 2, now + 0.08, 0.65, 0.2);
+        }
+
+        setMuted(muted) {
+          this.muted = muted;
+          if (this.ctx && this.master) {
+            this.master.gain.setTargetAtTime(muted ? 0 : 0.22, this.ctx.currentTime, 0.04);
+            if (!muted && this.ctx.state === 'suspended') this.ctx.resume();
+          }
+        }
+      }
+
+      /* =========================================================================
+       * 4. PROZEDURALE TEXTUREN & 3D-ÜBERRASCHUNGEN
+       * ========================================================================= */
+
+      const THEME_PALETTE = {
+        crimson: { bg: '#5f0f1a', accent: '#821625', border: '#e7c172', text: '#fdf6e7' },
+        spruce: { bg: '#103622', accent: '#184b31', border: '#e7c172', text: '#fdf6e7' },
+        midnight: { bg: '#11203d', accent: '#1a3059', border: '#e7c172', text: '#fdf6e7' },
+        gold: { bg: '#755118', accent: '#996c22', border: '#f7dfa4', text: '#fffaf0' },
+      };
+
+      function createDoorTexture(day, theme, maxAniso) {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const p = THEME_PALETTE[theme];
+
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, p.accent);
+        grad.addColorStop(1, p.bg);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.strokeStyle = p.border;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(14, 14, size - 28, size - 28);
+        ctx.strokeStyle = 'rgba(247, 223, 164, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(26, 26, size - 52, size - 52);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 108px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = 'rgba(0,0,0,0.38)';
+        ctx.fillText(String(day), size / 2 + 2, size / 2 + 5);
+        ctx.fillStyle = p.text;
+        ctx.fillText(String(day), size / 2, size / 2 + 2);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAniso;
+        return tex;
+      }
+
+      function createStripeTexture(colorA, colorB, maxAniso) {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = colorA;
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = colorB;
+        for (let i = -size; i < size * 2; i += 32) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + 16, 0);
+          ctx.lineTo(i + 16 + size, size);
+          ctx.lineTo(i + size, size);
+          ctx.closePath();
+          ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 4);
+        tex.anisotropy = maxAniso;
+        return tex;
+      }
+
+      function createSnowTexture() {
+        const size = 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.45, 'rgba(235,244,255,0.85)');
+        g.addColorStop(1, 'rgba(235,244,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, size, size);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function buildSurpriseMesh(type, maxAniso) {
+        const g = new THREE.Group();
+        const gold = new THREE.MeshStandardMaterial({ color: 0xf4c767, roughness: 0.22, metalness: 0.85 });
+        const red = new THREE.MeshStandardMaterial({ color: 0xc92534, roughness: 0.35, metalness: 0.1 });
+        const green = new THREE.MeshStandardMaterial({ color: 0x1e6b43, roughness: 0.65, metalness: 0.05 });
+        const snow = new THREE.MeshStandardMaterial({ color: 0xf4f7fc, roughness: 0.72, metalness: 0.02 });
+
+        if (type === 'gift') {
+          const box = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.13, 0.16), red);
+          box.position.y = 0.065;
+          const lid = new THREE.Mesh(new THREE.BoxGeometry(0.175, 0.035, 0.175), red);
+          lid.position.y = 0.14;
+          const rA = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.165, 0.032), gold);
+          rA.position.y = 0.082;
+          const rB = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.165, 0.18), gold);
+          rB.position.y = 0.082;
+          g.add(box, lid, rA, rB);
+        } else if (type === 'snowman') {
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), snow);
+          b.position.y = 0.06;
+          const t = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 12), snow);
+          t.position.y = 0.145;
+          const h = new THREE.Mesh(new THREE.SphereGeometry(0.036, 16, 12), snow);
+          h.position.y = 0.21;
+          const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.011, 8, 16), red);
+          scarf.rotation.x = Math.PI / 2;
+          scarf.position.y = 0.178;
+          g.add(b, t, h, scarf);
+        } else if (type === 'bell') {
+          const pts = [
+            new THREE.Vector2(0.001, 0.16),
+            new THREE.Vector2(0.045, 0.145),
+            new THREE.Vector2(0.056, 0.09),
+            new THREE.Vector2(0.078, 0.02),
+            new THREE.Vector2(0.09, 0.005),
+          ];
+          const bell = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), gold);
+          bell.position.y = 0.03;
+          const clap = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), gold);
+          clap.position.y = 0.024;
+          g.add(bell, clap);
+        } else if (type === 'candycane') {
+          const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0.015, 0),
+            new THREE.Vector3(0, 0.165, 0),
+            new THREE.Vector3(0.022, 0.215, 0),
+            new THREE.Vector3(0.06, 0.21, 0),
+            new THREE.Vector3(0.075, 0.175, 0),
+          ]);
+          const caneMat = new THREE.MeshStandardMaterial({ map: createStripeTexture('#fff8f4', '#d92638', maxAniso), roughness: 0.25 });
+          const cane = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.02, 10, false), caneMat);
+          cane.position.x = -0.025;
+          const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, 0.016, 16), gold);
+          stand.position.y = 0.008;
+          g.add(stand, cane);
+        } else if (type === 'candle') {
+          const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.065, 0.018, 20), gold);
+          saucer.position.y = 0.009;
+          const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.044, 0.15, 16), new THREE.MeshStandardMaterial({ color: 0xfbf4e4, roughness: 0.48 }));
+          wax.position.y = 0.092;
+          const flame = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.044, 10), new THREE.MeshStandardMaterial({ color: 0xffdf7a, emissive: 0xff9a1f, emissiveIntensity: 2.2 }));
+          flame.position.y = 0.2;
+          g.add(saucer, wax, flame);
+        } else if (type === 'bauble') {
+          const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.02, 16), gold);
+          stand.position.y = 0.01;
+          const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.08, 20, 16), new THREE.MeshPhysicalMaterial({ color: 0xb91c2c, roughness: 0.14, metalness: 0.35, clearcoat: 1 }));
+          sphere.position.y = 0.1;
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.024, 12), gold);
+          cap.position.y = 0.185;
+          g.add(stand, sphere, cap);
+        } else if (type === 'minitree') {
+          const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.032, 0.042, 14), gold);
+          pot.position.y = 0.021;
+          const t1 = new THREE.Mesh(new THREE.ConeGeometry(0.088, 0.095, 14), green);
+          t1.position.y = 0.085;
+          const t2 = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.085, 14), green);
+          t2.position.y = 0.135;
+          const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.022, 0), gold);
+          star.position.y = 0.195;
+          g.add(pot, t1, t2, star);
+        } else {
+          const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.1, 20), new THREE.MeshStandardMaterial({ map: createStripeTexture('#a91d2d', '#f5e7cc', maxAniso), roughness: 0.42 }));
+          drum.position.y = 0.055;
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(0.081, 0.008, 8, 24), gold);
+          rim.rotation.x = Math.PI / 2;
+          rim.position.y = 0.105;
+          g.add(drum, rim);
+        }
+        return g;
+      }
+
+      /* =========================================================================
+       * 5. THREE.JS 3D-SZENE, WEIHNACHTSBAUM & 24 INTERAKTIVE TÜREN
+       * ========================================================================= */
+
+      const container = document.getElementById('canvas-container');
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x091326);
+      scene.fog = new THREE.FogExp2(0x091326, 0.036);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+      const defaultCamPos = new THREE.Vector3(0, 3.35, 9.6);
+      const defaultTarget = new THREE.Vector3(0, 2.52, 0);
+      camera.position.copy(defaultCamPos);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.copy(defaultTarget);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 3.2;
+      controls.maxDistance = 12.5;
+      controls.minPolarAngle = 0.25;
+      controls.maxPolarAngle = Math.PI * 0.485;
+      controls.enablePan = false;
+      controls.update();
+
+      // Beleuchtung
+      const keyLight = new THREE.DirectionalLight(0xffe1b0, 1.85);
+      keyLight.position.set(5.2, 8.5, 6.2);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.left = -6.5;
+      keyLight.shadow.camera.right = 6.5;
+      keyLight.shadow.camera.top = 6.5;
+      keyLight.shadow.camera.bottom = -6.5;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      scene.add(new THREE.HemisphereLight(0x88b4ef, 0x1a2744, 0.9));
+      const rimLight = new THREE.DirectionalLight(0x8fb8ff, 0.85);
+      rimLight.position.set(-5.5, 5.8, -6.5);
+      scene.add(rimLight);
+      const warmFill = new THREE.PointLight(0xffb85c, 1.15, 11, 1.8);
+      warmFill.position.set(1.6, 2.9, 4.4);
+      scene.add(warmFill);
+
+      // Verschneiter Boden
+      const ground = new THREE.Mesh(
+        new THREE.CircleGeometry(28, 48).rotateX(-Math.PI / 2),
+        new THREE.MeshStandardMaterial({ color: 0xdce7f7, roughness: 0.86 }),
+      );
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      // Baumgruppe
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      const treeRoot = new THREE.Group();
+      scene.add(treeRoot);
+
+      const potMat = new THREE.MeshStandardMaterial({ color: 0x5c2e1c, roughness: 0.68 });
+      const brassMat = new THREE.MeshStandardMaterial({ color: 0xe6be69, roughness: 0.24, metalness: 0.88 });
+      const snowMat = new THREE.MeshStandardMaterial({ color: 0xeff5ff, roughness: 0.78 });
+
+      const potMesh = new THREE.Mesh(
+        new THREE.LatheGeometry(
+          [
+            new THREE.Vector2(0, 0),
+            new THREE.Vector2(0.95, 0),
+            new THREE.Vector2(0.76, 0.16),
+            new THREE.Vector2(0.92, 0.68),
+            new THREE.Vector2(0, 0.72),
+          ],
+          28,
+        ),
+        potMat,
+      );
+      potMesh.castShadow = true;
+      potMesh.receiveShadow = true;
+      treeRoot.add(potMesh);
+
+      const pineDark = new THREE.MeshStandardMaterial({ color: 0x13422b, roughness: 0.82 });
+      const pineRich = new THREE.MeshStandardMaterial({ color: 0x195236, roughness: 0.78 });
+      const tiers = [
+        { r: 2.08, h: 1.48, y: 0.72 },
+        { r: 1.72, h: 1.32, y: 1.62 },
+        { r: 1.38, h: 1.18, y: 2.46 },
+        { r: 1.04, h: 1.05, y: 3.24 },
+        { r: 0.7, h: 1.0, y: 3.96 },
+      ];
+      tiers.forEach((t, idx) => {
+        const cone = new THREE.Mesh(
+          new THREE.ConeGeometry(t.r, t.h, 18),
+          idx % 2 === 0 ? pineDark : pineRich,
+        );
+        cone.position.y = t.y + t.h / 2;
+        cone.castShadow = true;
+        cone.receiveShadow = true;
+        treeRoot.add(cone);
+
+        const rim = new THREE.Mesh(
+          new THREE.TorusGeometry(t.r * 0.92, 0.042, 8, 28),
+          snowMat,
+        );
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = t.y + 0.04;
+        treeRoot.add(rim);
+      });
+
+      // Stern auf der Spitze
+      const starShape = new THREE.Shape();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? 0.34 : 0.145;
+        const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
+        if (i === 0) starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      starShape.closePath();
+      const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02 });
+      starGeo.center();
+      const starMesh = new THREE.Mesh(
+        starGeo,
+        new THREE.MeshStandardMaterial({ color: 0xffd770, emissive: 0xd98a1c, emissiveIntensity: 0.45, roughness: 0.18, metalness: 0.9 }),
+      );
+      starMesh.position.y = 5.18;
+      treeRoot.add(starMesh);
+
+      // 24 Türchen platzieren
+      const SPIRAL_DAY_ORDER = [
+        1, 14, 7, 19, 4, 11, 22,
+        6, 17, 2, 20, 9, 13,
+        15, 5, 21, 10, 3,
+        12, 23, 8, 16,
+        24, 18,
+      ];
+      const doorTiers = [
+        { tierIdx: 0, count: 7, y: 1.32, tiltX: -0.34, angleOffset: 0.05, scale: 1.0 },
+        { tierIdx: 1, count: 6, y: 2.16, tiltX: -0.34, angleOffset: 0.52, scale: 0.94 },
+        { tierIdx: 2, count: 5, y: 2.94, tiltX: -0.34, angleOffset: 0.15, scale: 0.88 },
+        { tierIdx: 3, count: 4, y: 3.66, tiltX: -0.33, angleOffset: 0.72, scale: 0.82 },
+        { tierIdx: 4, count: 2, y: 4.32, tiltX: -0.3, angleOffset: 0.0, scale: 0.76 },
+      ];
+
+      const doors = new Map();
+      const hitboxes = [];
+      let cursor = 0;
+
+      for (const dtCfg of doorTiers) {
+        const tSpec = tiers[dtCfg.tierIdx];
+        const frac = THREE.MathUtils.clamp((dtCfg.y - tSpec.y) / tSpec.h, 0, 1);
+        const surfaceR = tSpec.r * (1 - frac);
+        for (let i = 0; i < dtCfg.count; i++) {
+          const day = SPIRAL_DAY_ORDER[cursor++];
+          const angle = (i / dtCfg.count) * Math.PI * 2 + dtCfg.angleOffset;
+          const content = getDoorContent(day);
+          const doorW = 0.34;
+          const doorH = 0.4;
+          const alcoveD = 0.22;
+          const frontZ = alcoveD;
+          const radius = surfaceR + 0.06;
+
+          const dg = new THREE.Group();
+          dg.position.set(Math.sin(angle) * radius, dtCfg.y, Math.cos(angle) * radius);
+          dg.rotation.y = angle;
+          dg.rotateX(dtCfg.tiltX);
+          dg.scale.setScalar(dtCfg.scale);
+
+          const frameMat = new THREE.MeshStandardMaterial({ color: 0xe6c16d, roughness: 0.26, metalness: 0.85, emissive: 0xffc966, emissiveIntensity: 0.04 });
+          const alcoveBackMat = new THREE.MeshStandardMaterial({ color: 0xffd584, emissive: 0xffaa38, emissiveIntensity: 0 });
+          const sideMat = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.72 });
+
+          const topBar = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.064, 0.032, 0.045), frameMat);
+          topBar.position.set(0, doorH / 2 + 0.016, frontZ);
+          const botBar = topBar.clone();
+          botBar.position.y = -doorH / 2 - 0.016;
+          const leftBar = new THREE.Mesh(new THREE.BoxGeometry(0.032, doorH, 0.045), frameMat);
+          leftBar.position.set(-doorW / 2 - 0.016, 0, frontZ);
+          const rightBar = leftBar.clone();
+          rightBar.position.x = doorW / 2 + 0.016;
+
+          const roofCap = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.08, 0.03, alcoveD + 0.08), snowMat);
+          roofCap.position.set(0, doorH / 2 + 0.046, alcoveD * 0.48);
+
+          const backPlane = new THREE.Mesh(new THREE.PlaneGeometry(doorW, doorH), alcoveBackMat);
+          backPlane.position.z = 0.01;
+          const rearAnchor = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.04, doorH + 0.04, 0.16), sideMat);
+          rearAnchor.position.z = -0.075;
+          const floor = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.04, 0.024, alcoveD), sideMat);
+          floor.position.set(0, -doorH / 2 - 0.004, alcoveD / 2);
+          const roof = floor.clone();
+          roof.position.y = doorH / 2 + 0.004;
+          const wallL = new THREE.Mesh(new THREE.BoxGeometry(0.024, doorH + 0.02, alcoveD), sideMat);
+          wallL.position.set(-doorW / 2 - 0.006, 0, alcoveD / 2);
+          const wallR = wallL.clone();
+          wallR.position.x = doorW / 2 + 0.006;
+          dg.add(topBar, botBar, leftBar, rightBar, roofCap, rearAnchor, backPlane, floor, roof, wallL, wallR);
+
+          const surprise = buildSurpriseMesh(content.surpriseType, maxAniso);
+          surprise.position.set(0, -doorH / 2 + 0.018, alcoveD * 0.52);
+          surprise.visible = false;
+          dg.add(surprise);
+
+          const pivot = new THREE.Group();
+          pivot.position.set(-doorW / 2, 0, frontZ + 0.012);
+          const frontMat = new THREE.MeshStandardMaterial({
+            map: createDoorTexture(day, content.theme, maxAniso),
+            roughness: 0.35,
+            metalness: 0.14,
+          });
+          const edgeMat = new THREE.MeshStandardMaterial({ color: 0xdab059, roughness: 0.32, metalness: 0.78 });
+          const leaf = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.024), [edgeMat, edgeMat, edgeMat, edgeMat, frontMat, edgeMat]);
+          leaf.position.set(doorW / 2, 0, 0);
+          const knob = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 10), frameMat);
+          knob.position.set(doorW - 0.045, 0, 0.022);
+          pivot.add(leaf, knob);
+          dg.add(pivot);
+
+          const hitbox = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.08, doorH + 0.08, 0.28), new THREE.MeshBasicMaterial({ visible: false }));
+          hitbox.position.z = frontZ * 0.65;
+          hitbox.layers.set(1);
+          hitbox.userData.day = day;
+          dg.add(hitbox);
+
+          treeRoot.add(dg);
+          hitboxes.push(hitbox);
+          doors.set(day, { day, pivot, frameMat, alcoveBackMat, surprise, targetOpen: 0, currentOpen: 0, wobble: 0 });
+        }
+      }
+
+      // Schneefall-Partikel
+      const snowCount = 400;
+      const snowPos = new Float32Array(snowCount * 3);
+      const snowSpeeds = new Float32Array(snowCount);
+      for (let i = 0; i < snowCount; i++) {
+        snowPos[i * 3] = (Math.random() - 0.5) * 20;
+        snowPos[i * 3 + 1] = Math.random() * 11;
+        snowPos[i * 3 + 2] = (Math.random() - 0.5) * 20;
+        snowSpeeds[i] = 0.35 + Math.random() * 0.55;
+      }
+      const snowGeo = new THREE.BufferGeometry();
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+      const snowPoints = new THREE.Points(
+        snowGeo,
+        new THREE.PointsMaterial({ size: 0.13, map: createSnowTexture(), transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }),
+      );
+      scene.add(snowPoints);
+
+      /* =========================================================================
+       * 6. INTERAKTION, UI-ANBINDUNG & RENDER-LOOP
+       * ========================================================================= */
+
+      const openDoors = new Set();
+      const solvedDoors = new Set();
+      const raycaster = new THREE.Raycaster();
+      raycaster.layers.set(1);
+      const pointer = new THREE.Vector2();
+      let hoveredDay = null;
+      let downPos = { x: 0, y: 0 };
+
+      const dateLabel = document.getElementById('date-label');
+      const openCountLabel = document.getElementById('open-count-label');
+      const hoverBadge = document.getElementById('hover-badge');
+      const noticeBanner = document.getElementById('notice-banner');
+      const surpriseCard = document.getElementById('surprise-card');
+      const surpriseKicker = document.getElementById('surprise-kicker');
+      const surpriseTitle = document.getElementById('surprise-title');
+      const surpriseText = document.getElementById('surprise-text');
+      const surpriseClose = document.getElementById('surprise-close');
+      const riddleModal = document.getElementById('riddle-modal');
+      const riddleKicker = document.getElementById('riddle-kicker');
+      const riddleQuestion = document.getElementById('riddle-question');
+      const riddleOptions = document.getElementById('riddle-options');
+      const riddleFeedback = document.getElementById('riddle-feedback');
+      const riddleClose = document.getElementById('riddle-close');
+      const rewardModal = document.getElementById('reward-modal');
+      const rewardKicker = document.getElementById('reward-kicker');
+      const rewardTitle = document.getElementById('reward-title');
+      const rewardGreeting = document.getElementById('reward-greeting');
+      const rewardAudioLabel = document.getElementById('reward-audio-label');
+      const rewardAudio = document.getElementById('reward-audio');
+      const rewardClose = document.getElementById('reward-close');
+      const rewardDoneBtn = document.getElementById('reward-done-btn');
+      const muteBtn = document.getElementById('mute-btn');
+      const resetCamBtn = document.getElementById('reset-cam-btn');
+      const closeAllBtn = document.getElementById('close-all-btn');
+      const dockToggle = document.getElementById('dock-toggle');
+      const controlDock = document.getElementById('control-dock');
+
+      const music = new MusicBox();
+      music.start();
+
+      let noticeTimeout = null;
+      function showNotice(msg) {
+        noticeBanner.textContent = msg;
+        noticeBanner.classList.add('visible');
+        if (noticeTimeout) clearTimeout(noticeTimeout);
+        noticeTimeout = setTimeout(() => noticeBanner.classList.remove('visible'), 3500);
+      }
+
+      function updateHudLabels() {
+        const d = getActiveDate();
+        dateLabel.textContent = d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+        openCountLabel.textContent = `${openDoors.size} von 24 geöffnet`;
+      }
+
+      function openDoorInScene(day) {
+        const rig = doors.get(day);
+        const content = getDoorContent(day);
+        openDoors.add(day);
+        if (rig) rig.targetOpen = 1;
+        music.playOpenChime();
+
+        if (content.reward) {
+          surpriseCard.classList.remove('visible');
+          rewardKicker.textContent = `Türchen ${day} · ${day}. Dezember`;
+          rewardTitle.textContent = content.reward.title;
+          rewardGreeting.textContent = content.reward.greeting;
+          rewardAudioLabel.textContent = `Weihnachtslied für Tag ${day}`;
+          rewardAudio.src = content.reward.audioUrl;
+          rewardModal.classList.add('visible');
+        } else {
+          surpriseKicker.textContent = `Türchen ${day} · ${day}. Dezember`;
+          surpriseTitle.textContent = content.title;
+          surpriseText.textContent = content.message;
+          surpriseCard.classList.add('visible');
+        }
+        updateHudLabels();
+      }
+
+      function showRiddleForDoor(day, content) {
+        riddleKicker.textContent = `Türchen ${day} · Weihnachtsrätsel`;
+        riddleQuestion.textContent = content.riddle.question;
+        riddleFeedback.textContent = '';
+        riddleFeedback.classList.remove('visible');
+        riddleOptions.innerHTML = '';
+
+        for (const opt of content.riddle.options) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'riddle-option-btn';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            if (opt.id === content.riddle.correctOptionId) {
+              solvedDoors.add(day);
+              riddleModal.classList.remove('visible');
+              openDoorInScene(day);
+            } else {
+              riddleFeedback.textContent = content.riddle.wrongHint;
+              riddleFeedback.classList.add('visible');
+            }
+          });
+          riddleOptions.appendChild(btn);
+        }
+        riddleModal.classList.add('visible');
+      }
+
+      function pickDoor(clientX, clientY) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(hitboxes, false);
+        return hits.length > 0 ? hits[0].object.userData.day : null;
+      }
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        downPos = { x: e.clientX, y: e.clientY };
+      });
+
+      renderer.domElement.addEventListener('pointerup', (e) => {
+        if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
+        const day = pickDoor(e.clientX, e.clientY);
+        if (!day) return;
+
+        const check = checkDoorUnlock(day, getActiveDate());
+        const rig = doors.get(day);
+        if (!check.unlocked) {
+          if (rig) rig.wobble = 1.0;
+          showNotice(check.message);
+          return;
+        }
+
+        if (openDoors.has(day)) {
+          openDoors.delete(day);
+          if (rig) rig.targetOpen = 0;
+          surpriseCard.classList.remove('visible');
+          rewardModal.classList.remove('visible');
+          updateHudLabels();
+          return;
+        }
+
+        const content = getDoorContent(day);
+        if (content.riddle && !solvedDoors.has(day)) {
+          showRiddleForDoor(day, content);
+          return;
+        }
+
+        openDoorInScene(day);
+      });
+
+      riddleClose.addEventListener('click', () => {
+        riddleModal.classList.remove('visible');
+      });
+
+      const closeRewardModal = () => {
+        rewardAudio.pause();
+        rewardModal.classList.remove('visible');
+      };
+      rewardClose.addEventListener('click', closeRewardModal);
+      rewardDoneBtn.addEventListener('click', closeRewardModal);
+      rewardAudio.addEventListener('play', () => {
+        if (!music.muted) {
+          music.setMuted(true);
+          muteBtn.textContent = 'Musik: Aus';
+        }
+      });
+
+      renderer.domElement.addEventListener('pointermove', (e) => {
+        const day = pickDoor(e.clientX, e.clientY);
+        if (day !== hoveredDay) {
+          hoveredDay = day;
+          renderer.domElement.style.cursor = day ? 'pointer' : 'grab';
+          if (day) {
+            const unlocked = checkDoorUnlock(day, getActiveDate()).unlocked;
+            const status = !unlocked ? `Gesperrt bis ${day}. Dez` : openDoors.has(day) ? 'Klicken zum Schließen' : 'Klicken zum Öffnen';
+            hoverBadge.innerHTML = `<strong>Türchen ${day}</strong> · ${status}`;
+            hoverBadge.classList.add('visible');
+          } else {
+            hoverBadge.classList.remove('visible');
+          }
+        }
+      });
+
+      muteBtn.addEventListener('click', () => {
+        const nextMuted = !music.muted;
+        music.setMuted(nextMuted);
+        muteBtn.textContent = nextMuted ? 'Musik: Aus' : 'Musik: An';
+      });
+
+      resetCamBtn.addEventListener('click', () => {
+        camera.position.copy(defaultCamPos);
+        controls.target.copy(defaultTarget);
+        controls.update();
+      });
+
+      closeAllBtn.addEventListener('click', () => {
+        openDoors.clear();
+        solvedDoors.clear();
+        for (const rig of doors.values()) rig.targetOpen = 0;
+        surpriseCard.classList.remove('visible');
+        riddleModal.classList.remove('visible');
+        rewardModal.classList.remove('visible');
+        updateHudLabels();
+      });
+
+      surpriseClose.addEventListener('click', () => {
+        surpriseCard.classList.remove('visible');
+      });
+
+      dockToggle.addEventListener('click', () => {
+        const hidden = controlDock.classList.toggle('hidden');
+        dockToggle.textContent = hidden ? '▴ Steuerung einblenden' : '▾ Steuerung ausblenden';
+        surpriseCard.classList.toggle('dock-hidden', hidden);
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      updateHudLabels();
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.1, clock.getDelta());
+        const elapsed = clock.elapsedTime;
+
+        for (const rig of doors.values()) {
+          rig.currentOpen = THREE.MathUtils.damp(rig.currentOpen, rig.targetOpen, 8.5, dt);
+          let wobbleAngle = 0;
+          if (rig.wobble > 0.001) {
+            rig.wobble = Math.max(0, rig.wobble - dt * 3.4);
+            wobbleAngle = Math.sin(rig.wobble * Math.PI * 5) * rig.wobble * 0.14;
+          }
+          rig.pivot.rotation.y = -rig.currentOpen * (Math.PI * 0.64) + wobbleAngle;
+          rig.frameMat.emissiveIntensity = hoveredDay === rig.day ? 0.34 : 0.04;
+          rig.alcoveBackMat.emissiveIntensity = rig.currentOpen * 1.15;
+          const visible = rig.currentOpen > 0.04;
+          rig.surprise.visible = visible;
+          if (visible) {
+            rig.surprise.rotation.y = elapsed * 1.1 + rig.day * 0.5;
+          }
+        }
+
+        starMesh.rotation.y = Math.sin(elapsed * 0.5) * 0.18;
+
+        for (let i = 0; i < snowCount; i++) {
+          const idx = i * 3;
+          snowPos[idx + 1] -= snowSpeeds[i] * dt;
+          if (snowPos[idx + 1] < 0.05) snowPos[idx + 1] = 10.5;
+        }
+        snowPoints.geometry.attributes.position.needsUpdate = true;
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    </script>
+  </body>
+</html>
