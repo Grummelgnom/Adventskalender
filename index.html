@@ -115,6 +115,7 @@
       .header-brand {
         pointer-events: auto;
         max-width: min(740px, 84vw);
+        text-shadow: 0 2px 10px rgba(4, 9, 20, 0.85), 0 1px 3px rgba(4, 9, 20, 0.95);
       }
 
       .app-title {
@@ -135,6 +136,18 @@
         gap: 0.45rem;
         font-size: 0.75rem;
         color: var(--text-soft);
+      }
+
+      .admin-badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 0.35rem;
+        border: 1px solid rgba(244, 199, 103, 0.65);
+        background-color: rgba(244, 199, 103, 0.16);
+        padding: 0.1rem 0.45rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #ffe39b;
       }
 
       .hover-badge {
@@ -200,7 +213,9 @@
       }
 
       .modal-card--reward {
-        width: min(480px, 94vw);
+        width: min(540px, 94vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
       }
 
       .modal-header {
@@ -306,6 +321,14 @@
 
       .audio-box audio {
         width: 100%;
+        display: block;
+      }
+
+      .audio-box video {
+        width: 100%;
+        max-height: min(46vh, 320px);
+        border-radius: 0.45rem;
+        background-color: #000000;
         display: block;
       }
 
@@ -615,6 +638,7 @@
       data-open-count="0"
       data-available-count="0"
       data-muted="false"
+      data-admin-mode="false"
     >
       <!-- Isolierter WebGL-Canvas-Container -->
       <div
@@ -636,6 +660,13 @@
             <span id="open-count-label" class="tabular-nums">0 von 24 geöffnet</span>
             <span aria-hidden="true">·</span>
             <span>Drehen &amp; Zoomen mit der Maus</span>
+            <span
+              id="admin-badge"
+              data-testid="admin-badge"
+              class="admin-badge hidden"
+            >
+              Admin-Modus aktiv
+            </span>
           </div>
         </div>
 
@@ -723,13 +754,22 @@
             </button>
           </div>
           <p id="reward-greeting" class="modal-body-text"></p>
-          <div class="audio-box">
+          <div id="reward-audio-box" class="audio-box">
             <p id="reward-audio-label" class="audio-label"></p>
             <audio id="reward-audio" controls preload="metadata">
               Dein Browser unterstützt den HTML5-Audio-Player nicht.
             </audio>
             <p id="reward-audio-error" class="audio-error hidden">
               Die Audiodatei konnte aktuell nicht geladen werden.
+            </p>
+          </div>
+          <div id="reward-video-box" class="audio-box hidden">
+            <p id="reward-video-label" class="audio-label"></p>
+            <video id="reward-video" controls playsinline preload="auto">
+              Dein Browser unterstützt den HTML5-Video-Player nicht.
+            </video>
+            <p id="reward-video-error" class="audio-error hidden">
+              Die Videodatei konnte aktuell nicht geladen werden.
             </p>
           </div>
           <div class="modal-actions">
@@ -925,11 +965,29 @@
         },
         2: {
           day: 2,
-          title: 'Süße Vorfreude',
+          title: 'Krümelige Weihnachtsgrüße',
           message:
-            'Platzhalter-Überraschung für Tag 2: Eine festliche Zuckerstange für zwischendurch.',
+            'Hinter Türchen 2 erwarten dich leckere Weihnachtsplätzchen vom Krümelmonster und Elmo!',
           surpriseType: 'candycane',
           theme: 'spruce',
+          riddle: {
+            question:
+              'Ich bin kuschlig-blau, habe große Kulleraugen und liebe Weihnachtsplätzchen über alles. Wer wartet heute mit seinem kleinen roten Freund hinter Türchen 2?',
+            options: [
+              { id: 'A', label: 'A: Ein verfrorener Eisbär' },
+              { id: 'B', label: 'B: Das Krümelmonster und Elmo' },
+              { id: 'C', label: 'C: Ein singender Schneemann' },
+            ],
+            correctOptionId: 'B',
+            wrongHint:
+              'Knapp daneben! Kleiner Tipp: Hier wird gleich kräftig gekrümelt … versuch es noch einmal!',
+          },
+          reward: {
+            title: 'Video-Überraschung für Türchen 2',
+            greeting:
+              'Richtig geraten! Frohen 2. Dezember — das Krümelmonster und Elmo wünschen dir leckere Plätzchen und einen wunderschönen Tag!',
+            videoUrl: 'assets/aistudio/2-12-2026_63909222.mp4',
+          },
         },
         3: {
           day: 3,
@@ -1141,12 +1199,20 @@
         return new Date();
       }
 
-      function checkDoorUnlock(day, referenceDate) {
+      function checkDoorUnlock(day, referenceDate, adminMode = false) {
         if (day < 1 || day > 24 || !Number.isInteger(day)) {
           return {
             unlocked: false,
             reason: 'future-day',
             message: 'Ungültiges Türchen.',
+          };
+        }
+
+        if (adminMode) {
+          return {
+            unlocked: true,
+            reason: 'admin',
+            message: `Türchen ${day} im Admin-Modus freigeschaltet.`,
           };
         }
 
@@ -1181,8 +1247,8 @@
         return Math.min(24, Math.max(0, referenceDate.getDate()));
       }
 
-      function toggleDoorState(openDoorsSet, day, referenceDate) {
-        const status = checkDoorUnlock(day, referenceDate);
+      function toggleDoorState(openDoorsSet, day, referenceDate, adminMode = false) {
+        const status = checkDoorUnlock(day, referenceDate, adminMode);
         if (!status.unlocked) {
           return {
             nextOpenDoors: new Set(openDoorsSet),
@@ -2306,7 +2372,12 @@
           this.pointer = new THREE.Vector2();
           this.doors = new Map();
           this.doorHitboxes = [];
+          this.starHitbox = null;
+          this.starMat = null;
+          this.starHaloMat = null;
+          this.adminMode = false;
           this.hoveredDay = null;
+          this.hoveredStar = false;
           this.fairyColors = [];
           this.fairyLightCount = 0;
 
@@ -2318,8 +2389,8 @@
           this.lastHoverRaycast = 0;
           this.disposables = [];
 
-          this.defaultCamPos = new THREE.Vector3(0, 3.35, 10.2);
-          this.defaultTarget = new THREE.Vector3(0, 2.25, 0);
+          this.defaultCamPos = new THREE.Vector3(0, 3.5, 10.6);
+          this.defaultTarget = new THREE.Vector3(0, 2.45, 0);
 
           const width = Math.max(1, container.clientWidth);
           const height = Math.max(1, container.clientHeight);
@@ -2918,14 +2989,14 @@
             bevelSegments: 2,
           });
           starGeo.center();
-          const starMat = new THREE.MeshStandardMaterial({
+          this.starMat = new THREE.MeshStandardMaterial({
             color: 0xffe07d,
             emissive: 0xe3941c,
             emissiveIntensity: 0.65,
             roughness: 0.16,
             metalness: 0.92,
           });
-          const starMesh = new THREE.Mesh(starGeo, starMat);
+          const starMesh = new THREE.Mesh(starGeo, this.starMat);
           const starPin = new THREE.Mesh(
             new THREE.CylinderGeometry(0.03, 0.05, 0.24, 10),
             brassMat,
@@ -2933,19 +3004,37 @@
           starPin.position.y = -0.24;
 
           const starHaloTex = createWarmGlowTexture();
-          const starHaloMat = new THREE.SpriteMaterial({
+          this.starHaloMat = new THREE.SpriteMaterial({
             map: starHaloTex,
             transparent: true,
             opacity: 0.72,
             blending: THREE.AdditiveBlending,
             depthWrite: false,
           });
-          this.starGlowSprite = new THREE.Sprite(starHaloMat);
+          this.starGlowSprite = new THREE.Sprite(this.starHaloMat);
           this.starGlowSprite.scale.set(1.35, 1.35, 1);
 
-          this.starGroup.add(this.starGlowSprite, starMesh, starPin);
+          const starHitGeo = new THREE.SphereGeometry(0.55, 12, 12);
+          const starHitMat = new THREE.MeshBasicMaterial({ visible: false });
+          this.starHitbox = new THREE.Mesh(starHitGeo, starHitMat);
+          this.starHitbox.layers.set(1);
+          this.starHitbox.userData.isStar = true;
+
+          this.starGroup.add(
+            this.starGlowSprite,
+            starMesh,
+            starPin,
+            this.starHitbox,
+          );
           treeRoot.add(this.starGroup);
-          this.disposables.push(starGeo, starMat, starHaloTex, starHaloMat);
+          this.disposables.push(
+            starGeo,
+            this.starMat,
+            starHaloTex,
+            this.starHaloMat,
+            starHitGeo,
+            starHitMat,
+          );
 
           // 4b. Funkelnde Christbaumkugeln zwischen den Türchen
           const baubleGeo = new THREE.SphereGeometry(0.088, 16, 14);
@@ -3272,9 +3361,14 @@
             );
             if (dist > 6) return;
 
-            const day = this.pickDoorAt(e.clientX, e.clientY);
-            if (day !== null) {
-              this.callbacks.onDoorClick(day);
+            const target = this.pickTargetAt(e.clientX, e.clientY);
+            if (!target) return;
+            if (target.type === 'star') {
+              if (this.callbacks.onStarClick) {
+                this.callbacks.onStarClick();
+              }
+            } else if (target.type === 'door') {
+              this.callbacks.onDoorClick(target.day);
             }
           };
 
@@ -3283,11 +3377,16 @@
             if (now - this.lastHoverRaycast < 45) return;
             this.lastHoverRaycast = now;
 
-            const day = this.pickDoorAt(e.clientX, e.clientY);
-            if (day !== this.hoveredDay) {
-              this.hoveredDay = day;
-              this.renderer.domElement.style.cursor = day !== null ? 'pointer' : 'grab';
-              this.callbacks.onDoorHover(day);
+            const target = this.pickTargetAt(e.clientX, e.clientY);
+            const nextDay = target && target.type === 'door' ? target.day : null;
+            const nextStar = Boolean(target && target.type === 'star');
+
+            if (nextDay !== this.hoveredDay || nextStar !== this.hoveredStar) {
+              this.hoveredDay = nextDay;
+              this.hoveredStar = nextStar;
+              this.renderer.domElement.style.cursor =
+                nextDay !== null || nextStar ? 'pointer' : 'grab';
+              this.callbacks.onDoorHover(nextDay);
             }
           };
 
@@ -3308,15 +3407,40 @@
           });
         }
 
-        pickDoorAt(clientX, clientY) {
+        pickTargetAt(clientX, clientY) {
           const rect = this.renderer.domElement.getBoundingClientRect();
           this.pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
           this.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
           this.raycaster.setFromCamera(this.pointer, this.camera);
-          const hits = this.raycaster.intersectObjects(this.doorHitboxes, false);
+          const targets = this.starHitbox
+            ? [...this.doorHitboxes, this.starHitbox]
+            : this.doorHitboxes;
+          const hits = this.raycaster.intersectObjects(targets, false);
           if (hits.length === 0) return null;
-          const day = hits[0].object.userData.day;
-          return typeof day === 'number' ? day : null;
+          const hitObj = hits[0].object;
+          if (hitObj.userData.isStar) {
+            return { type: 'star' };
+          }
+          const day = hitObj.userData.day;
+          return typeof day === 'number' ? { type: 'door', day } : null;
+        }
+
+        setAdminMode(active) {
+          this.adminMode = Boolean(active);
+          if (!this.adminMode) {
+            if (this.starMat) {
+              this.starMat.color.setHex(0xffe07d);
+              this.starMat.emissive.setHex(0xe3941c);
+              this.starMat.emissiveIntensity = 0.65;
+            }
+            if (this.starHaloMat) {
+              this.starHaloMat.color.setHex(0xffffff);
+              this.starHaloMat.opacity = 0.72;
+            }
+            if (this.starGroup) {
+              this.starGroup.scale.setScalar(1);
+            }
+          }
         }
 
         syncOpenDoors(openDoorsSet, immediate = false) {
@@ -3466,10 +3590,43 @@
           }
 
           if (this.starGroup) {
-            this.starGroup.rotation.y = Math.sin(elapsed * 0.5) * 0.18;
-            if (this.starGlowSprite) {
-              const s = 1.3 + Math.sin(elapsed * 2.1) * 0.14;
-              this.starGlowSprite.scale.set(s, s, 1);
+            if (this.adminMode) {
+              const adminPalette = [
+                0xffeb3b,
+                0xff3b5c,
+                0x2ef28a,
+                0x4cc9ff,
+                0xff9f1c,
+                0xffffff,
+              ];
+              const colorIndex = Math.floor(elapsed * 7.5) % adminPalette.length;
+              const activeHex = adminPalette[colorIndex];
+              const blinkPulse = 0.5 + 0.5 * Math.sin(elapsed * 16.0);
+
+              this.starGroup.rotation.y = elapsed * 2.6;
+              const pulseScale = 1.06 + Math.sin(elapsed * 12.0) * 0.16;
+              this.starGroup.scale.setScalar(pulseScale);
+
+              if (this.starMat) {
+                this.starMat.color.setHex(activeHex);
+                this.starMat.emissive.setHex(activeHex);
+                this.starMat.emissiveIntensity = 1.15 + blinkPulse * 2.05;
+              }
+              if (this.starHaloMat) {
+                this.starHaloMat.color.setHex(activeHex);
+                this.starHaloMat.opacity = 0.55 + blinkPulse * 0.45;
+              }
+              if (this.starGlowSprite) {
+                const s = 1.7 + blinkPulse * 0.85;
+                this.starGlowSprite.scale.set(s, s, 1);
+              }
+            } else {
+              this.starGroup.rotation.y = Math.sin(elapsed * 0.5) * 0.18;
+              this.starGroup.scale.setScalar(1);
+              if (this.starGlowSprite) {
+                const s = 1.3 + Math.sin(elapsed * 2.1) * 0.14;
+                this.starGlowSprite.scale.set(s, s, 1);
+              }
             }
           }
 
@@ -3522,6 +3679,11 @@
       let riddleState = null;
       let rewardDoor = null;
       let noticeTimerId = null;
+      let adminMode = false;
+      let starClickCount = 0;
+      let lastStarClickTime = 0;
+      const ADMIN_CLICK_TARGET = 10;
+      const STAR_CLICK_WINDOW_MS = 5000;
 
       // DOM-Referenzen
       const el = {
@@ -3529,6 +3691,7 @@
         canvas: document.getElementById('advent-canvas'),
         dateLabel: document.getElementById('date-label'),
         openCountLabel: document.getElementById('open-count-label'),
+        adminBadge: document.getElementById('admin-badge'),
         hoverBadge: document.getElementById('hover-badge'),
         hoverBadgeDay: document.getElementById('hover-badge-day'),
         hoverBadgeState: document.getElementById('hover-badge-state'),
@@ -3543,9 +3706,14 @@
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
         rewardGreeting: document.getElementById('reward-greeting'),
+        rewardAudioBox: document.getElementById('reward-audio-box'),
         rewardAudioLabel: document.getElementById('reward-audio-label'),
         rewardAudio: document.getElementById('reward-audio'),
         rewardAudioError: document.getElementById('reward-audio-error'),
+        rewardVideoBox: document.getElementById('reward-video-box'),
+        rewardVideoLabel: document.getElementById('reward-video-label'),
+        rewardVideo: document.getElementById('reward-video'),
+        rewardVideoError: document.getElementById('reward-video-error'),
         rewardCloseBtn: document.getElementById('reward-close-btn'),
         rewardDoneBtn: document.getElementById('reward-done-btn'),
         surpriseCard: document.getElementById('surprise-card'),
@@ -3576,6 +3744,7 @@
 
       const treeScene = new AdventTreeScene(el.canvas, {
         onDoorClick: (day) => handleDoorInteract(day, false),
+        onStarClick: () => handleStarClick(),
         onDoorHover: (day) => {
           hoveredDay = day;
           renderHoverBadge();
@@ -3609,6 +3778,8 @@
         el.root.dataset.openCount = String(openDoors.size);
         el.root.dataset.availableCount = String(availableCount);
         el.root.dataset.muted = muted ? 'true' : 'false';
+        el.root.dataset.adminMode = adminMode ? 'true' : 'false';
+        el.adminBadge.classList.toggle('hidden', !adminMode);
       }
 
       function renderHoverBadge() {
@@ -3616,7 +3787,7 @@
           el.hoverBadge.classList.add('hidden');
           return;
         }
-        const status = checkDoorUnlock(hoveredDay, activeDate);
+        const status = checkDoorUnlock(hoveredDay, activeDate, adminMode);
         const isOpen = openDoors.has(hoveredDay);
         el.hoverBadgeDay.textContent = `Türchen ${hoveredDay}`;
         el.hoverBadgeState.textContent = !status.unlocked
@@ -3634,7 +3805,7 @@
 
         el.doorGrid.innerHTML = '';
         for (let day = 1; day <= 24; day++) {
-          const unlocked = checkDoorUnlock(day, activeDate).unlocked;
+          const unlocked = checkDoorUnlock(day, activeDate, adminMode).unlocked;
           const isOpen = openDoors.has(day);
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -3712,6 +3883,11 @@
       function closeRewardModal() {
         rewardDoor = null;
         el.rewardAudio.pause();
+        el.rewardAudio.removeAttribute('src');
+        el.rewardAudio.load();
+        el.rewardVideo.pause();
+        el.rewardVideo.removeAttribute('src');
+        el.rewardVideo.load();
         music.setTemporarilyPaused(false);
         el.rewardModal.classList.add('hidden');
       }
@@ -3722,12 +3898,33 @@
         el.rewardEyebrow.textContent = `Türchen ${door.day} · ${door.day}. Dezember`;
         el.rewardTitle.textContent = door.reward.title;
         el.rewardGreeting.textContent = door.reward.greeting;
-        el.rewardAudioLabel.textContent = `Weihnachtslied für Tag ${door.day}`;
-        el.rewardAudioError.classList.add('hidden');
-        delete el.rewardAudio.dataset.fallbackTried;
 
-        el.rewardAudio.src = door.reward.audioUrl;
-        el.rewardAudio.load();
+        el.rewardAudio.pause();
+        el.rewardVideo.pause();
+        el.rewardAudioError.classList.add('hidden');
+        el.rewardVideoError.classList.add('hidden');
+        delete el.rewardAudio.dataset.fallbackTried;
+        delete el.rewardVideo.dataset.fallbackTried;
+
+        if (door.reward.videoUrl) {
+          el.rewardAudioBox.classList.add('hidden');
+          el.rewardAudio.removeAttribute('src');
+          el.rewardVideoBox.classList.remove('hidden');
+          el.rewardVideoLabel.textContent = `Video-Überraschung für Tag ${door.day}`;
+          el.rewardVideo.src = door.reward.videoUrl;
+          el.rewardVideo.load();
+        } else if (door.reward.audioUrl) {
+          el.rewardVideoBox.classList.add('hidden');
+          el.rewardVideo.removeAttribute('src');
+          el.rewardAudioBox.classList.remove('hidden');
+          el.rewardAudioLabel.textContent = `Weihnachtslied für Tag ${door.day}`;
+          el.rewardAudio.src = door.reward.audioUrl;
+          el.rewardAudio.load();
+        } else {
+          el.rewardAudioBox.classList.add('hidden');
+          el.rewardVideoBox.classList.add('hidden');
+        }
+
         el.rewardModal.classList.remove('hidden');
       }
 
@@ -3739,8 +3936,65 @@
         renderDockControls();
       }
 
+      function handleStarClick() {
+        const now = Date.now();
+        if (now - lastStarClickTime > STAR_CLICK_WINDOW_MS) {
+          starClickCount = 0;
+        }
+        lastStarClickTime = now;
+        starClickCount += 1;
+
+        if (starClickCount < ADMIN_CLICK_TARGET) {
+          return;
+        }
+
+        starClickCount = 0;
+        adminMode = !adminMode;
+        treeScene.setAdminMode(adminMode);
+
+        if (adminMode) {
+          music.playDoorOpenChime();
+          showNotice(
+            'Admin-Modus aktiviert! Alle 24 Türchen können jetzt getestet werden.',
+          );
+        } else {
+          music.playLockedFeedback();
+          const filteredOpen = Array.from(openDoors).filter(
+            (day) => checkDoorUnlock(day, activeDate, false).unlocked,
+          );
+          openDoors = new Set(filteredOpen);
+          if (
+            activeDoor &&
+            !checkDoorUnlock(activeDoor.day, activeDate, false).unlocked
+          ) {
+            activeDoor = null;
+          }
+          if (
+            rewardDoor &&
+            !checkDoorUnlock(rewardDoor.day, activeDate, false).unlocked
+          ) {
+            closeRewardModal();
+          }
+          if (
+            riddleState &&
+            !checkDoorUnlock(riddleState.door.day, activeDate, false).unlocked
+          ) {
+            closeRiddleModal();
+          }
+          treeScene.syncOpenDoors(openDoors);
+          saveAdventProgress({
+            openDoors: Array.from(openDoors),
+            solvedDoors: Array.from(solvedDoors),
+            openedHistory: Array.from(openedHistory),
+          });
+          showNotice('Admin-Modus deaktiviert.');
+        }
+
+        renderAllUI();
+      }
+
       function openDoorNow(day, focusCamera, extraSolvedDay) {
-        const result = toggleDoorState(openDoors, day, activeDate);
+        const result = toggleDoorState(openDoors, day, activeDate, adminMode);
         if (result.action === 'locked') return;
 
         openDoors = result.nextOpenDoors;
@@ -3785,7 +4039,8 @@
       }
 
       function handleDoorInteract(day, focusCamera = false) {
-        const unlockStatus = checkDoorUnlock(day, activeDate);
+        starClickCount = 0;
+        const unlockStatus = checkDoorUnlock(day, activeDate, adminMode);
         if (!unlockStatus.unlocked) {
           treeScene.triggerLockedWobble(day);
           music.playLockedFeedback();
@@ -3837,6 +4092,7 @@
       el.rewardAudio.addEventListener('ended', () => music.setTemporarilyPaused(false));
       el.rewardAudio.addEventListener('error', () => {
         const currentSrc = el.rewardAudio.getAttribute('src') || '';
+        if (!currentSrc) return;
         if (currentSrc.startsWith('assets/') && !el.rewardAudio.dataset.fallbackTried) {
           el.rewardAudio.dataset.fallbackTried = '1';
           el.rewardAudio.src = `public/${currentSrc}`;
@@ -3844,6 +4100,21 @@
           return;
         }
         el.rewardAudioError.classList.remove('hidden');
+      });
+
+      el.rewardVideo.addEventListener('play', () => music.setTemporarilyPaused(true));
+      el.rewardVideo.addEventListener('pause', () => music.setTemporarilyPaused(false));
+      el.rewardVideo.addEventListener('ended', () => music.setTemporarilyPaused(false));
+      el.rewardVideo.addEventListener('error', () => {
+        const currentSrc = el.rewardVideo.getAttribute('src') || '';
+        if (!currentSrc) return;
+        if (currentSrc.startsWith('assets/') && !el.rewardVideo.dataset.fallbackTried) {
+          el.rewardVideo.dataset.fallbackTried = '1';
+          el.rewardVideo.src = `public/${currentSrc}`;
+          el.rewardVideo.load();
+          return;
+        }
+        el.rewardVideoError.classList.remove('hidden');
       });
 
       el.surpriseCloseBtn.addEventListener('click', () => {
