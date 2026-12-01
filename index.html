@@ -3724,6 +3724,7 @@
         el.rewardGreeting.textContent = door.reward.greeting;
         el.rewardAudioLabel.textContent = `Weihnachtslied für Tag ${door.day}`;
         el.rewardAudioError.classList.add('hidden');
+        delete el.rewardAudio.dataset.fallbackTried;
 
         el.rewardAudio.src = door.reward.audioUrl;
         el.rewardAudio.load();
@@ -3835,6 +3836,13 @@
       el.rewardAudio.addEventListener('pause', () => music.setTemporarilyPaused(false));
       el.rewardAudio.addEventListener('ended', () => music.setTemporarilyPaused(false));
       el.rewardAudio.addEventListener('error', () => {
+        const currentSrc = el.rewardAudio.getAttribute('src') || '';
+        if (currentSrc.startsWith('assets/') && !el.rewardAudio.dataset.fallbackTried) {
+          el.rewardAudio.dataset.fallbackTried = '1';
+          el.rewardAudio.src = `public/${currentSrc}`;
+          el.rewardAudio.load();
+          return;
+        }
         el.rewardAudioError.classList.remove('hidden');
       });
 
