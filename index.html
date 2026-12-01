@@ -4,18 +4,3911 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rumpelqueens 3D Adventskalender - vom Zausel aus Heidelberg</title>
-    <meta name="description" content="Rumpelqueens interaktiver 3D-Adventskalender vom Zausel aus Heidelberg mit drehbarem Weihnachtsbaum, 24 animierten Türchen, Schneefall und Weihnachtsmusik." />
-    <meta property="og:title" content="Rumpelqueens 3D Adventskalender - vom Zausel aus Heidelberg" />
-    <meta property="og:description" content="Ein interaktiver 3D-Adventskalender mit drehbarem Weihnachtsbaum, 24 animierten Türchen, Datumsprüfung, Schneefall und Weihnachtsmusik." />
+    <meta
+      name="description"
+      content="Rumpelqueens interaktiver 3D-Adventskalender vom Zausel aus Heidelberg mit drehbarem Weihnachtsbaum, 24 animierten Türchen, Schneefall und Weihnachtsmusik."
+    />
+    <meta
+      property="og:title"
+      content="Rumpelqueens 3D Adventskalender - vom Zausel aus Heidelberg"
+    />
+    <meta
+      property="og:description"
+      content="Ein interaktiver 3D-Adventskalender mit drehbarem Weihnachtsbaum, 24 animierten Türchen, Datumsprüfung, Schneefall und Weihnachtsmusik."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --bg-night: #091326;
+        --bg-panel: rgba(11, 21, 41, 0.94);
+        --bg-btn: #13223f;
+        --border-gold: rgba(231, 193, 114, 0.45);
+        --border-subtle: rgba(255, 255, 255, 0.15);
+        --text-main: #fdf6e7;
+        --text-soft: #cbd7ec;
+        --text-muted: #8fa2c4;
+        --gold: #f4c767;
+        --crimson: #9b1c2c;
+        --crimson-hover: #b52336;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: var(--font-sans);
+        background-color: var(--bg-night);
+        color: #f5efe6;
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+      }
+
+      .app-root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: var(--bg-night);
+        color: #f5efe6;
+      }
+
+      .font-display {
+        font-family: var(--font-display);
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .canvas-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Kopfzeile */
+      .app-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        pointer-events: none;
+      }
+
+      .header-brand {
+        pointer-events: auto;
+        max-width: min(740px, 84vw);
+      }
+
+      .app-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        color: var(--text-main);
+      }
+
+      .app-meta {
+        margin-top: 0.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.75rem;
+        color: var(--text-soft);
+      }
+
+      .hover-badge {
+        pointer-events: none;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(231, 193, 114, 0.3);
+        background-color: rgba(11, 21, 41, 0.9);
+        padding: 0.48rem 0.85rem;
+        font-size: 0.75rem;
+        color: var(--text-main);
+        white-space: nowrap;
+      }
+
+      .hover-badge-day {
+        font-weight: 600;
+        color: var(--gold);
+      }
+
+      .hover-badge-sep {
+        margin: 0 0.35rem;
+        color: #7f93b8;
+      }
+
+      /* Hinweisbanner ("Noch ein bisschen Geduld!") */
+      .door-notice {
+        pointer-events: none;
+        position: absolute;
+        top: 5rem;
+        left: 50%;
+        z-index: 20;
+        transform: translateX(-50%);
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-gold);
+        background-color: rgba(17, 30, 56, 0.95);
+        padding: 0.62rem 1rem;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-main);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        max-width: min(460px, 90vw);
+      }
+
+      /* Modals (kein backdrop-filter über WebGL-Canvas) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background-color: rgba(4, 9, 20, 0.75);
+      }
+
+      .modal-card {
+        width: min(465px, 94vw);
+        border-radius: 0.8rem;
+        border: 1px solid rgba(231, 193, 114, 0.52);
+        background-color: #0b1529;
+        padding: 1.5rem;
+        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+      }
+
+      .modal-card--reward {
+        width: min(480px, 94vw);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .modal-eyebrow {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--gold);
+      }
+
+      .modal-title {
+        margin: 0.2rem 0 0;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--text-main);
+      }
+
+      .icon-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.375rem;
+        border: none;
+        border-radius: 0.4rem;
+        background: transparent;
+        color: #a9bad6;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .icon-close-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      .modal-body-text {
+        margin: 0.85rem 0 0;
+        font-size: 0.94rem;
+        line-height: 1.6;
+        color: #e8eef8;
+      }
+
+      .riddle-options {
+        margin-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .riddle-option-btn {
+        width: 100%;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-subtle);
+        background-color: #142442;
+        padding: 0.75rem 1rem;
+        text-align: left;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-main);
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .riddle-option-btn:hover {
+        border-color: rgba(244, 199, 103, 0.72);
+        background-color: #1a2f56;
+      }
+
+      .riddle-feedback {
+        margin: 0.85rem 0 0;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(224, 123, 123, 0.42);
+        background-color: rgba(74, 24, 34, 0.78);
+        padding: 0.55rem 0.85rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #ffdada;
+      }
+
+      .audio-box {
+        margin-top: 1rem;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-subtle);
+        background-color: #12203b;
+        padding: 0.875rem;
+      }
+
+      .audio-label {
+        margin: 0 0 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--gold);
+      }
+
+      .audio-box audio {
+        width: 100%;
+        display: block;
+      }
+
+      .audio-error {
+        margin: 0.5rem 0 0;
+        font-size: 0.75rem;
+        color: #a9bad6;
+      }
+
+      .modal-actions {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .primary-btn {
+        display: inline-flex;
+        align-items: center;
+        height: 2.5rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(231, 193, 114, 0.5);
+        background-color: var(--crimson);
+        padding: 0 1rem;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #fffaf0;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .primary-btn:hover {
+        background-color: var(--crimson-hover);
+      }
+
+      /* Bottom-Dock & schwebende Karten */
+      .bottom-dock-wrap {
+        pointer-events: none;
+        position: fixed;
+        bottom: 0.75rem;
+        left: 50%;
+        z-index: 30;
+        transform: translateX(-50%);
+        display: flex;
+        width: min(900px, 95vw);
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .surprise-card {
+        pointer-events: auto;
+        width: min(460px, 94vw);
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-gold);
+        background-color: rgba(12, 23, 46, 0.95);
+        padding: 0.8rem 1rem;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      }
+
+      .surprise-title {
+        margin: 0.15rem 0 0;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .surprise-message {
+        margin: 0.35rem 0 0;
+        font-size: 0.82rem;
+        line-height: 1.55;
+        color: #dbe5f5;
+      }
+
+      .door-grid-popover {
+        pointer-events: auto;
+        width: min(420px, 94vw);
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-subtle);
+        background-color: rgba(11, 21, 41, 0.95);
+        padding: 1rem;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      }
+
+      .door-grid-header {
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .door-grid-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .door-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .door-grid-item {
+        height: 2.5rem;
+        border-radius: 0.4rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background-color: #152544;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-main);
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .door-grid-item:hover {
+        border-color: rgba(244, 199, 103, 0.6);
+      }
+
+      .door-grid-item.is-open {
+        border-color: var(--gold);
+        background-color: rgba(244, 199, 103, 0.2);
+        color: #ffe3a3;
+      }
+
+      .door-grid-item.is-locked {
+        border-color: rgba(255, 255, 255, 0.1);
+        background-color: #0d182f;
+        color: #6d7f9e;
+      }
+
+      .door-grid-item.is-locked:hover {
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+
+      .dock-toggle-row {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .collapse-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        border-radius: 0.4rem;
+        border: 1px solid var(--border-subtle);
+        background-color: rgba(11, 21, 41, 0.92);
+        padding: 0.28rem 0.75rem;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #d8e2f3;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .collapse-btn:hover {
+        border-color: rgba(231, 193, 114, 0.5);
+        color: #ffffff;
+      }
+
+      .reset-btn {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 0.4rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(11, 21, 41, 0.75);
+        padding: 0.28rem 0.625rem;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-muted);
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .reset-btn:hover {
+        border-color: rgba(224, 123, 123, 0.5);
+        color: #ffd6d6;
+      }
+
+      .control-dock {
+        pointer-events: auto;
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-subtle);
+        background-color: rgba(11, 21, 41, 0.92);
+        padding: 0.55rem 0.75rem;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.58);
+      }
+
+      .dock-btn {
+        display: inline-flex;
+        height: 2.35rem;
+        align-items: center;
+        gap: 0.4rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-btn);
+        padding: 0 0.75rem;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-main);
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .dock-btn:hover {
+        border-color: rgba(231, 193, 114, 0.6);
+      }
+
+      .dock-btn--soft {
+        color: #d8e2f3;
+      }
+
+      .dock-btn--soft:hover {
+        color: #ffffff;
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .icon {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+      }
+
+      .icon--sm {
+        width: 0.875rem;
+        height: 0.875rem;
+        flex-shrink: 0;
+      }
+
+      .icon--gold {
+        color: var(--gold);
+      }
+
+      .icon--rose {
+        color: #e07b7b;
+      }
+
+      .icon--slate {
+        color: #a9bad6;
+      }
+
+      @media (min-width: 640px) {
+        .app-header {
+          padding: 1.25rem 1.75rem;
+        }
+        .app-title {
+          font-size: 1.65rem;
+        }
+        .app-meta {
+          font-size: 0.875rem;
+        }
+        .surprise-card {
+          padding: 0.9rem 1.25rem;
+        }
+        .surprise-title {
+          font-size: 1.35rem;
+        }
+        .surprise-message {
+          font-size: 0.875rem;
+        }
+        .control-dock {
+          gap: 0.5rem;
+          padding: 0.625rem 0.9rem;
+        }
+        .dock-btn {
+          height: 2.5rem;
+          padding: 0 0.875rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .app-title {
+          font-size: 1.875rem;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-[#091224] text-[#f5efe6] overflow-hidden select-none">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div
+      id="app-root"
+      class="app-root"
+      data-open-count="0"
+      data-available-count="0"
+      data-muted="false"
+    >
+      <!-- Isolierter WebGL-Canvas-Container -->
+      <div
+        id="advent-canvas"
+        data-testid="advent-canvas"
+        class="canvas-layer"
+        aria-label="Interaktiver 3D-Weihnachtsbaum mit 24 Türchen"
+      ></div>
+
+      <!-- Dezente Kopfzeile oben links — 100% freie Mitte für den Baum -->
+      <header class="app-header">
+        <div class="header-brand">
+          <h1 class="app-title">
+            Rumpelqueens 3D Adventskalender - vom Zausel aus Heidelberg
+          </h1>
+          <div class="app-meta">
+            <span id="date-label"></span>
+            <span aria-hidden="true">·</span>
+            <span id="open-count-label" class="tabular-nums">0 von 24 geöffnet</span>
+            <span aria-hidden="true">·</span>
+            <span>Drehen &amp; Zoomen mit der Maus</span>
+          </div>
+        </div>
+
+        <!-- Dezenter Hover-Hinweis oben rechts -->
+        <div id="hover-badge" role="status" class="hover-badge hidden">
+          <span id="hover-badge-day" class="hover-badge-day"></span>
+          <span aria-hidden="true" class="hover-badge-sep">·</span>
+          <span id="hover-badge-state"></span>
+        </div>
+      </header>
+
+      <!-- Dezenter Hinweis bei zukünftiger Tür ("Noch ein bisschen Geduld!") -->
+      <div
+        id="door-notice"
+        role="alert"
+        data-testid="door-notice"
+        class="door-notice hidden"
+      ></div>
+
+      <!-- Modales Rätsel-Fenster vor dem Öffnen (z.B. Türchen 1) -->
+      <div
+        id="riddle-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="riddle-modal-title"
+        data-testid="riddle-modal"
+      >
+        <div class="modal-card">
+          <div class="modal-header">
+            <div>
+              <p id="riddle-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="riddle-modal-title" class="modal-title">
+                Kleines Rätsel vor dem Öffnen
+              </h2>
+            </div>
+            <button
+              id="riddle-close-btn"
+              type="button"
+              aria-label="Rätsel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <p id="riddle-question" class="modal-body-text"></p>
+          <div id="riddle-options" class="riddle-options"></div>
+          <p
+            id="riddle-feedback"
+            role="alert"
+            data-testid="riddle-feedback"
+            class="riddle-feedback hidden"
+          ></p>
+        </div>
+      </div>
+
+      <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
+      <div
+        id="reward-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reward-modal-title"
+        data-testid="reward-modal"
+      >
+        <div class="modal-card modal-card--reward">
+          <div class="modal-header">
+            <div>
+              <p id="reward-eyebrow" class="modal-eyebrow tabular-nums"></p>
+              <h2 id="reward-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="reward-close-btn"
+              type="button"
+              aria-label="Belohnung schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <p id="reward-greeting" class="modal-body-text"></p>
+          <div class="audio-box">
+            <p id="reward-audio-label" class="audio-label"></p>
+            <audio id="reward-audio" controls preload="metadata">
+              Dein Browser unterstützt den HTML5-Audio-Player nicht.
+            </audio>
+            <p id="reward-audio-error" class="audio-error hidden">
+              Die Audiodatei konnte aktuell nicht geladen werden.
+            </p>
+          </div>
+          <div class="modal-actions">
+            <button id="reward-done-btn" type="button" class="primary-btn">
+              Überraschung im Baum ansehen
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Einklappbares Bottom-Control-Dock + gestapelte Karten -->
+      <div class="bottom-dock-wrap">
+        <!-- Kompakte Überraschungs-Karte bei geöffnetem Türchen ohne eigenes Belohnungs-Modal -->
+        <aside
+          id="surprise-card"
+          data-testid="surprise-card"
+          class="surprise-card hidden"
+        >
+          <div class="modal-header">
+            <div>
+              <p id="surprise-eyebrow" class="modal-eyebrow tabular-nums"></p>
+              <h2 id="surprise-title" class="surprise-title"></h2>
+            </div>
+            <button
+              id="surprise-close-btn"
+              type="button"
+              aria-label="Hinweis schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <p id="surprise-message" class="surprise-message"></p>
+        </aside>
+
+        <!-- Optionales Türchen-Auswahl-Popover (barrierefreie Alternative zum 3D-Klick) -->
+        <section
+          id="door-grid-popover"
+          aria-label="Alle 24 Türchen in der Übersicht"
+          class="door-grid-popover hidden"
+        >
+          <div class="door-grid-header">
+            <h2 class="door-grid-title">Türchen-Übersicht (1–24)</h2>
+            <button
+              id="door-grid-close-btn"
+              type="button"
+              aria-label="Übersicht schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div id="door-grid" class="door-grid"></div>
+        </section>
+
+        <!-- Einklapp-Schalter + unauffälliger Reset-Button -->
+        <div class="dock-toggle-row">
+          <button
+            id="dock-toggle-btn"
+            type="button"
+            aria-expanded="true"
+            class="collapse-btn"
+          >
+            <svg id="dock-icon-down" class="icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+            <svg id="dock-icon-up" class="icon--sm hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6" />
+            </svg>
+            <span id="dock-toggle-label">Steuerung ausblenden</span>
+          </button>
+
+          <button
+            id="reset-storage-btn"
+            type="button"
+            data-testid="reset-storage-btn"
+            aria-label="Fortschritt zurücksetzen und localStorage leeren"
+            title="localStorage leeren und Kalender zurücksetzen"
+            class="reset-btn"
+          >
+            Reset
+          </button>
+        </div>
+
+        <!-- Haupt-Steuerleiste unten -->
+        <nav
+          id="control-dock"
+          aria-label="Kalender-Steuerung"
+          class="control-dock"
+        >
+          <button
+            id="mute-btn"
+            type="button"
+            aria-pressed="false"
+            class="dock-btn"
+          >
+            <svg id="mute-icon-on" class="icon icon--gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+              <path d="M16 9a5 5 0 0 1 0 6" />
+              <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+            </svg>
+            <svg id="mute-icon-off" class="icon icon--rose hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+              <line x1="22" x2="16" y1="9" y2="15" />
+              <line x1="16" x2="22" y1="9" y2="15" />
+            </svg>
+            <span id="mute-label">Melodie: An</span>
+          </button>
+
+          <button
+            id="grid-toggle-btn"
+            type="button"
+            aria-expanded="false"
+            class="dock-btn"
+          >
+            <svg class="icon icon--gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M3 12h18" />
+              <path d="M12 3v18" />
+            </svg>
+            <span>Türchen 1–24</span>
+          </button>
+
+          <button id="reset-cam-btn" type="button" class="dock-btn">
+            <svg class="icon icon--slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Ansicht</span>
+          </button>
+
+          <button
+            id="close-all-btn"
+            type="button"
+            class="dock-btn dock-btn--soft hidden"
+          >
+            <span>Alle schließen</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+      /* =========================================================================
+       * 1. KONFIGURATION & MODULARE INHALTE FÜR ALLE 24 TÜRCHEN
+       *    Hinweis: Alle Medienpfade sind bewusst relativ (ohne führenden "/"),
+       *    damit sie sowohl lokal als auch auf GitHub Pages direkt greifen.
+       * ========================================================================= */
+
+      // Optionales Testdatum im Code (z.B. '2026-12-15') oder null für echtes new Date().
+      const DEFAULT_TEST_DATE = null;
+
+      /**
+       * Zentrale Konfigurationsstruktur `doorsContent = { 1: { ... }, ... }`.
+       * Hier lassen sich Texte, Rätsel, 3D-Überraschungen und MP3-Dateien
+       * für alle 24 Türchen bequem pflegen oder erweitern.
+       */
+      const doorsContent = {
+        1: {
+          day: 1,
+          title: 'Der erste Adventstag',
+          message:
+            'Willkommen im Dezember! Möge der erste Lichterglanz deinen Winter erhellen.',
+          surpriseType: 'candle',
+          theme: 'crimson',
+          riddle: {
+            question:
+              'Ich trage einen langen Bart, bin aber kein Zausel-Bär. Ich packe Geschenke ein und reise quer durchs Meer. Wer bin ich?',
+            options: [
+              { id: 'A', label: 'A: Ein verirrter Pinguin' },
+              { id: 'B', label: 'B: Der Weihnachtsmann' },
+              { id: 'C', label: 'C: Gockel auf Abwegen' },
+            ],
+            correctOptionId: 'B',
+            wrongHint: 'Knapp daneben! Versuch es noch einmal.',
+          },
+          reward: {
+            title: 'Belohnung für Türchen 1',
+            greeting:
+              'Richtig geraten! Frohen 1. Dezember — genieße das warme Kerzenlicht, starte ganz entspannt in die Adventszeit und lausche deiner ersten kleinen Weihnachtsüberraschung.',
+            audioUrl: 'assets/aistudio/1-12-2026_0e8300e2.mp3',
+          },
+        },
+        2: {
+          day: 2,
+          title: 'Süße Vorfreude',
+          message:
+            'Platzhalter-Überraschung für Tag 2: Eine festliche Zuckerstange für zwischendurch.',
+          surpriseType: 'candycane',
+          theme: 'spruce',
+        },
+        3: {
+          day: 3,
+          title: 'Kleiner Wintergruß',
+          message:
+            'Platzhalter-Überraschung für Tag 3: Ein fröhlicher Schneemann winkt dir aus dem Baum zu.',
+          surpriseType: 'snowman',
+          theme: 'midnight',
+        },
+        4: {
+          day: 4,
+          title: 'Glanzvolle Kugel',
+          message:
+            'Platzhalter-Überraschung für Tag 4: Eine handverzierte Christbaumkugel funkelt im Licht.',
+          surpriseType: 'bauble',
+          theme: 'gold',
+        },
+        5: {
+          day: 5,
+          title: 'Klingende Vorzeit',
+          message:
+            'Platzhalter-Überraschung für Tag 5: Ein kleines goldenes Glöckchen läutet den Abend ein.',
+          surpriseType: 'bell',
+          theme: 'crimson',
+        },
+        6: {
+          day: 6,
+          title: 'Nikolaustag',
+          message:
+            'Fröhlichen Nikolaustag! Ein liebevoll verpacktes Päckchen wartet hinter dieser Tür.',
+          surpriseType: 'gift',
+          theme: 'spruce',
+        },
+        7: {
+          day: 7,
+          title: 'Tannengrün',
+          message:
+            'Platzhalter-Überraschung für Tag 7: Ein winziges Bäumchen als Symbol für Gemütlichkeit.',
+          surpriseType: 'minitree',
+          theme: 'midnight',
+        },
+        8: {
+          day: 8,
+          title: 'Festlicher Takt',
+          message:
+            'Platzhalter-Überraschung für Tag 8: Eine kleine Weihnachtstrommel spielt eine leise Melodie.',
+          surpriseType: 'drum',
+          theme: 'gold',
+        },
+        9: {
+          day: 9,
+          title: 'Kerzenschein',
+          message:
+            'Platzhalter-Überraschung für Tag 9: Nimm dir heute fünf Minuten Ruhe bei warmem Kerzenlicht.',
+          surpriseType: 'candle',
+          theme: 'crimson',
+        },
+        10: {
+          day: 10,
+          title: 'Zuckersüßes Detail',
+          message:
+            'Platzhalter-Überraschung für Tag 10: Eine gestreifte Zuckerstange als kleiner Glücksbringer.',
+          surpriseType: 'candycane',
+          theme: 'spruce',
+        },
+        11: {
+          day: 11,
+          title: 'Winterwunder',
+          message:
+            'Platzhalter-Überraschung für Tag 11: Draußen tanzen die Schneeflocken im Abendwind.',
+          surpriseType: 'snowman',
+          theme: 'midnight',
+        },
+        12: {
+          day: 12,
+          title: 'Halbzeit im Advent',
+          message:
+            'Schon die Hälfte der Türchen! Ein funkelnder Sternenanhänger feiert die Mitte des Dezembers.',
+          surpriseType: 'bauble',
+          theme: 'gold',
+        },
+        13: {
+          day: 13,
+          title: 'Silberner Klang',
+          message:
+            'Platzhalter-Überraschung für Tag 13: Ein zarter Glockenklang begleitet dich durch den Tag.',
+          surpriseType: 'bell',
+          theme: 'crimson',
+        },
+        14: {
+          day: 14,
+          title: 'Kleine Aufmerksamkeit',
+          message:
+            'Platzhalter-Überraschung für Tag 14: Hinter der Tür verbirgt sich ein festliches Geschenk.',
+          surpriseType: 'gift',
+          theme: 'spruce',
+        },
+        15: {
+          day: 15,
+          title: 'Winterwald',
+          message:
+            'Platzhalter-Überraschung für Tag 15: Der Duft von frischen Tannennadeln liegt in der Luft.',
+          surpriseType: 'minitree',
+          theme: 'midnight',
+        },
+        16: {
+          day: 16,
+          title: 'Rhythmus des Winters',
+          message:
+            'Platzhalter-Überraschung für Tag 16: Eine bunte Spielzeugtrommel aus der Weihnachtswerkstatt.',
+          surpriseType: 'drum',
+          theme: 'gold',
+        },
+        17: {
+          day: 17,
+          title: 'Warmes Licht',
+          message:
+            'Platzhalter-Überraschung für Tag 17: Eine flackernde Kerze spendet Geborgenheit.',
+          surpriseType: 'candle',
+          theme: 'crimson',
+        },
+        18: {
+          day: 18,
+          title: 'Pfefferminzzauber',
+          message:
+            'Platzhalter-Überraschung für Tag 18: Eine klassische Zuckerstange wartet auf dich.',
+          surpriseType: 'candycane',
+          theme: 'spruce',
+        },
+        19: {
+          day: 19,
+          title: 'Frostiger Freund',
+          message:
+            'Platzhalter-Überraschung für Tag 19: Ein kleiner Schneemann mit Zylinder und Schal.',
+          surpriseType: 'snowman',
+          theme: 'midnight',
+        },
+        20: {
+          day: 20,
+          title: 'Festtagsglanz',
+          message:
+            'Platzhalter-Überraschung für Tag 20: Eine tiefrote Glaskugel reflektiert die Lichter.',
+          surpriseType: 'bauble',
+          theme: 'gold',
+        },
+        21: {
+          day: 21,
+          title: 'Wintersonnenwende',
+          message:
+            'Ab heute werden die Tage wieder länger. Ein goldenes Glöckchen begrüßt das neue Licht.',
+          surpriseType: 'bell',
+          theme: 'crimson',
+        },
+        22: {
+          day: 22,
+          title: 'Vorbereitungen',
+          message:
+            'Platzhalter-Überraschung für Tag 22: Bald ist Bescherung – noch ein kleines Päckchen vorab.',
+          surpriseType: 'gift',
+          theme: 'spruce',
+        },
+        23: {
+          day: 23,
+          title: 'Morgen Kinder wird’s was geben',
+          message:
+            'Platzhalter-Überraschung für Tag 23: Ein kleines geschmücktes Bäumchen voller Vorfreude.',
+          surpriseType: 'minitree',
+          theme: 'midnight',
+        },
+        24: {
+          day: 24,
+          title: 'Heiligabend',
+          message:
+            'Frohe Weihnachten! Alle Lichter erstrahlen – ein festliches Geschenk zum Heiligen Abend.',
+          surpriseType: 'gift',
+          theme: 'gold',
+        },
+      };
+
+      function getDoorContent(day) {
+        return (
+          doorsContent[day] || {
+            day,
+            title: `Türchen ${day}`,
+            message: `Platzhalter-Überraschung für den ${day}. Dezember.`,
+            surpriseType: 'gift',
+            theme: 'crimson',
+          }
+        );
+      }
+
+      /* =========================================================================
+       * 2. DATUMS- & ZUSTANDSLOGIK
+       * ========================================================================= */
+
+      function getInitialTestDate() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('datum') || params.get('testDate') || null;
+      }
+
+      function resolveActiveDate(testDateOverride) {
+        const candidate = testDateOverride || DEFAULT_TEST_DATE;
+        if (candidate) {
+          const parsed = new Date(`${candidate}T12:00:00`);
+          if (!Number.isNaN(parsed.getTime())) {
+            return parsed;
+          }
+        }
+        return new Date();
+      }
+
+      function checkDoorUnlock(day, referenceDate) {
+        if (day < 1 || day > 24 || !Number.isInteger(day)) {
+          return {
+            unlocked: false,
+            reason: 'future-day',
+            message: 'Ungültiges Türchen.',
+          };
+        }
+
+        const month = referenceDate.getMonth(); // 0 = Januar ... 11 = Dezember
+        const currentDay = referenceDate.getDate();
+
+        if (month < 11) {
+          return {
+            unlocked: false,
+            reason: 'before-december',
+            message: `Noch ein bisschen Geduld! Türchen ${day} öffnet sich am ${day}. Dezember.`,
+          };
+        }
+
+        if (currentDay < day) {
+          return {
+            unlocked: false,
+            reason: 'future-day',
+            message: `Noch ein bisschen Geduld! Türchen ${day} öffnet sich am ${day}. Dezember.`,
+          };
+        }
+
+        return {
+          unlocked: true,
+          reason: 'unlocked',
+          message: `Türchen ${day} ist geöffnet.`,
+        };
+      }
+
+      function getAvailableDoorCount(referenceDate) {
+        if (referenceDate.getMonth() < 11) return 0;
+        return Math.min(24, Math.max(0, referenceDate.getDate()));
+      }
+
+      function toggleDoorState(openDoorsSet, day, referenceDate) {
+        const status = checkDoorUnlock(day, referenceDate);
+        if (!status.unlocked) {
+          return {
+            nextOpenDoors: new Set(openDoorsSet),
+            action: 'locked',
+            status,
+          };
+        }
+
+        const next = new Set(openDoorsSet);
+        if (next.has(day)) {
+          next.delete(day);
+          return { nextOpenDoors: next, action: 'closed', status };
+        }
+
+        next.add(day);
+        return { nextOpenDoors: next, action: 'opened', status };
+      }
+
+      function formatGermanDate(date) {
+        return date.toLocaleDateString('de-DE', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+      }
+
+      function checkRiddleAnswer(selectedOptionId, correctOptionId, wrongHint) {
+        if (selectedOptionId === correctOptionId) {
+          return { correct: true, feedback: null };
+        }
+        return { correct: false, feedback: wrongHint };
+      }
+
+      /* =========================================================================
+       * 3. DAUERHAFTES SPEICHERN IM LOCALSTORAGE
+       *    Türen starten beim ersten Besuch immer geschlossen (nie automatisch).
+       * ========================================================================= */
+
+      const PROGRESS_STORAGE_KEY = 'rumpelqueens-adventskalender-progress-v2';
+      const OLD_STORAGE_KEYS = [
+        'adventskalender-3d-open-doors-v1',
+        'rumpelqueens-adventskalender-progress-v1',
+      ];
+
+      function sanitizeDayList(value) {
+        if (!Array.isArray(value)) return [];
+        const unique = new Set();
+        for (const item of value) {
+          if (Number.isInteger(item) && item >= 1 && item <= 24) {
+            unique.add(item);
+          }
+        }
+        return Array.from(unique).sort((a, b) => a - b);
+      }
+
+      function getSafeStorage() {
+        try {
+          return window.localStorage || null;
+        } catch {
+          return null;
+        }
+      }
+
+      function loadAdventProgress() {
+        const empty = { openDoors: [], solvedDoors: [], openedHistory: [] };
+        const storage = getSafeStorage();
+        if (!storage) return empty;
+
+        try {
+          const raw = storage.getItem(PROGRESS_STORAGE_KEY);
+          if (!raw) return empty;
+
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            const openDoors = sanitizeDayList(parsed.openDoors);
+            const solvedDoors = sanitizeDayList(parsed.solvedDoors);
+            const historySet = new Set([
+              ...sanitizeDayList(parsed.openedHistory),
+              ...openDoors,
+            ]);
+            return {
+              openDoors,
+              solvedDoors,
+              openedHistory: Array.from(historySet).sort((a, b) => a - b),
+            };
+          }
+        } catch {
+          return empty;
+        }
+        return empty;
+      }
+
+      function saveAdventProgress(progress) {
+        const storage = getSafeStorage();
+        if (!storage) return;
+
+        const openDoors = sanitizeDayList(progress.openDoors);
+        const solvedDoors = sanitizeDayList(progress.solvedDoors);
+        const historySet = new Set([
+          ...sanitizeDayList(progress.openedHistory),
+          ...openDoors,
+        ]);
+
+        const payload = {
+          openDoors,
+          solvedDoors,
+          openedHistory: Array.from(historySet).sort((a, b) => a - b),
+        };
+
+        try {
+          storage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(payload));
+        } catch {
+          // Ignorieren, falls localStorage deaktiviert oder voll ist
+        }
+      }
+
+      function clearAdventProgress() {
+        const storage = getSafeStorage();
+        if (!storage) return;
+        try {
+          storage.removeItem(PROGRESS_STORAGE_KEY);
+          for (const key of OLD_STORAGE_KEYS) {
+            storage.removeItem(key);
+          }
+        } catch {
+          // Ignorieren, falls localStorage blockiert ist
+        }
+      }
+
+      /* =========================================================================
+       * 4. WEIHNACHTSMUSIK („O TANNENBAUM“ ALS WEB-AUDIO-SPIELUHR)
+       * ========================================================================= */
+
+      const NOTE = {
+        C4: 261.63,
+        D4: 293.66,
+        E4: 329.63,
+        F4: 349.23,
+        G4: 392.0,
+        A4: 440.0,
+        Bb4: 466.16,
+        B4: 493.88,
+        C5: 523.25,
+        D5: 587.33,
+        E5: 659.25,
+        F5: 698.46,
+        G5: 783.99,
+        C3: 130.81,
+        F3: 174.61,
+        G3: 196.0,
+        A3: 220.0,
+        Bb3: 233.08,
+      };
+
+      const MELODY = [
+        { freq: NOTE.C4, beats: 1, bassFreq: NOTE.F3 },
+        { freq: NOTE.F4, beats: 1.5, bassFreq: NOTE.F3 },
+        { freq: NOTE.F4, beats: 0.5 },
+        { freq: NOTE.F4, beats: 2, bassFreq: NOTE.C3 },
+        { freq: NOTE.G4, beats: 1 },
+        { freq: NOTE.A4, beats: 1.5, bassFreq: NOTE.F3 },
+        { freq: NOTE.A4, beats: 0.5 },
+        { freq: NOTE.A4, beats: 2, bassFreq: NOTE.A3 },
+        { freq: NOTE.A4, beats: 1 },
+        { freq: NOTE.G4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.A4, beats: 1 },
+        { freq: NOTE.Bb4, beats: 2, bassFreq: NOTE.Bb3 },
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.G4, beats: 1.5 },
+        { freq: NOTE.F4, beats: 2.5, bassFreq: NOTE.F3 },
+
+        // Zweite Strophe / Brücke
+        { freq: NOTE.C5, beats: 0.75, bassFreq: NOTE.C3 },
+        { freq: NOTE.C5, beats: 0.25 },
+        { freq: NOTE.A4, beats: 1 },
+        { freq: NOTE.D5, beats: 1.5, bassFreq: NOTE.Bb3 },
+        { freq: NOTE.C5, beats: 0.5 },
+        { freq: NOTE.C5, beats: 1, bassFreq: NOTE.F3 },
+        { freq: NOTE.Bb4, beats: 1.5 },
+        { freq: NOTE.Bb4, beats: 0.5 },
+        { freq: NOTE.Bb4, beats: 1.5, bassFreq: NOTE.G3 },
+        { freq: NOTE.G4, beats: 0.5 },
+        { freq: NOTE.C5, beats: 1.5, bassFreq: NOTE.C3 },
+        { freq: NOTE.Bb4, beats: 0.5 },
+        { freq: NOTE.Bb4, beats: 1 },
+        { freq: NOTE.A4, beats: 2, bassFreq: NOTE.F3 },
+
+        // Ausklang zurück zur Melodie
+        { freq: NOTE.C4, beats: 1 },
+        { freq: NOTE.F4, beats: 1.5, bassFreq: NOTE.F3 },
+        { freq: NOTE.F4, beats: 0.5 },
+        { freq: NOTE.F4, beats: 2, bassFreq: NOTE.C3 },
+        { freq: NOTE.G4, beats: 1 },
+        { freq: NOTE.A4, beats: 1.5, bassFreq: NOTE.F3 },
+        { freq: NOTE.A4, beats: 0.5 },
+        { freq: NOTE.A4, beats: 2, bassFreq: NOTE.A3 },
+        { freq: NOTE.A4, beats: 1 },
+        { freq: NOTE.G4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.A4, beats: 1 },
+        { freq: NOTE.Bb4, beats: 2, bassFreq: NOTE.Bb3 },
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.G4, beats: 1.5 },
+        { freq: NOTE.F4, beats: 3.5, bassFreq: NOTE.F3 },
+      ];
+
+      class ChristmasMusicPlayer {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.delayNode = null;
+          this.muted = false;
+          this.tempPaused = false;
+          this.running = false;
+          this.timerId = null;
+          this.stepIndex = 0;
+          this.nextNoteTime = 0;
+          this.beatDuration = 0.54;
+          this.baseGain = 0.32;
+          this.unlockHandler = null;
+        }
+
+        start() {
+          if (this.running) return;
+          this.running = true;
+          this.initAudioContext();
+          this.tryResumeAndSchedule();
+          this.attachFirstInteractionUnlock();
+        }
+
+        initAudioContext() {
+          if (this.ctx) return;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+
+          const ctx = new AudioCtx();
+          const master = ctx.createGain();
+          master.gain.value = this.muted || this.tempPaused ? 0 : this.baseGain;
+
+          // Sanftes Spieluhr-Echo für räumliche Wärme
+          const delay = ctx.createDelay(1.0);
+          delay.delayTime.value = 0.28;
+          const feedback = ctx.createGain();
+          feedback.gain.value = 0.28;
+          const echoFilter = ctx.createBiquadFilter();
+          echoFilter.type = 'lowpass';
+          echoFilter.frequency.value = 2100;
+
+          delay.connect(echoFilter);
+          echoFilter.connect(feedback);
+          feedback.connect(delay);
+          echoFilter.connect(master);
+
+          master.connect(ctx.destination);
+
+          this.ctx = ctx;
+          this.masterGain = master;
+          this.delayNode = delay;
+        }
+
+        attachFirstInteractionUnlock() {
+          if (this.unlockHandler) return;
+          const unlock = () => {
+            if (!this.ctx) this.initAudioContext();
+            if (this.ctx && this.ctx.state === 'suspended') {
+              void this.ctx.resume().then(() => {
+                if (this.ctx && this.ctx.state === 'running') {
+                  this.nextNoteTime = this.ctx.currentTime + 0.03;
+                  if (this.running && this.timerId === null) {
+                    this.scheduleLoop();
+                  }
+                  this.detachFirstInteractionUnlock();
+                }
+              });
+            } else if (this.ctx && this.ctx.state === 'running') {
+              this.detachFirstInteractionUnlock();
+            }
+          };
+          this.unlockHandler = unlock;
+          window.addEventListener('click', unlock, { passive: true, capture: true });
+          window.addEventListener('pointerdown', unlock, { passive: true, capture: true });
+          window.addEventListener('touchend', unlock, { passive: true, capture: true });
+          window.addEventListener('keydown', unlock, { passive: true, capture: true });
+        }
+
+        detachFirstInteractionUnlock() {
+          if (!this.unlockHandler) return;
+          window.removeEventListener('click', this.unlockHandler, { capture: true });
+          window.removeEventListener('pointerdown', this.unlockHandler, { capture: true });
+          window.removeEventListener('touchend', this.unlockHandler, { capture: true });
+          window.removeEventListener('keydown', this.unlockHandler, { capture: true });
+          this.unlockHandler = null;
+        }
+
+        tryResumeAndSchedule() {
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') {
+            void this.ctx.resume().catch(() => {
+              // Browser erwartet erste Nutzerinteraktion; Unlock-Listener übernimmt.
+            });
+          }
+          this.nextNoteTime = this.ctx.currentTime + 0.08;
+          this.scheduleLoop();
+        }
+
+        scheduleLoop = () => {
+          if (!this.running || !this.ctx) return;
+
+          if (this.ctx.state === 'running') {
+            while (this.nextNoteTime < this.ctx.currentTime + 0.25) {
+              const step = MELODY[this.stepIndex];
+              this.playStep(step, this.nextNoteTime);
+              this.nextNoteTime += step.beats * this.beatDuration;
+              this.stepIndex = (this.stepIndex + 1) % MELODY.length;
+            }
+          } else {
+            this.nextNoteTime = this.ctx.currentTime + 0.08;
+          }
+
+          this.timerId = window.setTimeout(this.scheduleLoop, 80);
+        };
+
+        playStep(step, startTime) {
+          if (!this.ctx || !this.masterGain || this.muted || this.tempPaused) return;
+          const dur = Math.max(0.25, step.beats * this.beatDuration);
+          if (step.freq) {
+            this.triggerCelestaVoice(step.freq, startTime, dur * 1.15, 0.34);
+          }
+          if (step.bassFreq) {
+            this.triggerBassPad(step.bassFreq, startTime, dur * 1.4, 0.14);
+          }
+        }
+
+        triggerCelestaVoice(freq, time, duration, peakGain) {
+          if (!this.ctx || !this.masterGain) return;
+          const osc = this.ctx.createOscillator();
+          const overtone = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, time);
+
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, time);
+          const overtoneGain = this.ctx.createGain();
+          overtoneGain.gain.setValueAtTime(0.18, time);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.001, time + 0.25);
+
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(peakGain, time + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, time + duration);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+
+          gain.connect(this.masterGain);
+          if (this.delayNode) {
+            gain.connect(this.delayNode);
+          }
+
+          osc.start(time);
+          overtone.start(time);
+          osc.stop(time + duration + 0.05);
+          overtone.stop(time + duration + 0.05);
+        }
+
+        triggerBassPad(freq, time, duration, peakGain) {
+          if (!this.ctx || !this.masterGain) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, time);
+
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(peakGain, time + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0008, time + duration);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(time);
+          osc.stop(time + duration + 0.05);
+        }
+
+        playDoorOpenChime() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          this.triggerCelestaVoice(NOTE.F5, now, 0.55, 0.26);
+          this.triggerCelestaVoice(NOTE.A4 * 2, now + 0.08, 0.7, 0.22);
+        }
+
+        playLockedFeedback() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.exponentialRampToValueAtTime(125, now + 0.12);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+
+        syncGain() {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const active = !this.muted && !this.tempPaused;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setTargetAtTime(active ? this.baseGain : 0, now, 0.05);
+          if (active && this.ctx.state === 'suspended') {
+            void this.ctx.resume();
+          }
+        }
+
+        setMuted(muted) {
+          this.muted = muted;
+          this.syncGain();
+        }
+
+        setTemporarilyPaused(paused) {
+          this.tempPaused = paused;
+          this.syncGain();
+        }
+      }
+
+      /* =========================================================================
+       * 5. PROZEDURALE TEXTUREN & MEHRTEILIGE 3D-ÜBERRASCHUNGEN
+       * ========================================================================= */
+
+      const THEME_PALETTE = {
+        crimson: {
+          bg: '#5f0f1a',
+          accent: '#821625',
+          border: '#e7c172',
+          text: '#fdf6e7',
+        },
+        spruce: {
+          bg: '#103622',
+          accent: '#184b31',
+          border: '#e7c172',
+          text: '#fdf6e7',
+        },
+        midnight: {
+          bg: '#11203d',
+          accent: '#1a3059',
+          border: '#e7c172',
+          text: '#fdf6e7',
+        },
+        gold: {
+          bg: '#755118',
+          accent: '#996c22',
+          border: '#f7dfa4',
+          text: '#fffaf0',
+        },
+      };
+
+      function createDoorTexture(day, theme, maxAnisotropy) {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const palette = THEME_PALETTE[theme] || THEME_PALETTE.crimson;
+
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, palette.accent);
+        grad.addColorStop(1, palette.bg);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Feine vertikale Holzmaserung
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.lineWidth = 2;
+        for (let x = 10; x < size; x += 12) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + (x % 24 === 0 ? 2 : -2), size);
+          ctx.stroke();
+        }
+
+        // Äußerer & innerer goldener Zierrahmen
+        ctx.strokeStyle = palette.border;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(14, 14, size - 28, size - 28);
+
+        ctx.strokeStyle = 'rgba(247, 223, 164, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(26, 26, size - 52, size - 52);
+
+        // Kleine Eckpunkte & zarte Zierlinien
+        const corners = [
+          [34, 34],
+          [size - 34, 34],
+          [34, size - 34],
+          [size - 34, size - 34],
+        ];
+        ctx.fillStyle = palette.border;
+        for (const [cx, cy] of corners) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = 'rgba(247, 223, 164, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(48, 36);
+        ctx.lineTo(size - 48, 36);
+        ctx.moveTo(48, size - 36);
+        ctx.lineTo(size - 48, size - 36);
+        ctx.stroke();
+
+        // Dezenter Schatten & klare Ziffer
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 108px "Cormorant Garamond", Georgia, serif';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+        ctx.fillText(String(day), size / 2 + 2, size / 2 + 5);
+
+        ctx.fillStyle = palette.text;
+        ctx.fillText(String(day), size / 2, size / 2 + 2);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = maxAnisotropy;
+        texture.needsUpdate = true;
+        return texture;
+      }
+
+      function createStripeTexture(colorA, colorB, maxAnisotropy) {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = colorA;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = colorB;
+        for (let i = -size; i < size * 2; i += 32) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + 16, 0);
+          ctx.lineTo(i + 16 + size, size);
+          ctx.lineTo(i + size, size);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.repeat.set(2, 4);
+        texture.anisotropy = maxAnisotropy;
+        return texture;
+      }
+
+      function createSnowflakeTexture() {
+        const size = 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createRadialGradient(
+          size / 2,
+          size / 2,
+          0,
+          size / 2,
+          size / 2,
+          size / 2,
+        );
+        grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+        grad.addColorStop(0.45, 'rgba(235, 244, 255, 0.85)');
+        grad.addColorStop(1, 'rgba(235, 244, 255, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        return texture;
+      }
+
+      function createWarmGlowTexture() {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createRadialGradient(
+          size / 2,
+          size / 2,
+          2,
+          size / 2,
+          size / 2,
+          size / 2,
+        );
+        grad.addColorStop(0, 'rgba(255, 232, 168, 0.95)');
+        grad.addColorStop(0.35, 'rgba(255, 186, 86, 0.42)');
+        grad.addColorStop(1, 'rgba(255, 160, 50, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        return texture;
+      }
+
+      function createPineTexture(baseHex, highlightHex, maxAnisotropy) {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, size, size);
+
+        // Deterministischer PRNG verhindert sichtbare diagonale Wiederholungsmuster
+        let seed = 1337;
+        const rand = () => {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+
+        for (let i = 0; i < 1400; i++) {
+          const x = rand() * size;
+          const y = rand() * size;
+          const len = 5 + rand() * 8;
+          const angle = -Math.PI / 2 + (rand() - 0.5) * 1.1;
+          const r = rand();
+          ctx.strokeStyle =
+            r < 0.12
+              ? 'rgba(10, 34, 21, 0.45)'
+              : r < 0.94
+                ? highlightHex
+                : 'rgba(210, 232, 240, 0.14)';
+          ctx.lineWidth = 1.1 + rand() * 0.9;
+          const dx = Math.cos(angle) * len;
+          const dy = Math.sin(angle) * len;
+          for (const ox of [-size, 0, size]) {
+            ctx.beginPath();
+            ctx.moveTo(x + ox, y);
+            ctx.lineTo(x + ox + dx, y + dy);
+            ctx.stroke();
+          }
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.repeat.set(5, 2);
+        texture.anisotropy = maxAnisotropy;
+        return texture;
+      }
+
+      function createSnowGroundTexture(maxAnisotropy) {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#dae6f7';
+        ctx.fillRect(0, 0, size, size);
+
+        for (let y = 0; y < size; y += 8) {
+          ctx.fillStyle =
+            y % 16 === 0 ? 'rgba(255,255,255,0.22)' : 'rgba(176,198,228,0.16)';
+          ctx.beginPath();
+          ctx.ellipse(
+            (y * 19) % size,
+            y,
+            54,
+            6,
+            0.12,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.repeat.set(6, 6);
+        texture.anisotropy = maxAnisotropy;
+        return texture;
+      }
+
+      function createContactShadowTexture() {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createRadialGradient(
+          size / 2,
+          size / 2,
+          12,
+          size / 2,
+          size / 2,
+          size / 2,
+        );
+        grad.addColorStop(0, 'rgba(5, 10, 22, 0.72)');
+        grad.addColorStop(0.55, 'rgba(5, 10, 22, 0.34)');
+        grad.addColorStop(1, 'rgba(5, 10, 22, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        return texture;
+      }
+
+      function createWoodBumpTexture(maxAnisotropy) {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, size, size);
+
+        for (let y = 0; y < size; y += 2) {
+          const shade =
+            112 + Math.floor(Math.sin(y * 0.45) * 24 + Math.cos(y * 1.3) * 14);
+          ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+          ctx.fillRect(0, y, size, 2);
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.repeat.set(2, 2);
+        texture.anisotropy = maxAnisotropy;
+        return texture;
+      }
+
+      function buildSurpriseMesh(type, maxAnisotropy) {
+        const group = new THREE.Group();
+
+        const goldMat = new THREE.MeshStandardMaterial({
+          color: 0xf4c767,
+          roughness: 0.22,
+          metalness: 0.85,
+        });
+        const redMat = new THREE.MeshStandardMaterial({
+          color: 0xc92534,
+          roughness: 0.35,
+          metalness: 0.1,
+        });
+        const greenMat = new THREE.MeshStandardMaterial({
+          color: 0x1e6b43,
+          roughness: 0.65,
+          metalness: 0.05,
+        });
+        const snowMat = new THREE.MeshStandardMaterial({
+          color: 0xf4f7fc,
+          roughness: 0.72,
+          metalness: 0.02,
+        });
+
+        switch (type) {
+          case 'gift': {
+            const box = new THREE.Mesh(
+              new THREE.BoxGeometry(0.16, 0.13, 0.16),
+              redMat,
+            );
+            box.position.y = 0.065;
+            const lid = new THREE.Mesh(
+              new THREE.BoxGeometry(0.175, 0.035, 0.175),
+              redMat,
+            );
+            lid.position.y = 0.14;
+            const ribbonA = new THREE.Mesh(
+              new THREE.BoxGeometry(0.18, 0.165, 0.032),
+              goldMat,
+            );
+            ribbonA.position.y = 0.082;
+            const ribbonB = new THREE.Mesh(
+              new THREE.BoxGeometry(0.032, 0.165, 0.18),
+              goldMat,
+            );
+            ribbonB.position.y = 0.082;
+            const bowLeft = new THREE.Mesh(
+              new THREE.TorusGeometry(0.032, 0.01, 8, 16),
+              goldMat,
+            );
+            bowLeft.position.set(-0.028, 0.175, 0);
+            bowLeft.rotation.y = Math.PI / 4;
+            const bowRight = bowLeft.clone();
+            bowRight.position.x = 0.028;
+            bowRight.rotation.y = -Math.PI / 4;
+            group.add(box, lid, ribbonA, ribbonB, bowLeft, bowRight);
+            break;
+          }
+
+          case 'snowman': {
+            const base = new THREE.Mesh(
+              new THREE.SphereGeometry(0.065, 16, 12),
+              snowMat,
+            );
+            base.position.y = 0.06;
+            const torso = new THREE.Mesh(
+              new THREE.SphereGeometry(0.048, 16, 12),
+              snowMat,
+            );
+            torso.position.y = 0.145;
+            const head = new THREE.Mesh(
+              new THREE.SphereGeometry(0.036, 16, 12),
+              snowMat,
+            );
+            head.position.y = 0.21;
+
+            const scarf = new THREE.Mesh(
+              new THREE.TorusGeometry(0.038, 0.011, 8, 16),
+              redMat,
+            );
+            scarf.rotation.x = Math.PI / 2;
+            scarf.position.y = 0.178;
+
+            const carrotMat = new THREE.MeshStandardMaterial({
+              color: 0xf97316,
+              roughness: 0.5,
+            });
+            const nose = new THREE.Mesh(
+              new THREE.ConeGeometry(0.008, 0.036, 8),
+              carrotMat,
+            );
+            nose.rotation.x = Math.PI / 2;
+            nose.position.set(0, 0.21, 0.042);
+
+            const hatMat = new THREE.MeshStandardMaterial({
+              color: 0x1e2230,
+              roughness: 0.6,
+            });
+            const brim = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.042, 0.042, 0.008, 16),
+              hatMat,
+            );
+            brim.position.y = 0.242;
+            const crown = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.028, 0.028, 0.042, 16),
+              hatMat,
+            );
+            crown.position.y = 0.264;
+            group.add(base, torso, head, scarf, nose, brim, crown);
+            break;
+          }
+
+          case 'bell': {
+            const pts = [
+              new THREE.Vector2(0.001, 0.16),
+              new THREE.Vector2(0.045, 0.145),
+              new THREE.Vector2(0.056, 0.09),
+              new THREE.Vector2(0.078, 0.02),
+              new THREE.Vector2(0.09, 0.005),
+              new THREE.Vector2(0.072, 0.005),
+            ];
+            const bellBody = new THREE.Mesh(
+              new THREE.LatheGeometry(pts, 20),
+              goldMat,
+            );
+            bellBody.position.y = 0.03;
+
+            const clapper = new THREE.Mesh(
+              new THREE.SphereGeometry(0.022, 12, 10),
+              goldMat,
+            );
+            clapper.position.y = 0.024;
+
+            const topRing = new THREE.Mesh(
+              new THREE.TorusGeometry(0.022, 0.007, 8, 16),
+              redMat,
+            );
+            topRing.position.y = 0.2;
+            group.add(bellBody, clapper, topRing);
+            break;
+          }
+
+          case 'candycane': {
+            const curve = new THREE.CatmullRomCurve3([
+              new THREE.Vector3(0, 0.015, 0),
+              new THREE.Vector3(0, 0.165, 0),
+              new THREE.Vector3(0.022, 0.215, 0),
+              new THREE.Vector3(0.06, 0.21, 0),
+              new THREE.Vector3(0.075, 0.175, 0),
+            ]);
+            const stripeTex = createStripeTexture(
+              '#fff8f4',
+              '#d92638',
+              maxAnisotropy,
+            );
+            const caneMat = new THREE.MeshStandardMaterial({
+              map: stripeTex,
+              roughness: 0.25,
+              metalness: 0.05,
+            });
+            const cane = new THREE.Mesh(
+              new THREE.TubeGeometry(curve, 24, 0.02, 10, false),
+              caneMat,
+            );
+            cane.position.x = -0.025;
+            const stand = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.048, 0.055, 0.016, 16),
+              goldMat,
+            );
+            stand.position.y = 0.008;
+            group.add(stand, cane);
+            break;
+          }
+
+          case 'candle': {
+            const saucer = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.085, 0.065, 0.018, 20),
+              goldMat,
+            );
+            saucer.position.y = 0.009;
+            const waxMat = new THREE.MeshStandardMaterial({
+              color: 0xfbf4e4,
+              roughness: 0.48,
+            });
+            const wax = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.042, 0.044, 0.15, 16),
+              waxMat,
+            );
+            wax.position.y = 0.092;
+            const wick = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.004, 0.004, 0.018, 6),
+              new THREE.MeshStandardMaterial({ color: 0x222222 }),
+            );
+            wick.position.y = 0.175;
+            const flameMat = new THREE.MeshStandardMaterial({
+              color: 0xffdf7a,
+              emissive: 0xff9a1f,
+              emissiveIntensity: 2.2,
+              roughness: 0.2,
+            });
+            const flame = new THREE.Mesh(
+              new THREE.ConeGeometry(0.016, 0.044, 10),
+              flameMat,
+            );
+            flame.position.y = 0.2;
+            group.add(saucer, wax, wick, flame);
+            break;
+          }
+
+          case 'bauble': {
+            const stand = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.045, 0.055, 0.02, 16),
+              goldMat,
+            );
+            stand.position.y = 0.01;
+            const baubleMat = new THREE.MeshPhysicalMaterial({
+              color: 0xb91c2c,
+              roughness: 0.14,
+              metalness: 0.35,
+              clearcoat: 1.0,
+              clearcoatRoughness: 0.08,
+            });
+            const sphere = new THREE.Mesh(
+              new THREE.SphereGeometry(0.08, 20, 16),
+              baubleMat,
+            );
+            sphere.position.y = 0.1;
+            const band = new THREE.Mesh(
+              new THREE.TorusGeometry(0.08, 0.006, 8, 24),
+              goldMat,
+            );
+            band.rotation.x = Math.PI / 2;
+            band.position.y = 0.1;
+            const cap = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.022, 0.026, 0.024, 12),
+              goldMat,
+            );
+            cap.position.y = 0.185;
+            const hook = new THREE.Mesh(
+              new THREE.TorusGeometry(0.014, 0.004, 6, 14),
+              goldMat,
+            );
+            hook.position.y = 0.208;
+            group.add(stand, sphere, band, cap, hook);
+            break;
+          }
+
+          case 'minitree': {
+            const pot = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.042, 0.032, 0.042, 14),
+              goldMat,
+            );
+            pot.position.y = 0.021;
+            const tier1 = new THREE.Mesh(
+              new THREE.ConeGeometry(0.088, 0.095, 14),
+              greenMat,
+            );
+            tier1.position.y = 0.085;
+            const tier2 = new THREE.Mesh(
+              new THREE.ConeGeometry(0.068, 0.085, 14),
+              greenMat,
+            );
+            tier2.position.y = 0.135;
+            const tier3 = new THREE.Mesh(
+              new THREE.ConeGeometry(0.046, 0.07, 14),
+              greenMat,
+            );
+            tier3.position.y = 0.18;
+            const star = new THREE.Mesh(
+              new THREE.OctahedronGeometry(0.022, 0),
+              goldMat,
+            );
+            star.position.y = 0.228;
+            group.add(pot, tier1, tier2, tier3, star);
+            break;
+          }
+
+          case 'drum': {
+            const bodyMat = new THREE.MeshStandardMaterial({
+              map: createStripeTexture('#a91d2d', '#f5e7cc', maxAnisotropy),
+              roughness: 0.42,
+            });
+            const drumBody = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.08, 0.08, 0.1, 20),
+              bodyMat,
+            );
+            drumBody.position.y = 0.055;
+            const topRim = new THREE.Mesh(
+              new THREE.TorusGeometry(0.081, 0.008, 8, 24),
+              goldMat,
+            );
+            topRim.rotation.x = Math.PI / 2;
+            topRim.position.y = 0.105;
+            const bottomRim = topRim.clone();
+            bottomRim.position.y = 0.008;
+
+            const head = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.078, 0.078, 0.006, 20),
+              snowMat,
+            );
+            head.position.y = 0.106;
+
+            const stickMat = new THREE.MeshStandardMaterial({
+              color: 0xdcb47c,
+              roughness: 0.6,
+            });
+            const stick1 = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.005, 0.005, 0.13, 8),
+              stickMat,
+            );
+            stick1.position.set(0, 0.12, 0);
+            stick1.rotation.set(0.3, 0, 1.25);
+            const stick2 = stick1.clone();
+            stick2.rotation.set(-0.3, 0, -1.25);
+            group.add(drumBody, topRim, bottomRim, head, stick1, stick2);
+            break;
+          }
+        }
+
+        return group;
+      }
+
+      /* =========================================================================
+       * 6. INTERAKTIVER 3D-WEIHNACHTSBAUM (THREE.JS + ORBITCONTROLS)
+       * ========================================================================= */
+
+      const _color = new THREE.Color();
+      const _targetCamPos = new THREE.Vector3();
+      const _targetLookAt = new THREE.Vector3();
+      const _dummy = new THREE.Object3D();
+
+      // Feste harmonische Spiral-Verteilung der Zahlen 1–24 (1, 6, 15, 24 vorne sichtbar)
+      const SPIRAL_DAY_ORDER = [
+        1, 14, 7, 19, 4, 11, 22,
+        6, 17, 2, 20, 9, 13,
+        15, 5, 21, 10, 3,
+        12, 23, 8, 16,
+        24, 18,
+      ];
+
+      function detectSoftwareWebGL() {
+        try {
+          const canvas = document.createElement('canvas');
+          const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+          if (!gl) return true;
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+          const gpu = String(gl.getParameter(param) || '');
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        } catch {
+          return true;
+        }
+      }
+
+      class AdventTreeScene {
+        constructor(container, callbacks) {
+          this.container = container;
+          this.callbacks = callbacks;
+          this.isSoftwareGl = detectSoftwareWebGL();
+
+          this.raycaster = new THREE.Raycaster();
+          this.pointer = new THREE.Vector2();
+          this.doors = new Map();
+          this.doorHitboxes = [];
+          this.hoveredDay = null;
+          this.fairyColors = [];
+          this.fairyLightCount = 0;
+
+          this.frameId = 0;
+          this.disposed = false;
+          this.clock = new THREE.Clock();
+          this.cameraAnimActive = false;
+          this.pointerDownPos = { x: 0, y: 0 };
+          this.lastHoverRaycast = 0;
+          this.disposables = [];
+
+          this.defaultCamPos = new THREE.Vector3(0, 3.35, 10.2);
+          this.defaultTarget = new THREE.Vector3(0, 2.25, 0);
+
+          const width = Math.max(1, container.clientWidth);
+          const height = Math.max(1, container.clientHeight);
+
+          this.renderer = new THREE.WebGLRenderer({
+            antialias: !this.isSoftwareGl,
+            powerPreference: 'high-performance',
+          });
+          this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+          this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          this.renderer.toneMappingExposure = 1.12;
+          this.renderer.setPixelRatio(
+            this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2),
+          );
+          this.renderer.setSize(width, height);
+          this.renderer.shadowMap.enabled = !this.isSoftwareGl;
+          this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+          this.renderer.domElement.style.display = 'block';
+          this.renderer.domElement.style.width = '100%';
+          this.renderer.domElement.style.height = '100%';
+          container.appendChild(this.renderer.domElement);
+
+          this.scene = new THREE.Scene();
+          const skyColor = new THREE.Color(0x091326);
+          this.scene.background = skyColor;
+          this.scene.fog = new THREE.FogExp2(0x091326, 0.036);
+
+          // Studio-Umgebungsreflexion für realistisches Gold, Messing & Glas
+          const pmrem = new THREE.PMREMGenerator(this.renderer);
+          const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+          this.scene.environment = envTex;
+          this.disposables.push(envTex);
+          pmrem.dispose();
+
+          this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
+          this.camera.position.copy(this.defaultCamPos);
+
+          this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+          this.controls.target.copy(this.defaultTarget);
+          this.controls.enableDamping = !this.isSoftwareGl;
+          this.controls.dampingFactor = 0.06;
+          this.controls.minDistance = 3.2;
+          this.controls.maxDistance = 12.5;
+          this.controls.minPolarAngle = 0.25;
+          this.controls.maxPolarAngle = Math.PI * 0.485;
+          this.controls.enablePan = false;
+          this.controls.update();
+
+          this.controls.addEventListener('start', () => {
+            this.cameraAnimActive = false;
+          });
+
+          // Raycaster prüft ausschließlich Layer 1 (unsichtbare Tür-Hitboxen)
+          this.raycaster.layers.set(1);
+
+          this.setupLighting();
+          this.buildEnvironment();
+          this.buildAdventTree();
+          this.buildSnowfall();
+          this.bindEvents();
+
+          if (!this.isSoftwareGl) {
+            this.renderer.compile(this.scene, this.camera);
+          }
+
+          this.clock.start();
+          this.startLoop();
+        }
+
+        setupLighting() {
+          const keyLight = new THREE.DirectionalLight(0xffe1b0, 1.85);
+          keyLight.position.set(5.2, 8.5, 6.2);
+          keyLight.castShadow = !this.isSoftwareGl;
+          keyLight.shadow.mapSize.set(1024, 1024);
+          keyLight.shadow.camera.near = 1;
+          keyLight.shadow.camera.far = 24;
+          const d = 6.5;
+          keyLight.shadow.camera.left = -d;
+          keyLight.shadow.camera.right = d;
+          keyLight.shadow.camera.top = d;
+          keyLight.shadow.camera.bottom = -d;
+          keyLight.shadow.bias = -0.0005;
+          keyLight.shadow.normalBias = 0.02;
+          this.scene.add(keyLight);
+
+          const hemi = new THREE.HemisphereLight(0x88b4ef, 0x1a2744, 0.9);
+          this.scene.add(hemi);
+
+          const rimLight = new THREE.DirectionalLight(0x8fb8ff, 0.85);
+          rimLight.position.set(-5.5, 5.8, -6.5);
+          this.scene.add(rimLight);
+
+          const warmFill = new THREE.PointLight(0xffb85c, 1.15, 11, 1.8);
+          warmFill.position.set(1.6, 2.9, 4.4);
+          this.scene.add(warmFill);
+        }
+
+        buildEnvironment() {
+          const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
+
+          // Sternenklarer Winterhimmel als ruhige Kuppel
+          const starCount = 260;
+          const skyStarPos = new Float32Array(starCount * 3);
+          for (let i = 0; i < starCount; i++) {
+            const theta = Math.random() * Math.PI * 2;
+            const phi = 0.14 + Math.random() * (Math.PI * 0.36);
+            const r = 26 + (i % 5) * 1.4;
+            skyStarPos[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
+            skyStarPos[i * 3 + 1] = Math.sin(phi) * r + 1.5;
+            skyStarPos[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r;
+          }
+          const skyStarGeo = new THREE.BufferGeometry();
+          skyStarGeo.setAttribute('position', new THREE.BufferAttribute(skyStarPos, 3));
+          const skyStarMat = new THREE.PointsMaterial({
+            size: 0.16,
+            color: 0xfff0c8,
+            transparent: true,
+            opacity: 0.78,
+            depthWrite: false,
+          });
+          this.scene.add(new THREE.Points(skyStarGeo, skyStarMat));
+          this.disposables.push(skyStarGeo, skyStarMat);
+
+          // Verschneite Lichtung
+          const groundGeo = new THREE.CircleGeometry(28, 48, 0, Math.PI * 2);
+          groundGeo.rotateX(-Math.PI / 2);
+          const posAttr = groundGeo.attributes.position;
+          for (let i = 0; i < posAttr.count; i++) {
+            const x = posAttr.getX(i);
+            const z = posAttr.getZ(i);
+            const r = Math.hypot(x, z);
+            const hill =
+              r > 2.6
+                ? Math.sin(r * 0.45) * 0.18 + Math.cos(x * 0.35 + z * 0.25) * 0.14
+                : 0;
+            posAttr.setY(i, hill);
+          }
+          groundGeo.computeVertexNormals();
+
+          const snowGroundTex = createSnowGroundTexture(maxAniso);
+          const snowGroundMat = new THREE.MeshStandardMaterial({
+            map: snowGroundTex,
+            color: 0xe3ecfa,
+            roughness: 0.84,
+            metalness: 0.02,
+          });
+          const ground = new THREE.Mesh(groundGeo, snowGroundMat);
+          ground.receiveShadow = true;
+          this.scene.add(ground);
+          this.disposables.push(groundGeo, snowGroundTex, snowGroundMat);
+
+          // Weicher Kontaktschatten direkt unter dem Baumständer
+          const shadowTex = createContactShadowTexture();
+          const shadowMat = new THREE.MeshBasicMaterial({
+            map: shadowTex,
+            transparent: true,
+            depthWrite: false,
+            opacity: 0.74,
+          });
+          const shadowGeo = new THREE.PlaneGeometry(5.0, 5.0);
+          shadowGeo.rotateX(-Math.PI / 2);
+          const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+          shadowPlane.position.y = 0.014;
+          this.scene.add(shadowPlane);
+          this.disposables.push(shadowTex, shadowMat, shadowGeo);
+
+          // Entfernte Winter-Tannen im Nebel (außerhalb des maxDistance-Kameraradius)
+          const bgPineMat = new THREE.MeshStandardMaterial({
+            color: 0x102821,
+            roughness: 0.9,
+            metalness: 0.02,
+          });
+          const bgSnowMat = new THREE.MeshStandardMaterial({
+            color: 0xcbdcf3,
+            roughness: 0.82,
+          });
+          this.disposables.push(bgPineMat, bgSnowMat);
+
+          const treeCount = 14;
+          for (let i = 0; i < treeCount; i++) {
+            const angle = (i / treeCount) * Math.PI * 2 + 0.18;
+            const dist = 14.2 + (i % 3) * 2.2;
+            const bgTree = new THREE.Group();
+            const s = 0.8 + (i % 4) * 0.22;
+
+            const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.95 * s, 2.0 * s, 9), bgPineMat);
+            c1.position.y = 1.0 * s;
+            const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.72 * s, 1.7 * s, 9), bgPineMat);
+            c2.position.y = 2.05 * s;
+            const cap = new THREE.Mesh(new THREE.ConeGeometry(0.45 * s, 0.75 * s, 9), bgSnowMat);
+            cap.position.y = 2.8 * s;
+
+            bgTree.add(c1, c2, cap);
+            bgTree.position.set(Math.cos(angle) * dist, -0.05, Math.sin(angle) * dist);
+            this.scene.add(bgTree);
+          }
+
+          // Gemütliche kleine Winter-Fachwerkhütten am Waldrand mit warmem Fensterlicht
+          const cabinWallMat = new THREE.MeshStandardMaterial({
+            color: 0x3f291c,
+            roughness: 0.82,
+          });
+          const cabinRoofMat = new THREE.MeshStandardMaterial({
+            color: 0xdce7f7,
+            roughness: 0.78,
+          });
+          const cabinWindowMat = new THREE.MeshBasicMaterial({
+            color: 0xffd275,
+          });
+          const cabinDoorMat = new THREE.MeshStandardMaterial({
+            color: 0x6e241c,
+            roughness: 0.72,
+          });
+          this.disposables.push(cabinWallMat, cabinRoofMat, cabinWindowMat, cabinDoorMat);
+
+          const cabinCoords = [
+            { x: -8.6, z: -10.8, rotY: 0.55, scale: 1.0 },
+            { x: 10.2, z: -10.8, rotY: -0.68, scale: 0.95 },
+          ];
+          for (const c of cabinCoords) {
+            const cabin = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.15, 1.35), cabinWallMat);
+            body.position.y = 0.575;
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(1.42, 0.95, 4), cabinRoofMat);
+            roof.position.y = 1.6;
+            roof.rotation.y = Math.PI / 4;
+            const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.55, 0.22), cabinWallMat);
+            chimney.position.set(0.4, 1.75, -0.2);
+            const winL = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.32), cabinWindowMat);
+            winL.position.set(-0.42, 0.65, 0.685);
+            const winR = winL.clone();
+            winR.position.x = 0.42;
+            const door = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.54), cabinDoorMat);
+            door.position.set(0, 0.27, 0.685);
+            cabin.add(body, roof, chimney, winL, winR, door);
+            cabin.position.set(c.x, 0.02, c.z);
+            cabin.rotation.y = c.rotY;
+            cabin.scale.setScalar(c.scale);
+            this.scene.add(cabin);
+          }
+
+          // Drei verzierte Winterlaternen am Rand der Lichtung
+          const postMat = new THREE.MeshStandardMaterial({
+            color: 0x1d2433,
+            roughness: 0.48,
+            metalness: 0.72,
+          });
+          const lanternGlassMat = new THREE.MeshStandardMaterial({
+            color: 0xffe4a3,
+            emissive: 0xffab3d,
+            emissiveIntensity: 1.85,
+            roughness: 0.2,
+          });
+          const warmGlowTex = createWarmGlowTexture();
+          const lanternHaloMat = new THREE.SpriteMaterial({
+            map: warmGlowTex,
+            transparent: true,
+            opacity: 0.62,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          const snowBounceMat = new THREE.MeshBasicMaterial({
+            map: warmGlowTex,
+            transparent: true,
+            opacity: 0.32,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          this.disposables.push(
+            postMat,
+            lanternGlassMat,
+            warmGlowTex,
+            lanternHaloMat,
+            snowBounceMat,
+          );
+
+          const lanternAngles = [Math.PI * 0.75, Math.PI * 1.32, Math.PI * 1.88];
+          for (const a of lanternAngles) {
+            const r = 6.3;
+            const post = new THREE.Group();
+            const base = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.2, 8), postMat);
+            base.position.y = 0.1;
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.056, 1.48, 10), postMat);
+            pole.position.y = 0.84;
+            const collar = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.018, 6, 12), postMat);
+            collar.rotation.x = Math.PI / 2;
+            collar.position.y = 1.44;
+            const head = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.115, 0.082, 0.24, 6),
+              lanternGlassMat,
+            );
+            head.position.y = 1.58;
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.13, 6), postMat);
+            roof.position.y = 1.75;
+            const snowTop = new THREE.Mesh(new THREE.ConeGeometry(0.145, 0.07, 6), bgSnowMat);
+            snowTop.position.y = 1.79;
+            const halo = new THREE.Sprite(lanternHaloMat);
+            halo.position.y = 1.58;
+            halo.scale.set(1.05, 1.05, 1);
+
+            const bounce = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), snowBounceMat);
+            bounce.rotation.x = -Math.PI / 2;
+            bounce.position.y = 0.03;
+
+            post.add(base, pole, collar, head, roof, snowTop, halo, bounce);
+            post.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+            this.scene.add(post);
+          }
+        }
+
+        buildAdventTree() {
+          const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
+          const woodBump = createWoodBumpTexture(maxAniso);
+          this.disposables.push(woodBump);
+
+          const treeRoot = new THREE.Group();
+          this.scene.add(treeRoot);
+
+          // 1. Gedrechselter Holzsockel / Übertopf mit Messingringen
+          const potMat = new THREE.MeshStandardMaterial({
+            color: 0x5c2e1c,
+            roughness: 0.68,
+            metalness: 0.08,
+            bumpMap: woodBump,
+            bumpScale: 0.015,
+          });
+          const brassMat = new THREE.MeshStandardMaterial({
+            color: 0xe6be69,
+            roughness: 0.24,
+            metalness: 0.88,
+          });
+          const snowMat = new THREE.MeshStandardMaterial({
+            color: 0xeff5ff,
+            roughness: 0.78,
+            metalness: 0.02,
+          });
+          this.disposables.push(potMat, brassMat, snowMat);
+
+          const potProfile = [
+            new THREE.Vector2(0.0, 0.0),
+            new THREE.Vector2(0.95, 0.0),
+            new THREE.Vector2(0.98, 0.08),
+            new THREE.Vector2(0.76, 0.16),
+            new THREE.Vector2(0.84, 0.56),
+            new THREE.Vector2(0.92, 0.68),
+            new THREE.Vector2(0.86, 0.72),
+            new THREE.Vector2(0.0, 0.72),
+          ];
+          const potGeo = new THREE.LatheGeometry(potProfile, 28);
+          const potMesh = new THREE.Mesh(potGeo, potMat);
+          potMesh.castShadow = true;
+          potMesh.receiveShadow = true;
+          treeRoot.add(potMesh);
+          this.disposables.push(potGeo);
+
+          const lowerRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.8, 0.025, 10, 32),
+            brassMat,
+          );
+          lowerRing.rotation.x = Math.PI / 2;
+          lowerRing.position.y = 0.22;
+          const upperRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.89, 0.028, 10, 32),
+            brassMat,
+          );
+          upperRing.rotation.x = Math.PI / 2;
+          upperRing.position.y = 0.62;
+          treeRoot.add(lowerRing, upperRing);
+
+          const snowCollar = new THREE.Mesh(
+            new THREE.TorusGeometry(0.84, 0.075, 10, 32),
+            snowMat,
+          );
+          snowCollar.rotation.x = Math.PI / 2;
+          snowCollar.position.y = 0.73;
+          treeRoot.add(snowCollar);
+
+          // 1b. Festliche Baumdecke & verpackte Geschenke am Sockel
+          const skirtMat = new THREE.MeshStandardMaterial({
+            color: 0x7b1826,
+            roughness: 0.85,
+            metalness: 0.04,
+          });
+          const skirtMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(1.52, 1.62, 0.045, 32),
+            skirtMat,
+          );
+          skirtMesh.position.y = 0.025;
+          skirtMesh.receiveShadow = true;
+          const skirtGoldTrim = new THREE.Mesh(
+            new THREE.TorusGeometry(1.56, 0.022, 8, 32),
+            brassMat,
+          );
+          skirtGoldTrim.rotation.x = Math.PI / 2;
+          skirtGoldTrim.position.y = 0.046;
+          treeRoot.add(skirtMesh, skirtGoldTrim);
+          this.disposables.push(skirtMat);
+
+          const giftBoxes = [
+            { x: -1.18, z: 0.92, w: 0.38, h: 0.28, d: 0.34, rot: 0.42, box: 0x9b1c2c, ribbon: 0xf4c767 },
+            { x: 1.24, z: 0.84, w: 0.34, h: 0.36, d: 0.34, rot: -0.35, box: 0x164a31, ribbon: 0xd94848 },
+            { x: 0.24, z: 1.32, w: 0.44, h: 0.24, d: 0.32, rot: 0.18, box: 0x18345e, ribbon: 0xf4c767 },
+            { x: -0.82, z: -1.15, w: 0.36, h: 0.32, d: 0.36, rot: 0.72, box: 0xb6862e, ribbon: 0x9b1c2c },
+            { x: 1.05, z: -0.96, w: 0.32, h: 0.26, d: 0.3, rot: -0.5, box: 0x7b1826, ribbon: 0xfef0d2 },
+          ];
+          for (const g of giftBoxes) {
+            const boxGroup = new THREE.Group();
+            const boxMat = new THREE.MeshStandardMaterial({ color: g.box, roughness: 0.42, metalness: 0.12 });
+            const ribMat = new THREE.MeshStandardMaterial({ color: g.ribbon, roughness: 0.28, metalness: 0.65 });
+            this.disposables.push(boxMat, ribMat);
+
+            const cube = new THREE.Mesh(new THREE.BoxGeometry(g.w, g.h, g.d), boxMat);
+            cube.position.y = g.h / 2;
+            cube.castShadow = true;
+            cube.receiveShadow = true;
+            const rib1 = new THREE.Mesh(new THREE.BoxGeometry(g.w + 0.015, g.h + 0.014, 0.045), ribMat);
+            rib1.position.y = g.h / 2;
+            const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.045, g.h + 0.014, g.d + 0.015), ribMat);
+            rib2.position.y = g.h / 2;
+            const bow = new THREE.Mesh(new THREE.TorusKnotGeometry(0.055, 0.015, 24, 6), ribMat);
+            bow.position.y = g.h + 0.04;
+            bow.scale.set(1.2, 0.65, 1.2);
+            boxGroup.add(cube, rib1, rib2, bow);
+            boxGroup.position.set(g.x, 0.04, g.z);
+            boxGroup.rotation.y = g.rot;
+            treeRoot.add(boxGroup);
+          }
+
+          // Innerer Holzstamm
+          const trunkGeo = new THREE.CylinderGeometry(0.16, 0.32, 3.5, 14);
+          const trunk = new THREE.Mesh(trunkGeo, potMat);
+          trunk.position.y = 2.35;
+          treeRoot.add(trunk);
+          this.disposables.push(trunkGeo);
+
+          // 2. Fünf Tannenzweig-Ebenen mit prozeduraler Nadeltextur & Schneesaum
+          const pineTexDark = createPineTexture('#103c25', 'rgba(42, 114, 70, 0.55)', maxAniso);
+          const pineTexRich = createPineTexture('#164d31', 'rgba(56, 134, 84, 0.55)', maxAniso);
+          const pineDarkMat = new THREE.MeshStandardMaterial({
+            map: pineTexDark,
+            color: 0xdff5e6,
+            roughness: 0.82,
+            metalness: 0.03,
+          });
+          const pineRichMat = new THREE.MeshStandardMaterial({
+            map: pineTexRich,
+            color: 0xe6faed,
+            roughness: 0.78,
+            metalness: 0.04,
+          });
+          this.disposables.push(pineTexDark, pineTexRich, pineDarkMat, pineRichMat);
+
+          const tiers = [
+            { bottomR: 2.12, height: 1.48, yBase: 0.72, radialSegs: 22 },
+            { bottomR: 1.76, height: 1.32, yBase: 1.62, radialSegs: 20 },
+            { bottomR: 1.42, height: 1.18, yBase: 2.46, radialSegs: 18 },
+            { bottomR: 1.08, height: 1.05, yBase: 3.24, radialSegs: 16 },
+            { bottomR: 0.74, height: 1.02, yBase: 3.96, radialSegs: 16 },
+          ];
+
+          tiers.forEach((t, idx) => {
+            const coneGeo = new THREE.ConeGeometry(t.bottomR, t.height, t.radialSegs, 4);
+            const p = coneGeo.attributes.position;
+            for (let i = 0; i < p.count; i++) {
+              const vx = p.getX(i);
+              const vy = p.getY(i);
+              const vz = p.getZ(i);
+              const r = Math.hypot(vx, vz);
+              if (r > 0.1) {
+                const angle = Math.atan2(vz, vx);
+                const wave = 1 + Math.sin(angle * 7 + idx * 1.4) * 0.04;
+                p.setX(i, vx * wave);
+                p.setZ(i, vz * wave);
+                if (vy < -t.height * 0.35) {
+                  p.setY(i, vy + Math.sin(angle * 7 + idx) * 0.035);
+                }
+              }
+            }
+            coneGeo.computeVertexNormals();
+
+            const cone = new THREE.Mesh(
+              coneGeo,
+              idx % 2 === 0 ? pineDarkMat : pineRichMat,
+            );
+            cone.position.y = t.yBase + t.height / 2;
+            cone.castShadow = true;
+            cone.receiveShadow = true;
+            treeRoot.add(cone);
+            this.disposables.push(coneGeo);
+
+            const rimGeo = new THREE.TorusGeometry(
+              t.bottomR * 0.94,
+              0.042 - idx * 0.004,
+              8,
+              28,
+            );
+            const rim = new THREE.Mesh(rimGeo, snowMat);
+            rim.rotation.x = Math.PI / 2;
+            rim.position.y = t.yBase + 0.04;
+            treeRoot.add(rim);
+            this.disposables.push(rimGeo);
+          });
+
+          // 3. Girlanden & funkelnde Lichterkette
+          const lightPts = [];
+          const garlandConfigs = [
+            { y: 0.85, r: 1.98, swags: 7, bulbs: 18 },
+            { y: 1.72, r: 1.64, swags: 6, bulbs: 15 },
+            { y: 2.55, r: 1.32, swags: 5, bulbs: 12 },
+            { y: 3.32, r: 1.0, swags: 4, bulbs: 10 },
+            { y: 4.04, r: 0.68, swags: 4, bulbs: 8 },
+          ];
+
+          for (const gCfg of garlandConfigs) {
+            const segs = 48;
+            const ringPts = [];
+            for (let i = 0; i <= segs; i++) {
+              const u = i / segs;
+              const a = u * Math.PI * 2;
+              const swagY = gCfg.y - Math.abs(Math.sin(a * gCfg.swags * 0.5)) * 0.08;
+              ringPts.push(
+                new THREE.Vector3(Math.cos(a) * gCfg.r, swagY, Math.sin(a) * gCfg.r),
+              );
+            }
+            const curve = new THREE.CatmullRomCurve3(ringPts, true);
+            const gGeo = new THREE.TubeGeometry(curve, 64, 0.018, 6, true);
+            treeRoot.add(new THREE.Mesh(gGeo, brassMat));
+            this.disposables.push(gGeo);
+
+            for (let b = 0; b < gCfg.bulbs; b++) {
+              const a = (b / gCfg.bulbs) * Math.PI * 2;
+              const swagY = gCfg.y - Math.abs(Math.sin(a * gCfg.swags * 0.5)) * 0.08;
+              lightPts.push(
+                new THREE.Vector3(
+                  Math.cos(a) * (gCfg.r + 0.03),
+                  swagY - 0.015,
+                  Math.sin(a) * (gCfg.r + 0.03),
+                ),
+              );
+            }
+          }
+
+          const bulbGeo = new THREE.SphereGeometry(0.034, 8, 8);
+          const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+          this.fairyLightCount = lightPts.length;
+          this.fairyLightsInstanced = new THREE.InstancedMesh(
+            bulbGeo,
+            bulbMat,
+            this.fairyLightCount,
+          );
+          const warmPalette = [
+            new THREE.Color(0xffe094),
+            new THREE.Color(0xffb85c),
+            new THREE.Color(0xfff1c9),
+            new THREE.Color(0xff8a75),
+          ];
+          for (let i = 0; i < this.fairyLightCount; i++) {
+            _dummy.position.copy(lightPts[i]);
+            _dummy.scale.setScalar(1);
+            _dummy.updateMatrix();
+            this.fairyLightsInstanced.setMatrixAt(i, _dummy.matrix);
+            const col = warmPalette[i % warmPalette.length].clone();
+            this.fairyColors.push(col);
+            this.fairyLightsInstanced.setColorAt(i, col);
+          }
+          this.fairyLightsInstanced.instanceMatrix.needsUpdate = true;
+          if (this.fairyLightsInstanced.instanceColor) {
+            this.fairyLightsInstanced.instanceColor.needsUpdate = true;
+          }
+          this.fairyLightsInstanced.computeBoundingSphere();
+          treeRoot.add(this.fairyLightsInstanced);
+          this.disposables.push(bulbGeo, bulbMat);
+
+          // 4. Gefaster goldener Weihnachtsstern an der Baumspitze
+          this.starGroup = new THREE.Group();
+          this.starGroup.position.y = 5.14;
+          const starShape = new THREE.Shape();
+          const outerR = 0.36;
+          const innerR = 0.15;
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? outerR : innerR;
+            const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
+            const sx = Math.cos(a) * r;
+            const sy = Math.sin(a) * r;
+            if (i === 0) starShape.moveTo(sx, sy);
+            else starShape.lineTo(sx, sy);
+          }
+          starShape.closePath();
+
+          const starGeo = new THREE.ExtrudeGeometry(starShape, {
+            depth: 0.06,
+            bevelEnabled: true,
+            bevelThickness: 0.026,
+            bevelSize: 0.022,
+            bevelSegments: 2,
+          });
+          starGeo.center();
+          const starMat = new THREE.MeshStandardMaterial({
+            color: 0xffe07d,
+            emissive: 0xe3941c,
+            emissiveIntensity: 0.65,
+            roughness: 0.16,
+            metalness: 0.92,
+          });
+          const starMesh = new THREE.Mesh(starGeo, starMat);
+          const starPin = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.03, 0.05, 0.24, 10),
+            brassMat,
+          );
+          starPin.position.y = -0.24;
+
+          const starHaloTex = createWarmGlowTexture();
+          const starHaloMat = new THREE.SpriteMaterial({
+            map: starHaloTex,
+            transparent: true,
+            opacity: 0.72,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          this.starGlowSprite = new THREE.Sprite(starHaloMat);
+          this.starGlowSprite.scale.set(1.35, 1.35, 1);
+
+          this.starGroup.add(this.starGlowSprite, starMesh, starPin);
+          treeRoot.add(this.starGroup);
+          this.disposables.push(starGeo, starMat, starHaloTex, starHaloMat);
+
+          // 4b. Funkelnde Christbaumkugeln zwischen den Türchen
+          const baubleGeo = new THREE.SphereGeometry(0.088, 16, 14);
+          const baubleCapGeo = new THREE.CylinderGeometry(0.024, 0.028, 0.03, 8);
+          const baubleMats = [
+            new THREE.MeshStandardMaterial({ color: 0xa81c2e, roughness: 0.16, metalness: 0.72 }),
+            new THREE.MeshStandardMaterial({ color: 0xe8bc5c, roughness: 0.14, metalness: 0.9 }),
+            new THREE.MeshStandardMaterial({ color: 0xdbe5f4, roughness: 0.18, metalness: 0.85 }),
+            new THREE.MeshStandardMaterial({ color: 0x1c4375, roughness: 0.18, metalness: 0.75 }),
+          ];
+          this.disposables.push(baubleGeo, baubleCapGeo, ...baubleMats);
+
+          const baubleTiers = [
+            { tierIdx: 0, y: 1.06, count: 7, angleOffset: 0.5 },
+            { tierIdx: 1, y: 1.9, count: 6, angleOffset: 1.04 },
+            { tierIdx: 2, y: 2.74, count: 5, angleOffset: 0.78 },
+            { tierIdx: 3, y: 3.48, count: 4, angleOffset: 1.5 },
+          ];
+          let ornamentCounter = 0;
+          for (const bt of baubleTiers) {
+            const tSpec = tiers[bt.tierIdx];
+            const frac = THREE.MathUtils.clamp((bt.y - tSpec.yBase) / tSpec.height, 0, 1);
+            const r = tSpec.bottomR * (1 - frac) + 0.07;
+            for (let i = 0; i < bt.count; i++) {
+              const a = (i / bt.count) * Math.PI * 2 + bt.angleOffset;
+              const orbGroup = new THREE.Group();
+              const ball = new THREE.Mesh(
+                baubleGeo,
+                baubleMats[ornamentCounter % baubleMats.length],
+              );
+              const cap = new THREE.Mesh(baubleCapGeo, brassMat);
+              cap.position.y = 0.092;
+              orbGroup.add(ball, cap);
+              orbGroup.position.set(Math.sin(a) * r, bt.y, Math.cos(a) * r);
+              treeRoot.add(orbGroup);
+              ornamentCounter++;
+            }
+          }
+
+          // 5. Alle 24 nummerierten Türchen auf den 5 Ebenen
+          const doorTiers = [
+            { tierIdx: 0, count: 7, y: 1.32, tiltX: -0.34, angleOffset: 0.05, scale: 1.0 },
+            { tierIdx: 1, count: 6, y: 2.16, tiltX: -0.34, angleOffset: 0.52, scale: 0.94 },
+            { tierIdx: 2, count: 5, y: 2.94, tiltX: -0.34, angleOffset: 0.15, scale: 0.88 },
+            { tierIdx: 3, count: 4, y: 3.66, tiltX: -0.33, angleOffset: 0.72, scale: 0.82 },
+            { tierIdx: 4, count: 2, y: 4.32, tiltX: -0.3, angleOffset: 0.0, scale: 0.76 },
+          ];
+
+          let dayCursor = 0;
+          for (const dtCfg of doorTiers) {
+            const tSpec = tiers[dtCfg.tierIdx];
+            const frac = THREE.MathUtils.clamp(
+              (dtCfg.y - tSpec.yBase) / tSpec.height,
+              0,
+              1,
+            );
+            const surfaceR = tSpec.bottomR * (1 - frac);
+            for (let i = 0; i < dtCfg.count; i++) {
+              const day = SPIRAL_DAY_ORDER[dayCursor++];
+              const angle = (i / dtCfg.count) * Math.PI * 2 + dtCfg.angleOffset;
+              this.createDoorAssembly(
+                treeRoot,
+                day,
+                angle,
+                dtCfg.y,
+                surfaceR + 0.06,
+                dtCfg.tiltX,
+                dtCfg.scale,
+                maxAniso,
+              );
+            }
+          }
+        }
+
+        createDoorAssembly(parent, day, angle, y, radius, tiltX, scale, maxAnisotropy) {
+          const content = getDoorContent(day);
+          const doorW = 0.34;
+          const doorH = 0.4;
+          const alcoveD = 0.22;
+
+          const doorGroup = new THREE.Group();
+          doorGroup.position.set(
+            Math.sin(angle) * radius,
+            y,
+            Math.cos(angle) * radius,
+          );
+          doorGroup.rotation.y = angle;
+          doorGroup.rotateX(tiltX);
+          doorGroup.scale.setScalar(scale);
+
+          const frameMat = new THREE.MeshStandardMaterial({
+            color: 0xe6c16d,
+            roughness: 0.26,
+            metalness: 0.85,
+            emissive: 0x000000,
+            emissiveIntensity: 0,
+          });
+          const housingMat = new THREE.MeshStandardMaterial({
+            color: 0x3b2314,
+            roughness: 0.72,
+            metalness: 0.08,
+          });
+          const roofSnowMat = new THREE.MeshStandardMaterial({
+            color: 0xeef4ff,
+            roughness: 0.78,
+            metalness: 0.02,
+          });
+          const alcoveBackMat = new THREE.MeshStandardMaterial({
+            color: 0xffd584,
+            emissive: 0xffaa38,
+            emissiveIntensity: 0.0,
+            roughness: 0.4,
+          });
+          this.disposables.push(frameMat, housingMat, roofSnowMat, alcoveBackMat);
+
+          const frontZ = alcoveD;
+          const barThick = 0.032;
+          const barDepth = 0.045;
+          const topBar = new THREE.Mesh(
+            new THREE.BoxGeometry(doorW + barThick * 2, barThick, barDepth),
+            frameMat,
+          );
+          topBar.position.set(0, doorH / 2 + barThick / 2, frontZ);
+          const botBar = topBar.clone();
+          botBar.position.y = -doorH / 2 - barThick / 2;
+
+          const leftBar = new THREE.Mesh(
+            new THREE.BoxGeometry(barThick, doorH, barDepth),
+            frameMat,
+          );
+          leftBar.position.set(-doorW / 2 - barThick / 2, 0, frontZ);
+          const rightBar = leftBar.clone();
+          rightBar.position.x = doorW / 2 + barThick / 2;
+
+          const roofCap = new THREE.Mesh(
+            new THREE.BoxGeometry(doorW + 0.08, 0.03, alcoveD + 0.08),
+            roofSnowMat,
+          );
+          roofCap.position.set(0, doorH / 2 + barThick + 0.014, alcoveD * 0.48);
+
+          const alcoveBack = new THREE.Mesh(
+            new THREE.PlaneGeometry(doorW, doorH),
+            alcoveBackMat,
+          );
+          alcoveBack.position.set(0, 0, 0.01);
+
+          const rearAnchor = new THREE.Mesh(
+            new THREE.BoxGeometry(doorW + 0.04, doorH + 0.04, 0.16),
+            housingMat,
+          );
+          rearAnchor.position.set(0, 0, -0.075);
+
+          const alcoveFloor = new THREE.Mesh(
+            new THREE.BoxGeometry(doorW + 0.04, 0.024, alcoveD),
+            housingMat,
+          );
+          alcoveFloor.position.set(0, -doorH / 2 - 0.004, alcoveD / 2);
+
+          const alcoveRoof = alcoveFloor.clone();
+          alcoveRoof.position.y = doorH / 2 + 0.004;
+
+          const alcoveWallL = new THREE.Mesh(
+            new THREE.BoxGeometry(0.024, doorH + 0.02, alcoveD),
+            housingMat,
+          );
+          alcoveWallL.position.set(-doorW / 2 - 0.006, 0, alcoveD / 2);
+          const alcoveWallR = alcoveWallL.clone();
+          alcoveWallR.position.x = doorW / 2 + 0.006;
+
+          doorGroup.add(
+            topBar,
+            botBar,
+            leftBar,
+            rightBar,
+            roofCap,
+            rearAnchor,
+            alcoveBack,
+            alcoveFloor,
+            alcoveRoof,
+            alcoveWallL,
+            alcoveWallR,
+          );
+
+          const surprise = buildSurpriseMesh(content.surpriseType, maxAnisotropy);
+          surprise.position.set(0, -doorH / 2 + 0.018, alcoveD * 0.52);
+          surprise.visible = false;
+          doorGroup.add(surprise);
+
+          const hingePivot = new THREE.Group();
+          hingePivot.position.set(-doorW / 2, 0, frontZ + 0.012);
+
+          const doorTex = createDoorTexture(day, content.theme, maxAnisotropy);
+          const frontMat = new THREE.MeshStandardMaterial({
+            map: doorTex,
+            roughness: 0.66,
+            metalness: 0.04,
+            emissive: 0x000000,
+            emissiveIntensity: 0,
+          });
+          const edgeMat = new THREE.MeshStandardMaterial({
+            color: 0xdab059,
+            roughness: 0.32,
+            metalness: 0.78,
+          });
+          this.disposables.push(doorTex, frontMat, edgeMat);
+
+          const leafGeo = new THREE.BoxGeometry(doorW, doorH, 0.024);
+          const doorLeaf = new THREE.Mesh(leafGeo, [
+            edgeMat,
+            edgeMat,
+            edgeMat,
+            edgeMat,
+            frontMat,
+            edgeMat,
+          ]);
+          doorLeaf.position.set(doorW / 2, 0, 0);
+          doorLeaf.castShadow = true;
+
+          const hingeGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.055, 8);
+          const hingeTop = new THREE.Mesh(hingeGeo, frameMat);
+          hingeTop.position.set(-doorW / 2 - 0.008, doorH * 0.28, frontZ + 0.012);
+          const hingeBot = hingeTop.clone();
+          hingeBot.position.y = -doorH * 0.28;
+          doorGroup.add(hingeTop, hingeBot);
+          this.disposables.push(hingeGeo);
+
+          const backplate = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.026, 0.026, 0.006, 12),
+            frameMat,
+          );
+          backplate.rotation.x = Math.PI / 2;
+          backplate.position.set(doorW - 0.045, 0, 0.013);
+          const knob = new THREE.Mesh(
+            new THREE.SphereGeometry(0.02, 10, 10),
+            frameMat,
+          );
+          knob.position.set(doorW - 0.045, 0, 0.024);
+
+          hingePivot.add(doorLeaf, backplate, knob);
+          doorGroup.add(hingePivot);
+
+          const hitboxGeo = new THREE.BoxGeometry(doorW + 0.08, doorH + 0.08, 0.28);
+          const hitboxMat = new THREE.MeshBasicMaterial({ visible: false });
+          const hitbox = new THREE.Mesh(hitboxGeo, hitboxMat);
+          hitbox.position.set(0, 0, frontZ * 0.65);
+          hitbox.layers.set(1);
+          hitbox.userData.day = day;
+          doorGroup.add(hitbox);
+          this.disposables.push(leafGeo, hitboxGeo, hitboxMat);
+
+          parent.add(doorGroup);
+          doorGroup.updateMatrixWorld(true);
+
+          const worldCenter = new THREE.Vector3();
+          doorGroup.getWorldPosition(worldCenter);
+          const outwardDir = new THREE.Vector3(0, 0, 1)
+            .applyQuaternion(doorGroup.getWorldQuaternion(new THREE.Quaternion()))
+            .normalize();
+
+          this.doorHitboxes.push(hitbox);
+          this.doors.set(day, {
+            day,
+            group: doorGroup,
+            hingePivot,
+            frameMat,
+            frontMat,
+            alcoveBackMat,
+            surprise,
+            hitbox,
+            targetOpen: 0,
+            currentOpen: 0,
+            wobblePhase: 0,
+            worldCenter,
+            outwardDir,
+          });
+        }
+
+        buildSnowfall() {
+          const count = 420;
+          const positions = new Float32Array(count * 3);
+          const speeds = new Float32Array(count);
+          const seeds = new Float32Array(count);
+
+          for (let i = 0; i < count; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 20;
+            positions[i * 3 + 1] = Math.random() * 11;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+            speeds[i] = 0.35 + Math.random() * 0.55;
+            seeds[i] = Math.random() * Math.PI * 2;
+          }
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+          const snowTex = createSnowflakeTexture();
+          const mat = new THREE.PointsMaterial({
+            size: 0.13,
+            map: snowTex,
+            transparent: true,
+            opacity: 0.82,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+
+          this.snowPositions = positions;
+          this.snowSpeeds = speeds;
+          this.snowSeeds = seeds;
+          this.snowPoints = new THREE.Points(geo, mat);
+          this.scene.add(this.snowPoints);
+          this.disposables.push(geo, snowTex, mat);
+        }
+
+        bindEvents() {
+          const canvas = this.renderer.domElement;
+
+          const onPointerDown = (e) => {
+            this.pointerDownPos = { x: e.clientX, y: e.clientY };
+          };
+
+          const onPointerUp = (e) => {
+            const dist = Math.hypot(
+              e.clientX - this.pointerDownPos.x,
+              e.clientY - this.pointerDownPos.y,
+            );
+            if (dist > 6) return;
+
+            const day = this.pickDoorAt(e.clientX, e.clientY);
+            if (day !== null) {
+              this.callbacks.onDoorClick(day);
+            }
+          };
+
+          const onPointerMove = (e) => {
+            const now = performance.now();
+            if (now - this.lastHoverRaycast < 45) return;
+            this.lastHoverRaycast = now;
+
+            const day = this.pickDoorAt(e.clientX, e.clientY);
+            if (day !== this.hoveredDay) {
+              this.hoveredDay = day;
+              this.renderer.domElement.style.cursor = day !== null ? 'pointer' : 'grab';
+              this.callbacks.onDoorHover(day);
+            }
+          };
+
+          const onResize = () => this.resize();
+
+          canvas.addEventListener('pointerdown', onPointerDown);
+          canvas.addEventListener('pointerup', onPointerUp);
+          canvas.addEventListener('pointermove', onPointerMove);
+          window.addEventListener('resize', onResize);
+
+          this.disposables.push({
+            dispose: () => {
+              canvas.removeEventListener('pointerdown', onPointerDown);
+              canvas.removeEventListener('pointerup', onPointerUp);
+              canvas.removeEventListener('pointermove', onPointerMove);
+              window.removeEventListener('resize', onResize);
+            },
+          });
+        }
+
+        pickDoorAt(clientX, clientY) {
+          const rect = this.renderer.domElement.getBoundingClientRect();
+          this.pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+          this.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+          this.raycaster.setFromCamera(this.pointer, this.camera);
+          const hits = this.raycaster.intersectObjects(this.doorHitboxes, false);
+          if (hits.length === 0) return null;
+          const day = hits[0].object.userData.day;
+          return typeof day === 'number' ? day : null;
+        }
+
+        syncOpenDoors(openDoorsSet, immediate = false) {
+          for (const [day, rig] of this.doors.entries()) {
+            const target = openDoorsSet.has(day) ? 1 : 0;
+            rig.targetOpen = target;
+            if (immediate) {
+              rig.currentOpen = target;
+              rig.hingePivot.rotation.y = -target * (Math.PI * 0.64);
+              rig.surprise.visible = target > 0.04;
+              rig.alcoveBackMat.emissiveIntensity = target * 1.15;
+            }
+          }
+        }
+
+        triggerLockedWobble(day) {
+          const rig = this.doors.get(day);
+          if (rig) {
+            rig.wobblePhase = 1.0;
+          }
+        }
+
+        focusDoor(day) {
+          const rig = this.doors.get(day);
+          if (!rig) return;
+          _targetLookAt.copy(rig.worldCenter);
+          _targetCamPos
+            .copy(rig.worldCenter)
+            .addScaledVector(rig.outwardDir, 3.25);
+          _targetCamPos.y = Math.max(1.35, _targetCamPos.y + 0.2);
+          this.cameraAnimActive = true;
+        }
+
+        resetCamera() {
+          _targetCamPos.copy(this.defaultCamPos);
+          _targetLookAt.copy(this.defaultTarget);
+          this.cameraAnimActive = true;
+        }
+
+        resize() {
+          const width = Math.max(1, this.container.clientWidth);
+          const height = Math.max(1, this.container.clientHeight);
+          this.camera.aspect = width / height;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(width, height);
+        }
+
+        startLoop() {
+          const afterDraw = (cb) => {
+            const gl = this.renderer.getContext();
+            if (typeof gl.fenceSync === 'function') {
+              const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+              gl.flush();
+              const poll = () => {
+                if (this.disposed) return;
+                const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+                if (state === gl.UNSIGNALED) {
+                  this.frameId = window.setTimeout(poll, 5);
+                } else {
+                  if (sync) gl.deleteSync(sync);
+                  this.frameId = window.setTimeout(cb, 80);
+                }
+              };
+              this.frameId = window.setTimeout(poll, 5);
+            } else {
+              this.frameId = window.setTimeout(cb, 80);
+            }
+          };
+
+          const tick = () => {
+            if (this.disposed) return;
+            const dt = Math.min(0.1, this.clock.getDelta());
+            const elapsed = this.clock.elapsedTime;
+
+            this.updateScene(dt, elapsed);
+            this.controls.update();
+            this.renderer.render(this.scene, this.camera);
+
+            if (this.isSoftwareGl) {
+              afterDraw(tick);
+            } else {
+              this.frameId = requestAnimationFrame(tick);
+            }
+          };
+
+          tick();
+        }
+
+        updateScene(dt, elapsed) {
+          if (this.cameraAnimActive) {
+            const alpha = 1 - Math.exp(-5.5 * dt);
+            this.camera.position.lerp(_targetCamPos, alpha);
+            this.controls.target.lerp(_targetLookAt, alpha);
+            if (
+              this.camera.position.distanceTo(_targetCamPos) < 0.02 &&
+              this.controls.target.distanceTo(_targetLookAt) < 0.02
+            ) {
+              this.camera.position.copy(_targetCamPos);
+              this.controls.target.copy(_targetLookAt);
+              this.cameraAnimActive = false;
+            }
+          }
+
+          for (const rig of this.doors.values()) {
+            rig.currentOpen = THREE.MathUtils.damp(
+              rig.currentOpen,
+              rig.targetOpen,
+              8.5,
+              dt,
+            );
+
+            let wobbleAngle = 0;
+            if (rig.wobblePhase > 0.001) {
+              rig.wobblePhase = Math.max(0, rig.wobblePhase - dt * 3.4);
+              wobbleAngle =
+                Math.sin(rig.wobblePhase * Math.PI * 5) * rig.wobblePhase * 0.14;
+            }
+
+            rig.hingePivot.rotation.y =
+              -rig.currentOpen * (Math.PI * 0.64) + wobbleAngle;
+
+            const isHovered = this.hoveredDay === rig.day;
+            const targetGlow = isHovered ? 0.32 : 0.04;
+            rig.frameMat.emissive.setHex(0xffc966);
+            rig.frameMat.emissiveIntensity = THREE.MathUtils.damp(
+              rig.frameMat.emissiveIntensity,
+              targetGlow,
+              10,
+              dt,
+            );
+            rig.frontMat.emissive.setHex(0xffe19c);
+            rig.frontMat.emissiveIntensity = THREE.MathUtils.damp(
+              rig.frontMat.emissiveIntensity,
+              isHovered ? 0.16 : 0.0,
+              10,
+              dt,
+            );
+
+            const visible = rig.currentOpen > 0.04;
+            rig.surprise.visible = visible;
+            rig.alcoveBackMat.emissiveIntensity = rig.currentOpen * 1.15;
+            if (visible) {
+              rig.surprise.rotation.y = elapsed * 1.1 + rig.day * 0.5;
+              rig.surprise.position.y =
+                -0.18 + Math.sin(elapsed * 2.3 + rig.day) * 0.01;
+            }
+          }
+
+          if (this.starGroup) {
+            this.starGroup.rotation.y = Math.sin(elapsed * 0.5) * 0.18;
+            if (this.starGlowSprite) {
+              const s = 1.3 + Math.sin(elapsed * 2.1) * 0.14;
+              this.starGlowSprite.scale.set(s, s, 1);
+            }
+          }
+
+          if (this.fairyLightsInstanced && this.fairyLightsInstanced.instanceColor) {
+            for (let i = 0; i < this.fairyLightCount; i++) {
+              const pulse = 0.68 + 0.32 * Math.sin(elapsed * 2.6 + i * 0.9);
+              _color.setRGB(
+                this.fairyColors[i].r * pulse,
+                this.fairyColors[i].g * pulse,
+                this.fairyColors[i].b * pulse,
+              );
+              this.fairyLightsInstanced.setColorAt(i, _color);
+            }
+            this.fairyLightsInstanced.instanceColor.needsUpdate = true;
+          }
+
+          const pos = this.snowPositions;
+          const count = this.snowSpeeds.length;
+          for (let i = 0; i < count; i++) {
+            const idx = i * 3;
+            pos[idx + 1] -= this.snowSpeeds[i] * dt;
+            pos[idx] += Math.sin(elapsed * 0.85 + this.snowSeeds[i]) * 0.14 * dt;
+            pos[idx + 2] += Math.cos(elapsed * 0.72 + this.snowSeeds[i]) * 0.12 * dt;
+            if (pos[idx + 1] < 0.05) {
+              pos[idx + 1] = 10.5;
+            }
+          }
+          this.snowPoints.geometry.attributes.position.needsUpdate = true;
+        }
+      }
+
+      /* =========================================================================
+       * 7. UI-STEUERUNG, RÄTSEL-ABFRAGE, BELOHNUNG & INITIALISIERUNG
+       * ========================================================================= */
+
+      const activeDate = resolveActiveDate(getInitialTestDate());
+      const availableCount = getAvailableDoorCount(activeDate);
+
+      const initialProgress = loadAdventProgress();
+      let openDoors = new Set(
+        initialProgress.openDoors.filter((day) => checkDoorUnlock(day, activeDate).unlocked),
+      );
+      let solvedDoors = new Set(initialProgress.solvedDoors);
+      let openedHistory = new Set(initialProgress.openedHistory);
+      let activeDoor = null;
+      let hoveredDay = null;
+      let muted = false;
+      let dockCollapsed = false;
+      let showDoorGrid = false;
+      let riddleState = null;
+      let rewardDoor = null;
+      let noticeTimerId = null;
+
+      // DOM-Referenzen
+      const el = {
+        root: document.getElementById('app-root'),
+        canvas: document.getElementById('advent-canvas'),
+        dateLabel: document.getElementById('date-label'),
+        openCountLabel: document.getElementById('open-count-label'),
+        hoverBadge: document.getElementById('hover-badge'),
+        hoverBadgeDay: document.getElementById('hover-badge-day'),
+        hoverBadgeState: document.getElementById('hover-badge-state'),
+        doorNotice: document.getElementById('door-notice'),
+        riddleModal: document.getElementById('riddle-modal'),
+        riddleEyebrow: document.getElementById('riddle-eyebrow'),
+        riddleQuestion: document.getElementById('riddle-question'),
+        riddleOptions: document.getElementById('riddle-options'),
+        riddleFeedback: document.getElementById('riddle-feedback'),
+        riddleCloseBtn: document.getElementById('riddle-close-btn'),
+        rewardModal: document.getElementById('reward-modal'),
+        rewardEyebrow: document.getElementById('reward-eyebrow'),
+        rewardTitle: document.getElementById('reward-modal-title'),
+        rewardGreeting: document.getElementById('reward-greeting'),
+        rewardAudioLabel: document.getElementById('reward-audio-label'),
+        rewardAudio: document.getElementById('reward-audio'),
+        rewardAudioError: document.getElementById('reward-audio-error'),
+        rewardCloseBtn: document.getElementById('reward-close-btn'),
+        rewardDoneBtn: document.getElementById('reward-done-btn'),
+        surpriseCard: document.getElementById('surprise-card'),
+        surpriseEyebrow: document.getElementById('surprise-eyebrow'),
+        surpriseTitle: document.getElementById('surprise-title'),
+        surpriseMessage: document.getElementById('surprise-message'),
+        surpriseCloseBtn: document.getElementById('surprise-close-btn'),
+        doorGridPopover: document.getElementById('door-grid-popover'),
+        doorGrid: document.getElementById('door-grid'),
+        doorGridCloseBtn: document.getElementById('door-grid-close-btn'),
+        dockToggleBtn: document.getElementById('dock-toggle-btn'),
+        dockIconDown: document.getElementById('dock-icon-down'),
+        dockIconUp: document.getElementById('dock-icon-up'),
+        dockToggleLabel: document.getElementById('dock-toggle-label'),
+        resetStorageBtn: document.getElementById('reset-storage-btn'),
+        controlDock: document.getElementById('control-dock'),
+        muteBtn: document.getElementById('mute-btn'),
+        muteIconOn: document.getElementById('mute-icon-on'),
+        muteIconOff: document.getElementById('mute-icon-off'),
+        muteLabel: document.getElementById('mute-label'),
+        gridToggleBtn: document.getElementById('grid-toggle-btn'),
+        resetCamBtn: document.getElementById('reset-cam-btn'),
+        closeAllBtn: document.getElementById('close-all-btn'),
+      };
+
+      const music = new ChristmasMusicPlayer();
+      music.start();
+
+      const treeScene = new AdventTreeScene(el.canvas, {
+        onDoorClick: (day) => handleDoorInteract(day, false),
+        onDoorHover: (day) => {
+          hoveredDay = day;
+          renderHoverBadge();
+        },
+      });
+      treeScene.syncOpenDoors(openDoors, true);
+
+      function showNotice(text) {
+        el.doorNotice.textContent = text;
+        el.doorNotice.classList.remove('hidden');
+        if (noticeTimerId !== null) {
+          window.clearTimeout(noticeTimerId);
+        }
+        noticeTimerId = window.setTimeout(() => {
+          el.doorNotice.classList.add('hidden');
+          noticeTimerId = null;
+        }, 3600);
+      }
+
+      function hideNotice() {
+        if (noticeTimerId !== null) {
+          window.clearTimeout(noticeTimerId);
+          noticeTimerId = null;
+        }
+        el.doorNotice.classList.add('hidden');
+      }
+
+      function renderHeader() {
+        el.dateLabel.textContent = formatGermanDate(activeDate);
+        el.openCountLabel.textContent = `${openDoors.size} von 24 geöffnet`;
+        el.root.dataset.openCount = String(openDoors.size);
+        el.root.dataset.availableCount = String(availableCount);
+        el.root.dataset.muted = muted ? 'true' : 'false';
+      }
+
+      function renderHoverBadge() {
+        if (hoveredDay === null) {
+          el.hoverBadge.classList.add('hidden');
+          return;
+        }
+        const status = checkDoorUnlock(hoveredDay, activeDate);
+        const isOpen = openDoors.has(hoveredDay);
+        el.hoverBadgeDay.textContent = `Türchen ${hoveredDay}`;
+        el.hoverBadgeState.textContent = !status.unlocked
+          ? `Gesperrt bis ${hoveredDay}. Dez`
+          : isOpen
+            ? 'Klicken zum Schließen'
+            : 'Klicken zum Öffnen';
+        el.hoverBadge.classList.remove('hidden');
+      }
+
+      function renderDoorGrid() {
+        el.doorGridPopover.classList.toggle('hidden', !showDoorGrid || dockCollapsed);
+        el.gridToggleBtn.setAttribute('aria-expanded', String(showDoorGrid));
+        if (!showDoorGrid || dockCollapsed) return;
+
+        el.doorGrid.innerHTML = '';
+        for (let day = 1; day <= 24; day++) {
+          const unlocked = checkDoorUnlock(day, activeDate).unlocked;
+          const isOpen = openDoors.has(day);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(day);
+          btn.className = `door-grid-item tabular-nums ${
+            isOpen ? 'is-open' : unlocked ? '' : 'is-locked'
+          }`.trim();
+          btn.setAttribute(
+            'aria-label',
+            `Türchen ${day} ${unlocked ? (isOpen ? 'schließen' : 'öffnen') : 'gesperrt'}`,
+          );
+          btn.addEventListener('click', () => handleDoorInteract(day, true));
+          el.doorGrid.appendChild(btn);
+        }
+      }
+
+      function renderSurpriseCard() {
+        const visible = Boolean(activeDoor) && !showDoorGrid;
+        el.surpriseCard.classList.toggle('hidden', !visible);
+        if (!visible || !activeDoor) return;
+        el.surpriseCard.setAttribute(
+          'aria-label',
+          `Überraschung hinter Türchen ${activeDoor.day}`,
+        );
+        el.surpriseEyebrow.textContent = `Türchen ${activeDoor.day} · ${activeDoor.day}. Dezember`;
+        el.surpriseTitle.textContent = activeDoor.title;
+        el.surpriseMessage.textContent = activeDoor.message;
+      }
+
+      function renderDockControls() {
+        el.controlDock.classList.toggle('hidden', dockCollapsed);
+        el.dockToggleBtn.setAttribute('aria-expanded', String(!dockCollapsed));
+        el.dockIconDown.classList.toggle('hidden', dockCollapsed);
+        el.dockIconUp.classList.toggle('hidden', !dockCollapsed);
+        el.dockToggleLabel.textContent = dockCollapsed
+          ? 'Steuerung einblenden'
+          : 'Steuerung ausblenden';
+
+        el.muteBtn.setAttribute('aria-pressed', String(muted));
+        el.muteIconOn.classList.toggle('hidden', muted);
+        el.muteIconOff.classList.toggle('hidden', !muted);
+        el.muteLabel.textContent = muted ? 'Melodie: Aus' : 'Melodie: An';
+
+        el.closeAllBtn.classList.toggle('hidden', openDoors.size === 0);
+      }
+
+      function closeRiddleModal() {
+        riddleState = null;
+        el.riddleModal.classList.add('hidden');
+        el.riddleFeedback.classList.add('hidden');
+        el.riddleFeedback.textContent = '';
+      }
+
+      function openRiddleModal(door, focusCamera) {
+        if (!door.riddle) return;
+        riddleState = { door, focusCamera };
+        el.riddleEyebrow.textContent = `Türchen ${door.day} · Weihnachtsrätsel`;
+        el.riddleQuestion.textContent = door.riddle.question;
+        el.riddleFeedback.classList.add('hidden');
+        el.riddleFeedback.textContent = '';
+
+        el.riddleOptions.innerHTML = '';
+        for (const opt of door.riddle.options) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'riddle-option-btn';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => handleRiddleOptionSelect(opt.id));
+          el.riddleOptions.appendChild(btn);
+        }
+
+        el.riddleModal.classList.remove('hidden');
+      }
+
+      function closeRewardModal() {
+        rewardDoor = null;
+        el.rewardAudio.pause();
+        music.setTemporarilyPaused(false);
+        el.rewardModal.classList.add('hidden');
+      }
+
+      function openRewardModal(door) {
+        if (!door.reward) return;
+        rewardDoor = door;
+        el.rewardEyebrow.textContent = `Türchen ${door.day} · ${door.day}. Dezember`;
+        el.rewardTitle.textContent = door.reward.title;
+        el.rewardGreeting.textContent = door.reward.greeting;
+        el.rewardAudioLabel.textContent = `Weihnachtslied für Tag ${door.day}`;
+        el.rewardAudioError.classList.add('hidden');
+
+        el.rewardAudio.src = door.reward.audioUrl;
+        el.rewardAudio.load();
+        el.rewardModal.classList.remove('hidden');
+      }
+
+      function renderAllUI() {
+        renderHeader();
+        renderHoverBadge();
+        renderDoorGrid();
+        renderSurpriseCard();
+        renderDockControls();
+      }
+
+      function openDoorNow(day, focusCamera, extraSolvedDay) {
+        const result = toggleDoorState(openDoors, day, activeDate);
+        if (result.action === 'locked') return;
+
+        openDoors = result.nextOpenDoors;
+        if (extraSolvedDay !== undefined) {
+          solvedDoors.add(extraSolvedDay);
+        }
+        if (result.action === 'opened') {
+          openedHistory.add(day);
+        }
+
+        saveAdventProgress({
+          openDoors: Array.from(openDoors),
+          solvedDoors: Array.from(solvedDoors),
+          openedHistory: Array.from(openedHistory),
+        });
+        treeScene.syncOpenDoors(openDoors);
+
+        const content = getDoorContent(day);
+        if (result.action === 'opened') {
+          showDoorGrid = false;
+          music.playDoorOpenChime();
+          hideNotice();
+          if (focusCamera) {
+            treeScene.focusDoor(day);
+          }
+          if (content.reward) {
+            activeDoor = null;
+            openRewardModal(content);
+          } else {
+            activeDoor = content;
+          }
+        } else {
+          if (activeDoor && activeDoor.day === day) {
+            activeDoor = null;
+          }
+          if (rewardDoor && rewardDoor.day === day) {
+            closeRewardModal();
+          }
+        }
+
+        renderAllUI();
+      }
+
+      function handleDoorInteract(day, focusCamera = false) {
+        const unlockStatus = checkDoorUnlock(day, activeDate);
+        if (!unlockStatus.unlocked) {
+          treeScene.triggerLockedWobble(day);
+          music.playLockedFeedback();
+          showNotice(unlockStatus.message);
+          return;
+        }
+
+        const content = getDoorContent(day);
+        const isCurrentlyOpen = openDoors.has(day);
+
+        // Rätsel-Abfrage vor jedem Öffnen, falls für dieses Türchen hinterlegt
+        if (!isCurrentlyOpen && content.riddle) {
+          showDoorGrid = false;
+          renderAllUI();
+          openRiddleModal(content, focusCamera);
+          return;
+        }
+
+        openDoorNow(day, focusCamera);
+      }
+
+      function handleRiddleOptionSelect(optionId) {
+        if (!riddleState || !riddleState.door.riddle) return;
+        const { door, focusCamera } = riddleState;
+        const check = checkRiddleAnswer(
+          optionId,
+          door.riddle.correctOptionId,
+          door.riddle.wrongHint,
+        );
+
+        if (!check.correct) {
+          music.playLockedFeedback();
+          el.riddleFeedback.textContent = check.feedback || '';
+          el.riddleFeedback.classList.remove('hidden');
+          return;
+        }
+
+        closeRiddleModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      // Event-Bindings für UI-Elemente
+      el.riddleCloseBtn.addEventListener('click', closeRiddleModal);
+      el.rewardCloseBtn.addEventListener('click', closeRewardModal);
+      el.rewardDoneBtn.addEventListener('click', closeRewardModal);
+
+      el.rewardAudio.addEventListener('play', () => music.setTemporarilyPaused(true));
+      el.rewardAudio.addEventListener('pause', () => music.setTemporarilyPaused(false));
+      el.rewardAudio.addEventListener('ended', () => music.setTemporarilyPaused(false));
+      el.rewardAudio.addEventListener('error', () => {
+        el.rewardAudioError.classList.remove('hidden');
+      });
+
+      el.surpriseCloseBtn.addEventListener('click', () => {
+        activeDoor = null;
+        renderSurpriseCard();
+      });
+
+      el.doorGridCloseBtn.addEventListener('click', () => {
+        showDoorGrid = false;
+        renderAllUI();
+      });
+
+      el.dockToggleBtn.addEventListener('click', () => {
+        dockCollapsed = !dockCollapsed;
+        renderAllUI();
+      });
+
+      el.muteBtn.addEventListener('click', () => {
+        muted = !muted;
+        music.setMuted(muted);
+        renderAllUI();
+      });
+
+      el.gridToggleBtn.addEventListener('click', () => {
+        showDoorGrid = !showDoorGrid;
+        renderAllUI();
+      });
+
+      el.resetCamBtn.addEventListener('click', () => {
+        treeScene.resetCamera();
+      });
+
+      el.closeAllBtn.addEventListener('click', () => {
+        openDoors = new Set();
+        activeDoor = null;
+        closeRiddleModal();
+        closeRewardModal();
+        treeScene.syncOpenDoors(openDoors);
+        saveAdventProgress({
+          openDoors: [],
+          solvedDoors: Array.from(solvedDoors),
+          openedHistory: Array.from(openedHistory),
+        });
+        renderAllUI();
+      });
+
+      el.resetStorageBtn.addEventListener('click', () => {
+        openDoors = new Set();
+        solvedDoors = new Set();
+        openedHistory = new Set();
+        activeDoor = null;
+        showDoorGrid = false;
+        closeRiddleModal();
+        closeRewardModal();
+        treeScene.syncOpenDoors(openDoors);
+        clearAdventProgress();
+        showNotice('Fortschritt & Speicher zurückgesetzt.');
+        renderAllUI();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (
+          e.key.toLowerCase() === 'h' &&
+          !(e.target instanceof HTMLInputElement) &&
+          !(e.target instanceof HTMLSelectElement)
+        ) {
+          dockCollapsed = !dockCollapsed;
+          renderAllUI();
+        }
+      });
+
+      // Erst-Render
+      renderAllUI();
+    </script>
   </body>
 </html>
-
