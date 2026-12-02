@@ -1904,6 +1904,31 @@
           osc.stop(now + 0.15);
         }
 
+        playCritterChirp(pitch = 1.0) {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          const base = 520 * pitch;
+          [0, 0.085].forEach((offset, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            const fStart = idx === 0 ? base : base * 1.26;
+            const fEnd = idx === 0 ? base * 1.18 : base * 1.48;
+            osc.frequency.setValueAtTime(fStart, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(fEnd, now + offset + 0.07);
+            gain.gain.setValueAtTime(0.0001, now + offset);
+            gain.gain.linearRampToValueAtTime(0.16, now + offset + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.09);
+            osc.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.1);
+          });
+        }
+
         syncGain() {
           if (!this.ctx || !this.masterGain) return;
           const now = this.ctx.currentTime;
@@ -2573,6 +2598,976 @@
       }
 
       /* =========================================================================
+       * 5b. LUSTIGE 3D-WINTERTIERE & SPRECHBLASEN (PRO TAG EIN TIERCHEN MEHR)
+       * ========================================================================= */
+
+      function getSnowGroundHeight(x, z) {
+        const r = Math.hypot(x, z);
+        return r > 2.6
+          ? Math.sin(r * 0.45) * 0.18 + Math.cos(x * 0.35 + z * 0.25) * 0.14
+          : 0;
+      }
+
+      function getCritterCountForDate(referenceDate) {
+        if (referenceDate.getMonth() < 11) return 0;
+        return Math.min(24, Math.max(0, referenceDate.getDate()));
+      }
+
+      const ADVENT_CRITTERS = [
+        {
+          day: 1,
+          type: 'penguin',
+          name: 'Pinguin Watschli',
+          accentColor: 0xc82838,
+          pitch: 1.05,
+          scale: 0.96,
+          quotes: [
+            'Mein Navi meinte: „Immer Richtung Glühwein!“ — zack, hier bin ich!',
+            'Frack sitzt, Bauch glänzt, Weihnachtsstimmung: 100 Prozent!',
+            'Psst… weißt du, ob hinter einem Türchen ein Fischstäbchen liegt?',
+          ],
+        },
+        {
+          day: 2,
+          type: 'reindeer',
+          name: 'Rentier Rudi',
+          accentColor: 0xc82838,
+          pitch: 0.85,
+          scale: 1.02,
+          quotes: [
+            'Meine Nase leuchtet heller als der Baumstern — ganz ohne Batterien!',
+            'Chef sagt, Sport vor Heiligabend ist Pflicht. Ich trainiere Plätzchen-Stemmen!',
+            'Zehn Runden um den Baum und kein einziger Spekulatius in Sicht… Skandal!',
+          ],
+        },
+        {
+          day: 3,
+          type: 'bunny',
+          name: 'Schneehase Flocke',
+          accentColor: 0x1d6a45,
+          pitch: 1.25,
+          scale: 0.94,
+          quotes: [
+            'Meine Ohren sind so lang, damit ich sofort höre, wenn eine Keksdose aufgeht!',
+            'Hüpf, hüpf, hurra! Im Schnee sieht man meine kalten Pfoten kaum.',
+            'Ich tarne mich als Schneeball — bitte nur ganz vorsichtig knuddeln!',
+          ],
+        },
+        {
+          day: 4,
+          type: 'fox',
+          name: 'Winterfuchs Fips',
+          accentColor: 0xe6a832,
+          pitch: 1.0,
+          scale: 0.98,
+          quotes: [
+            'Ganz ruhig bleiben: Ich schnüffle nur nach Zimtsternen, versprochen!',
+            'Mein buschiger Schwanz ist eigentlich ein eingebauter Taschenwärmer.',
+            'Hast du den Zausel aus Heidelberg gesehen? Er schuldet mir noch ein Leckerli!',
+          ],
+        },
+        {
+          day: 5,
+          type: 'polarbear',
+          name: 'Eisbär Knutschi',
+          accentColor: 0x26548c,
+          pitch: 0.72,
+          scale: 1.05,
+          quotes: [
+            'Kalt? Kenn ich nicht! Mit Schal und Winterspeck bin ich top isoliert.',
+            'Ich bewache hier die Geschenke unterm Baum. Völlig uneigennützig!',
+            'Direkt nach Weihnachten starte ich meinen offiziellen Couch-Winterschlaf.',
+          ],
+        },
+        {
+          day: 6,
+          type: 'owl',
+          name: 'Schneeeule Schuhu',
+          accentColor: 0x9b2434,
+          pitch: 1.18,
+          scale: 0.95,
+          quotes: [
+            'Schuhuuu! Ich sehe genau, wer heimlich am nächsten Türchen rüttelt!',
+            'Nachteule im Dienst: Ich passe auf, dass alle Lichter schön funkeln.',
+            'Nikolaus-Check: Stiefel geputzt? Schokolade versteckt? Alles prima!',
+          ],
+        },
+        {
+          day: 7,
+          type: 'squirrel',
+          name: 'Hörnchen Nussbert',
+          accentColor: 0x2b7a4b,
+          pitch: 1.32,
+          scale: 0.92,
+          quotes: [
+            'Ich habe 17 Haselnüsse verbuddelt… und genau 17-mal vergessen, wo!',
+            'Vorsicht, Hochgeschwindigkeits-Puschelschwanz im Anflug!',
+            'Kann man gebrannte Mandeln eigentlich auch für den Winter einlagern?',
+          ],
+        },
+        {
+          day: 8,
+          type: 'hedgehog',
+          name: 'Igel Pieks-Paul',
+          accentColor: 0xc82838,
+          pitch: 1.12,
+          scale: 0.94,
+          quotes: [
+            'Mit Weihnachtsmütze bin ich offiziell kuschelgeprüft — ehrlich!',
+            'Eigentlich wäre Winterschlaf dran, aber das Lied hier ist zu schön.',
+            'Umarmungen bitte nur von vorne — hinten piekst es etwas!',
+          ],
+        },
+        {
+          day: 9,
+          type: 'penguin',
+          name: 'Pinguin Frackie',
+          accentColor: 0x245694,
+          pitch: 1.08,
+          scale: 0.92,
+          quotes: [
+            'Schlittschuhe? Brauch ich nicht — ich schlittere einfach auf dem Bauch!',
+            'Hallo Andrea! Darf ich heute dein persönlicher Schnee-Bodyguard sein?',
+            'Wer hat den ganzen Kakao ausgetrunken? Meine Schnabelspuren sind rein zufällig!',
+          ],
+        },
+        {
+          day: 10,
+          type: 'reindeer',
+          name: 'Rentier Donner',
+          accentColor: 0x1e6b43,
+          pitch: 0.88,
+          scale: 0.98,
+          quotes: [
+            'Fliegen lernen ist leicht — nur das Landen auf rutschigem Dach nicht!',
+            'Ich hab gehört, hier gibt’s die besten Vanillekipferl nördlich vom Polarkreis.',
+            'Mein Geweih hat heute super WLAN-Empfang zum Nordpol.',
+          ],
+        },
+        {
+          day: 11,
+          type: 'bunny',
+          name: 'Mümmel-Maja',
+          accentColor: 0xb82b4c,
+          pitch: 1.28,
+          scale: 0.9,
+          quotes: [
+            'Karotten sind ja nett, aber so ein Marzipanbrot wär mal eine Abwechslung!',
+            'Ich zähle die Schneeflocken — bin gerade bei vier Millionen und zwölf.',
+            'Wer wackelt, friert nicht! Also hoppeln wir noch eine Runde!',
+          ],
+        },
+        {
+          day: 12,
+          type: 'fox',
+          name: 'Fuchs Schnuffel',
+          accentColor: 0x1f6e49,
+          pitch: 1.02,
+          scale: 0.95,
+          quotes: [
+            'Halbzeit im Advent! Jetzt darf man doppelt so viele Plätzchen naschen.',
+            'Fuchsschlau wie ich bin, habe ich die Geschenke schon geschüttelt.',
+            'Mein Fell glänzt heute besonders — frisch mit Schneepuder gewaschen!',
+          ],
+        },
+        {
+          day: 13,
+          type: 'polarbear',
+          name: 'Bärchen Brumm',
+          accentColor: 0xb82735,
+          pitch: 0.76,
+          scale: 1.0,
+          quotes: [
+            'Brummm… riecht es hier gerade nach frischen Lebkuchen?!',
+            'Ich sehe vielleicht groß aus, aber für ein Zimtbrötchen mache ich Männchen!',
+            'Schneeengel machen ist mein liebstes Winter-Workout.',
+          ],
+        },
+        {
+          day: 14,
+          type: 'owl',
+          name: 'Eule Federfee',
+          accentColor: 0x2a5796,
+          pitch: 1.2,
+          scale: 0.93,
+          quotes: [
+            'Huhu! Hast du schon alle Christbaumkugeln gezählt?',
+            'Mein Gefieder ist extra flauschig aufplustert für die Frostnacht.',
+            'Ich schreibe dem Christkind gleich eine 1A-Empfehlung für dich!',
+          ],
+        },
+        {
+          day: 15,
+          type: 'squirrel',
+          name: 'Flitz-Fiete',
+          accentColor: 0xc82838,
+          pitch: 1.35,
+          scale: 0.9,
+          quotes: [
+            'Zack, links! Zack, rechts! Hat hier jemand Walnüsse erwähnt?!',
+            'Ich würde ja helfen, den Baum zu schmücken, aber ich ess die Kugeln fast an.',
+            'Noch neun Tage — mein Schwanz zittert schon vor Aufregung!',
+          ],
+        },
+        {
+          day: 16,
+          type: 'hedgehog',
+          name: 'Stachel-Susi',
+          accentColor: 0x206e47,
+          pitch: 1.15,
+          scale: 0.92,
+          quotes: [
+            'Süß, rund und ein kleines bisschen pieksig — genau wie mein Humor!',
+            'Ich sammle die heruntergefallenen Tannennadeln für mein Winterbett.',
+            'Hallo! Magst du mir ein Weihnachtslied vorsummen?',
+          ],
+        },
+        {
+          day: 17,
+          type: 'penguin',
+          name: 'Käpt’n Watschel',
+          accentColor: 0xd99b26,
+          pitch: 1.0,
+          scale: 0.99,
+          quotes: [
+            'Ahoi, Weihnachtsbaum! Alle Flossen an Deck und volle Fahrt voraus!',
+            'Ich bin kein Kellner, der Smoking ist angewachsen!',
+            'Wenn ich ganz still stehe, hält mich jeder für eine edle Deko-Figur.',
+          ],
+        },
+        {
+          day: 18,
+          type: 'reindeer',
+          name: 'Rentier Flitzi',
+          accentColor: 0x26548c,
+          pitch: 0.92,
+          scale: 0.95,
+          quotes: [
+            'Meine Hufe klappern heute im Walzertakt — eins, zwei, drei!',
+            'Noch eine Woche bis Heiligabend — meine Checkliste glüht schon!',
+            'Ich hab heimlich Glitzerstaub ins Rentierfutter gemischt.',
+          ],
+        },
+        {
+          day: 19,
+          type: 'bunny',
+          name: 'Hoppel-Hannes',
+          accentColor: 0xd99b26,
+          pitch: 1.22,
+          scale: 0.96,
+          quotes: [
+            'Mein geheimer Trick gegen kalte Ohren: einfach ganz schnell wackeln!',
+            'Schneeballschlacht? Ich bin bereit — aber fair bleiben!',
+            'Ich wette, das größte Geschenk unterm Baum ist für dich!',
+          ],
+        },
+        {
+          day: 20,
+          type: 'fox',
+          name: 'Füchsin Rosalie',
+          accentColor: 0xc82838,
+          pitch: 1.1,
+          scale: 0.94,
+          quotes: [
+            'So langsam wird’s hier richtig voll auf der Lichtung — wie gemütlich!',
+            'Mein Schal ist handgestrickt aus feinster Winterwolke.',
+            'Ich passe auf, dass niemand den letzten Dominostein stibitzt!',
+          ],
+        },
+        {
+          day: 21,
+          type: 'polarbear',
+          name: 'Eisbär Tapsi',
+          accentColor: 0x1e6b43,
+          pitch: 0.74,
+          scale: 0.97,
+          quotes: [
+            'Wintersonnenwende! Ab morgen bleibt es wieder länger hell für Plätzchen!',
+            'Taps, taps, taps — hörst du, wie leise meine Riesenpfoten sind?',
+            'Ich bringe extra viel Polar-Gemütlichkeit mit!',
+          ],
+        },
+        {
+          day: 22,
+          type: 'owl',
+          name: 'Kauz Klugbert',
+          accentColor: 0xd99b26,
+          pitch: 0.96,
+          scale: 0.98,
+          quotes: [
+            'Nur noch zweimal schlafen! Meine innere Kuckucksuhr tickt schon rückwärts.',
+            'Wusstest du, dass Schneeeulen heimlich Weihnachtsromane lieben?',
+            'Ich halte Ausschau nach dem Schlitten am Nachthimmel!',
+          ],
+        },
+        {
+          day: 23,
+          type: 'squirrel',
+          name: 'Nuss-Nelly',
+          accentColor: 0x26548c,
+          pitch: 1.3,
+          scale: 0.93,
+          quotes: [
+            'Morgen Kinder wird’s was geben! Ich hab sogar meine beste Nuss poliert.',
+            'Schau mal, wie lustig die ganze Tierbande hier um den Baum wuselt!',
+            'Ein Hoch auf den Zausel und alle Advents-Entdecker!',
+          ],
+        },
+        {
+          day: 24,
+          type: 'hedgehog',
+          name: 'Heiligabend-Hector',
+          accentColor: 0xe6b84c,
+          pitch: 1.14,
+          scale: 1.0,
+          quotes: [
+            'Frohe Weihnachten!! Alle 24 von uns wünschen dir den schönsten Heiligabend!',
+            'Heute darfst du alle Plätzchen essen — Kalorien zählen an Weihnachten nicht!',
+            'Schön, dass du jeden Tag vorbeigeschaut hast. Fröhliche Weihnachten!',
+          ],
+        },
+      ];
+
+      function wrapCanvasLines(ctx, text, maxWidth) {
+        const words = text.split(' ');
+        const lines = [];
+        let current = '';
+        for (const word of words) {
+          const test = current ? `${current} ${word}` : word;
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function createSpeechBubbleTexture(name, quote, maxAnisotropy = 4) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 320;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return new THREE.CanvasTexture(canvas);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const padX = 24;
+        const topY = 18;
+        const boxW = canvas.width - padX * 2;
+        const boxH = 242;
+        const radius = 34;
+
+        // Weicher Schatten hinter der Sprechblase
+        ctx.save();
+        ctx.shadowColor = 'rgba(4, 10, 24, 0.52)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 6;
+
+        ctx.beginPath();
+        ctx.moveTo(padX + radius, topY);
+        ctx.lineTo(padX + boxW - radius, topY);
+        ctx.quadraticCurveTo(padX + boxW, topY, padX + boxW, topY + radius);
+        ctx.lineTo(padX + boxW, topY + boxH - radius);
+        ctx.quadraticCurveTo(
+          padX + boxW,
+          topY + boxH,
+          padX + boxW - radius,
+          topY + boxH,
+        );
+        ctx.lineTo(canvas.width / 2 + 24, topY + boxH);
+        ctx.lineTo(canvas.width / 2, topY + boxH + 40);
+        ctx.lineTo(canvas.width / 2 - 24, topY + boxH);
+        ctx.lineTo(padX + radius, topY + boxH);
+        ctx.quadraticCurveTo(padX, topY + boxH, padX, topY + boxH - radius);
+        ctx.lineTo(padX, topY + radius);
+        ctx.quadraticCurveTo(padX, topY, padX + radius, topY);
+        ctx.closePath();
+
+        const bgGrad = ctx.createLinearGradient(0, topY, 0, topY + boxH);
+        bgGrad.addColorStop(0, '#fffdf6');
+        bgGrad.addColorStop(1, '#fff3dc');
+        ctx.fillStyle = bgGrad;
+        ctx.fill();
+        ctx.restore();
+
+        // Goldener Sprechblasen-Rahmen
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#d9a441';
+        ctx.stroke();
+
+        // Name des Tierchens oben
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#9b1c2c';
+        ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText(name, canvas.width / 2, topY + 36);
+
+        // Dezente goldene Trennlinie
+        ctx.strokeStyle = 'rgba(217, 164, 65, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX + 64, topY + 58);
+        ctx.lineTo(padX + boxW - 64, topY + 58);
+        ctx.stroke();
+
+        // Lustiger Spruch (automatischer Zeilenumbruch)
+        ctx.fillStyle = '#13223e';
+        ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif';
+        const lines = wrapCanvasLines(ctx, quote, boxW - 56);
+        const lineHeight = 35;
+        const blockTop = topY + 66 + (boxH - 66 - lines.length * lineHeight) / 2 + lineHeight / 2;
+        lines.slice(0, 4).forEach((line, idx) => {
+          ctx.fillText(line, canvas.width / 2, blockTop + idx * lineHeight);
+        });
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAnisotropy;
+        return tex;
+      }
+
+      function createCritterMesh(spec, contactShadowTex) {
+        const root = new THREE.Group();
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const disposables = [];
+        const animParts = { legs: [], wings: [], tail: null, head: null };
+
+        // Boden-Kontaktschatten unter jedem Tierchen
+        const shadowMat = new THREE.MeshBasicMaterial({
+          map: contactShadowTex,
+          transparent: true,
+          opacity: 0.42,
+          depthWrite: false,
+        });
+        const shadowPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.75, 0.75),
+          shadowMat,
+        );
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.y = 0.015;
+        root.add(shadowPlane);
+        disposables.push(shadowMat, shadowPlane.geometry);
+
+        const eyeMat = new THREE.MeshStandardMaterial({
+          color: 0x10141c,
+          roughness: 0.14,
+          metalness: 0.1,
+        });
+        const eyeShineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const scarfMat = new THREE.MeshStandardMaterial({
+          color: spec.accentColor,
+          roughness: 0.78,
+          metalness: 0.04,
+        });
+        const snowTrimMat = new THREE.MeshStandardMaterial({
+          color: 0xf7faff,
+          roughness: 0.85,
+          metalness: 0.02,
+        });
+        const goldMat = new THREE.MeshStandardMaterial({
+          color: 0xf2c55c,
+          roughness: 0.22,
+          metalness: 0.88,
+        });
+        disposables.push(eyeMat, eyeShineMat, scarfMat, snowTrimMat, goldMat);
+
+        const trackMesh = (mesh) => {
+          mesh.castShadow = true;
+          disposables.push(mesh.geometry);
+          return mesh;
+        };
+
+        const addEyes = (parent, zPos, yPos, xSpread, eyeScale = 1) => {
+          [-1, 1].forEach((side) => {
+            const eye = trackMesh(
+              new THREE.Mesh(new THREE.SphereGeometry(0.026 * eyeScale, 10, 8), eyeMat),
+            );
+            eye.position.set(side * xSpread, yPos, zPos);
+            const shine = trackMesh(
+              new THREE.Mesh(new THREE.SphereGeometry(0.009 * eyeScale, 6, 6), eyeShineMat),
+            );
+            shine.position.set(
+              side * xSpread + 0.007 * eyeScale,
+              yPos + 0.009 * eyeScale,
+              zPos + 0.02 * eyeScale,
+            );
+            parent.add(eye, shine);
+          });
+        };
+
+        let bubbleHeight = 0.92;
+
+        switch (spec.type) {
+          case 'penguin': {
+            const coatMat = new THREE.MeshStandardMaterial({ color: 0x1a2639, roughness: 0.62 });
+            const bellyMat = new THREE.MeshStandardMaterial({ color: 0xf6f9ff, roughness: 0.78 });
+            const beakMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35 });
+            disposables.push(coatMat, bellyMat, beakMat);
+
+            const torso = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 14), coatMat));
+            torso.scale.set(0.92, 1.22, 0.88);
+            torso.position.y = 0.26;
+
+            const belly = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), bellyMat));
+            belly.scale.set(0.85, 1.1, 0.55);
+            belly.position.set(0, 0.24, 0.1);
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.5, 0.02);
+            const head = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 12), coatMat));
+            const beak = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 10), beakMat));
+            beak.rotation.x = Math.PI / 2;
+            beak.position.set(0, -0.015, 0.155);
+            addEyes(headGroup, 0.128, 0.025, 0.055);
+
+            // Weihnachtsmütze
+            const brim = trackMesh(new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.028, 8, 18), snowTrimMat));
+            brim.rotation.x = Math.PI / 2 - 0.18;
+            brim.position.set(0, 0.1, -0.01);
+            const hatCone = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.2, 12), scarfMat));
+            hatCone.position.set(0, 0.2, -0.03);
+            hatCone.rotation.x = -0.22;
+            const pom = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), snowTrimMat));
+            pom.position.set(0, 0.29, -0.06);
+            headGroup.add(head, beak, brim, hatCone, pom);
+            animParts.head = headGroup;
+
+            const scarf = trackMesh(new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.028, 8, 18), scarfMat));
+            scarf.rotation.x = Math.PI / 2;
+            scarf.position.set(0, 0.4, 0.02);
+
+            [-1, 1].forEach((side) => {
+              const wing = trackMesh(new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.19, 0.09), coatMat));
+              wing.position.set(side * 0.19, 0.27, 0);
+              wing.rotation.z = side * 0.28;
+              bodyGroup.add(wing);
+              animParts.wings.push({ mesh: wing, side, baseRotZ: side * 0.28 });
+
+              const foot = trackMesh(new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.03, 0.12), beakMat));
+              foot.position.set(side * 0.08, 0.018, 0.05);
+              bodyGroup.add(foot);
+              animParts.legs.push({ mesh: foot, side, baseY: 0.018, baseZ: 0.05 });
+            });
+
+            bodyGroup.add(torso, belly, headGroup, scarf);
+            bubbleHeight = 1.02;
+            break;
+          }
+
+          case 'reindeer': {
+            const furMat = new THREE.MeshStandardMaterial({ color: 0x7c4a2d, roughness: 0.8 });
+            const muzzleMat = new THREE.MeshStandardMaterial({ color: 0xd9b38c, roughness: 0.75 });
+            const antlerMat = new THREE.MeshStandardMaterial({ color: 0x4b2e1b, roughness: 0.72 });
+            const redNoseMat = new THREE.MeshStandardMaterial({
+              color: 0xff2e3d,
+              emissive: 0xe11d48,
+              emissiveIntensity: 0.75,
+              roughness: 0.2,
+            });
+            disposables.push(furMat, muzzleMat, antlerMat, redNoseMat);
+
+            const body = trackMesh(new THREE.Mesh(new THREE.CapsuleGeometry(0.145, 0.22, 6, 12), furMat));
+            body.rotation.x = Math.PI / 2;
+            body.position.set(0, 0.28, 0);
+
+            const neck = trackMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.1, 0.18, 10), furMat));
+            neck.position.set(0, 0.4, 0.14);
+            neck.rotation.x = 0.25;
+
+            const collar = trackMesh(new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.022, 8, 16), scarfMat));
+            collar.rotation.x = Math.PI / 2 + 0.25;
+            collar.position.set(0, 0.37, 0.13);
+            const bell = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), goldMat));
+            bell.position.set(0, 0.33, 0.22);
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.52, 0.19);
+            const head = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 12), furMat));
+            const snout = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), muzzleMat));
+            snout.scale.set(1.05, 0.85, 1.15);
+            snout.position.set(0, -0.025, 0.11);
+            const nose = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), redNoseMat));
+            nose.position.set(0, -0.005, 0.195);
+            addEyes(headGroup, 0.1, 0.04, 0.056);
+
+            [-1, 1].forEach((side) => {
+              const ear = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.09, 8), furMat));
+              ear.position.set(side * 0.11, 0.05, -0.02);
+              ear.rotation.z = -side * 1.05;
+              const antlerStem = trackMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.18, 6), antlerMat));
+              antlerStem.position.set(side * 0.06, 0.18, -0.01);
+              antlerStem.rotation.z = -side * 0.32;
+              const tine = trackMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.09, 6), antlerMat));
+              tine.position.set(side * 0.1, 0.21, 0.02);
+              tine.rotation.set(0.45, 0, -side * 0.75);
+              headGroup.add(ear, antlerStem, tine);
+            });
+            animParts.head = headGroup;
+
+            const tail = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), snowTrimMat));
+            tail.position.set(0, 0.34, -0.24);
+            animParts.tail = tail;
+
+            const legCoords = [
+              { x: -0.08, z: 0.12, side: -1 },
+              { x: 0.08, z: 0.12, side: 1 },
+              { x: -0.08, z: -0.13, side: 1 },
+              { x: 0.08, z: -0.13, side: -1 },
+            ];
+            for (const lc of legCoords) {
+              const leg = trackMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.2, 8), furMat));
+              leg.position.set(lc.x, 0.1, lc.z);
+              bodyGroup.add(leg);
+              animParts.legs.push({ mesh: leg, side: lc.side, baseY: 0.1, baseZ: lc.z });
+            }
+
+            bodyGroup.add(body, neck, collar, bell, headGroup, tail);
+            bubbleHeight = 1.08;
+            break;
+          }
+
+          case 'bunny': {
+            const furMat = new THREE.MeshStandardMaterial({ color: 0xf4f7fc, roughness: 0.85 });
+            const pinkMat = new THREE.MeshStandardMaterial({ color: 0xf9a8b8, roughness: 0.65 });
+            disposables.push(furMat, pinkMat);
+
+            const body = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.175, 16, 14), furMat));
+            body.scale.set(0.95, 1.15, 1.05);
+            body.position.y = 0.22;
+
+            const scarf = trackMesh(new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.028, 8, 16), scarfMat));
+            scarf.rotation.x = Math.PI / 2;
+            scarf.position.set(0, 0.36, 0.02);
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.45, 0.04);
+            const head = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), furMat));
+            const nose = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), pinkMat));
+            nose.position.set(0, -0.015, 0.13);
+            addEyes(headGroup, 0.112, 0.02, 0.052);
+
+            [-1, 1].forEach((side) => {
+              const ear = trackMesh(new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.15, 6, 10), furMat));
+              ear.position.set(side * 0.058, 0.19, -0.01);
+              ear.rotation.z = -side * 0.15;
+              const inner = trackMesh(new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.11, 4, 8), pinkMat));
+              inner.position.set(side * 0.058, 0.19, 0.012);
+              inner.rotation.z = -side * 0.15;
+              headGroup.add(ear, inner);
+            });
+            animParts.head = headGroup;
+
+            const tail = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), snowTrimMat));
+            tail.position.set(0, 0.18, -0.19);
+            animParts.tail = tail;
+
+            [-1, 1].forEach((side) => {
+              const paw = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), furMat));
+              paw.scale.set(0.85, 0.6, 1.35);
+              paw.position.set(side * 0.085, 0.032, 0.08);
+              bodyGroup.add(paw);
+              animParts.legs.push({ mesh: paw, side, baseY: 0.032, baseZ: 0.08 });
+            });
+
+            bodyGroup.add(body, scarf, headGroup, tail);
+            bubbleHeight = 1.06;
+            break;
+          }
+
+          case 'fox': {
+            const foxMat = new THREE.MeshStandardMaterial({ color: 0xd95f18, roughness: 0.76 });
+            disposables.push(foxMat);
+
+            const body = trackMesh(new THREE.Mesh(new THREE.CapsuleGeometry(0.135, 0.21, 6, 12), foxMat));
+            body.rotation.x = Math.PI / 2;
+            body.position.set(0, 0.24, 0);
+
+            const chest = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 10), snowTrimMat));
+            chest.position.set(0, 0.24, 0.14);
+
+            const scarf = trackMesh(new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 8, 16), scarfMat));
+            scarf.rotation.x = Math.PI / 2 + 0.2;
+            scarf.position.set(0, 0.33, 0.13);
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.42, 0.16);
+            const head = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 12), foxMat));
+            const snout = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.14, 10), snowTrimMat));
+            snout.rotation.x = Math.PI / 2;
+            snout.position.set(0, -0.02, 0.13);
+            const nose = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeMat));
+            nose.position.set(0, -0.015, 0.2);
+            addEyes(headGroup, 0.105, 0.028, 0.052);
+
+            [-1, 1].forEach((side) => {
+              const ear = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.1, 8), foxMat));
+              ear.position.set(side * 0.075, 0.13, -0.01);
+              ear.rotation.z = -side * 0.22;
+              headGroup.add(ear);
+            });
+            animParts.head = headGroup;
+
+            const tailGroup = new THREE.Group();
+            tailGroup.position.set(0, 0.25, -0.19);
+            const tailBase = trackMesh(new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.18, 6, 10), foxMat));
+            tailBase.rotation.x = -0.9;
+            tailBase.position.set(0, 0.06, -0.1);
+            const tailTip = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.064, 10, 8), snowTrimMat));
+            tailTip.position.set(0, 0.14, -0.2);
+            tailGroup.add(tailBase, tailTip);
+            animParts.tail = tailGroup;
+
+            [
+              { x: -0.075, z: 0.11, side: -1 },
+              { x: 0.075, z: 0.11, side: 1 },
+              { x: -0.075, z: -0.12, side: 1 },
+              { x: 0.075, z: -0.12, side: -1 },
+            ].forEach((lc) => {
+              const leg = trackMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.02, 0.16, 8), foxMat));
+              leg.position.set(lc.x, 0.08, lc.z);
+              bodyGroup.add(leg);
+              animParts.legs.push({ mesh: leg, side: lc.side, baseY: 0.08, baseZ: lc.z });
+            });
+
+            bodyGroup.add(body, chest, scarf, headGroup, tailGroup);
+            bubbleHeight = 0.96;
+            break;
+          }
+
+          case 'polarbear': {
+            const bearMat = new THREE.MeshStandardMaterial({ color: 0xf1f5fc, roughness: 0.86 });
+            disposables.push(bearMat);
+
+            const body = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 14), bearMat));
+            body.scale.set(0.98, 1.08, 1.15);
+            body.position.y = 0.27;
+
+            const scarf = trackMesh(new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.032, 8, 18), scarfMat));
+            scarf.rotation.x = Math.PI / 2;
+            scarf.position.set(0, 0.42, 0.06);
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.51, 0.1);
+            const head = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 12), bearMat));
+            const muzzle = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), snowTrimMat));
+            muzzle.position.set(0, -0.028, 0.125);
+            const nose = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 8), eyeMat));
+            nose.position.set(0, -0.01, 0.188);
+            addEyes(headGroup, 0.122, 0.03, 0.058);
+
+            [-1, 1].forEach((side) => {
+              const ear = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), bearMat));
+              ear.position.set(side * 0.1, 0.115, -0.01);
+              headGroup.add(ear);
+            });
+            animParts.head = headGroup;
+
+            const tail = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), bearMat));
+            tail.position.set(0, 0.24, -0.24);
+            animParts.tail = tail;
+
+            [-1, 1].forEach((side) => {
+              const leg = trackMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.044, 0.15, 10), bearMat));
+              leg.position.set(side * 0.1, 0.075, 0.08);
+              bodyGroup.add(leg);
+              animParts.legs.push({ mesh: leg, side, baseY: 0.075, baseZ: 0.08 });
+            });
+
+            bodyGroup.add(body, scarf, headGroup, tail);
+            bubbleHeight = 1.02;
+            break;
+          }
+
+          case 'owl': {
+            const owlMat = new THREE.MeshStandardMaterial({ color: 0xeaf1fb, roughness: 0.84 });
+            const wingMat = new THREE.MeshStandardMaterial({ color: 0xc2cfe3, roughness: 0.78 });
+            const beakMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35 });
+            disposables.push(owlMat, wingMat, beakMat);
+
+            const body = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.185, 16, 14), owlMat));
+            body.scale.set(1.0, 1.16, 0.92);
+            body.position.y = 0.25;
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.44, 0.02);
+            const head = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), owlMat));
+            const beak = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.07, 8), beakMat));
+            beak.rotation.x = Math.PI / 2 + 0.25;
+            beak.position.set(0, -0.02, 0.145);
+            addEyes(headGroup, 0.125, 0.02, 0.056, 1.25);
+
+            [-1, 1].forEach((side) => {
+              const tuft = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.08, 8), wingMat));
+              tuft.position.set(side * 0.095, 0.13, 0);
+              tuft.rotation.z = -side * 0.42;
+              headGroup.add(tuft);
+            });
+            animParts.head = headGroup;
+
+            const hat = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.15, 10), scarfMat));
+            hat.position.set(0, 0.19, -0.01);
+            headGroup.add(hat);
+
+            [-1, 1].forEach((side) => {
+              const wing = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), wingMat));
+              wing.scale.set(0.32, 1.35, 0.78);
+              wing.position.set(side * 0.185, 0.26, 0);
+              wing.rotation.z = side * 0.22;
+              bodyGroup.add(wing);
+              animParts.wings.push({ mesh: wing, side, baseRotZ: side * 0.22 });
+
+              const claw = trackMesh(new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.028, 0.09), beakMat));
+              claw.position.set(side * 0.075, 0.016, 0.04);
+              bodyGroup.add(claw);
+              animParts.legs.push({ mesh: claw, side, baseY: 0.016, baseZ: 0.04 });
+            });
+
+            bodyGroup.add(body, headGroup);
+            bubbleHeight = 0.98;
+            break;
+          }
+
+          case 'squirrel': {
+            const sqMat = new THREE.MeshStandardMaterial({ color: 0xa64b1d, roughness: 0.76 });
+            const nutMat = new THREE.MeshStandardMaterial({ color: 0xd49b4b, roughness: 0.45 });
+            disposables.push(sqMat, nutMat);
+
+            const body = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 12), sqMat));
+            body.scale.set(0.9, 1.2, 0.95);
+            body.position.y = 0.21;
+
+            const belly = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), snowTrimMat));
+            belly.scale.set(0.8, 1.05, 0.5);
+            belly.position.set(0, 0.21, 0.09);
+
+            const acorn = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), nutMat));
+            acorn.scale.set(0.9, 1.15, 0.9);
+            acorn.position.set(0, 0.24, 0.17);
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.4, 0.04);
+            const head = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 10), sqMat));
+            addEyes(headGroup, 0.102, 0.025, 0.048);
+            [-1, 1].forEach((side) => {
+              const ear = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.085, 8), sqMat));
+              ear.position.set(side * 0.065, 0.125, 0);
+              headGroup.add(ear);
+            });
+            animParts.head = headGroup;
+
+            const scarf = trackMesh(new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.024, 8, 14), scarfMat));
+            scarf.rotation.x = Math.PI / 2;
+            scarf.position.set(0, 0.32, 0.03);
+
+            const tailGroup = new THREE.Group();
+            tailGroup.position.set(0, 0.18, -0.14);
+            const t1 = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), sqMat));
+            t1.scale.set(0.85, 1.55, 0.9);
+            t1.position.set(0, 0.18, -0.06);
+            t1.rotation.x = -0.35;
+            tailGroup.add(t1);
+            animParts.tail = tailGroup;
+
+            [-1, 1].forEach((side) => {
+              const foot = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.046, 8, 8), sqMat));
+              foot.scale.set(0.8, 0.6, 1.4);
+              foot.position.set(side * 0.075, 0.026, 0.06);
+              bodyGroup.add(foot);
+              animParts.legs.push({ mesh: foot, side, baseY: 0.026, baseZ: 0.06 });
+            });
+
+            bodyGroup.add(body, belly, acorn, scarf, headGroup, tailGroup);
+            bubbleHeight = 0.94;
+            break;
+          }
+
+          default: {
+            // Igelchen mit Nikolausmütze
+            const spikeMat = new THREE.MeshStandardMaterial({ color: 0x4b3324, roughness: 0.9 });
+            const faceMat = new THREE.MeshStandardMaterial({ color: 0xe6c8a8, roughness: 0.78 });
+            disposables.push(spikeMat, faceMat);
+
+            const shell = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 12), spikeMat));
+            shell.scale.set(1.05, 0.95, 1.2);
+            shell.position.set(0, 0.19, -0.03);
+
+            const face = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.115, 0.18, 12), faceMat));
+            face.rotation.x = Math.PI / 2;
+            face.position.set(0, 0.17, 0.17);
+
+            const nose = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.024, 8, 8), eyeMat));
+            nose.position.set(0, 0.175, 0.265);
+
+            const headGroup = new THREE.Group();
+            headGroup.position.set(0, 0.2, 0.12);
+            addEyes(headGroup, 0.08, 0.02, 0.05);
+
+            const hatBrim = trackMesh(new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.02, 8, 14), snowTrimMat));
+            hatBrim.rotation.x = Math.PI / 2;
+            hatBrim.position.set(0, 0.15, -0.07);
+            const hatTop = trackMesh(new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.14, 10), scarfMat));
+            hatTop.position.set(0, 0.22, -0.09);
+            hatTop.rotation.x = -0.25;
+            headGroup.add(hatBrim, hatTop);
+            animParts.head = headGroup;
+
+            [-1, 1].forEach((side) => {
+              const paw = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 8), faceMat));
+              paw.position.set(side * 0.09, 0.032, 0.08);
+              bodyGroup.add(paw);
+              animParts.legs.push({ mesh: paw, side, baseY: 0.032, baseZ: 0.08 });
+            });
+
+            bodyGroup.add(shell, face, nose, headGroup);
+            bubbleHeight = 0.86;
+            break;
+          }
+        }
+
+        // Unsichtbare Hitbox für müheloses Anklicken auf Layer 1
+        const hitGeo = new THREE.CylinderGeometry(0.32, 0.34, 0.78, 10);
+        const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+        const hitbox = new THREE.Mesh(hitGeo, hitMat);
+        hitbox.position.y = 0.39;
+        hitbox.layers.set(1);
+        hitbox.userData.critterId = spec.day;
+        root.add(hitbox);
+        disposables.push(hitGeo, hitMat);
+
+        // Sprechblasen-Sprite über dem Köpfchen (initially hidden)
+        const bubbleMat = new THREE.SpriteMaterial({
+          transparent: true,
+          opacity: 0,
+          depthTest: false,
+          depthWrite: false,
+        });
+        const bubbleSprite = new THREE.Sprite(bubbleMat);
+        bubbleSprite.position.set(0, bubbleHeight + 0.36, 0);
+        bubbleSprite.scale.set(1.95, 0.98, 1);
+        bubbleSprite.renderOrder = 30;
+        bubbleSprite.visible = false;
+        root.add(bubbleSprite);
+        disposables.push(bubbleMat);
+
+        root.scale.setScalar(spec.scale);
+
+        return {
+          root,
+          bodyGroup,
+          hitbox,
+          bubbleSprite,
+          bubbleMat,
+          animParts,
+          disposables,
+        };
+      }
+
+      /* =========================================================================
        * 6. INTERAKTIVER 3D-WEIHNACHTSBAUM (THREE.JS + ORBITCONTROLS)
        * ========================================================================= */
 
@@ -2580,6 +3575,7 @@
       const _targetCamPos = new THREE.Vector3();
       const _targetLookAt = new THREE.Vector3();
       const _dummy = new THREE.Object3D();
+      const _critterCamDir = new THREE.Vector3();
 
       // Feste harmonische Spiral-Verteilung der Zahlen 1–24 (1, 6, 15, 24 vorne sichtbar)
       const SPIRAL_DAY_ORDER = [
@@ -2615,12 +3611,16 @@
           this.pointer = new THREE.Vector2();
           this.doors = new Map();
           this.doorHitboxes = [];
+          this.critters = [];
+          this.critterHitboxes = [];
+          this.critterCount = Math.max(0, callbacks.critterCount || 0);
           this.starHitbox = null;
           this.starMat = null;
           this.starHaloMat = null;
           this.adminMode = false;
           this.hoveredDay = null;
           this.hoveredStar = false;
+          this.hoveredCritter = null;
           this.fairyColors = [];
           this.fairyLightCount = 0;
 
@@ -2694,6 +3694,7 @@
           this.buildEnvironment();
           this.buildAdventTree();
           this.buildSnowfall();
+          this.buildCritters(this.critterCount);
           this.bindEvents();
 
           if (!this.isSoftwareGl) {
@@ -2765,12 +3766,7 @@
           for (let i = 0; i < posAttr.count; i++) {
             const x = posAttr.getX(i);
             const z = posAttr.getZ(i);
-            const r = Math.hypot(x, z);
-            const hill =
-              r > 2.6
-                ? Math.sin(r * 0.45) * 0.18 + Math.cos(x * 0.35 + z * 0.25) * 0.14
-                : 0;
-            posAttr.setY(i, hill);
+            posAttr.setY(i, getSnowGroundHeight(x, z));
           }
           groundGeo.computeVertexNormals();
 
@@ -3590,6 +4586,116 @@
           this.disposables.push(geo, snowTex, mat);
         }
 
+        buildCritters(count) {
+          const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
+          const contactTex = createContactShadowTexture();
+          this.disposables.push(contactTex);
+
+          // Startwinkel so gewählt, dass die ersten beiden Tierchen direkt vorne links & rechts erscheinen
+          const frontAngles = [-0.62, 0.62];
+
+          const placed = [];
+
+          for (let i = 0; i < count; i++) {
+            const spec = ADVENT_CRITTERS[i % ADVENT_CRITTERS.length];
+            const meshRig = createCritterMesh(spec, contactTex);
+            let spawnAngle =
+              i < frontAngles.length
+                ? frontAngles[i]
+                : (i * 2.39996 + 1.15) % (Math.PI * 2);
+            let spawnR = i < 2 ? 3.28 : 2.75 + ((i * 1.37) % 2.45);
+            let startX = Math.sin(spawnAngle) * spawnR;
+            let startZ = Math.cos(spawnAngle) * spawnR;
+
+            if (i >= 2) {
+              for (let attempt = 0; attempt < 18; attempt++) {
+                const tooClose = placed.some(
+                  (p) => Math.hypot(startX - p.x, startZ - p.z) < 1.05,
+                );
+                if (!tooClose) break;
+                spawnAngle += 0.42;
+                spawnR = 2.65 + ((spawnR - 2.65 + 0.55) % 2.65);
+                startX = Math.sin(spawnAngle) * spawnR;
+                startZ = Math.cos(spawnAngle) * spawnR;
+              }
+            }
+            placed.push({ x: startX, z: startZ });
+
+            const nextAngle = spawnAngle + (i % 2 === 0 ? 0.85 : -0.85);
+            const nextR = 2.8 + ((i + 1) % 4) * 0.68;
+
+            meshRig.root.position.set(
+              startX,
+              getSnowGroundHeight(startX, startZ),
+              startZ,
+            );
+            meshRig.root.rotation.y = spawnAngle + Math.PI * 0.5;
+            this.scene.add(meshRig.root);
+
+            this.critterHitboxes.push(meshRig.hitbox);
+            this.disposables.push(...meshRig.disposables);
+
+            this.critters.push({
+              id: spec.day,
+              spec,
+              maxAniso,
+              ...meshRig,
+              x: startX,
+              z: startZ,
+              targetX: Math.sin(nextAngle) * nextR,
+              targetZ: Math.cos(nextAngle) * nextR,
+              angle: spawnAngle + Math.PI * 0.5,
+              speed: 0.42 + (i % 4) * 0.08,
+              walkPhase: i * 1.4,
+              pauseTimer: i === 0 ? 0.4 : 0,
+              reactTimer: 0,
+              bubbleTimer: 0,
+              bubblePop: 0,
+              bubbleTex: null,
+              quoteIdx: 0,
+            });
+          }
+        }
+
+        triggerCritterSpeak(critterId) {
+          const critter = this.critters.find((c) => c.id === critterId);
+          if (!critter) return null;
+
+          const quotes = critter.spec.quotes;
+          const quote = quotes[critter.quoteIdx % quotes.length];
+          critter.quoteIdx += 1;
+
+          if (critter.bubbleTex) {
+            critter.bubbleTex.dispose();
+          }
+          critter.bubbleTex = createSpeechBubbleTexture(
+            critter.spec.name,
+            quote,
+            critter.maxAniso,
+          );
+          critter.bubbleMat.map = critter.bubbleTex;
+          critter.bubbleMat.opacity = 1;
+          critter.bubbleMat.needsUpdate = true;
+          critter.bubbleSprite.visible = true;
+
+          critter.bubbleTimer = 6.0;
+          critter.bubblePop = 0.05;
+          critter.pauseTimer = 2.8;
+          critter.reactTimer = 0.75;
+
+          // Leicht zur Kamera drehen, damit man das Tierchen & den Spruch schön sieht
+          _critterCamDir.set(
+            this.camera.position.x - critter.x,
+            0,
+            this.camera.position.z - critter.z,
+          );
+          if (_critterCamDir.lengthSq() > 0.01) {
+            critter.angle = Math.atan2(_critterCamDir.x, _critterCamDir.z);
+          }
+
+          return { critter, quote };
+        }
+
         bindEvents() {
           const canvas = this.renderer.domElement;
 
@@ -3610,6 +4716,11 @@
               if (this.callbacks.onStarClick) {
                 this.callbacks.onStarClick();
               }
+            } else if (target.type === 'critter') {
+              const spoken = this.triggerCritterSpeak(target.id);
+              if (spoken && this.callbacks.onCritterClick) {
+                this.callbacks.onCritterClick(spoken.critter.spec, spoken.quote);
+              }
             } else if (target.type === 'door') {
               this.callbacks.onDoorClick(target.day);
             }
@@ -3623,13 +4734,22 @@
             const target = this.pickTargetAt(e.clientX, e.clientY);
             const nextDay = target && target.type === 'door' ? target.day : null;
             const nextStar = Boolean(target && target.type === 'star');
+            const nextCritter =
+              target && target.type === 'critter'
+                ? this.critters.find((c) => c.id === target.id)?.spec || null
+                : null;
 
-            if (nextDay !== this.hoveredDay || nextStar !== this.hoveredStar) {
+            if (
+              nextDay !== this.hoveredDay ||
+              nextStar !== this.hoveredStar ||
+              nextCritter !== this.hoveredCritter
+            ) {
               this.hoveredDay = nextDay;
               this.hoveredStar = nextStar;
+              this.hoveredCritter = nextCritter;
               this.renderer.domElement.style.cursor =
-                nextDay !== null || nextStar ? 'pointer' : 'grab';
-              this.callbacks.onDoorHover(nextDay);
+                nextDay !== null || nextStar || nextCritter ? 'pointer' : 'grab';
+              this.callbacks.onDoorHover(nextDay, nextCritter);
             }
           };
 
@@ -3655,14 +4775,19 @@
           this.pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
           this.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
           this.raycaster.setFromCamera(this.pointer, this.camera);
-          const targets = this.starHitbox
-            ? [...this.doorHitboxes, this.starHitbox]
-            : this.doorHitboxes;
+          const targets = [
+            ...this.doorHitboxes,
+            ...this.critterHitboxes,
+            ...(this.starHitbox ? [this.starHitbox] : []),
+          ];
           const hits = this.raycaster.intersectObjects(targets, false);
           if (hits.length === 0) return null;
           const hitObj = hits[0].object;
           if (hitObj.userData.isStar) {
             return { type: 'star' };
+          }
+          if (typeof hitObj.userData.critterId === 'number') {
+            return { type: 'critter', id: hitObj.userData.critterId };
           }
           const day = hitObj.userData.day;
           return typeof day === 'number' ? { type: 'door', day } : null;
@@ -3898,6 +5023,122 @@
             }
           }
           this.snowPoints.geometry.attributes.position.needsUpdate = true;
+
+          // Wandernde 3D-Tierchen & Sprechblasen aktualisieren
+          for (let i = 0; i < this.critters.length; i++) {
+            const c = this.critters[i];
+            const isMoving = c.pauseTimer <= 0;
+
+            if (c.pauseTimer > 0) {
+              c.pauseTimer = Math.max(0, c.pauseTimer - dt);
+            } else {
+              const dx = c.targetX - c.x;
+              const dz = c.targetZ - c.z;
+              const distToTarget = Math.hypot(dx, dz);
+
+              if (distToTarget < 0.32) {
+                if (Math.random() < 0.35) {
+                  c.pauseTimer = 0.9 + Math.random() * 1.4;
+                }
+                const nextA = Math.random() * Math.PI * 2;
+                const nextR = 2.45 + Math.random() * 2.55;
+                c.targetX = Math.sin(nextA) * nextR;
+                c.targetZ = Math.cos(nextA) * nextR;
+              } else {
+                const desiredAngle = Math.atan2(dx, dz);
+                let angleDiff = desiredAngle - c.angle;
+                while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+                while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+                c.angle += angleDiff * Math.min(1, dt * 3.8);
+
+                let vx = Math.sin(c.angle) * c.speed;
+                let vz = Math.cos(c.angle) * c.speed;
+
+                // Sanfte Vermeidung anderer Tierchen
+                for (let j = 0; j < this.critters.length; j++) {
+                  if (i === j) continue;
+                  const o = this.critters[j];
+                  const sx = c.x - o.x;
+                  const sz = c.z - o.z;
+                  const sepD = Math.hypot(sx, sz);
+                  if (sepD > 0.001 && sepD < 1.05) {
+                    const push = (1.05 - sepD) * 0.95;
+                    vx += (sx / sepD) * push;
+                    vz += (sz / sepD) * push;
+                  }
+                }
+
+                c.x += vx * dt;
+                c.z += vz * dt;
+
+                // Sicher im verschneiten Lichtungs-Ring rund um den Baum halten
+                const radial = Math.hypot(c.x, c.z);
+                if (radial < 2.28 && radial > 0.001) {
+                  c.x = (c.x / radial) * 2.28;
+                  c.z = (c.z / radial) * 2.28;
+                  const escapeA = Math.atan2(c.x, c.z) + 0.7;
+                  c.targetX = Math.sin(escapeA) * 3.6;
+                  c.targetZ = Math.cos(escapeA) * 3.6;
+                } else if (radial > 5.45) {
+                  c.x = (c.x / radial) * 5.45;
+                  c.z = (c.z / radial) * 5.45;
+                }
+              }
+            }
+
+            c.walkPhase += dt * (isMoving ? 7.5 : 2.2);
+            const hopOffset = isMoving
+              ? c.spec.type === 'bunny' || c.spec.type === 'squirrel'
+                ? Math.abs(Math.sin(c.walkPhase * 0.85)) * 0.075
+                : Math.abs(Math.sin(c.walkPhase)) * 0.028
+              : 0;
+
+            let reactBounce = 0;
+            if (c.reactTimer > 0) {
+              c.reactTimer = Math.max(0, c.reactTimer - dt);
+              reactBounce = Math.sin((c.reactTimer / 0.75) * Math.PI * 2) * 0.09;
+            }
+
+            const baseGround = getSnowGroundHeight(c.x, c.z);
+            c.root.position.set(c.x, baseGround, c.z);
+            c.bodyGroup.position.y = Math.max(0, hopOffset + reactBounce);
+            c.bodyGroup.rotation.y = c.angle;
+            c.bodyGroup.rotation.z = isMoving
+              ? Math.sin(c.walkPhase) * (c.spec.type === 'penguin' ? 0.11 : 0.04)
+              : 0;
+
+            // Beinchen, Flügel & Schwänzchen animieren
+            for (const leg of c.animParts.legs) {
+              leg.mesh.position.z =
+                leg.baseZ +
+                (isMoving ? Math.sin(c.walkPhase) * 0.045 * leg.side : 0);
+            }
+            for (const wing of c.animParts.wings) {
+              wing.mesh.rotation.z =
+                wing.baseRotZ +
+                Math.sin(c.walkPhase * (c.reactTimer > 0 ? 2.2 : 1.0)) *
+                  0.22 *
+                  wing.side;
+            }
+            if (c.animParts.tail) {
+              c.animParts.tail.rotation.y = Math.sin(elapsed * 4.5 + i) * 0.25;
+            }
+            if (c.animParts.head) {
+              c.animParts.head.rotation.z = Math.sin(elapsed * 2.1 + i * 0.7) * 0.06;
+            }
+
+            // Sprechblase sanft ein- und ausblenden
+            if (c.bubbleTimer > 0) {
+              c.bubbleTimer = Math.max(0, c.bubbleTimer - dt);
+              c.bubblePop = Math.min(1, c.bubblePop + dt * 6.5);
+              const s = 0.75 + 0.25 * Math.sin(c.bubblePop * Math.PI * 0.5);
+              c.bubbleSprite.scale.set(1.95 * s, 0.98 * s, 1);
+              c.bubbleMat.opacity = c.bubbleTimer < 0.7 ? c.bubbleTimer / 0.7 : 1;
+              if (c.bubbleTimer <= 0) {
+                c.bubbleSprite.visible = false;
+              }
+            }
+          }
         }
       }
 
@@ -3907,6 +5148,7 @@
 
       const activeDate = resolveActiveDate(getInitialTestDate());
       const availableCount = getAvailableDoorCount(activeDate);
+      const critterCount = getCritterCountForDate(activeDate);
 
       const initialProgress = loadAdventProgress();
       let openDoors = new Set(
@@ -3916,6 +5158,7 @@
       let openedHistory = new Set(initialProgress.openedHistory);
       let activeDoor = null;
       let hoveredDay = null;
+      let hoveredCritter = null;
       let muted = false;
       let dockCollapsed = false;
       let showDoorGrid = false;
@@ -4000,10 +5243,17 @@
       music.start();
 
       const treeScene = new AdventTreeScene(el.canvas, {
+        critterCount,
         onDoorClick: (day) => handleDoorInteract(day, false),
         onStarClick: () => handleStarClick(),
-        onDoorHover: (day) => {
+        onCritterClick: (spec, quote) => {
+          starClickCount = 0;
+          music.playCritterChirp(spec.pitch);
+          el.root.dataset.lastCritterQuote = `${spec.name}: ${quote}`;
+        },
+        onDoorHover: (day, critterSpec) => {
           hoveredDay = day;
+          hoveredCritter = critterSpec || null;
           renderHoverBadge();
         },
       });
@@ -4034,12 +5284,19 @@
         el.openCountLabel.textContent = `${openDoors.size} von 24 geöffnet`;
         el.root.dataset.openCount = String(openDoors.size);
         el.root.dataset.availableCount = String(availableCount);
+        el.root.dataset.critterCount = String(critterCount);
         el.root.dataset.muted = muted ? 'true' : 'false';
         el.root.dataset.adminMode = adminMode ? 'true' : 'false';
         el.adminBadge.classList.toggle('hidden', !adminMode);
       }
 
       function renderHoverBadge() {
+        if (hoveredCritter) {
+          el.hoverBadgeDay.textContent = hoveredCritter.name;
+          el.hoverBadgeState.textContent = 'Klicken für Spruch';
+          el.hoverBadge.classList.remove('hidden');
+          return;
+        }
         if (hoveredDay === null) {
           el.hoverBadge.classList.add('hidden');
           return;
