@@ -304,6 +304,159 @@
         color: #ffdada;
       }
 
+      /* Schneemann-Mini-Puzzle (Türchen 3) */
+      .modal-card--puzzle {
+        width: min(540px, 94vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .puzzle-layout {
+        margin-top: 0.9rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .puzzle-board {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        width: min(246px, 72vw);
+        aspect-ratio: 1 / 1;
+        padding: 6px;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(231, 193, 114, 0.45);
+        background-color: #091326;
+        box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+      }
+
+      .puzzle-board.is-solved {
+        border-color: var(--gold);
+        box-shadow: 0 0 22px rgba(244, 199, 103, 0.35);
+      }
+
+      .puzzle-tile {
+        position: relative;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 0.35rem;
+        overflow: hidden;
+        background-color: #10203d;
+        cursor: default;
+        transition: transform 0.12s ease, border-color 0.15s ease;
+      }
+
+      .puzzle-tile.is-movable {
+        cursor: pointer;
+        border-color: rgba(244, 199, 103, 0.45);
+      }
+
+      .puzzle-tile.is-movable:hover {
+        border-color: var(--gold);
+        transform: scale(1.025);
+      }
+
+      .puzzle-tile.is-empty {
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+        background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08), rgba(11, 21, 41, 0.4));
+        cursor: default;
+      }
+
+      .puzzle-tile svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .puzzle-tile-num {
+        position: absolute;
+        top: 3px;
+        left: 4px;
+        padding: 0 4px;
+        border-radius: 3px;
+        background-color: rgba(7, 15, 31, 0.68);
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #f4d68c;
+        pointer-events: none;
+      }
+
+      .puzzle-side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        min-width: 132px;
+      }
+
+      .puzzle-preview-wrap {
+        padding: 0.45rem;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-subtle);
+        background-color: #11203d;
+        text-align: center;
+      }
+
+      .puzzle-preview-label {
+        margin: 0 0 0.35rem;
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--gold);
+      }
+
+      .puzzle-preview-svg {
+        width: 96px;
+        height: 96px;
+        border-radius: 0.35rem;
+        display: block;
+      }
+
+      .puzzle-stats {
+        font-size: 0.8rem;
+        color: var(--text-soft);
+      }
+
+      .puzzle-shuffle-btn {
+        border-radius: 0.45rem;
+        border: 1px solid var(--border-subtle);
+        background-color: #152544;
+        padding: 0.42rem 0.78rem;
+        font-family: inherit;
+        font-size: 0.76rem;
+        font-weight: 500;
+        color: var(--text-main);
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .puzzle-shuffle-btn:hover {
+        border-color: rgba(244, 199, 103, 0.65);
+        background-color: #1b3158;
+      }
+
+      .puzzle-hint {
+        margin: 0.75rem 0 0;
+        font-size: 0.78rem;
+        color: var(--text-soft);
+        text-align: center;
+      }
+
+      .puzzle-solved-banner {
+        margin: 0.85rem 0 0;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(244, 199, 103, 0.55);
+        background-color: rgba(31, 66, 49, 0.85);
+        padding: 0.6rem 0.85rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #e9ffef;
+        text-align: center;
+      }
+
       .audio-box {
         margin-top: 1rem;
         border-radius: 0.55rem;
@@ -726,6 +879,83 @@
         </div>
       </div>
 
+      <!-- Modales Knobelspiel-Fenster vor dem Öffnen (z.B. Schneemann-Puzzle für Türchen 3) -->
+      <div
+        id="puzzle-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="puzzle-modal-title"
+        data-testid="puzzle-modal"
+      >
+        <div class="modal-card modal-card--puzzle">
+          <div class="modal-header">
+            <div>
+              <p id="puzzle-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="puzzle-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="puzzle-close-btn"
+              type="button"
+              aria-label="Knobelspiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <p id="puzzle-intro" class="modal-body-text"></p>
+
+          <div class="puzzle-layout">
+            <div
+              id="puzzle-board"
+              class="puzzle-board"
+              data-testid="puzzle-board"
+              role="group"
+              aria-label="Schneemann-Schiebepuzzle"
+            ></div>
+
+            <div class="puzzle-side">
+              <div class="puzzle-preview-wrap">
+                <p class="puzzle-preview-label">Vorlage</p>
+                <div id="puzzle-preview"></div>
+              </div>
+              <div id="puzzle-moves" class="puzzle-stats tabular-nums">
+                Züge: 0
+              </div>
+              <button
+                id="puzzle-shuffle-btn"
+                type="button"
+                class="puzzle-shuffle-btn"
+              >
+                Neu mischen
+              </button>
+            </div>
+          </div>
+
+          <p class="puzzle-hint">
+            Klicke auf ein Feld neben dem freien Schneefeld, um den kleinen Schneemann zusammenzusetzen.
+          </p>
+
+          <p
+            id="puzzle-solved-banner"
+            role="status"
+            data-testid="puzzle-solved-banner"
+            class="puzzle-solved-banner hidden"
+          >
+            Geschafft! Der Schneemann ist komplett — Türchen 3 öffnet sich!
+          </p>
+
+          <div id="puzzle-actions" class="modal-actions hidden">
+            <button id="puzzle-continue-btn" type="button" class="primary-btn">
+              Überraschung öffnen
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -991,11 +1221,24 @@
         },
         3: {
           day: 3,
-          title: 'Kleiner Wintergruß',
+          title: 'Kleiner Schneemann-Zauber',
           message:
-            'Platzhalter-Überraschung für Tag 3: Ein fröhlicher Schneemann winkt dir aus dem Baum zu.',
+            'Dein selbstgebauter Schneemann winkt dir fröhlich zu — frohen 3. Dezember, Andrea!',
           surpriseType: 'snowman',
           theme: 'midnight',
+          puzzle: {
+            type: 'snowman-slide',
+            title: 'Schneemann-Knobelspiel für Andrea',
+            intro:
+              'Ein kleiner Wintersturm hat unseren Schneemann durcheinandergewirbelt! Setze die Puzzleteile wieder richtig zusammen, um Türchen 3 zu öffnen.',
+            shuffleSteps: 8,
+          },
+          reward: {
+            title: 'Winterlied für Türchen 3',
+            greeting:
+              'Wunderbar geknobelt, Andrea! Dein kleiner Schneemann lächelt wieder — mach es dir gemütlich und lausche deinem ganz persönlichen Vorweihnachtsgruß für den 3. Dezember.',
+            audioUrl: 'assets/aistudio/03-12-2026_ca19eea0.mp3',
+          },
         },
         4: {
           day: 4,
@@ -3677,6 +3920,8 @@
       let dockCollapsed = false;
       let showDoorGrid = false;
       let riddleState = null;
+      let puzzleState = null;
+      let puzzleAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -3702,6 +3947,18 @@
         riddleOptions: document.getElementById('riddle-options'),
         riddleFeedback: document.getElementById('riddle-feedback'),
         riddleCloseBtn: document.getElementById('riddle-close-btn'),
+        puzzleModal: document.getElementById('puzzle-modal'),
+        puzzleEyebrow: document.getElementById('puzzle-eyebrow'),
+        puzzleTitle: document.getElementById('puzzle-modal-title'),
+        puzzleIntro: document.getElementById('puzzle-intro'),
+        puzzleBoard: document.getElementById('puzzle-board'),
+        puzzlePreview: document.getElementById('puzzle-preview'),
+        puzzleMoves: document.getElementById('puzzle-moves'),
+        puzzleShuffleBtn: document.getElementById('puzzle-shuffle-btn'),
+        puzzleSolvedBanner: document.getElementById('puzzle-solved-banner'),
+        puzzleActions: document.getElementById('puzzle-actions'),
+        puzzleContinueBtn: document.getElementById('puzzle-continue-btn'),
+        puzzleCloseBtn: document.getElementById('puzzle-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -3880,6 +4137,239 @@
         el.riddleModal.classList.remove('hidden');
       }
 
+      function buildSnowmanSvgBody(uid) {
+        return `
+        <defs>
+          <linearGradient id="sm-sky-${uid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b1a38" />
+            <stop offset="72%" stop-color="#193566" />
+            <stop offset="100%" stop-color="#274b80" />
+          </linearGradient>
+          <radialGradient id="sm-snow-${uid}" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="72%" stop-color="#e8f1ff" />
+            <stop offset="100%" stop-color="#bfd4f0" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="300" height="300" fill="url(#sm-sky-${uid})" />
+        <circle cx="38" cy="40" r="3" fill="#ffe999" opacity="0.9" />
+        <circle cx="92" cy="24" r="2.2" fill="#ffffff" opacity="0.85" />
+        <circle cx="215" cy="34" r="2.8" fill="#ffe999" opacity="0.9" />
+        <circle cx="262" cy="52" r="2.4" fill="#ffffff" opacity="0.85" />
+        <circle cx="52" cy="115" r="2.6" fill="#ffffff" opacity="0.7" />
+        <circle cx="254" cy="128" r="2.8" fill="#ffffff" opacity="0.75" />
+        <circle cx="34" cy="204" r="2.2" fill="#ffffff" opacity="0.65" />
+        <circle cx="268" cy="200" r="2.5" fill="#ffffff" opacity="0.7" />
+        <!-- Schneehügel -->
+        <path d="M0 256 Q75 236 150 250 T300 248 L300 300 L0 300 Z" fill="#e5f0ff" />
+        <path d="M0 272 Q120 258 300 274 L300 300 L0 300 Z" fill="#ffffff" />
+        <!-- Zweig-Arme -->
+        <path d="M104 166 L52 132 M68 143 L56 122 M76 148 L52 152" stroke="#6b4426" stroke-width="6" stroke-linecap="round" fill="none" />
+        <path d="M196 166 L248 132 M232 143 L244 122 M224 148 L248 152" stroke="#6b4426" stroke-width="6" stroke-linecap="round" fill="none" />
+        <!-- Unterkörper -->
+        <circle cx="150" cy="232" r="54" fill="url(#sm-snow-${uid})" stroke="#c7dbf5" stroke-width="2" />
+        <!-- Mittelteil -->
+        <circle cx="150" cy="166" r="41" fill="url(#sm-snow-${uid})" stroke="#c7dbf5" stroke-width="2" />
+        <!-- Kohleknöpfe -->
+        <circle cx="150" cy="158" r="4.8" fill="#1d2433" />
+        <circle cx="150" cy="176" r="4.8" fill="#1d2433" />
+        <circle cx="150" cy="212" r="5" fill="#1d2433" />
+        <!-- Kopf -->
+        <circle cx="150" cy="104" r="31" fill="url(#sm-snow-${uid})" stroke="#c7dbf5" stroke-width="2" />
+        <!-- Augen & Wangen -->
+        <circle cx="139" cy="96" r="3.6" fill="#1a2230" />
+        <circle cx="161" cy="96" r="3.6" fill="#1a2230" />
+        <circle cx="132" cy="106" r="4.5" fill="#ff9ea8" opacity="0.65" />
+        <circle cx="168" cy="106" r="4.5" fill="#ff9ea8" opacity="0.65" />
+        <!-- Karottennase -->
+        <polygon points="150,101 178,107 150,111" fill="#f97316" stroke="#c2410c" stroke-width="1" />
+        <!-- Lächeln -->
+        <path d="M138 117 Q150 126 162 117" stroke="#1a2230" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <!-- Warmer Schal -->
+        <rect x="118" y="128" width="64" height="14" rx="7" fill="#c82838" />
+        <path d="M162 136 L186 166 L172 174 L152 142 Z" fill="#a81c2b" />
+        <rect x="126" y="131" width="10" height="8" rx="2" fill="#f3c669" />
+        <rect x="148" y="131" width="10" height="8" rx="2" fill="#f3c669" />
+        <!-- Zylinderhut -->
+        <rect x="112" y="72" width="76" height="9" rx="4.5" fill="#1b2230" />
+        <rect x="125" y="34" width="50" height="40" rx="5" fill="#1b2230" />
+        <rect x="125" y="62" width="50" height="8" fill="#c82838" />
+        <circle cx="136" cy="66" r="3" fill="#f3c669" />
+      `;
+      }
+
+      function buildSnowmanTileSvg(pieceIndex) {
+        const col = pieceIndex % 3;
+        const row = Math.floor(pieceIndex / 3);
+        const vx = col * 100;
+        const vy = row * 100;
+        return `<svg viewBox="${vx} ${vy} 100 100" aria-hidden="true">${buildSnowmanSvgBody(`tile-${pieceIndex}`)}</svg>`;
+      }
+
+      function createSolvableSnowmanBoard(steps = 8) {
+        const board = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        let emptyIdx = 8;
+        let lastMovedPos = -1;
+
+        for (let s = 0; s < steps; s++) {
+          const er = Math.floor(emptyIdx / 3);
+          const ec = emptyIdx % 3;
+          const neighbors = [];
+          if (er > 0) neighbors.push(emptyIdx - 3);
+          if (er < 2) neighbors.push(emptyIdx + 3);
+          if (ec > 0) neighbors.push(emptyIdx - 1);
+          if (ec < 2) neighbors.push(emptyIdx + 1);
+
+          const filtered = neighbors.filter((pos) => pos !== lastMovedPos);
+          const pool = filtered.length > 0 ? filtered : neighbors;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+
+          board[emptyIdx] = board[pick];
+          board[pick] = 8;
+          lastMovedPos = emptyIdx;
+          emptyIdx = pick;
+        }
+
+        // Sicherheitscheck, falls Züge zufällig zurück zum Start führten
+        if (isSnowmanBoardSolved(board)) {
+          [board[7], board[8]] = [board[8], board[7]];
+        }
+        return board;
+      }
+
+      function isSnowmanBoardSolved(board) {
+        for (let i = 0; i < 9; i++) {
+          if (board[i] !== i) return false;
+        }
+        return true;
+      }
+
+      function closePuzzleModal() {
+        if (puzzleAutoOpenTimer !== null) {
+          window.clearTimeout(puzzleAutoOpenTimer);
+          puzzleAutoOpenTimer = null;
+        }
+        puzzleState = null;
+        el.puzzleModal.classList.add('hidden');
+      }
+
+      function finishSnowmanPuzzle() {
+        if (!puzzleState) return;
+        const { door, focusCamera } = puzzleState;
+        closePuzzleModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function handlePuzzleTileClick(tilePos) {
+        if (!puzzleState || puzzleState.solved) return;
+        const board = puzzleState.board;
+        const emptyPos = board.indexOf(8);
+        const tr = Math.floor(tilePos / 3);
+        const tc = tilePos % 3;
+        const er = Math.floor(emptyPos / 3);
+        const ec = emptyPos % 3;
+
+        if (tr !== er && tc !== ec) return;
+        if (tilePos === emptyPos) return;
+
+        // Alle Felder zwischen emptyPos und tilePos Richtung Leerstelle schieben
+        const step =
+          tr === er ? (tc < ec ? -1 : 1) : tr < er ? -3 : 3;
+        let cur = emptyPos;
+        while (cur !== tilePos) {
+          const next = cur + step;
+          board[cur] = board[next];
+          cur = next;
+        }
+        board[tilePos] = 8;
+        puzzleState.moves += 1;
+
+        if (isSnowmanBoardSolved(board)) {
+          puzzleState.solved = true;
+          music.playDoorOpenChime();
+          renderPuzzleBoard();
+          puzzleAutoOpenTimer = window.setTimeout(() => {
+            finishSnowmanPuzzle();
+          }, 1100);
+          return;
+        }
+
+        renderPuzzleBoard();
+      }
+
+      function renderPuzzleBoard() {
+        if (!puzzleState) return;
+        const { board, moves, solved } = puzzleState;
+        const emptyPos = board.indexOf(8);
+        const er = Math.floor(emptyPos / 3);
+        const ec = emptyPos % 3;
+
+        el.puzzleBoard.classList.toggle('is-solved', solved);
+        el.puzzleMoves.textContent = `Züge: ${moves}`;
+        el.puzzleSolvedBanner.classList.toggle('hidden', !solved);
+        el.puzzleActions.classList.toggle('hidden', !solved);
+        el.puzzleShuffleBtn.disabled = solved;
+
+        el.puzzleBoard.innerHTML = '';
+        for (let pos = 0; pos < 9; pos++) {
+          const piece = board[pos];
+          const isEmpty = piece === 8 && !solved;
+          const pr = Math.floor(pos / 3);
+          const pc = pos % 3;
+          const canMove = !solved && !isEmpty && (pr === er || pc === ec);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.pos = String(pos);
+          btn.dataset.piece = String(piece);
+          btn.className = `puzzle-tile ${
+            isEmpty ? 'is-empty' : canMove ? 'is-movable' : ''
+          }`.trim();
+
+          if (isEmpty) {
+            btn.disabled = true;
+            btn.setAttribute('aria-label', 'Freies Schneefeld');
+          } else {
+            btn.innerHTML =
+              buildSnowmanTileSvg(piece) +
+              (solved
+                ? ''
+                : `<span class="puzzle-tile-num">${piece + 1}</span>`);
+            btn.setAttribute(
+              'aria-label',
+              `Puzzleteil ${piece + 1}${canMove ? ' verschieben' : ''}`,
+            );
+            if (!solved) {
+              btn.addEventListener('click', () => handlePuzzleTileClick(pos));
+            }
+          }
+
+          el.puzzleBoard.appendChild(btn);
+        }
+      }
+
+      function openPuzzleModal(door, focusCamera) {
+        if (!door.puzzle) return;
+        if (puzzleAutoOpenTimer !== null) {
+          window.clearTimeout(puzzleAutoOpenTimer);
+          puzzleAutoOpenTimer = null;
+        }
+        puzzleState = {
+          door,
+          focusCamera,
+          board: createSolvableSnowmanBoard(door.puzzle.shuffleSteps || 8),
+          moves: 0,
+          solved: false,
+        };
+
+        el.puzzleEyebrow.textContent = `Türchen ${door.day} · Knobelspiel`;
+        el.puzzleTitle.textContent = door.puzzle.title;
+        el.puzzleIntro.textContent = door.puzzle.intro;
+        el.puzzlePreview.innerHTML = `<svg class="puzzle-preview-svg" viewBox="0 0 300 300" aria-label="Fertiger Schneemann">${buildSnowmanSvgBody('preview')}</svg>`;
+        renderPuzzleBoard();
+        el.puzzleModal.classList.remove('hidden');
+      }
+
       function closeRewardModal() {
         rewardDoor = null;
         el.rewardAudio.pause();
@@ -3981,6 +4471,12 @@
           ) {
             closeRiddleModal();
           }
+          if (
+            puzzleState &&
+            !checkDoorUnlock(puzzleState.door.day, activeDate, false).unlocked
+          ) {
+            closePuzzleModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -4051,11 +4547,17 @@
         const content = getDoorContent(day);
         const isCurrentlyOpen = openDoors.has(day);
 
-        // Rätsel-Abfrage vor jedem Öffnen, falls für dieses Türchen hinterlegt
+        // Rätsel- oder Knobelspiel-Abfrage vor jedem Öffnen, falls hinterlegt
         if (!isCurrentlyOpen && content.riddle) {
           showDoorGrid = false;
           renderAllUI();
           openRiddleModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.puzzle) {
+          showDoorGrid = false;
+          renderAllUI();
+          openPuzzleModal(content, focusCamera);
           return;
         }
 
@@ -4084,6 +4586,16 @@
 
       // Event-Bindings für UI-Elemente
       el.riddleCloseBtn.addEventListener('click', closeRiddleModal);
+      el.puzzleCloseBtn.addEventListener('click', closePuzzleModal);
+      el.puzzleContinueBtn.addEventListener('click', finishSnowmanPuzzle);
+      el.puzzleShuffleBtn.addEventListener('click', () => {
+        if (!puzzleState || puzzleState.solved) return;
+        puzzleState.board = createSolvableSnowmanBoard(
+          puzzleState.door.puzzle?.shuffleSteps || 8,
+        );
+        puzzleState.moves = 0;
+        renderPuzzleBoard();
+      });
       el.rewardCloseBtn.addEventListener('click', closeRewardModal);
       el.rewardDoneBtn.addEventListener('click', closeRewardModal);
 
@@ -4151,6 +4663,7 @@
         openDoors = new Set();
         activeDoor = null;
         closeRiddleModal();
+        closePuzzleModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -4168,6 +4681,7 @@
         activeDoor = null;
         showDoorGrid = false;
         closeRiddleModal();
+        closePuzzleModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
