@@ -782,6 +782,293 @@
           font-size: 1.875rem;
         }
       }
+
+      /* Türchen 4: Pfeil-&-Bogen-Reaktionsspiel */
+      .modal-card--archery {
+        max-width: min(820px, 95vw);
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      .archery-hud {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.25rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-subtle);
+        background-color: #101d37;
+      }
+
+      .archery-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .archery-stat-highlight {
+        color: var(--gold);
+      }
+
+      .archery-stat-sep {
+        color: #5b7198;
+      }
+
+      .archery-diff-row {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.3rem;
+        max-width: 100%;
+        padding: 0.2rem;
+        border-radius: 0.45rem;
+        border: 1px solid var(--border-subtle);
+        background-color: #0b1529;
+      }
+
+      .archery-diff-btn {
+        height: 2rem;
+        padding: 0 0.7rem;
+        border-radius: 0.35rem;
+        border: 1px solid transparent;
+        background: transparent;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-soft);
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .archery-diff-btn:hover {
+        color: #ffffff;
+      }
+
+      .archery-diff-btn.is-active {
+        background-color: rgba(244, 199, 103, 0.2);
+        border-color: var(--border-gold);
+        color: #ffe3a3;
+      }
+
+      .archery-arena-wrap {
+        position: relative;
+        margin-top: 0.75rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--border-gold);
+        background-color: #071225;
+        overflow: hidden;
+      }
+
+      .archery-canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 760 / 420;
+        cursor: crosshair;
+        touch-action: none;
+      }
+
+      .archery-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.85rem;
+        padding: 1.25rem;
+        background-color: rgba(7, 15, 32, 0.88);
+        text-align: center;
+        overflow-y: auto;
+      }
+
+      .archery-overlay-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 600;
+        color: var(--text-main);
+        text-wrap: balance;
+      }
+
+      .archery-overlay-desc {
+        margin: 0;
+        max-width: 52ch;
+        font-size: 0.86rem;
+        line-height: 1.55;
+        color: #d6e2f5;
+      }
+
+      .archery-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem 1.25rem;
+        font-size: 0.8rem;
+        color: var(--text-soft);
+      }
+
+      .archery-legend-good {
+        color: #ffd3d8;
+        font-weight: 600;
+      }
+
+      .archery-legend-evil {
+        color: #86efac;
+        font-weight: 600;
+      }
+
+      .archery-overlay-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        margin-top: 0.25rem;
+      }
+
+      .archery-footer-hint {
+        margin: 0.55rem 0 0;
+        font-size: 0.78rem;
+        color: var(--text-soft);
+      }
+
+      @media (max-width: 639px) {
+        .archery-hud {
+          gap: 0.55rem;
+          padding: 0.5rem 0.6rem;
+        }
+
+        .archery-diff-row {
+          width: 100%;
+          display: flex;
+        }
+
+        .archery-diff-btn {
+          flex: 1 1 0;
+          min-width: 0;
+          padding: 0 0.35rem;
+          font-size: 0.71rem;
+          text-align: center;
+        }
+
+        .archery-canvas {
+          min-height: 235px;
+        }
+
+        .archery-overlay {
+          justify-content: center;
+          gap: 0.45rem;
+          padding: 0.75rem;
+        }
+
+        .archery-overlay-title {
+          font-size: 1.15rem;
+        }
+
+        .archery-overlay-desc {
+          font-size: 0.76rem;
+          line-height: 1.38;
+        }
+
+        .archery-legend {
+          gap: 0.25rem 0.75rem;
+          font-size: 0.72rem;
+          line-height: 1.3;
+        }
+      }
+
+      /* Melodie-Auswahl im Bottom-Dock */
+      .dock-music-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .melody-popover {
+        pointer-events: auto;
+        width: min(390px, 94vw);
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-subtle);
+        background-color: rgba(11, 21, 41, 0.96);
+        padding: 0.9rem 1rem;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.62);
+      }
+
+      .melody-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .melody-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        width: 100%;
+        padding: 0.58rem 0.75rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background-color: #142442;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--text-main);
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .melody-item:hover {
+        border-color: rgba(244, 199, 103, 0.6);
+      }
+
+      .melody-item.is-active {
+        border-color: var(--gold);
+        background-color: rgba(244, 199, 103, 0.18);
+        color: #ffe7ad;
+      }
+
+      .melody-item-meta {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .melody-item.is-active .melody-item-meta {
+        color: var(--gold);
+      }
+
+      .melody-shuffle-btn {
+        margin-top: 0.65rem;
+        width: 100%;
+        height: 2.25rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(231, 193, 114, 0.35);
+        background-color: #101e38;
+        font-family: inherit;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #f4d996;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .melody-shuffle-btn:hover {
+        border-color: var(--gold);
+        background-color: #182c50;
+      }
     </style>
   </head>
   <body>
@@ -956,6 +1243,105 @@
         </div>
       </div>
 
+      <!-- Modales Pfeil-&-Bogen-Reaktionsspiel vor dem Öffnen (Türchen 4) -->
+      <div
+        id="archery-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="archery-modal-title"
+        data-testid="archery-modal"
+        data-game-state="idle"
+        data-score="0"
+        data-target-score="100"
+        data-difficulty="easy"
+      >
+        <div class="modal-card modal-card--archery">
+          <div class="modal-header">
+            <div>
+              <p id="archery-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="archery-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="archery-close-btn"
+              type="button"
+              aria-label="Bogenschießen schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="archery-intro" class="modal-body-text"></p>
+
+          <div class="archery-hud">
+            <div class="archery-stats tabular-nums">
+              <span>Punkte: <strong id="archery-score-label" class="archery-stat-highlight">0</strong> / <span id="archery-target-label">100</span></span>
+              <span aria-hidden="true" class="archery-stat-sep">·</span>
+              <span>Zeit: <strong id="archery-time-label">40s</strong></span>
+            </div>
+
+            <div class="archery-diff-row" role="group" aria-label="Schwierigkeitsgrad wählen">
+              <button type="button" class="archery-diff-btn is-active" data-archery-diff="easy">
+                Leicht (100)
+              </button>
+              <button type="button" class="archery-diff-btn" data-archery-diff="medium">
+                Mittel (150)
+              </button>
+              <button type="button" class="archery-diff-btn" data-archery-diff="hard">
+                Schwer (200)
+              </button>
+            </div>
+          </div>
+
+          <div class="archery-arena-wrap">
+            <canvas
+              id="archery-canvas"
+              data-testid="archery-canvas"
+              class="archery-canvas"
+              width="760"
+              height="420"
+            ></canvas>
+
+            <div id="archery-start-overlay" class="archery-overlay">
+              <h3 class="archery-overlay-title">Winter-Bogenschießen</h3>
+              <p class="archery-overlay-desc">
+                Es tauchen abwechselnd freche Winter-Kreaturen und liebe Weihnachtstiere auf, die sich rasch bewegen und schnell wieder verschwinden.
+              </p>
+              <div class="archery-legend">
+                <span class="archery-legend-evil">Abschießen: Grinch-Kobold, Eis-Krampus, Schneeball-Gnom (+Punkte)</span>
+                <span class="archery-legend-good">Schonen: Rentier, Schneehase, Pinguin (Minuspunkte!)</span>
+              </div>
+              <div class="archery-overlay-actions">
+                <button id="archery-start-btn" type="button" class="primary-btn">
+                  Spiel starten
+                </button>
+              </div>
+            </div>
+
+            <div id="archery-end-overlay" class="archery-overlay hidden">
+              <h3 id="archery-end-title" class="archery-overlay-title"></h3>
+              <p id="archery-end-desc" class="archery-overlay-desc"></p>
+              <div class="archery-overlay-actions">
+                <button id="archery-retry-btn" type="button" class="puzzle-shuffle-btn">
+                  Nochmal spielen
+                </button>
+                <button id="archery-continue-btn" type="button" class="primary-btn hidden">
+                  Überraschung öffnen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="archery-footer-hint">
+            Klicke oder tippe in die Winterlichtung, um einen Pfeil abzuschießen.
+          </p>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -1061,6 +1447,37 @@
           <div id="door-grid" class="door-grid"></div>
         </section>
 
+        <!-- Auswahl-Popover für die 4 Hintergrund-Melodien -->
+        <section
+          id="melody-popover"
+          aria-label="Hintergrund-Melodie wählen"
+          data-testid="melody-popover"
+          class="melody-popover hidden"
+        >
+          <div class="door-grid-header">
+            <h2 class="door-grid-title">Weihnachtsmelodie wählen</h2>
+            <button
+              id="melody-popover-close-btn"
+              type="button"
+              aria-label="Melodie-Auswahl schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div id="melody-list" class="melody-list"></div>
+          <button
+            id="melody-shuffle-btn"
+            type="button"
+            class="melody-shuffle-btn"
+          >
+            Zufällige Melodie abspielen
+          </button>
+        </section>
+
         <!-- Einklapp-Schalter + unauffälliger Reset-Button -->
         <div class="dock-toggle-row">
           <button
@@ -1096,24 +1513,44 @@
           aria-label="Kalender-Steuerung"
           class="control-dock"
         >
-          <button
-            id="mute-btn"
-            type="button"
-            aria-pressed="false"
-            class="dock-btn"
-          >
-            <svg id="mute-icon-on" class="icon icon--gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
-              <path d="M16 9a5 5 0 0 1 0 6" />
-              <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
-            </svg>
-            <svg id="mute-icon-off" class="icon icon--rose hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
-              <line x1="22" x2="16" y1="9" y2="15" />
-              <line x1="16" x2="22" y1="9" y2="15" />
-            </svg>
-            <span id="mute-label">Melodie: An</span>
-          </button>
+          <div class="dock-music-group">
+            <button
+              id="mute-btn"
+              type="button"
+              aria-pressed="false"
+              class="dock-btn"
+            >
+              <svg id="mute-icon-on" class="icon icon--gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                <path d="M16 9a5 5 0 0 1 0 6" />
+                <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+              </svg>
+              <svg id="mute-icon-off" class="icon icon--rose hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+                <line x1="22" x2="16" y1="9" y2="15" />
+                <line x1="16" x2="22" y1="9" y2="15" />
+              </svg>
+              <span id="mute-label">Melodie: An</span>
+            </button>
+
+            <button
+              id="melody-select-btn"
+              type="button"
+              aria-expanded="false"
+              data-testid="melody-select-btn"
+              class="dock-btn"
+            >
+              <svg class="icon icon--gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              <span id="melody-select-label">O Tannenbaum</span>
+              <svg class="icon--sm icon--slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+            </button>
+          </div>
 
           <button
             id="grid-toggle-btn"
@@ -1242,11 +1679,24 @@
         },
         4: {
           day: 4,
-          title: 'Glanzvolle Kugel',
+          title: 'Riesen-Hasenritt durch den Winterwald',
           message:
-            'Platzhalter-Überraschung für Tag 4: Eine handverzierte Christbaumkugel funkelt im Licht.',
+            'Treffsicher gelöst! Ein flauschiger 4.-Dezember-Gruß auf großen Pfoten wartet auf dich.',
           surpriseType: 'bauble',
           theme: 'gold',
+          archery: {
+            type: 'archery-reaction',
+            title: 'Winter-Bogenschießen vor dem Öffnen',
+            intro:
+              'Ziele mit Pfeil und Bogen auf die frechen Winter-Kreaturen (+Punkte) und verschone unbedingt unsere lieben Weihnachtstiere (-Punkte)!',
+          },
+          reward: {
+            title: 'Video-Überraschung für Türchen 4',
+            greeting:
+              'Volltreffer! Einen wunderschönen 4. Dezember, mein Knutschkügelchen — genieße diesen ganz besonderen Ritt durch den verschneiten Winterwald!',
+            videoUrl:
+              'assets/aistudio/Man_riding_giant_rabbit_36cb3784_1080p_280e647d.mp4',
+          },
         },
         5: {
           day: 5,
@@ -1622,15 +2072,26 @@
       }
 
       /* =========================================================================
-       * 4. WEIHNACHTSMUSIK („O TANNENBAUM“ ALS WEB-AUDIO-SPIELUHR)
+       * 4. WEIHNACHTSMUSIK (4 ALTERNATIVE MELODIEN ALS WEB-AUDIO-SPIELUHR)
        * ========================================================================= */
 
       const NOTE = {
+        G3: 196.0,
+        A3: 220.0,
+        Bb3: 233.08,
+        B3: 246.94,
+        C3: 130.81,
+        D3: 146.83,
+        E3: 164.81,
+        F3: 174.61,
         C4: 261.63,
         D4: 293.66,
+        Eb4: 311.13,
         E4: 329.63,
         F4: 349.23,
+        Fs4: 369.99,
         G4: 392.0,
+        Ab4: 415.3,
         A4: 440.0,
         Bb4: 466.16,
         B4: 493.88,
@@ -1639,14 +2100,9 @@
         E5: 659.25,
         F5: 698.46,
         G5: 783.99,
-        C3: 130.81,
-        F3: 174.61,
-        G3: 196.0,
-        A3: 220.0,
-        Bb3: 233.08,
       };
 
-      const MELODY = [
+      const MELODY_O_TANNENBAUM = [
         { freq: NOTE.C4, beats: 1, bassFreq: NOTE.F3 },
         { freq: NOTE.F4, beats: 1.5, bassFreq: NOTE.F3 },
         { freq: NOTE.F4, beats: 0.5 },
@@ -1663,7 +2119,6 @@
         { freq: NOTE.G4, beats: 1.5 },
         { freq: NOTE.F4, beats: 2.5, bassFreq: NOTE.F3 },
 
-        // Zweite Strophe / Brücke
         { freq: NOTE.C5, beats: 0.75, bassFreq: NOTE.C3 },
         { freq: NOTE.C5, beats: 0.25 },
         { freq: NOTE.A4, beats: 1 },
@@ -1679,7 +2134,6 @@
         { freq: NOTE.Bb4, beats: 1 },
         { freq: NOTE.A4, beats: 2, bassFreq: NOTE.F3 },
 
-        // Ausklang zurück zur Melodie
         { freq: NOTE.C4, beats: 1 },
         { freq: NOTE.F4, beats: 1.5, bassFreq: NOTE.F3 },
         { freq: NOTE.F4, beats: 0.5 },
@@ -1697,8 +2151,195 @@
         { freq: NOTE.F4, beats: 3.5, bassFreq: NOTE.F3 },
       ];
 
+      const MELODY_KLING_GLOECKCHEN = [
+        { freq: NOTE.G4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.G4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.F4, beats: 1, bassFreq: NOTE.D3 },
+        { freq: NOTE.D4, beats: 1 },
+        { freq: NOTE.E4, beats: 2, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.C4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.D4, beats: 0.5 },
+        { freq: NOTE.E4, beats: 0.5 },
+        { freq: NOTE.F4, beats: 1, bassFreq: NOTE.F3 },
+        { freq: NOTE.D4, beats: 1 },
+        { freq: NOTE.G4, beats: 2, bassFreq: NOTE.G3 },
+        { freq: NOTE.E4, beats: 2, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.A4, beats: 1, bassFreq: NOTE.F3 },
+        { freq: NOTE.F4, beats: 1 },
+        { freq: NOTE.A4, beats: 1 },
+        { freq: NOTE.C5, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.G4, beats: 1.5, bassFreq: NOTE.G3 },
+        { freq: NOTE.E4, beats: 0.5 },
+        { freq: NOTE.G4, beats: 2, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.F4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.D4, beats: 1 },
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.C4, beats: 1 },
+        { freq: NOTE.D4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.B3, beats: 1 },
+        { freq: NOTE.C4, beats: 2.5, bassFreq: NOTE.C3 },
+      ];
+
+      const MELODY_STILLE_NACHT = [
+        { freq: NOTE.G4, beats: 1.5, bassFreq: NOTE.C3 },
+        { freq: NOTE.A4, beats: 0.5 },
+        { freq: NOTE.G4, beats: 1 },
+        { freq: NOTE.E4, beats: 3, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.G4, beats: 1.5, bassFreq: NOTE.C3 },
+        { freq: NOTE.A4, beats: 0.5 },
+        { freq: NOTE.G4, beats: 1 },
+        { freq: NOTE.E4, beats: 3, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.D5, beats: 2, bassFreq: NOTE.G3 },
+        { freq: NOTE.D5, beats: 1 },
+        { freq: NOTE.B4, beats: 3, bassFreq: NOTE.G3 },
+        { freq: NOTE.C5, beats: 2, bassFreq: NOTE.C3 },
+        { freq: NOTE.C5, beats: 1 },
+        { freq: NOTE.G4, beats: 3, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.A4, beats: 2, bassFreq: NOTE.F3 },
+        { freq: NOTE.A4, beats: 1 },
+        { freq: NOTE.C5, beats: 1.5, bassFreq: NOTE.F3 },
+        { freq: NOTE.B4, beats: 0.5 },
+        { freq: NOTE.A4, beats: 1 },
+        { freq: NOTE.G4, beats: 1.5, bassFreq: NOTE.C3 },
+        { freq: NOTE.A4, beats: 0.5 },
+        { freq: NOTE.G4, beats: 1 },
+        { freq: NOTE.E4, beats: 3, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.D5, beats: 2, bassFreq: NOTE.G3 },
+        { freq: NOTE.D5, beats: 1 },
+        { freq: NOTE.F5, beats: 1.5, bassFreq: NOTE.G3 },
+        { freq: NOTE.D5, beats: 0.5 },
+        { freq: NOTE.B4, beats: 1 },
+        { freq: NOTE.C5, beats: 3, bassFreq: NOTE.C3 },
+        { freq: NOTE.E5, beats: 3, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.C5, beats: 1.5, bassFreq: NOTE.C3 },
+        { freq: NOTE.G4, beats: 0.5 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.G4, beats: 1.5, bassFreq: NOTE.G3 },
+        { freq: NOTE.F4, beats: 0.5 },
+        { freq: NOTE.D4, beats: 1 },
+        { freq: NOTE.C4, beats: 3.5, bassFreq: NOTE.C3 },
+      ];
+
+      const MELODY_JINGLE_BELLS = [
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.E4, beats: 2, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.E4, beats: 2, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.G4, beats: 1 },
+        { freq: NOTE.C4, beats: 1.5, bassFreq: NOTE.C3 },
+        { freq: NOTE.D4, beats: 0.5 },
+        { freq: NOTE.E4, beats: 3.5, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.F4, beats: 1, bassFreq: NOTE.F3 },
+        { freq: NOTE.F4, beats: 1 },
+        { freq: NOTE.F4, beats: 1.5 },
+        { freq: NOTE.F4, beats: 0.5 },
+        { freq: NOTE.F4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.E4, beats: 0.5 },
+        { freq: NOTE.E4, beats: 0.5 },
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.D4, beats: 1 },
+        { freq: NOTE.D4, beats: 1 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.D4, beats: 2, bassFreq: NOTE.G3 },
+        { freq: NOTE.G4, beats: 2, bassFreq: NOTE.G3 },
+
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.E4, beats: 2, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.E4, beats: 2, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.G4, beats: 1 },
+        { freq: NOTE.C4, beats: 1.5, bassFreq: NOTE.C3 },
+        { freq: NOTE.D4, beats: 0.5 },
+        { freq: NOTE.E4, beats: 3.5, bassFreq: NOTE.C3 },
+
+        { freq: NOTE.F4, beats: 1, bassFreq: NOTE.F3 },
+        { freq: NOTE.F4, beats: 1 },
+        { freq: NOTE.F4, beats: 1.5 },
+        { freq: NOTE.F4, beats: 0.5 },
+        { freq: NOTE.F4, beats: 1, bassFreq: NOTE.C3 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.E4, beats: 1 },
+        { freq: NOTE.E4, beats: 0.5 },
+        { freq: NOTE.E4, beats: 0.5 },
+        { freq: NOTE.G4, beats: 1, bassFreq: NOTE.G3 },
+        { freq: NOTE.G4, beats: 1 },
+        { freq: NOTE.F4, beats: 1 },
+        { freq: NOTE.D4, beats: 1 },
+        { freq: NOTE.C4, beats: 3.5, bassFreq: NOTE.C3 },
+      ];
+
+      const CHRISTMAS_MELODIES = [
+        {
+          id: 'tannenbaum',
+          label: 'O Tannenbaum',
+          style: 'Klassische Spieluhr',
+          beatDuration: 0.54,
+          notes: MELODY_O_TANNENBAUM,
+        },
+        {
+          id: 'kling',
+          label: 'Kling, Glöckchen',
+          style: 'Beschwingt & hell',
+          beatDuration: 0.43,
+          notes: MELODY_KLING_GLOECKCHEN,
+        },
+        {
+          id: 'stille_nacht',
+          label: 'Stille Nacht',
+          style: 'Sanfter Winterwalzer',
+          beatDuration: 0.62,
+          notes: MELODY_STILLE_NACHT,
+        },
+        {
+          id: 'jingle_bells',
+          label: 'Jingle Bells',
+          style: 'Fröhlich & festlich',
+          beatDuration: 0.36,
+          notes: MELODY_JINGLE_BELLS,
+        },
+      ];
+
+      const LAST_MELODY_STORAGE_KEY = 'rumpelqueens-advent-last-melody-v1';
+
+      function pickRandomInitialMelodyId() {
+        let lastId = null;
+        try {
+          lastId = window.localStorage?.getItem(LAST_MELODY_STORAGE_KEY) || null;
+        } catch {
+          lastId = null;
+        }
+        const candidates = CHRISTMAS_MELODIES.filter((m) => m.id !== lastId);
+        const pool = candidates.length > 0 ? candidates : CHRISTMAS_MELODIES;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        try {
+          window.localStorage?.setItem(LAST_MELODY_STORAGE_KEY, chosen.id);
+        } catch {
+          // Ignorieren
+        }
+        return chosen.id;
+      }
+
       class ChristmasMusicPlayer {
-        constructor() {
+        constructor(initialMelodyId = null) {
           this.ctx = null;
           this.masterGain = null;
           this.delayNode = null;
@@ -1708,9 +2349,41 @@
           this.timerId = null;
           this.stepIndex = 0;
           this.nextNoteTime = 0;
-          this.beatDuration = 0.54;
           this.baseGain = 0.32;
           this.unlockHandler = null;
+          this.melodyId = initialMelodyId || pickRandomInitialMelodyId();
+        }
+
+        getMelodyMeta() {
+          return (
+            CHRISTMAS_MELODIES.find((m) => m.id === this.melodyId) ||
+            CHRISTMAS_MELODIES[0]
+          );
+        }
+
+        setMelody(melodyId) {
+          const found = CHRISTMAS_MELODIES.find((m) => m.id === melodyId);
+          if (!found) return this.getMelodyMeta();
+          this.melodyId = found.id;
+          this.stepIndex = 0;
+          if (this.ctx) {
+            this.nextNoteTime = this.ctx.currentTime + 0.06;
+          }
+          try {
+            window.localStorage?.setItem(LAST_MELODY_STORAGE_KEY, found.id);
+          } catch {
+            // Ignorieren
+          }
+          return found;
+        }
+
+        pickRandomOtherMelody() {
+          const candidates = CHRISTMAS_MELODIES.filter(
+            (m) => m.id !== this.melodyId,
+          );
+          const pool = candidates.length > 0 ? candidates : CHRISTMAS_MELODIES;
+          const next = pool[Math.floor(Math.random() * pool.length)];
+          return this.setMelody(next.id);
         }
 
         start() {
@@ -1798,13 +2471,15 @@
 
         scheduleLoop = () => {
           if (!this.running || !this.ctx) return;
+          const melodyMeta = this.getMelodyMeta();
+          const notes = melodyMeta.notes;
 
           if (this.ctx.state === 'running') {
             while (this.nextNoteTime < this.ctx.currentTime + 0.25) {
-              const step = MELODY[this.stepIndex];
-              this.playStep(step, this.nextNoteTime);
-              this.nextNoteTime += step.beats * this.beatDuration;
-              this.stepIndex = (this.stepIndex + 1) % MELODY.length;
+              const step = notes[this.stepIndex % notes.length];
+              this.playStep(step, this.nextNoteTime, melodyMeta.beatDuration);
+              this.nextNoteTime += step.beats * melodyMeta.beatDuration;
+              this.stepIndex = (this.stepIndex + 1) % notes.length;
             }
           } else {
             this.nextNoteTime = this.ctx.currentTime + 0.08;
@@ -1813,9 +2488,9 @@
           this.timerId = window.setTimeout(this.scheduleLoop, 80);
         };
 
-        playStep(step, startTime) {
+        playStep(step, startTime, beatDuration) {
           if (!this.ctx || !this.masterGain || this.muted || this.tempPaused) return;
-          const dur = Math.max(0.25, step.beats * this.beatDuration);
+          const dur = Math.max(0.24, step.beats * beatDuration);
           if (step.freq) {
             this.triggerCelestaVoice(step.freq, startTime, dur * 1.15, 0.34);
           }
@@ -1926,6 +2601,67 @@
             gain.connect(this.masterGain);
             osc.start(now + offset);
             osc.stop(now + offset + 0.1);
+          });
+        }
+
+        playBowShoot() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.05);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        }
+
+        playEvilHit() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          this.triggerCelestaVoice(NOTE.G5, now, 0.28, 0.25);
+          this.triggerCelestaVoice(NOTE.C5 * 2, now + 0.055, 0.35, 0.2);
+        }
+
+        playFriendlyPenalty() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.24);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+
+        playVictoryFanfare() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C5 * 2].forEach((freq, i) => {
+            this.triggerCelestaVoice(freq, now + i * 0.09, 0.55, 0.26);
           });
         }
 
@@ -3623,6 +4359,9 @@
           this.hoveredCritter = null;
           this.fairyColors = [];
           this.fairyLightCount = 0;
+          this.smokePuffs = [];
+          this.magicSparkles = null;
+          this.magicSparkleSeeds = null;
 
           this.frameId = 0;
           this.disposed = false;
@@ -3939,6 +4678,200 @@
             post.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
             this.scene.add(post);
           }
+
+          // Mond am Winterhimmel mit sanftem Halo
+          const moonMat = new THREE.MeshBasicMaterial({ color: 0xfff3cf });
+          const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.92, 18, 16), moonMat);
+          moonMesh.position.set(-10.8, 10.6, -18.5);
+          const moonHaloMat = new THREE.SpriteMaterial({
+            map: warmGlowTex,
+            color: 0xdbeafe,
+            transparent: true,
+            opacity: 0.48,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          const moonHalo = new THREE.Sprite(moonHaloMat);
+          moonHalo.position.copy(moonMesh.position);
+          moonHalo.scale.set(4.6, 4.6, 1);
+          this.scene.add(moonMesh, moonHalo);
+          this.disposables.push(moonMat, moonMesh.geometry, moonHaloMat);
+
+          // Festliche Kränze, Dach-Lichterketten & Schornstein-Rauch für beide Hütten
+          const wreathPineMat = new THREE.MeshStandardMaterial({ color: 0x165232, roughness: 0.78 });
+          const festiveRedMat = new THREE.MeshStandardMaterial({ color: 0xb81d2f, roughness: 0.42 });
+          const goldTrimMat = new THREE.MeshStandardMaterial({
+            color: 0xf4c767,
+            emissive: 0xd4962a,
+            emissiveIntensity: 0.7,
+            roughness: 0.25,
+            metalness: 0.85,
+          });
+          const smokeMat = new THREE.MeshBasicMaterial({
+            color: 0xe6effc,
+            transparent: true,
+            opacity: 0.36,
+            depthWrite: false,
+          });
+          this.disposables.push(wreathPineMat, festiveRedMat, goldTrimMat, smokeMat);
+
+          for (const c of cabinCoords) {
+            const decoGroup = new THREE.Group();
+            const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.032, 6, 12), wreathPineMat);
+            wreath.position.set(0, 0.34, 0.695);
+            const bow = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), festiveRedMat);
+            bow.position.set(0, 0.45, 0.71);
+            const eaveBar = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.045, 0.045), goldTrimMat);
+            eaveBar.position.set(0, 1.15, 0.72);
+            decoGroup.add(wreath, bow, eaveBar);
+            decoGroup.position.set(c.x, 0.02, c.z);
+            decoGroup.rotation.y = c.rotY;
+            decoGroup.scale.setScalar(c.scale);
+            this.scene.add(decoGroup);
+
+            for (let p = 0; p < 3; p++) {
+              const puff = new THREE.Mesh(new THREE.SphereGeometry(0.12 + p * 0.04, 8, 8), smokeMat);
+              const worldChimney = new THREE.Vector3(0.4, 2.15, -0.2)
+                .multiplyScalar(c.scale)
+                .applyAxisAngle(new THREE.Vector3(0, 1, 0), c.rotY)
+                .add(new THREE.Vector3(c.x, 0.02, c.z));
+              puff.position.copy(worldChimney);
+              this.scene.add(puff);
+              this.smokePuffs.push({
+                mesh: puff,
+                baseX: worldChimney.x,
+                baseY: worldChimney.y,
+                baseZ: worldChimney.z,
+                phase: p * 0.33 + (c.x > 0 ? 0.17 : 0),
+              });
+            }
+          }
+
+          // Großer Schneemann links im Hintergrund (außerhalb des Tierchen-Rings)
+          const snowmanMat = new THREE.MeshStandardMaterial({ color: 0xf4f8ff, roughness: 0.78 });
+          const coalMat = new THREE.MeshStandardMaterial({ color: 0x161d2b, roughness: 0.5 });
+          const carrotMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.45 });
+          const stickMat = new THREE.MeshStandardMaterial({ color: 0x5d391e, roughness: 0.85 });
+          this.disposables.push(snowmanMat, coalMat, carrotMat, stickMat);
+
+          const bigSnowman = new THREE.Group();
+          const sBot = new THREE.Mesh(new THREE.SphereGeometry(0.44, 14, 12), snowmanMat);
+          sBot.position.y = 0.4;
+          const sMid = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), snowmanMat);
+          sMid.position.y = 0.96;
+          const sHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), snowmanMat);
+          sHead.position.y = 1.4;
+          const sScarf = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 8, 16), festiveRedMat);
+          sScarf.rotation.x = Math.PI / 2;
+          sScarf.position.y = 1.22;
+          const sNose = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.18, 8), carrotMat);
+          sNose.rotation.x = Math.PI / 2;
+          sNose.position.set(0, 1.4, 0.25);
+          const sHatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.03, 14), coalMat);
+          sHatBrim.position.y = 1.59;
+          const sHatTop = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.26, 14), coalMat);
+          sHatTop.position.y = 1.72;
+          const sHatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.172, 0.05, 14), festiveRedMat);
+          sHatBand.position.y = 1.63;
+          [-1, 1].forEach((side) => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), coalMat);
+            eye.position.set(side * 0.075, 1.45, 0.2);
+            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.46, 6), stickMat);
+            arm.position.set(side * 0.42, 1.02, 0);
+            arm.rotation.z = -side * 1.1;
+            bigSnowman.add(eye, arm);
+          });
+          [0.88, 1.02, 1.14].forEach((by) => {
+            const btn = new THREE.Mesh(new THREE.SphereGeometry(0.026, 6, 6), coalMat);
+            btn.position.set(0, by, 0.31);
+            bigSnowman.add(btn);
+          });
+          bigSnowman.add(sBot, sMid, sHead, sScarf, sNose, sHatBrim, sHatTop, sHatBand);
+          bigSnowman.position.set(-5.7, 0.0, -3.9);
+          bigSnowman.rotation.y = 0.75;
+          this.scene.add(bigSnowman);
+
+          // Weihnachtsschlitten mit Geschenken rechts im Hintergrund
+          const sleighGroup = new THREE.Group();
+          const runnerMat = goldTrimMat;
+          const sleighWoodMat = festiveRedMat;
+          [-0.36, 0.36].forEach((rx) => {
+            const runner = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.05, 1.35), runnerMat);
+            runner.position.set(rx, 0.08, 0);
+            const curl = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.024, 8, 14, Math.PI * 1.2), runnerMat);
+            curl.rotation.y = Math.PI / 2;
+            curl.position.set(rx, 0.18, 0.68);
+            sleighGroup.add(runner, curl);
+          });
+          const sleighBed = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.28, 1.08), sleighWoodMat);
+          sleighBed.position.set(0, 0.28, -0.04);
+          const sleighBack = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.36, 0.14), sleighWoodMat);
+          sleighBack.position.set(0, 0.52, -0.52);
+          sleighBack.rotation.x = -0.22;
+          const sack = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), new THREE.MeshStandardMaterial({ color: 0x8b4513, roughness: 0.88 }));
+          sack.scale.set(1.1, 0.95, 1.15);
+          sack.position.set(-0.08, 0.5, -0.18);
+          const sleighGift = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.24, 0.28), wreathPineMat);
+          sleighGift.position.set(0.16, 0.5, 0.22);
+          sleighGroup.add(sleighBed, sleighBack, sack, sleighGift);
+          sleighGroup.position.set(5.85, 0.02, -3.55);
+          sleighGroup.rotation.y = -0.78;
+          this.scene.add(sleighGroup);
+
+          // Riesen-Zuckerstangen am Rand der Lichtung
+          const candyStripeTex = createStripeTexture('#fff9f0', '#c41e3a', maxAniso);
+          const candyCaneMat = new THREE.MeshStandardMaterial({
+            map: candyStripeTex,
+            roughness: 0.34,
+            metalness: 0.08,
+          });
+          this.disposables.push(candyStripeTex, candyCaneMat);
+
+          const caneCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0, 0),
+            new THREE.Vector3(0, 0.88, 0),
+            new THREE.Vector3(0.07, 1.08, 0),
+            new THREE.Vector3(0.22, 1.12, 0),
+            new THREE.Vector3(0.32, 0.98, 0),
+          ]);
+          const giantCaneGeo = new THREE.TubeGeometry(caneCurve, 22, 0.068, 10, false);
+          this.disposables.push(giantCaneGeo);
+
+          const caneSpots = [
+            { x: -5.4, z: 3.9, rotY: 0.6 },
+            { x: 5.5, z: 3.7, rotY: -2.4 },
+            { x: -1.8, z: -6.4, rotY: 0.2 },
+            { x: 2.3, z: -6.3, rotY: 2.8 },
+          ];
+          for (const cs of caneSpots) {
+            const caneGroup = new THREE.Group();
+            const cane = new THREE.Mesh(giantCaneGeo, candyCaneMat);
+            const holly = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.04, 6, 12), wreathPineMat);
+            holly.rotation.x = Math.PI / 2;
+            holly.position.y = 0.04;
+            caneGroup.add(cane, holly);
+            caneGroup.position.set(cs.x, getSnowGroundHeight(cs.x, cs.z), cs.z);
+            caneGroup.rotation.y = cs.rotY;
+            this.scene.add(caneGroup);
+          }
+
+          // Kleines Winter-Wegschild vorne rechts am Lichtungsrand
+          const signGroup = new THREE.Group();
+          const signPost = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.18, 8), stickMat);
+          signPost.position.y = 0.59;
+          const boardA = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.2, 0.04), festiveRedMat);
+          boardA.position.set(0.06, 0.98, 0);
+          boardA.rotation.z = 0.08;
+          const boardB = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.18, 0.04), wreathPineMat);
+          boardB.position.set(-0.04, 0.72, 0);
+          boardB.rotation.z = -0.06;
+          const signSnow = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.05, 0.06), snowmanMat);
+          signSnow.position.set(0.06, 1.09, 0);
+          signSnow.rotation.z = 0.08;
+          signGroup.add(signPost, boardA, boardB, signSnow);
+          signGroup.position.set(4.8, getSnowGroundHeight(4.8, 4.6), 4.6);
+          signGroup.rotation.y = -0.55;
+          this.scene.add(signGroup);
         }
 
         buildAdventTree() {
@@ -4312,6 +5245,94 @@
               ornamentCounter++;
             }
           }
+
+          // 4c. Mini-Zuckerstangen, Goldsternchen & warmer Lichterglanz-Staub am Baum
+          const miniCaneCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0, 0),
+            new THREE.Vector3(0, -0.16, 0),
+          ]);
+          const miniCaneGeo = new THREE.CylinderGeometry(0.016, 0.016, 0.18, 8);
+          const miniCaneHookGeo = new THREE.TorusGeometry(0.032, 0.014, 6, 10, Math.PI);
+          const miniCaneTex = createStripeTexture('#fffaf2', '#c81e38', maxAniso);
+          const miniCaneMat = new THREE.MeshStandardMaterial({
+            map: miniCaneTex,
+            roughness: 0.35,
+          });
+          const miniStarGeo = new THREE.OctahedronGeometry(0.062, 0);
+          const miniStarMat = new THREE.MeshStandardMaterial({
+            color: 0xffdf78,
+            emissive: 0xe3941c,
+            emissiveIntensity: 0.55,
+            roughness: 0.2,
+            metalness: 0.9,
+          });
+          this.disposables.push(
+            miniCaneGeo,
+            miniCaneHookGeo,
+            miniCaneTex,
+            miniCaneMat,
+            miniStarGeo,
+            miniStarMat,
+          );
+
+          const extraOrnamentTiers = [
+            { tierIdx: 0, y: 1.54, count: 6, angleOffset: 0.26 },
+            { tierIdx: 1, y: 2.38, count: 5, angleOffset: 0.72 },
+            { tierIdx: 2, y: 3.16, count: 4, angleOffset: 0.45 },
+          ];
+          extraOrnamentTiers.forEach((et, eIdx) => {
+            const tSpec = tiers[et.tierIdx];
+            const frac = THREE.MathUtils.clamp((et.y - tSpec.yBase) / tSpec.height, 0, 1);
+            const r = tSpec.bottomR * (1 - frac) + 0.065;
+            for (let i = 0; i < et.count; i++) {
+              const a = (i / et.count) * Math.PI * 2 + et.angleOffset;
+              if ((i + eIdx) % 2 === 0) {
+                const caneMini = new THREE.Group();
+                const shaft = new THREE.Mesh(miniCaneGeo, miniCaneMat);
+                const hook = new THREE.Mesh(miniCaneHookGeo, miniCaneMat);
+                hook.position.set(0.032, 0.09, 0);
+                caneMini.add(shaft, hook);
+                caneMini.position.set(Math.sin(a) * r, et.y, Math.cos(a) * r);
+                caneMini.rotation.y = a;
+                treeRoot.add(caneMini);
+              } else {
+                const miniStar = new THREE.Mesh(miniStarGeo, miniStarMat);
+                miniStar.position.set(Math.sin(a) * r, et.y, Math.cos(a) * r);
+                miniStar.scale.set(1, 1.25, 0.45);
+                miniStar.rotation.y = a;
+                treeRoot.add(miniStar);
+              }
+            }
+          });
+
+          // Sanfte goldene Glitzerpartikel rund um den Baum
+          const sparkleCount = 72;
+          const sparklePos = new Float32Array(sparkleCount * 3);
+          const sparkleSeeds = new Float32Array(sparkleCount);
+          for (let i = 0; i < sparkleCount; i++) {
+            const a = (i / sparkleCount) * Math.PI * 2 * 3;
+            const r = 1.25 + (i % 5) * 0.42;
+            sparklePos[i * 3] = Math.cos(a) * r;
+            sparklePos[i * 3 + 1] = 0.6 + (i / sparkleCount) * 4.4;
+            sparklePos[i * 3 + 2] = Math.sin(a) * r;
+            sparkleSeeds[i] = Math.random() * Math.PI * 2;
+          }
+          const sparkleGeo = new THREE.BufferGeometry();
+          sparkleGeo.setAttribute('position', new THREE.BufferAttribute(sparklePos, 3));
+          const sparkleTex = createWarmGlowTexture();
+          const sparkleMat = new THREE.PointsMaterial({
+            size: 0.14,
+            map: sparkleTex,
+            color: 0xffe49e,
+            transparent: true,
+            opacity: 0.72,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+          this.magicSparkles = new THREE.Points(sparkleGeo, sparkleMat);
+          this.magicSparkleSeeds = sparkleSeeds;
+          this.scene.add(this.magicSparkles);
+          this.disposables.push(sparkleGeo, sparkleTex, sparkleMat);
 
           // 5. Alle 24 nummerierten Türchen auf den 5 Ebenen
           const doorTiers = [
@@ -5024,6 +6045,35 @@
           }
           this.snowPoints.geometry.attributes.position.needsUpdate = true;
 
+          // Schornstein-Rauch & goldene Glitzerpartikel animieren
+          for (const sp of this.smokePuffs) {
+            const t = (elapsed * 0.24 + sp.phase) % 1;
+            sp.mesh.position.set(
+              sp.baseX + Math.sin(elapsed * 1.1 + sp.phase * 6) * 0.12 * t,
+              sp.baseY + t * 1.15,
+              sp.baseZ + Math.cos(elapsed * 0.9 + sp.phase * 5) * 0.08 * t,
+            );
+            const s = 0.8 + t * 1.25;
+            sp.mesh.scale.setScalar(s);
+          }
+
+          if (this.magicSparkles && this.magicSparkleSeeds) {
+            const sPos = this.magicSparkles.geometry.attributes.position.array;
+            for (let i = 0; i < this.magicSparkleSeeds.length; i++) {
+              const idx = i * 3;
+              sPos[idx + 1] += dt * 0.22;
+              if (sPos[idx + 1] > 5.3) {
+                sPos[idx + 1] = 0.5;
+              }
+              const angleDelta = dt * 0.26 * (i % 2 === 0 ? 1 : -0.7);
+              const x = sPos[idx];
+              const z = sPos[idx + 2];
+              sPos[idx] = x * Math.cos(angleDelta) - z * Math.sin(angleDelta);
+              sPos[idx + 2] = x * Math.sin(angleDelta) + z * Math.cos(angleDelta);
+            }
+            this.magicSparkles.geometry.attributes.position.needsUpdate = true;
+          }
+
           // Wandernde 3D-Tierchen & Sprechblasen aktualisieren
           for (let i = 0; i < this.critters.length; i++) {
             const c = this.critters[i];
@@ -5162,9 +6212,12 @@
       let muted = false;
       let dockCollapsed = false;
       let showDoorGrid = false;
+      let showMelodyMenu = false;
       let riddleState = null;
       let puzzleState = null;
       let puzzleAutoOpenTimer = null;
+      let archeryState = null;
+      let archeryAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -5202,6 +6255,23 @@
         puzzleActions: document.getElementById('puzzle-actions'),
         puzzleContinueBtn: document.getElementById('puzzle-continue-btn'),
         puzzleCloseBtn: document.getElementById('puzzle-close-btn'),
+        archeryModal: document.getElementById('archery-modal'),
+        archeryEyebrow: document.getElementById('archery-eyebrow'),
+        archeryTitle: document.getElementById('archery-modal-title'),
+        archeryIntro: document.getElementById('archery-intro'),
+        archeryScoreLabel: document.getElementById('archery-score-label'),
+        archeryTargetLabel: document.getElementById('archery-target-label'),
+        archeryTimeLabel: document.getElementById('archery-time-label'),
+        archeryCanvas: document.getElementById('archery-canvas'),
+        archeryStartOverlay: document.getElementById('archery-start-overlay'),
+        archeryStartBtn: document.getElementById('archery-start-btn'),
+        archeryEndOverlay: document.getElementById('archery-end-overlay'),
+        archeryEndTitle: document.getElementById('archery-end-title'),
+        archeryEndDesc: document.getElementById('archery-end-desc'),
+        archeryRetryBtn: document.getElementById('archery-retry-btn'),
+        archeryContinueBtn: document.getElementById('archery-continue-btn'),
+        archeryCloseBtn: document.getElementById('archery-close-btn'),
+        archeryDiffButtons: Array.from(document.querySelectorAll('[data-archery-diff]')),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -5224,6 +6294,10 @@
         doorGridPopover: document.getElementById('door-grid-popover'),
         doorGrid: document.getElementById('door-grid'),
         doorGridCloseBtn: document.getElementById('door-grid-close-btn'),
+        melodyPopover: document.getElementById('melody-popover'),
+        melodyList: document.getElementById('melody-list'),
+        melodyShuffleBtn: document.getElementById('melody-shuffle-btn'),
+        melodyPopoverCloseBtn: document.getElementById('melody-popover-close-btn'),
         dockToggleBtn: document.getElementById('dock-toggle-btn'),
         dockIconDown: document.getElementById('dock-icon-down'),
         dockIconUp: document.getElementById('dock-icon-up'),
@@ -5234,6 +6308,8 @@
         muteIconOn: document.getElementById('mute-icon-on'),
         muteIconOff: document.getElementById('mute-icon-off'),
         muteLabel: document.getElementById('mute-label'),
+        melodySelectBtn: document.getElementById('melody-select-btn'),
+        melodySelectLabel: document.getElementById('melody-select-label'),
         gridToggleBtn: document.getElementById('grid-toggle-btn'),
         resetCamBtn: document.getElementById('reset-cam-btn'),
         closeAllBtn: document.getElementById('close-all-btn'),
@@ -5336,8 +6412,36 @@
         }
       }
 
+      function renderMelodyMenu() {
+        const currentMeta = music.getMelodyMeta();
+        el.melodySelectLabel.textContent = currentMeta.label;
+        el.root.dataset.melodyId = currentMeta.id;
+        el.melodyPopover.classList.toggle('hidden', !showMelodyMenu || dockCollapsed);
+        el.melodySelectBtn.setAttribute('aria-expanded', String(showMelodyMenu));
+        if (!showMelodyMenu || dockCollapsed) return;
+
+        el.melodyList.innerHTML = '';
+        for (const m of CHRISTMAS_MELODIES) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.melodyOption = m.id;
+          const isActive = m.id === currentMeta.id;
+          btn.className = `melody-item ${isActive ? 'is-active' : ''}`.trim();
+          btn.innerHTML = `<span>${m.label}</span><span class="melody-item-meta">${isActive ? 'Aktiv' : m.style}</span>`;
+          btn.addEventListener('click', () => {
+            music.setMelody(m.id);
+            if (muted) {
+              muted = false;
+              music.setMuted(false);
+            }
+            renderAllUI();
+          });
+          el.melodyList.appendChild(btn);
+        }
+      }
+
       function renderSurpriseCard() {
-        const visible = Boolean(activeDoor) && !showDoorGrid;
+        const visible = Boolean(activeDoor) && !showDoorGrid && !showMelodyMenu;
         el.surpriseCard.classList.toggle('hidden', !visible);
         if (!visible || !activeDoor) return;
         el.surpriseCard.setAttribute(
@@ -5627,6 +6731,778 @@
         el.puzzleModal.classList.remove('hidden');
       }
 
+      const ARCHERY_DIFFICULTIES = {
+        easy: {
+          id: 'easy',
+          label: 'Leicht',
+          targetScore: 100,
+          duration: 40,
+          hitPoints: 25,
+          penaltyPoints: 15,
+          spawnInterval: 0.92,
+          minSpeed: 105,
+          maxSpeed: 155,
+          minLife: 2.35,
+          maxLife: 2.95,
+          maxConcurrent: 3,
+        },
+        medium: {
+          id: 'medium',
+          label: 'Mittel',
+          targetScore: 150,
+          duration: 35,
+          hitPoints: 25,
+          penaltyPoints: 20,
+          spawnInterval: 0.72,
+          minSpeed: 165,
+          maxSpeed: 230,
+          minLife: 1.55,
+          maxLife: 2.1,
+          maxConcurrent: 4,
+        },
+        hard: {
+          id: 'hard',
+          label: 'Schwer',
+          targetScore: 200,
+          duration: 35,
+          hitPoints: 30,
+          penaltyPoints: 25,
+          spawnInterval: 0.56,
+          minSpeed: 225,
+          maxSpeed: 315,
+          minLife: 1.15,
+          maxLife: 1.58,
+          maxConcurrent: 4,
+        },
+      };
+
+      function stopArcheryLoop() {
+        if (archeryAutoOpenTimer !== null) {
+          window.clearTimeout(archeryAutoOpenTimer);
+          archeryAutoOpenTimer = null;
+        }
+        if (archeryState && archeryState.rafId) {
+          window.cancelAnimationFrame(archeryState.rafId);
+          archeryState.rafId = 0;
+        }
+      }
+
+      function closeArcheryModal() {
+        stopArcheryLoop();
+        archeryState = null;
+        el.archeryModal.dataset.gameState = 'idle';
+        el.archeryModal.classList.add('hidden');
+      }
+
+      function finishArcheryGame() {
+        if (!archeryState) return;
+        const { door, focusCamera } = archeryState;
+        closeArcheryModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function syncArcheryHud() {
+        if (!archeryState) return;
+        const cfg = ARCHERY_DIFFICULTIES[archeryState.difficulty];
+        el.archeryScoreLabel.textContent = String(archeryState.score);
+        el.archeryTargetLabel.textContent = String(cfg.targetScore);
+        el.archeryTimeLabel.textContent = `${Math.max(0, Math.ceil(archeryState.timeLeft))}s`;
+        el.archeryModal.dataset.gameState = archeryState.status;
+        el.archeryModal.dataset.score = String(archeryState.score);
+        el.archeryModal.dataset.targetScore = String(cfg.targetScore);
+        el.archeryModal.dataset.difficulty = archeryState.difficulty;
+
+        for (const btn of el.archeryDiffButtons) {
+          const isSelected = btn.dataset.archeryDiff === archeryState.difficulty;
+          btn.classList.toggle('is-active', isSelected);
+          btn.setAttribute('aria-pressed', String(isSelected));
+        }
+      }
+
+      function setArcheryDifficulty(diffId) {
+        if (!archeryState || !ARCHERY_DIFFICULTIES[diffId]) return;
+        archeryState.difficulty = diffId;
+        const cfg = ARCHERY_DIFFICULTIES[diffId];
+        if (archeryState.status !== 'playing') {
+          archeryState.score = 0;
+          archeryState.timeLeft = cfg.duration;
+          archeryState.targets = [];
+          archeryState.arrows = [];
+          archeryState.popups = [];
+          archeryState.particles = [];
+        }
+        syncArcheryHud();
+        drawArcheryFrame();
+      }
+
+      function spawnArcheryTarget() {
+        if (!archeryState) return;
+        const cfg = ARCHERY_DIFFICULTIES[archeryState.difficulty];
+        if (archeryState.targets.length >= cfg.maxConcurrent) return;
+
+        const kind = archeryState.nextSpawnKind;
+        archeryState.nextSpawnKind = kind === 'evil' ? 'friendly' : 'evil';
+
+        const evilVariants = ['goblin', 'krampus', 'gnome'];
+        const friendlyVariants = ['reindeer', 'bunny', 'penguin'];
+        const pool = kind === 'evil' ? evilVariants : friendlyVariants;
+        const variant = pool[Math.floor(Math.random() * pool.length)];
+
+        const fromLeft = Math.random() < 0.5;
+        const yLane = 88 + Math.random() * 195;
+        const speed =
+          cfg.minSpeed + Math.random() * (cfg.maxSpeed - cfg.minSpeed);
+        const maxLife =
+          cfg.minLife + Math.random() * (cfg.maxLife - cfg.minLife);
+
+        archeryState.targets.push({
+          kind,
+          variant,
+          x: fromLeft ? -36 : 796,
+          y: yLane,
+          baseY: yLane,
+          vx: fromLeft ? speed : -speed,
+          bobAmp: archeryState.difficulty === 'easy' ? 14 : archeryState.difficulty === 'medium' ? 24 : 34,
+          bobFreq: archeryState.difficulty === 'hard' ? 4.4 : 2.9,
+          phase: Math.random() * Math.PI * 2,
+          radius: archeryState.difficulty === 'hard' ? 26 : 30,
+          age: 0,
+          maxLife,
+        });
+      }
+
+      function fireArcheryArrow(targetX, targetY) {
+        if (!archeryState || archeryState.status !== 'playing') return;
+        if (archeryState.bowCooldown > 0) return;
+
+        const bowX = 380;
+        const bowY = 386;
+        const clampedY = Math.min(targetY, 345);
+        const dx = targetX - bowX;
+        const dy = clampedY - bowY;
+        const len = Math.max(1, Math.hypot(dx, dy));
+        const speed = 1320;
+
+        archeryState.aimX = targetX;
+        archeryState.aimY = clampedY;
+        archeryState.bowCooldown = 0.18;
+        archeryState.arrows.push({
+          x: bowX,
+          y: bowY,
+          prevX: bowX,
+          prevY: bowY,
+          vx: (dx / len) * speed,
+          vy: (dy / len) * speed,
+          angle: Math.atan2(dy, dx),
+        });
+        music.playBowShoot();
+      }
+
+      function pointToSegmentDist(px, py, x1, y1, x2, y2) {
+        const vx = x2 - x1;
+        const vy = y2 - y1;
+        const wx = px - x1;
+        const wy = py - y1;
+        const c1 = vx * wx + vy * wy;
+        if (c1 <= 0) return Math.hypot(px - x1, py - y1);
+        const c2 = vx * vx + vy * vy;
+        if (c2 <= c1) return Math.hypot(px - x2, py - y2);
+        const b = c1 / c2;
+        return Math.hypot(px - (x1 + b * vx), py - (y1 + b * vy));
+      }
+
+      function drawArcheryCharacter(ctx, t) {
+        const fade = t.age > t.maxLife - 0.25 ? Math.max(0, (t.maxLife - t.age) / 0.25) : Math.min(1, t.age * 7);
+        ctx.save();
+        ctx.globalAlpha = fade;
+        ctx.translate(t.x, t.y);
+
+        // Weicher Ziel-Schein (Grün/Purpur für böse Kreaturen, warm-Gold für Weihnachtstiere)
+        const auraColor =
+          t.kind === 'evil'
+            ? 'rgba(248, 113, 113, 0.28)'
+            : 'rgba(253, 230, 138, 0.26)';
+        ctx.fillStyle = auraColor;
+        ctx.beginPath();
+        ctx.arc(0, 0, t.radius + 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (t.kind === 'evil') {
+          if (t.variant === 'goblin') {
+            // Grinch-Kobold
+            ctx.fillStyle = '#4ade80';
+            ctx.beginPath();
+            ctx.arc(0, 2, 22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.moveTo(-22, -4);
+            ctx.lineTo(-33, -15);
+            ctx.lineTo(-16, -15);
+            ctx.moveTo(22, -4);
+            ctx.lineTo(33, -15);
+            ctx.lineTo(16, -15);
+            ctx.fill();
+            // Zipfelmütze
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.moveTo(-16, -15);
+            ctx.lineTo(0, -37);
+            ctx.lineTo(16, -15);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#fef2f2';
+            ctx.beginPath();
+            ctx.arc(0, -37, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            // Böse Augen & Grinsen
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(-7, -3, 4, 0, Math.PI * 2);
+            ctx.arc(7, -3, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#052e16';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(-12, -9);
+            ctx.lineTo(-3, -5);
+            ctx.moveTo(12, -9);
+            ctx.lineTo(3, -5);
+            ctx.moveTo(-10, 8);
+            ctx.quadraticCurveTo(0, 17, 10, 8);
+            ctx.stroke();
+          } else if (t.variant === 'krampus') {
+            // Eis-Krampus
+            ctx.fillStyle = '#581c87';
+            ctx.beginPath();
+            ctx.arc(0, 2, 23, 0, Math.PI * 2);
+            ctx.fill();
+            // Hörner
+            ctx.strokeStyle = '#fde68a';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-11, -15);
+            ctx.quadraticCurveTo(-24, -30, -14, -37);
+            ctx.moveTo(11, -15);
+            ctx.quadraticCurveTo(24, -30, 14, -37);
+            ctx.stroke();
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath();
+            ctx.arc(-8, -2, 4, 0, Math.PI * 2);
+            ctx.arc(8, -2, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#f8fafc';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(-10, 10);
+            ctx.lineTo(-4, 6);
+            ctx.lineTo(0, 11);
+            ctx.lineTo(4, 6);
+            ctx.lineTo(10, 10);
+            ctx.stroke();
+          } else {
+            // Schneeball-Gnom
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            ctx.arc(0, 4, 21, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.moveTo(-18, -12);
+            ctx.lineTo(0, -35);
+            ctx.lineTo(18, -12);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(-7, 0, 3.8, 0, Math.PI * 2);
+            ctx.arc(7, 0, 3.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#e0f2fe';
+            ctx.beginPath();
+            ctx.arc(20, 10, 8.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#86efac';
+          ctx.fillText('FEIND', 0, t.radius + 13);
+        } else {
+          if (t.variant === 'reindeer') {
+            // Liebes Rentier
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath();
+            ctx.arc(0, 4, 21, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-9, -14);
+            ctx.lineTo(-16, -32);
+            ctx.moveTo(-13, -24);
+            ctx.lineTo(-22, -23);
+            ctx.moveTo(9, -14);
+            ctx.lineTo(16, -32);
+            ctx.moveTo(13, -24);
+            ctx.lineTo(22, -23);
+            ctx.stroke();
+            ctx.fillStyle = '#111827';
+            ctx.beginPath();
+            ctx.arc(-7, 0, 3.2, 0, Math.PI * 2);
+            ctx.arc(7, 0, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(0, 7, 5.8, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (t.variant === 'bunny') {
+            // Lieber Schneehase
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.ellipse(-8, -22, 6, 16, -0.14, 0, Math.PI * 2);
+            ctx.ellipse(8, -22, 6, 16, 0.14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, 4, 21, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#f472b6';
+            ctx.beginPath();
+            ctx.ellipse(-8, -22, 3, 10, -0.14, 0, Math.PI * 2);
+            ctx.ellipse(8, -22, 3, 10, 0.14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(-7, 1, 3.2, 0, Math.PI * 2);
+            ctx.arc(7, 1, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(-14, 17, 28, 6);
+          } else {
+            // Lieber Pinguin
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(0, 4, 21, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(0, 9, 13, 14, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.moveTo(-14, -12);
+            ctx.lineTo(0, -32);
+            ctx.lineTo(14, -12);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.moveTo(-5, 4);
+            ctx.lineTo(5, 4);
+            ctx.lineTo(0, 10);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(-7, -1, 2.8, 0, Math.PI * 2);
+            ctx.arc(7, -1, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fde68a';
+          ctx.fillText('TIER', 0, t.radius + 13);
+        }
+
+        ctx.restore();
+      }
+
+      function drawArcheryFrame() {
+        const canvas = el.archeryCanvas;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const w = canvas.width;
+        const h = canvas.height;
+
+        // Winter-Nachthimmel
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#071226');
+        sky.addColorStop(0.62, '#13284f');
+        sky.addColorStop(1, '#1d3b6b');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Sterne
+        ctx.fillStyle = '#fff3c4';
+        [
+          [60, 42, 2],
+          [145, 28, 1.5],
+          [235, 58, 2.2],
+          [340, 34, 1.6],
+          [480, 45, 2.4],
+          [595, 26, 1.8],
+          [695, 54, 2.2],
+        ].forEach(([sx, sy, sr]) => {
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Schneehügel & Tannen im Hintergrund
+        ctx.fillStyle = '#14332a';
+        [45, 110, 650, 715].forEach((px, idx) => {
+          const ph = idx % 2 === 0 ? 115 : 90;
+          ctx.beginPath();
+          ctx.moveTo(px - 32, 352);
+          ctx.lineTo(px, 352 - ph);
+          ctx.lineTo(px + 32, 352);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        ctx.fillStyle = '#dbeafe';
+        ctx.beginPath();
+        ctx.moveTo(0, 350);
+        ctx.quadraticCurveTo(w * 0.28, 326, w * 0.55, 346);
+        ctx.quadraticCurveTo(w * 0.8, 362, w, 338);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        if (!archeryState) return;
+
+        // Ziele zeichnen
+        for (const t of archeryState.targets) {
+          drawArcheryCharacter(ctx, t);
+        }
+
+        // Partikel
+        for (const p of archeryState.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Fliegende Pfeile
+        for (const a of archeryState.arrows) {
+          ctx.save();
+          ctx.translate(a.x, a.y);
+          ctx.rotate(a.angle);
+          ctx.strokeStyle = '#f4c767';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(-22, 0);
+          ctx.lineTo(14, 0);
+          ctx.stroke();
+          ctx.fillStyle = '#fef3c7';
+          ctx.beginPath();
+          ctx.moveTo(18, 0);
+          ctx.lineTo(9, -5);
+          ctx.lineTo(9, 5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.moveTo(-22, 0);
+          ctx.lineTo(-29, -5);
+          ctx.lineTo(-17, 0);
+          ctx.lineTo(-29, 5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Bogen unten in der Mitte
+        const bowX = 380;
+        const bowY = 386;
+        const aimAngle = Math.atan2(
+          Math.min(archeryState.aimY, 345) - bowY,
+          archeryState.aimX - bowX,
+        );
+        ctx.save();
+        ctx.translate(bowX, bowY);
+        ctx.rotate(aimAngle);
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-8, 0, 34, -Math.PI * 0.44, Math.PI * 0.44);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        const pull = archeryState.bowCooldown > 0 ? 4 : -6;
+        ctx.moveTo(-2, -32);
+        ctx.lineTo(pull, 0);
+        ctx.lineTo(-2, 32);
+        ctx.stroke();
+
+        if (archeryState.bowCooldown <= 0) {
+          ctx.strokeStyle = '#f4c767';
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(pull, 0);
+          ctx.lineTo(32, 0);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Fadenkreuz während aktivem Spiel
+        if (archeryState.status === 'playing') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(244, 199, 103, 0.85)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(archeryState.aimX, Math.min(archeryState.aimY, 345), 11, 0, Math.PI * 2);
+          ctx.moveTo(archeryState.aimX - 16, Math.min(archeryState.aimY, 345));
+          ctx.lineTo(archeryState.aimX + 16, Math.min(archeryState.aimY, 345));
+          ctx.moveTo(archeryState.aimX, Math.min(archeryState.aimY, 345) - 16);
+          ctx.lineTo(archeryState.aimX, Math.min(archeryState.aimY, 345) + 16);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Schwebende Punkte-Popups
+        for (const pop of archeryState.popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
+          ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pop.color;
+          ctx.strokeStyle = 'rgba(6, 12, 26, 0.9)';
+          ctx.lineWidth = 4;
+          ctx.strokeText(pop.text, pop.x, pop.y);
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+      }
+
+      function endArcheryRound(won) {
+        if (!archeryState || archeryState.status !== 'playing') return;
+        archeryState.status = won ? 'won' : 'lost';
+        if (archeryState.rafId) {
+          window.cancelAnimationFrame(archeryState.rafId);
+          archeryState.rafId = 0;
+        }
+        const cfg = ARCHERY_DIFFICULTIES[archeryState.difficulty];
+        syncArcheryHud();
+        drawArcheryFrame();
+
+        el.archeryEndOverlay.classList.remove('hidden');
+        if (won) {
+          music.playVictoryFanfare();
+          el.archeryEndTitle.textContent = 'Volltreffer! Geschafft!';
+          el.archeryEndDesc.textContent = `Du hast ${archeryState.score} Punkte auf „${cfg.label}“ erzielt — Türchen 4 öffnet sich jetzt für deine Video-Überraschung!`;
+          el.archeryContinueBtn.classList.remove('hidden');
+          archeryAutoOpenTimer = window.setTimeout(() => {
+            finishArcheryGame();
+          }, 1300);
+        } else {
+          music.playLockedFeedback();
+          el.archeryEndTitle.textContent = 'Zeit abgelaufen!';
+          el.archeryEndDesc.textContent = `Du hast ${archeryState.score} von ${cfg.targetScore} Punkten auf „${cfg.label}“ erreicht. Versuch es gleich noch einmal oder wähle einen anderen Schwierigkeitsgrad!`;
+          el.archeryContinueBtn.classList.add('hidden');
+        }
+      }
+
+      function tickArcheryFrame(now) {
+        if (!archeryState || archeryState.status !== 'playing') return;
+        const dt = Math.min(0.05, Math.max(0.001, (now - archeryState.lastTime) / 1000));
+        archeryState.lastTime = now;
+
+        const cfg = ARCHERY_DIFFICULTIES[archeryState.difficulty];
+        archeryState.timeLeft = Math.max(0, archeryState.timeLeft - dt);
+        if (archeryState.bowCooldown > 0) {
+          archeryState.bowCooldown = Math.max(0, archeryState.bowCooldown - dt);
+        }
+
+        archeryState.spawnTimer -= dt;
+        if (archeryState.spawnTimer <= 0) {
+          spawnArcheryTarget();
+          archeryState.spawnTimer = cfg.spawnInterval;
+        }
+
+        // Ziele bewegen & nach Ablauf verschwinden lassen
+        for (let i = archeryState.targets.length - 1; i >= 0; i--) {
+          const t = archeryState.targets[i];
+          t.age += dt;
+          t.x += t.vx * dt;
+          t.y = THREE.MathUtils.clamp(
+            t.baseY + Math.sin(t.age * t.bobFreq + t.phase) * t.bobAmp,
+            66,
+            300,
+          );
+          if (t.age >= t.maxLife || t.x < -55 || t.x > 815) {
+            archeryState.targets.splice(i, 1);
+          }
+        }
+
+        // Pfeile bewegen & Treffer prüfen
+        for (let i = archeryState.arrows.length - 1; i >= 0; i--) {
+          const a = archeryState.arrows[i];
+          a.prevX = a.x;
+          a.prevY = a.y;
+          a.x += a.vx * dt;
+          a.y += a.vy * dt;
+
+          let hitIndex = -1;
+          for (let j = archeryState.targets.length - 1; j >= 0; j--) {
+            const t = archeryState.targets[j];
+            const dist = pointToSegmentDist(t.x, t.y, a.prevX, a.prevY, a.x, a.y);
+            if (dist <= t.radius + 11) {
+              hitIndex = j;
+              break;
+            }
+          }
+
+          if (hitIndex !== -1) {
+            const hit = archeryState.targets[hitIndex];
+            archeryState.targets.splice(hitIndex, 1);
+            archeryState.arrows.splice(i, 1);
+
+            if (hit.kind === 'evil') {
+              archeryState.score += cfg.hitPoints;
+              music.playEvilHit();
+              archeryState.popups.push({
+                x: hit.x,
+                y: hit.y - 12,
+                text: `+${cfg.hitPoints}`,
+                color: '#86efac',
+                life: 0.9,
+                maxLife: 0.9,
+              });
+            } else {
+              archeryState.score -= cfg.penaltyPoints;
+              music.playFriendlyPenalty();
+              archeryState.popups.push({
+                x: hit.x,
+                y: hit.y - 12,
+                text: `-${cfg.penaltyPoints} Tier!`,
+                color: '#fca5a5',
+                life: 1.0,
+                maxLife: 1.0,
+              });
+            }
+
+            for (let p = 0; p < 10; p++) {
+              const ang = (p / 10) * Math.PI * 2;
+              const spd = 45 + Math.random() * 90;
+              archeryState.particles.push({
+                x: hit.x,
+                y: hit.y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                size: 2.5 + Math.random() * 2.5,
+                color: hit.kind === 'evil' ? '#86efac' : '#fca5a5',
+                life: 0.45,
+                maxLife: 0.45,
+              });
+            }
+            continue;
+          }
+
+          if (a.x < -40 || a.x > 800 || a.y < -40 || a.y > 460) {
+            archeryState.arrows.splice(i, 1);
+          }
+        }
+
+        // Partikel & Popups aktualisieren
+        for (let i = archeryState.particles.length - 1; i >= 0; i--) {
+          const p = archeryState.particles[i];
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.life <= 0) archeryState.particles.splice(i, 1);
+        }
+        for (let i = archeryState.popups.length - 1; i >= 0; i--) {
+          const pop = archeryState.popups[i];
+          pop.life -= dt;
+          pop.y -= 28 * dt;
+          if (pop.life <= 0) archeryState.popups.splice(i, 1);
+        }
+
+        syncArcheryHud();
+        drawArcheryFrame();
+
+        if (archeryState.score >= cfg.targetScore) {
+          endArcheryRound(true);
+          return;
+        }
+        if (archeryState.timeLeft <= 0) {
+          endArcheryRound(false);
+          return;
+        }
+
+        archeryState.rafId = window.requestAnimationFrame(tickArcheryFrame);
+      }
+
+      function startArcheryRound() {
+        if (!archeryState) return;
+        stopArcheryLoop();
+        const cfg = ARCHERY_DIFFICULTIES[archeryState.difficulty];
+        archeryState.status = 'playing';
+        archeryState.score = 0;
+        archeryState.timeLeft = cfg.duration;
+        archeryState.targets = [];
+        archeryState.arrows = [];
+        archeryState.particles = [];
+        archeryState.popups = [];
+        archeryState.spawnTimer = 0.15;
+        archeryState.nextSpawnKind = 'evil';
+        archeryState.bowCooldown = 0;
+        archeryState.lastTime = performance.now();
+
+        el.archeryStartOverlay.classList.add('hidden');
+        el.archeryEndOverlay.classList.add('hidden');
+        syncArcheryHud();
+        spawnArcheryTarget();
+        drawArcheryFrame();
+        archeryState.rafId = window.requestAnimationFrame(tickArcheryFrame);
+      }
+
+      function openArcheryModal(door, focusCamera) {
+        if (!door.archery) return;
+        stopArcheryLoop();
+        archeryState = {
+          door,
+          focusCamera,
+          difficulty: 'easy',
+          status: 'idle',
+          score: 0,
+          timeLeft: ARCHERY_DIFFICULTIES.easy.duration,
+          targets: [],
+          arrows: [],
+          particles: [],
+          popups: [],
+          spawnTimer: 0.2,
+          nextSpawnKind: 'evil',
+          bowCooldown: 0,
+          aimX: 380,
+          aimY: 180,
+          lastTime: performance.now(),
+          rafId: 0,
+        };
+
+        el.archeryEyebrow.textContent = `Türchen ${door.day} · Reaktionsspiel`;
+        el.archeryTitle.textContent = door.archery.title;
+        el.archeryIntro.textContent = door.archery.intro;
+        el.archeryStartOverlay.classList.remove('hidden');
+        el.archeryEndOverlay.classList.add('hidden');
+        el.archeryContinueBtn.classList.add('hidden');
+        syncArcheryHud();
+        drawArcheryFrame();
+        el.archeryModal.classList.remove('hidden');
+      }
+
       function closeRewardModal() {
         rewardDoor = null;
         el.rewardAudio.pause();
@@ -5679,6 +7555,7 @@
         renderHeader();
         renderHoverBadge();
         renderDoorGrid();
+        renderMelodyMenu();
         renderSurpriseCard();
         renderDockControls();
       }
@@ -5733,6 +7610,12 @@
             !checkDoorUnlock(puzzleState.door.day, activeDate, false).unlocked
           ) {
             closePuzzleModal();
+          }
+          if (
+            archeryState &&
+            !checkDoorUnlock(archeryState.door.day, activeDate, false).unlocked
+          ) {
+            closeArcheryModal();
           }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
@@ -5804,17 +7687,26 @@
         const content = getDoorContent(day);
         const isCurrentlyOpen = openDoors.has(day);
 
-        // Rätsel- oder Knobelspiel-Abfrage vor jedem Öffnen, falls hinterlegt
+        // Rätsel-, Knobel- oder Reaktionsspiel-Abfrage vor jedem Öffnen, falls hinterlegt
         if (!isCurrentlyOpen && content.riddle) {
           showDoorGrid = false;
+          showMelodyMenu = false;
           renderAllUI();
           openRiddleModal(content, focusCamera);
           return;
         }
         if (!isCurrentlyOpen && content.puzzle) {
           showDoorGrid = false;
+          showMelodyMenu = false;
           renderAllUI();
           openPuzzleModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.archery) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openArcheryModal(content, focusCamera);
           return;
         }
 
@@ -5853,6 +7745,36 @@
         puzzleState.moves = 0;
         renderPuzzleBoard();
       });
+      el.archeryCloseBtn.addEventListener('click', closeArcheryModal);
+      el.archeryStartBtn.addEventListener('click', startArcheryRound);
+      el.archeryRetryBtn.addEventListener('click', startArcheryRound);
+      el.archeryContinueBtn.addEventListener('click', finishArcheryGame);
+      for (const btn of el.archeryDiffButtons) {
+        btn.addEventListener('click', () => {
+          const diffId = btn.dataset.archeryDiff;
+          if (!diffId) return;
+          if (archeryState && archeryState.status === 'playing') {
+            archeryState.difficulty = diffId;
+            startArcheryRound();
+          } else {
+            setArcheryDifficulty(diffId);
+          }
+        });
+      }
+      el.archeryCanvas.addEventListener('pointermove', (e) => {
+        if (!archeryState) return;
+        const rect = el.archeryCanvas.getBoundingClientRect();
+        archeryState.aimX = ((e.clientX - rect.left) / rect.width) * el.archeryCanvas.width;
+        archeryState.aimY = ((e.clientY - rect.top) / rect.height) * el.archeryCanvas.height;
+      });
+      el.archeryCanvas.addEventListener('pointerdown', (e) => {
+        if (!archeryState || archeryState.status !== 'playing') return;
+        const rect = el.archeryCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * el.archeryCanvas.width;
+        const cy = ((e.clientY - rect.top) / rect.height) * el.archeryCanvas.height;
+        fireArcheryArrow(cx, cy);
+      });
+
       el.rewardCloseBtn.addEventListener('click', closeRewardModal);
       el.rewardDoneBtn.addEventListener('click', closeRewardModal);
 
@@ -5896,6 +7818,20 @@
         renderAllUI();
       });
 
+      el.melodyPopoverCloseBtn.addEventListener('click', () => {
+        showMelodyMenu = false;
+        renderAllUI();
+      });
+
+      el.melodyShuffleBtn.addEventListener('click', () => {
+        music.pickRandomOtherMelody();
+        if (muted) {
+          muted = false;
+          music.setMuted(false);
+        }
+        renderAllUI();
+      });
+
       el.dockToggleBtn.addEventListener('click', () => {
         dockCollapsed = !dockCollapsed;
         renderAllUI();
@@ -5907,8 +7843,15 @@
         renderAllUI();
       });
 
+      el.melodySelectBtn.addEventListener('click', () => {
+        showMelodyMenu = !showMelodyMenu;
+        if (showMelodyMenu) showDoorGrid = false;
+        renderAllUI();
+      });
+
       el.gridToggleBtn.addEventListener('click', () => {
         showDoorGrid = !showDoorGrid;
+        if (showDoorGrid) showMelodyMenu = false;
         renderAllUI();
       });
 
@@ -5921,6 +7864,7 @@
         activeDoor = null;
         closeRiddleModal();
         closePuzzleModal();
+        closeArcheryModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -5937,8 +7881,10 @@
         openedHistory = new Set();
         activeDoor = null;
         showDoorGrid = false;
+        showMelodyMenu = false;
         closeRiddleModal();
         closePuzzleModal();
+        closeArcheryModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
