@@ -1069,6 +1069,210 @@
         border-color: var(--gold);
         background-color: #182c50;
       }
+
+      /* Türchen 5: Weihnachts-Wimmelbild */
+      .modal-card--wimmel {
+        width: min(860px, 95vw);
+        max-height: 94vh;
+        overflow-y: auto;
+      }
+
+      .wimmel-hud {
+        margin-top: 0.7rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem 1rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-subtle);
+        background-color: #101d37;
+      }
+
+      .wimmel-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .wimmel-hud-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .wimmel-action-btn {
+        height: 2.1rem;
+        padding: 0 0.8rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(231, 193, 114, 0.35);
+        background-color: #142442;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #f4d996;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .wimmel-action-btn:hover:not(:disabled) {
+        border-color: var(--gold);
+        background-color: #1b3158;
+      }
+
+      .wimmel-action-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .wimmel-scene-wrap {
+        position: relative;
+        margin-top: 0.7rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--border-gold);
+        background-color: #0b1424;
+        overflow: hidden;
+      }
+
+      .wimmel-canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 840 / 480;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .wimmel-targets {
+        margin-top: 0.75rem;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.45rem;
+      }
+
+      .wimmel-target-card {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.6rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: #101c34;
+        color: var(--text-main);
+        font-size: 0.78rem;
+        font-weight: 500;
+        transition: border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+      }
+
+      .wimmel-target-card.is-hinted {
+        border-color: var(--gold);
+        background-color: rgba(244, 199, 103, 0.16);
+      }
+
+      .wimmel-target-card.is-found {
+        border-color: rgba(134, 239, 172, 0.45);
+        background-color: rgba(22, 101, 52, 0.28);
+        color: #bbf7d0;
+      }
+
+      .wimmel-target-icon {
+        width: 1.55rem;
+        height: 1.55rem;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .wimmel-target-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .wimmel-target-card.is-found .wimmel-target-name {
+        text-decoration: line-through;
+        text-decoration-thickness: 1.5px;
+        opacity: 0.85;
+      }
+
+      .wimmel-target-check {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+        color: #86efac;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+
+      .wimmel-target-card.is-found .wimmel-target-check {
+        opacity: 1;
+      }
+
+      .wimmel-feedback {
+        margin: 0.55rem 0 0;
+        min-height: 1.25rem;
+        font-size: 0.8rem;
+        color: var(--text-soft);
+      }
+
+      .wimmel-feedback.is-success {
+        color: #86efac;
+        font-weight: 600;
+      }
+
+      @media (max-width: 639px) {
+        .wimmel-hud {
+          gap: 0.5rem;
+          padding: 0.5rem 0.6rem;
+        }
+
+        .wimmel-stats {
+          font-size: 0.78rem;
+        }
+
+        .wimmel-targets {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.35rem;
+        }
+
+        .wimmel-target-card {
+          gap: 0.32rem;
+          padding: 0.38rem 0.42rem;
+          font-size: 0.7rem;
+        }
+
+        .wimmel-target-icon {
+          width: 1.25rem;
+          height: 1.25rem;
+        }
+
+        .wimmel-target-name {
+          overflow: visible;
+          text-overflow: clip;
+          white-space: normal;
+          line-height: 1.15;
+        }
+
+        .wimmel-target-check {
+          display: none;
+          width: 0.85rem;
+          height: 0.85rem;
+        }
+
+        .wimmel-target-card.is-found .wimmel-target-check {
+          display: block;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1338,6 +1542,88 @@
 
           <p class="archery-footer-hint">
             Klicke oder tippe in die Winterlichtung, um einen Pfeil abzuschießen.
+          </p>
+        </div>
+      </div>
+
+      <!-- Modales Weihnachts-Wimmelbild vor dem Öffnen (Türchen 5) -->
+      <div
+        id="wimmel-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wimmel-modal-title"
+        data-testid="wimmel-modal"
+        data-game-state="idle"
+        data-found-count="0"
+        data-total-count="8"
+      >
+        <div class="modal-card modal-card--wimmel">
+          <div class="modal-header">
+            <div>
+              <p id="wimmel-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="wimmel-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="wimmel-close-btn"
+              type="button"
+              aria-label="Wimmelbild schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="wimmel-intro" class="modal-body-text"></p>
+
+          <div class="wimmel-hud">
+            <div class="wimmel-stats tabular-nums">
+              <span>Gefunden: <strong id="wimmel-found-label" class="archery-stat-highlight">0</strong> / <span id="wimmel-total-label">8</span></span>
+              <span aria-hidden="true" class="archery-stat-sep">·</span>
+              <span>Tipps übrig: <strong id="wimmel-hints-label">3</strong></span>
+            </div>
+            <div class="wimmel-hud-actions">
+              <button id="wimmel-hint-btn" type="button" class="wimmel-action-btn">
+                Tipp zeigen
+              </button>
+              <button id="wimmel-restart-btn" type="button" class="wimmel-action-btn">
+                Neu starten
+              </button>
+            </div>
+          </div>
+
+          <div class="wimmel-scene-wrap">
+            <canvas
+              id="wimmel-canvas"
+              data-testid="wimmel-canvas"
+              class="wimmel-canvas"
+              width="840"
+              height="480"
+            ></canvas>
+
+            <div id="wimmel-win-overlay" class="archery-overlay hidden">
+              <h3 class="archery-overlay-title">Alle 8 Weihnachtsschätze gefunden!</h3>
+              <p class="archery-overlay-desc">
+                Adlerauge bewiesen — jedes kleine Geheimnis in der Weihnachtsstube wurde entdeckt. Türchen 5 öffnet sich!
+              </p>
+              <div class="archery-overlay-actions">
+                <button id="wimmel-replay-btn" type="button" class="puzzle-shuffle-btn">
+                  Nochmal suchen
+                </button>
+                <button id="wimmel-continue-btn" type="button" class="primary-btn">
+                  Überraschung öffnen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="wimmel-targets" class="wimmel-targets" aria-label="Gesuchte Weihnachtsobjekte"></div>
+
+          <p id="wimmel-feedback" role="status" class="wimmel-feedback">
+            Klicke oder tippe in der Weihnachtsstube auf die 8 versteckten Gegenstände.
           </p>
         </div>
       </div>
@@ -1700,11 +1986,23 @@
         },
         5: {
           day: 5,
-          title: 'Klingende Vorzeit',
+          title: 'Vorweihnachtszauber für Andrea',
           message:
-            'Platzhalter-Überraschung für Tag 5: Ein kleines goldenes Glöckchen läutet den Abend ein.',
+            'Alle acht Weihnachtsschätze gefunden! Lausche deinem ganz persönlichen Weihnachtslied für den 5. Dezember.',
           surpriseType: 'bell',
           theme: 'crimson',
+          wimmel: {
+            type: 'christmas-wimmelbild',
+            title: 'Weihnachts-Wimmelbild: Die gemütliche Weihnachtsstube',
+            intro:
+              'In dieser festlich geschmückten Weihnachtsstube haben sich 8 kleine Weihnachtsschätze versteckt. Finde alle 8 Objekte aus der Suchliste, um Türchen 5 zu öffnen!',
+          },
+          reward: {
+            title: 'Weihnachtslied für Türchen 5',
+            greeting:
+              'Wunderbar entdeckt, Andrea! Alle acht Schätze sind gefunden — mach es dir bei Kerzenschein gemütlich und lausche deinem ganz besonderen Lied für den 5. Dezember.',
+            audioUrl: 'assets/aistudio/05-12-2026_f577c453.mp3',
+          },
         },
         6: {
           day: 6,
@@ -2663,6 +2961,56 @@
           [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C5 * 2].forEach((freq, i) => {
             this.triggerCelestaVoice(freq, now + i * 0.09, 0.55, 0.26);
           });
+        }
+
+        playWimmelFound(foundCount = 1) {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          const scale = [
+            NOTE.C5,
+            NOTE.D5,
+            NOTE.E5,
+            NOTE.G5,
+            NOTE.A4 * 2,
+            NOTE.B4 * 2,
+            NOTE.C5 * 2,
+            NOTE.E5 * 2,
+          ];
+          const base = scale[Math.min(scale.length - 1, Math.max(0, foundCount - 1))];
+          this.triggerCelestaVoice(base, now, 0.34, 0.24);
+          this.triggerCelestaVoice(base * 1.25, now + 0.07, 0.42, 0.2);
+        }
+
+        playWimmelHint() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          this.triggerCelestaVoice(NOTE.E5, now, 0.26, 0.16);
+          this.triggerCelestaVoice(NOTE.B4 * 2, now + 0.08, 0.36, 0.16);
+        }
+
+        playWimmelMiss() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(98, now + 0.09);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.11);
         }
 
         syncGain() {
@@ -6218,6 +6566,8 @@
       let puzzleAutoOpenTimer = null;
       let archeryState = null;
       let archeryAutoOpenTimer = null;
+      let wimmelState = null;
+      let wimmelAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -6272,6 +6622,22 @@
         archeryContinueBtn: document.getElementById('archery-continue-btn'),
         archeryCloseBtn: document.getElementById('archery-close-btn'),
         archeryDiffButtons: Array.from(document.querySelectorAll('[data-archery-diff]')),
+        wimmelModal: document.getElementById('wimmel-modal'),
+        wimmelEyebrow: document.getElementById('wimmel-eyebrow'),
+        wimmelTitle: document.getElementById('wimmel-modal-title'),
+        wimmelIntro: document.getElementById('wimmel-intro'),
+        wimmelFoundLabel: document.getElementById('wimmel-found-label'),
+        wimmelTotalLabel: document.getElementById('wimmel-total-label'),
+        wimmelHintsLabel: document.getElementById('wimmel-hints-label'),
+        wimmelHintBtn: document.getElementById('wimmel-hint-btn'),
+        wimmelRestartBtn: document.getElementById('wimmel-restart-btn'),
+        wimmelCanvas: document.getElementById('wimmel-canvas'),
+        wimmelWinOverlay: document.getElementById('wimmel-win-overlay'),
+        wimmelReplayBtn: document.getElementById('wimmel-replay-btn'),
+        wimmelContinueBtn: document.getElementById('wimmel-continue-btn'),
+        wimmelTargets: document.getElementById('wimmel-targets'),
+        wimmelFeedback: document.getElementById('wimmel-feedback'),
+        wimmelCloseBtn: document.getElementById('wimmel-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -7503,6 +7869,1134 @@
         el.archeryModal.classList.remove('hidden');
       }
 
+      /* =========================================================================
+       * 7b. WEIHNACHTS-WIMMELBILD-LOGIK (TÜRCHEN 5)
+       * ========================================================================= */
+
+      const WIMMEL_TARGETS = [
+        {
+          id: 'bell',
+          name: 'Goldglöckchen',
+          x: 562,
+          y: 184,
+          radius: 30,
+          hint: 'Schau rechts an der Tannengirlande auf dem Kaminsims.',
+          iconSvg:
+            '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c-4.4 0-7 3.2-7 8 0 4.5-1.5 6.8-3 8.5h20c-1.5-1.7-3-4-3-8.5 0-4.8-2.6-8-7-8z" fill="#f4c767" stroke="#b97b18" stroke-width="1.5"/><circle cx="16" cy="24" r="2.6" fill="#d97706"/><circle cx="16" cy="4.2" r="2" fill="#e11d48"/></svg>',
+        },
+        {
+          id: 'gingerbread',
+          name: 'Lebkuchenmann',
+          x: 354,
+          y: 320,
+          radius: 28,
+          hint: 'Jemand Süßes lehnt neben dem Plätzchenteller auf dem Beistelltisch.',
+          iconSvg:
+            '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="5" fill="#9a5324"/><rect x="11" y="13" width="10" height="10" rx="4" fill="#9a5324"/><path d="M6 15h20" stroke="#9a5324" stroke-width="4.5" stroke-linecap="round"/><path d="M12.5 22l-2 6M19.5 22l2 6" stroke="#9a5324" stroke-width="4.5" stroke-linecap="round"/><circle cx="14.3" cy="8.2" r="0.9" fill="#fff"/><circle cx="17.7" cy="8.2" r="0.9" fill="#fff"/><circle cx="16" cy="16" r="1.2" fill="#ef4444"/><circle cx="16" cy="20" r="1.2" fill="#22c55e"/></svg>',
+        },
+        {
+          id: 'mitten',
+          name: 'Roter Fäustling',
+          x: 232,
+          y: 336,
+          radius: 30,
+          hint: 'Im kuscheligen Ohrensessel hat sich ein warmer Handschuh versteckt.',
+          iconSvg:
+            '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 10a5.5 5.5 0 0 1 11 0v6l3.3-2.2a2.2 2.2 0 0 1 2.4 3.6L22 22.5V25H11V10z" fill="#c82838" stroke="#881322" stroke-width="1.3"/><rect x="9.5" y="23.5" width="14" height="4.5" rx="2" fill="#f8fafc"/></svg>',
+        },
+        {
+          id: 'snowglobe',
+          name: 'Schneekugel',
+          x: 136,
+          y: 149,
+          radius: 29,
+          hint: 'Im oberen Fach des großen Bücherregals glitzert etwas Rundes.',
+          iconSvg:
+            '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="14" r="9.5" fill="#bfdbfe" fill-opacity="0.72" stroke="#e2e8f0" stroke-width="1.5"/><path d="M16 8l-4 7h8z" fill="#166534"/><circle cx="12.5" cy="11" r="1" fill="#fff"/><circle cx="19" cy="12.5" r="1" fill="#fff"/><rect x="9.5" y="22.5" width="13" height="5" rx="1.8" fill="#7c3e1b" stroke="#eab308" stroke-width="1"/></svg>',
+        },
+        {
+          id: 'key',
+          name: 'Silberschlüssel',
+          x: 242,
+          y: 252,
+          radius: 29,
+          hint: 'Schau links auf die verschneite Fensterbank unter dem Vorhang.',
+          iconSvg:
+            '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="16" r="4.8" fill="none" stroke="#e2e8f0" stroke-width="2.6"/><path d="M14.5 16h12.5M23 16v4.5M26.5 16v3.5" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/></svg>',
+        },
+        {
+          id: 'nutcracker',
+          name: 'Nussknacker',
+          x: 578,
+          y: 338,
+          radius: 32,
+          hint: 'Rechts am Kaminrand steht ein kleiner Soldat ganz still.',
+          iconSvg:
+            '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11.5" y="4" width="9" height="6" rx="1" fill="#1e293b"/><rect x="12" y="10" width="8" height="6.5" fill="#fde68a"/><rect x="11" y="16.5" width="10" height="8" rx="1.5" fill="#dc2626"/><rect x="12" y="24.5" width="3" height="4.5" fill="#1d4ed8"/><rect x="17" y="24.5" width="3" height="4.5" fill="#1d4ed8"/></svg>',
+        },
+        {
+          id: 'candycane',
+          name: 'Zuckerstange',
+          x: 684,
+          y: 272,
+          radius: 30,
+          hint: 'Tief zwischen den Zweigen des großen Weihnachtsbaums hängt etwas Gestreiftes.',
+          iconSvg:
+            '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 12a5 5 0 0 0-10 0v15" fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/><path d="M21 12a5 5 0 0 0-10 0v15" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="3 3.5" stroke-linecap="round"/></svg>',
+        },
+        {
+          id: 'teddy',
+          name: 'Teddybär',
+          x: 772,
+          y: 386,
+          radius: 32,
+          hint: 'Rechts unter dem Tannenbaum lugt ein pelziger Freund bei den Geschenken hervor.',
+          iconSvg:
+            '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="9" r="3" fill="#a1622b"/><circle cx="21" cy="9" r="3" fill="#a1622b"/><circle cx="16" cy="13" r="6" fill="#b77438"/><ellipse cx="16" cy="22" rx="6.5" ry="6" fill="#b77438"/><ellipse cx="16" cy="14.2" rx="2.6" ry="2" fill="#eab382"/><path d="M12.5 18.2h7" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/></svg>',
+        },
+      ];
+
+      function stopWimmelLoop() {
+        if (wimmelAutoOpenTimer !== null) {
+          window.clearTimeout(wimmelAutoOpenTimer);
+          wimmelAutoOpenTimer = null;
+        }
+        if (wimmelState && wimmelState.rafId) {
+          window.cancelAnimationFrame(wimmelState.rafId);
+          wimmelState.rafId = 0;
+        }
+      }
+
+      function closeWimmelModal() {
+        stopWimmelLoop();
+        wimmelState = null;
+        el.wimmelModal.dataset.gameState = 'idle';
+        el.wimmelModal.classList.add('hidden');
+      }
+
+      function finishWimmelGame() {
+        if (!wimmelState) return;
+        const { door, focusCamera } = wimmelState;
+        closeWimmelModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function syncWimmelUi() {
+        if (!wimmelState) return;
+        const foundCount = wimmelState.foundIds.size;
+        el.wimmelFoundLabel.textContent = String(foundCount);
+        el.wimmelTotalLabel.textContent = String(WIMMEL_TARGETS.length);
+        el.wimmelHintsLabel.textContent = String(wimmelState.hintsLeft);
+        el.wimmelHintBtn.disabled =
+          wimmelState.status !== 'playing' || wimmelState.hintsLeft <= 0;
+        el.wimmelModal.dataset.gameState = wimmelState.status;
+        el.wimmelModal.dataset.foundCount = String(foundCount);
+        el.wimmelModal.dataset.totalCount = String(WIMMEL_TARGETS.length);
+
+        const hintTargetId =
+          wimmelState.hint && wimmelState.hint.timer > 0 ? wimmelState.hint.id : null;
+
+        el.wimmelTargets.innerHTML = '';
+        for (const item of WIMMEL_TARGETS) {
+          const isFound = wimmelState.foundIds.has(item.id);
+          const card = document.createElement('div');
+          card.className = `wimmel-target-card${isFound ? ' is-found' : ''}${
+            !isFound && hintTargetId === item.id ? ' is-hinted' : ''
+          }`;
+          card.dataset.wimmelItem = item.id;
+          card.dataset.found = String(isFound);
+          card.innerHTML = `
+            <span class="wimmel-target-icon">${item.iconSvg}</span>
+            <span class="wimmel-target-name">${item.name}</span>
+            <svg class="wimmel-target-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          `;
+          el.wimmelTargets.appendChild(card);
+        }
+      }
+
+      function drawWimmelHiddenTarget(ctx, item, elapsed, isFound) {
+        ctx.save();
+        ctx.translate(item.x, item.y);
+
+        if (item.id === 'bell') {
+          ctx.rotate(0.16);
+          ctx.fillStyle = '#e7b84e';
+          ctx.strokeStyle = '#8b570c';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-10, 9);
+          ctx.quadraticCurveTo(-8, -8, 0, -10);
+          ctx.quadraticCurveTo(8, -8, 10, 9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fff5cf';
+          ctx.beginPath();
+          ctx.ellipse(-3, -1, 1.8, 5, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#b45309';
+          ctx.beginPath();
+          ctx.arc(0, 10.5, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#c82838';
+          ctx.beginPath();
+          ctx.arc(0, -10.5, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (item.id === 'gingerbread') {
+          ctx.rotate(-0.18);
+          ctx.fillStyle = '#9a5424';
+          ctx.strokeStyle = '#5c2d0c';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(-12, -4, 24, 5.5, 2.7);
+          ctx.roundRect(-5.5, -5, 11, 13, 4);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(0, -11, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.roundRect(-6.5, 6, 5, 10, 2.5);
+          ctx.roundRect(1.5, 6, 5, 10, 2.5);
+          ctx.fill();
+          // Zuckerguss
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(-2.2, -12, 1.1, 0, Math.PI * 2);
+          ctx.arc(2.2, -12, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(0, -10.2, 2.5, 0.15, Math.PI - 0.15);
+          ctx.stroke();
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath();
+          ctx.arc(0, -2, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath();
+          ctx.arc(0, 2.5, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (item.id === 'mitten') {
+          ctx.rotate(0.28);
+          ctx.fillStyle = '#b91c2e';
+          ctx.strokeStyle = '#74111d';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(-8.5, -13, 15, 21, 7.5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.roundRect(4, -2, 8.5, 5.5, 2.7);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.roundRect(-9.5, 6, 17, 6, 2.5);
+          ctx.fill();
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-1, -7);
+          ctx.lineTo(-1, -1);
+          ctx.moveTo(-4, -4);
+          ctx.lineTo(2, -4);
+          ctx.stroke();
+        } else if (item.id === 'snowglobe') {
+          // Glaskugel
+          const glassGrad = ctx.createRadialGradient(-4, -8, 2, 0, -4, 15);
+          glassGrad.addColorStop(0, 'rgba(235, 248, 255, 0.92)');
+          glassGrad.addColorStop(0.7, 'rgba(125, 190, 238, 0.65)');
+          glassGrad.addColorStop(1, 'rgba(56, 114, 174, 0.72)');
+          ctx.fillStyle = glassGrad;
+          ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.arc(0, -4, 13.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Mini-Tannenbaum darin
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          ctx.moveTo(0, -12);
+          ctx.lineTo(-5.5, -1);
+          ctx.lineTo(5.5, -1);
+          ctx.closePath();
+          ctx.fill();
+          // Schneeflocken
+          ctx.fillStyle = '#ffffff';
+          const drift = Math.sin(elapsed * 2) * 1.4;
+          ctx.beginPath();
+          ctx.arc(-5, -7 + drift, 1.1, 0, Math.PI * 2);
+          ctx.arc(5, -9 - drift, 1.1, 0, Math.PI * 2);
+          ctx.arc(3, -3 + drift * 0.7, 1, 0, Math.PI * 2);
+          ctx.fill();
+          // Holzsockel
+          ctx.fillStyle = '#5f2f12';
+          ctx.strokeStyle = '#eab308';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(-10.5, 8, 21, 7.5, 2.2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (item.id === 'key') {
+          ctx.rotate(-0.08);
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(-10, 0, 5.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-4.5, 0);
+          ctx.lineTo(13, 0);
+          ctx.moveTo(7.5, 0);
+          ctx.lineTo(7.5, 5.5);
+          ctx.moveTo(11.5, 0);
+          ctx.lineTo(11.5, 4.5);
+          ctx.stroke();
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(-10, 0, 5.5, 0.3, 2.6);
+          ctx.stroke();
+        } else if (item.id === 'nutcracker') {
+          // Stiefel & Beine
+          ctx.fillStyle = '#1e3a8a';
+          ctx.fillRect(-6, 12, 5, 9);
+          ctx.fillRect(1, 12, 5, 9);
+          ctx.fillStyle = '#111827';
+          ctx.fillRect(-6.8, 19, 6, 3.5);
+          ctx.fillRect(0.8, 19, 6, 3.5);
+          // Uniformjacke
+          ctx.fillStyle = '#c81e30';
+          ctx.fillRect(-8, -2, 16, 14);
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(-8, 8, 16, 2.5);
+          ctx.fillRect(-3.5, 1, 7, 1.5);
+          ctx.fillRect(-3.5, 4.5, 7, 1.5);
+          // Kopf & Bart
+          ctx.fillStyle = '#fde68a';
+          ctx.fillRect(-6.5, -13, 13, 11);
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.moveTo(-5, -5);
+          ctx.lineTo(5, -5);
+          ctx.lineTo(0, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#111827';
+          ctx.beginPath();
+          ctx.arc(-2.5, -9, 1.2, 0, Math.PI * 2);
+          ctx.arc(2.5, -9, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+          // Hoher Tschako-Hut
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(-7.5, -23, 15, 10.5);
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(-7.5, -14.5, 15, 2.2);
+          ctx.beginPath();
+          ctx.arc(0, -18.5, 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (item.id === 'candycane') {
+          ctx.rotate(0.22);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#f8fafc';
+          ctx.lineWidth = 5.5;
+          ctx.beginPath();
+          ctx.arc(1, -6, 6.5, Math.PI, 0, false);
+          ctx.lineTo(7.5, 14);
+          ctx.stroke();
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 5.5;
+          ctx.setLineDash([4.2, 4.2]);
+          ctx.beginPath();
+          ctx.arc(1, -6, 6.5, Math.PI, 0, false);
+          ctx.lineTo(7.5, 14);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else if (item.id === 'teddy') {
+          // Ohren & Kopf
+          ctx.fillStyle = '#9c5a25';
+          ctx.beginPath();
+          ctx.arc(-7.5, -14, 4.2, 0, Math.PI * 2);
+          ctx.arc(7.5, -14, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+          // Körper
+          ctx.fillStyle = '#b46b2f';
+          ctx.beginPath();
+          ctx.ellipse(0, 4, 10.5, 11.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Pfoten
+          ctx.beginPath();
+          ctx.ellipse(-10.5, 2, 4, 6, 0.35, 0, Math.PI * 2);
+          ctx.ellipse(10.5, 2, 4, 6, -0.35, 0, Math.PI * 2);
+          ctx.fill();
+          // Kopf
+          ctx.beginPath();
+          ctx.arc(0, -9, 9, 0, Math.PI * 2);
+          ctx.fill();
+          // Schnauze & Bauch
+          ctx.fillStyle = '#eab382';
+          ctx.beginPath();
+          ctx.ellipse(0, -7, 4.2, 3.2, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 5, 6, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Augen, Nase, Schleife
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.arc(-3.2, -10.8, 1.3, 0, Math.PI * 2);
+          ctx.arc(3.2, -10.8, 1.3, 0, Math.PI * 2);
+          ctx.arc(0, -8, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(-5.5, -1.5, 11, 3.2);
+        }
+
+        if (isFound) {
+          ctx.strokeStyle = 'rgba(134, 239, 172, 0.92)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(0, 0, item.radius - 4, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(22, 101, 52, 0.9)';
+          ctx.beginPath();
+          ctx.arc(item.radius - 8, -(item.radius - 8), 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#dcfce7';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(item.radius - 12, -(item.radius - 8));
+          ctx.lineTo(item.radius - 9, -(item.radius - 5));
+          ctx.lineTo(item.radius - 4.5, -(item.radius - 11));
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawWimmelSceneFrame() {
+        const canvas = el.wimmelCanvas;
+        const ctx = canvas.getContext('2d');
+        if (!ctx || !wimmelState) return;
+        const W = canvas.width;
+        const H = canvas.height;
+        const elapsed = (performance.now() - wimmelState.startedAt) / 1000;
+
+        // 1. Gemütliche Weihnachtsstube - Wand & Holzverkleidung
+        const wallGrad = ctx.createLinearGradient(0, 0, 0, 390);
+        wallGrad.addColorStop(0, '#4f131f');
+        wallGrad.addColorStop(1, '#320b14');
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(0, 0, W, 390);
+
+        // Dezente Tapetenstreifen
+        ctx.fillStyle = 'rgba(255, 224, 178, 0.035)';
+        for (let x = 0; x < W; x += 28) {
+          ctx.fillRect(x, 0, 10, 330);
+        }
+
+        // Deckenleiste
+        ctx.fillStyle = '#2d1810';
+        ctx.fillRect(0, 0, W, 14);
+        ctx.fillStyle = '#c89b4b';
+        ctx.fillRect(0, 14, W, 3);
+
+        // Untere Holzvertäfelung
+        ctx.fillStyle = '#3b1f12';
+        ctx.fillRect(0, 326, W, 64);
+        ctx.fillStyle = '#59321e';
+        ctx.fillRect(0, 324, W, 6);
+        ctx.strokeStyle = '#28130a';
+        ctx.lineWidth = 2;
+        for (let px = 18; px < W; px += 62) {
+          ctx.strokeRect(px, 338, 46, 42);
+        }
+
+        // Holzboden mit warmen Dielen
+        const floorGrad = ctx.createLinearGradient(0, 388, 0, H);
+        floorGrad.addColorStop(0, '#5a331d');
+        floorGrad.addColorStop(1, '#2b160c');
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, 388, W, H - 388);
+        ctx.strokeStyle = 'rgba(20, 8, 4, 0.55)';
+        ctx.lineWidth = 1.5;
+        for (let y = 406; y < H; y += 22) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          ctx.stroke();
+        }
+
+        // 2. Verschneites Winterfenster links-mittig (x: 215..365, y: 48..252)
+        const winX = 216;
+        const winY = 48;
+        const winW = 148;
+        const winH = 204;
+        const skyGrad = ctx.createLinearGradient(winX, winY, winX, winY + winH);
+        skyGrad.addColorStop(0, '#07142b');
+        skyGrad.addColorStop(1, '#183766');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(winX, winY, winW, winH);
+
+        // Mond & Sterne draußen
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath();
+        ctx.arc(winX + 108, winY + 42, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#091832';
+        ctx.beginPath();
+        ctx.arc(winX + 114, winY + 38, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        for (let s = 0; s < 14; s++) {
+          const sx = winX + ((s * 37) % (winW - 16)) + 8;
+          const sy = winY + ((s * 23 + Math.floor(elapsed * 18)) % (winH - 40)) + 8;
+          ctx.fillRect(sx, sy, 2, 2);
+        }
+        // Verschneite Tannen draußen
+        ctx.fillStyle = '#0f2c27';
+        ctx.beginPath();
+        ctx.moveTo(winX + 35, winY + 135);
+        ctx.lineTo(winX + 8, winY + winH - 12);
+        ctx.lineTo(winX + 62, winY + winH - 12);
+        ctx.closePath();
+        ctx.moveTo(winX + 104, winY + 118);
+        ctx.lineTo(winX + 70, winY + winH - 12);
+        ctx.lineTo(winX + 138, winY + winH - 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(winX, winY + winH - 14, winW, 14);
+
+        // Fenstersprossen
+        ctx.strokeStyle = '#512d1a';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(winX, winY, winW, winH);
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(winX + winW / 2, winY);
+        ctx.lineTo(winX + winW / 2, winY + winH);
+        ctx.moveTo(winX, winY + 95);
+        ctx.lineTo(winX + winW, winY + 95);
+        ctx.stroke();
+
+        // Vorhänge links & rechts vom Fenster
+        ctx.fillStyle = '#6f1122';
+        ctx.beginPath();
+        ctx.moveTo(202, 42);
+        ctx.lineTo(234, 42);
+        ctx.quadraticCurveTo(222, 145, 232, 250);
+        ctx.lineTo(202, 250);
+        ctx.closePath();
+        ctx.moveTo(378, 42);
+        ctx.lineTo(346, 42);
+        ctx.quadraticCurveTo(358, 145, 348, 250);
+        ctx.lineTo(378, 250);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#d4a345';
+        ctx.fillRect(198, 38, 184, 6);
+        // Fensterbank
+        ctx.fillStyle = '#693c23';
+        ctx.fillRect(204, 249, 174, 12);
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillRect(216, 249, 148, 2);
+
+        // 3. Großes Bücherregal links (x: 24..184, y: 66..388)
+        ctx.fillStyle = '#3f2213';
+        ctx.fillRect(24, 66, 160, 322);
+        ctx.fillStyle = '#241209';
+        for (const sy of [82, 164, 246, 320]) {
+          ctx.fillRect(34, sy, 140, 74);
+          ctx.fillStyle = '#59311b';
+          ctx.fillRect(24, sy + 74, 160, 8);
+          ctx.fillStyle = '#241209';
+        }
+        // Bücher & Deko auf dem Regal
+        const bookSpecs = [
+          [40, 96, 13, 60, '#881337'],
+          [54, 102, 11, 54, '#14532d'],
+          [66, 93, 14, 63, '#b45309'],
+          [81, 104, 12, 52, '#1e3a8a'],
+          [94, 98, 11, 58, '#7f1d1d'],
+          // Zweites Regal (Platz für Schneekugel bei x=136,y=149)
+          [38, 180, 14, 58, '#1e40af'],
+          [53, 186, 12, 52, '#991b1b'],
+          [66, 178, 13, 60, '#065f46'],
+          [158, 188, 12, 50, '#78350f'],
+          // Drittes Regal
+          [40, 262, 12, 58, '#166534'],
+          [53, 258, 15, 62, '#9f1239'],
+          [69, 266, 12, 54, '#ca8a04'],
+          [116, 262, 14, 58, '#1e3a8a'],
+          [131, 268, 11, 52, '#7c2d12'],
+          [143, 260, 14, 60, '#14532d'],
+        ];
+        for (const [bx, by, bw, bh, bc] of bookSpecs) {
+          ctx.fillStyle = bc;
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.fillStyle = 'rgba(255, 224, 138, 0.45)';
+          ctx.fillRect(bx + 2, by + 8, bw - 4, 3);
+        }
+        // Kleine Teekanne & Tannenzapfen als Deko im Regal
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath();
+        ctx.arc(96, 304, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(91, 289, 10, 4);
+        // Gerollte Notenblätter im untersten Fach
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(46, 362, 46, 10);
+        ctx.fillRect(52, 351, 44, 10);
+        ctx.fillStyle = '#b91c1c';
+        ctx.fillRect(67, 362, 5, 10);
+
+        // Kuckucks-/Pendeluhr an der Wand zwischen Fenster & Kamin
+        ctx.fillStyle = '#472614';
+        ctx.fillRect(368, 72, 34, 46);
+        ctx.beginPath();
+        ctx.moveTo(364, 74);
+        ctx.lineTo(385, 54);
+        ctx.lineTo(406, 74);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath();
+        ctx.arc(385, 95, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#1f2937';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(385, 95);
+        ctx.lineTo(385, 88);
+        ctx.moveTo(385, 95);
+        ctx.lineTo(391, 97);
+        ctx.stroke();
+        // Schwingendes Pendel
+        const pendAngle = Math.sin(elapsed * 2.6) * 0.25;
+        ctx.save();
+        ctx.translate(385, 118);
+        ctx.rotate(pendAngle);
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 28);
+        ctx.stroke();
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(0, 28, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 4. Großer Steinkamin in der Mitte (x: 392..594, y: 170..388)
+        ctx.fillStyle = '#5c4b47';
+        ctx.fillRect(422, 0, 142, 174);
+        ctx.fillStyle = '#6f5b55';
+        ctx.fillRect(394, 174, 198, 214);
+        // Steinfugen
+        ctx.strokeStyle = 'rgba(30, 20, 18, 0.45)';
+        ctx.lineWidth = 1.5;
+        for (let sy = 192; sy < 386; sy += 24) {
+          ctx.beginPath();
+          ctx.moveTo(394, sy);
+          ctx.lineTo(592, sy);
+          ctx.stroke();
+        }
+        // Kaminsims
+        ctx.fillStyle = '#4e2b17';
+        ctx.fillRect(384, 162, 218, 16);
+
+        // Kaminöffnung & Feuer
+        ctx.fillStyle = '#181010';
+        ctx.beginPath();
+        ctx.roundRect(436, 250, 114, 138, [46, 46, 0, 0]);
+        ctx.fill();
+        // Warmer Feuerschein
+        const fireFlicker = Math.sin(elapsed * 9) * 4 + Math.cos(elapsed * 14) * 2.5;
+        const hearthGlow = ctx.createRadialGradient(493, 352, 8, 493, 345, 92);
+        hearthGlow.addColorStop(0, 'rgba(255, 196, 77, 0.72)');
+        hearthGlow.addColorStop(0.5, 'rgba(249, 115, 22, 0.28)');
+        hearthGlow.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        ctx.fillStyle = hearthGlow;
+        ctx.beginPath();
+        ctx.arc(493, 345, 92, 0, Math.PI * 2);
+        ctx.fill();
+        // Holzscheite
+        ctx.fillStyle = '#451a03';
+        ctx.fillRect(458, 366, 70, 13);
+        ctx.fillRect(466, 357, 52, 10);
+        // Flammen
+        ctx.fillStyle = '#ea580c';
+        ctx.beginPath();
+        ctx.moveTo(462, 364);
+        ctx.quadraticCurveTo(474, 314 + fireFlicker, 493, 304 + fireFlicker * 0.7);
+        ctx.quadraticCurveTo(514, 318 - fireFlicker * 0.5, 524, 364);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.moveTo(476, 364);
+        ctx.quadraticCurveTo(492, 322 + fireFlicker, 510, 364);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bild über dem Kamin
+        ctx.fillStyle = '#c89b4b';
+        ctx.fillRect(444, 56, 98, 72);
+        ctx.fillStyle = '#1e3a5f';
+        ctx.fillRect(450, 62, 86, 60);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(450, 122);
+        ctx.lineTo(478, 86);
+        ctx.lineTo(502, 105);
+        ctx.lineTo(522, 82);
+        ctx.lineTo(536, 122);
+        ctx.closePath();
+        ctx.fill();
+
+        // Tannengirlande & Socken am Kaminsims
+        ctx.strokeStyle = '#14532d';
+        ctx.lineWidth = 11;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(394, 174);
+        ctx.quadraticCurveTo(445, 198, 493, 178);
+        ctx.quadraticCurveTo(540, 198, 586, 176);
+        ctx.stroke();
+        // Rote Beeren an der Girlande
+        ctx.fillStyle = '#dc2626';
+        for (const [rx, ry] of [
+          [414, 184],
+          [442, 188],
+          [476, 182],
+          [512, 185],
+          [542, 187],
+        ]) {
+          ctx.beginPath();
+          ctx.arc(rx, ry, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Strümpfe am Kamin
+        const stockings = [
+          [448, '#b91c1c', '#f8fafc'],
+          [488, '#15803d', '#fde68a'],
+          [526, '#1d4ed8', '#f8fafc'],
+        ];
+        for (const [sx, sc, cuff] of stockings) {
+          ctx.fillStyle = sc;
+          ctx.beginPath();
+          ctx.roundRect(sx, 192, 16, 30, 5);
+          ctx.roundRect(sx, 214, 24, 12, 6);
+          ctx.fill();
+          ctx.fillStyle = cuff;
+          ctx.fillRect(sx - 1, 189, 18, 7);
+        }
+        // Kamin-Kerzenhalter links auf dem Sims
+        ctx.fillStyle = '#d4a345';
+        ctx.fillRect(408, 146, 12, 16);
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(411, 130, 6, 16);
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.ellipse(414, 125 + Math.sin(elapsed * 8) * 0.8, 3, 5.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Kaminbesteck ganz links am Kamin
+        ctx.strokeStyle = '#9ca3af';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(405, 314);
+        ctx.lineTo(405, 384);
+        ctx.moveTo(414, 320);
+        ctx.lineTo(414, 384);
+        ctx.stroke();
+
+        // 5. Gemütlicher Teppich
+        ctx.fillStyle = '#7f1d1d';
+        ctx.beginPath();
+        ctx.ellipse(490, 434, 165, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(490, 434, 152, 27, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Kleine Holz-Eisenbahn auf dem Teppich als Deko
+        ctx.fillStyle = '#15803d';
+        ctx.fillRect(465, 422, 34, 14);
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(485, 412, 14, 12);
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.arc(472, 438, 4.5, 0, Math.PI * 2);
+        ctx.arc(491, 438, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 6. Ohrensessel links-mittig (x: 208..330, y: 262..412)
+        ctx.fillStyle = '#14532d';
+        ctx.beginPath();
+        ctx.roundRect(216, 266, 98, 96, 18);
+        ctx.fill();
+        ctx.fillStyle = '#166534';
+        ctx.beginPath();
+        ctx.roundRect(226, 336, 86, 48, 10);
+        ctx.fill();
+        // Armlehnen
+        ctx.fillStyle = '#114223';
+        ctx.beginPath();
+        ctx.roundRect(208, 318, 28, 66, 10);
+        ctx.roundRect(298, 318, 26, 66, 10);
+        ctx.fill();
+        // Karo-Kissen & schlafende rote Katze im Sessel
+        ctx.fillStyle = '#b91c1c';
+        ctx.beginPath();
+        ctx.roundRect(256, 304, 34, 30, 6);
+        ctx.fill();
+        ctx.fillStyle = '#ea580c';
+        ctx.beginPath();
+        ctx.ellipse(276, 344, 19, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(290, 339, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Beistelltisch neben dem Sessel (x: 332..386, y: 326..402)
+        ctx.fillStyle = '#5c341d';
+        ctx.fillRect(354, 336, 9, 64);
+        ctx.fillRect(338, 396, 40, 7);
+        ctx.beginPath();
+        ctx.ellipse(358, 332, 32, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Plätzchenteller & Kakao-Tasse
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.ellipse(368, 330, 14, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(341, 320, 12, 12);
+
+        // 7. Großer geschmückter Weihnachtsbaum rechts (cx: 716, y: 46..396)
+        ctx.fillStyle = '#4a2915';
+        ctx.fillRect(704, 368, 24, 42);
+
+        const treeTiers = [
+          [716, 56, 38, 72],
+          [716, 104, 58, 82],
+          [716, 160, 78, 92],
+          [716, 224, 96, 98],
+          [716, 290, 114, 98],
+        ];
+        for (const [tx, ty, tw, th] of treeTiers) {
+          ctx.fillStyle = '#11442a';
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(tx - tw, ty + th);
+          ctx.lineTo(tx + tw, ty + th);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(226, 244, 232, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(tx - tw + 10, ty + th - 2);
+          ctx.lineTo(tx + tw - 10, ty + th - 2);
+          ctx.stroke();
+        }
+        // Baumspitzen-Stern
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const r = k % 2 === 0 ? 18 : 7.5;
+          const a = -Math.PI / 2 + (k * Math.PI) / 5;
+          const sx = 716 + Math.cos(a) * r;
+          const sy = 44 + Math.sin(a) * r;
+          if (k === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Goldene Girlanden & funkelnde Lichter & Kugeln
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.72)';
+        ctx.lineWidth = 2.4;
+        for (const [gy, gw] of [
+          [148, 42],
+          [212, 66],
+          [282, 86],
+          [346, 100],
+        ]) {
+          ctx.beginPath();
+          ctx.moveTo(716 - gw, gy);
+          ctx.quadraticCurveTo(716, gy + 16, 716 + gw, gy);
+          ctx.stroke();
+        }
+        const treeOrnaments = [
+          [700, 128, '#dc2626', 6],
+          [734, 152, '#facc15', 6.5],
+          [682, 206, '#3b82f6', 6.5],
+          [748, 224, '#dc2626', 7],
+          [718, 192, '#f8fafc', 6],
+          [660, 294, '#facc15', 7],
+          [724, 296, '#dc2626', 7],
+          [766, 306, '#3b82f6', 6.5],
+          [644, 358, '#dc2626', 7.5],
+          [712, 356, '#facc15', 7.5],
+          [774, 354, '#f8fafc', 7],
+        ];
+        for (const [ox, oy, oc, or] of treeOrnaments) {
+          ctx.fillStyle = oc;
+          ctx.beginPath();
+          ctx.arc(ox, oy, or, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Lichterkette
+        for (let i = 0; i < 16; i++) {
+          const pulse = 0.55 + 0.45 * Math.sin(elapsed * 3.5 + i * 1.1);
+          const lx = 656 + ((i * 53) % 120);
+          const ly = 112 + i * 16;
+          ctx.fillStyle = `rgba(255, 234, 138, ${pulse.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Geschenkpakete unter dem Baum
+        const gifts = [
+          [632, 376, 46, 36, '#b91c1c', '#facc15'],
+          [682, 386, 40, 30, '#1d4ed8', '#f8fafc'],
+          [726, 382, 38, 34, '#15803d', '#ef4444'],
+        ];
+        for (const [gx, gy, gw, gh, gc, rc] of gifts) {
+          ctx.fillStyle = gc;
+          ctx.fillRect(gx, gy, gw, gh);
+          ctx.fillStyle = rc;
+          ctx.fillRect(gx + gw / 2 - 3, gy, 6, gh);
+          ctx.fillRect(gx, gy + gh / 2 - 3, gw, 6);
+        }
+        // Flechtkorb rechts für den kleinen Teddy
+        ctx.fillStyle = '#8b5a2b';
+        ctx.beginPath();
+        ctx.roundRect(752, 388, 42, 26, 6);
+        ctx.fill();
+
+        // 8. Alle 8 versteckten Wimmelbild-Objekte zeichnen
+        for (const item of WIMMEL_TARGETS) {
+          drawWimmelHiddenTarget(
+            ctx,
+            item,
+            elapsed,
+            wimmelState.foundIds.has(item.id),
+          );
+        }
+
+        // Aktiver Tipp-Pulsring auf Canvas
+        if (wimmelState.hint && wimmelState.hint.timer > 0) {
+          const target = WIMMEL_TARGETS.find((t) => t.id === wimmelState.hint.id);
+          if (target) {
+            const pulse = 0.5 + 0.5 * Math.sin(elapsed * 6);
+            ctx.save();
+            ctx.strokeStyle = `rgba(250, 204, 21, ${0.55 + pulse * 0.45})`;
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.arc(target.x, target.y, target.radius + 6 + pulse * 6, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Klick-Effekte (Funken bei Fund, dezenter Ring bei Fehlklick)
+        for (const fx of wimmelState.effects) {
+          const ratio = Math.max(0, fx.life / fx.maxLife);
+          if (fx.kind === 'miss') {
+            ctx.save();
+            ctx.strokeStyle = `rgba(248, 113, 113, ${ratio * 0.85})`;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.arc(fx.x, fx.y, 10 + (1 - ratio) * 18, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.fillStyle = `rgba(253, 224, 71, ${ratio})`;
+            ctx.beginPath();
+            ctx.arc(fx.x, fx.y, fx.size * ratio, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+
+      function tickWimmelFrame(now) {
+        if (!wimmelState) return;
+        const dt = Math.min(0.06, Math.max(0.001, (now - wimmelState.lastTime) / 1000));
+        wimmelState.lastTime = now;
+
+        if (wimmelState.hint && wimmelState.hint.timer > 0) {
+          wimmelState.hint.timer = Math.max(0, wimmelState.hint.timer - dt);
+          if (wimmelState.hint.timer <= 0) {
+            wimmelState.hint = null;
+            syncWimmelUi();
+          }
+        }
+
+        for (let i = wimmelState.effects.length - 1; i >= 0; i--) {
+          const fx = wimmelState.effects[i];
+          fx.life -= dt;
+          fx.x += fx.vx * dt;
+          fx.y += fx.vy * dt;
+          if (fx.life <= 0) {
+            wimmelState.effects.splice(i, 1);
+          }
+        }
+
+        drawWimmelSceneFrame();
+        wimmelState.rafId = window.requestAnimationFrame(tickWimmelFrame);
+      }
+
+      function handleWimmelCanvasClick(cx, cy) {
+        if (!wimmelState || wimmelState.status !== 'playing') return;
+
+        let matched = null;
+        let bestDist = Infinity;
+        for (const item of WIMMEL_TARGETS) {
+          if (wimmelState.foundIds.has(item.id)) continue;
+          const dist = Math.hypot(cx - item.x, cy - item.y);
+          if (dist <= item.radius && dist < bestDist) {
+            bestDist = dist;
+            matched = item;
+          }
+        }
+
+        if (!matched) {
+          music.playWimmelMiss();
+          wimmelState.effects.push({
+            kind: 'miss',
+            x: cx,
+            y: cy,
+            vx: 0,
+            vy: 0,
+            size: 4,
+            life: 0.45,
+            maxLife: 0.45,
+          });
+          el.wimmelFeedback.textContent =
+            'Hier versteckt sich leider keiner der 8 Schätze — such weiter!';
+          el.wimmelFeedback.classList.remove('is-success');
+          return;
+        }
+
+        wimmelState.foundIds.add(matched.id);
+        if (wimmelState.hint && wimmelState.hint.id === matched.id) {
+          wimmelState.hint = null;
+        }
+        music.playWimmelFound(wimmelState.foundIds.size);
+
+        for (let p = 0; p < 14; p++) {
+          const ang = (p / 14) * Math.PI * 2;
+          const spd = 35 + Math.random() * 65;
+          wimmelState.effects.push({
+            kind: 'sparkle',
+            x: matched.x,
+            y: matched.y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: 3.5 + Math.random() * 2.5,
+            life: 0.65,
+            maxLife: 0.65,
+          });
+        }
+
+        const remaining = WIMMEL_TARGETS.length - wimmelState.foundIds.size;
+        if (remaining > 0) {
+          el.wimmelFeedback.textContent = `Gefunden: ${matched.name}! Noch ${remaining} ${
+            remaining === 1 ? 'Schatz' : 'Schätze'
+          } übrig.`;
+          el.wimmelFeedback.classList.add('is-success');
+          syncWimmelUi();
+          return;
+        }
+
+        wimmelState.status = 'won';
+        music.playVictoryFanfare();
+        el.wimmelFeedback.textContent =
+          'Alle 8 Schätze entdeckt! Türchen 5 öffnet sich gleich…';
+        el.wimmelFeedback.classList.add('is-success');
+        el.wimmelWinOverlay.classList.remove('hidden');
+        syncWimmelUi();
+        wimmelAutoOpenTimer = window.setTimeout(() => {
+          finishWimmelGame();
+        }, 1250);
+      }
+
+      function triggerWimmelHint() {
+        if (!wimmelState || wimmelState.status !== 'playing') return;
+        if (wimmelState.hintsLeft <= 0) return;
+
+        const remaining = WIMMEL_TARGETS.filter(
+          (item) => !wimmelState.foundIds.has(item.id),
+        );
+        if (remaining.length === 0) return;
+
+        const chosen = remaining[Math.floor(Math.random() * remaining.length)];
+        wimmelState.hintsLeft -= 1;
+        wimmelState.hint = { id: chosen.id, timer: 4.5 };
+        music.playWimmelHint();
+        el.wimmelFeedback.textContent = `Tipp zu „${chosen.name}“: ${chosen.hint}`;
+        el.wimmelFeedback.classList.remove('is-success');
+        syncWimmelUi();
+      }
+
+      function startWimmelRound() {
+        if (!wimmelState) return;
+        stopWimmelLoop();
+        wimmelState.status = 'playing';
+        wimmelState.foundIds = new Set();
+        wimmelState.hintsLeft = 3;
+        wimmelState.hint = null;
+        wimmelState.effects = [];
+        wimmelState.startedAt = performance.now();
+        wimmelState.lastTime = performance.now();
+
+        el.wimmelWinOverlay.classList.add('hidden');
+        el.wimmelFeedback.textContent =
+          'Klicke oder tippe in der Weihnachtsstube auf die 8 versteckten Gegenstände.';
+        el.wimmelFeedback.classList.remove('is-success');
+        syncWimmelUi();
+        drawWimmelSceneFrame();
+        wimmelState.rafId = window.requestAnimationFrame(tickWimmelFrame);
+      }
+
+      function openWimmelModal(door, focusCamera) {
+        if (!door.wimmel) return;
+        stopWimmelLoop();
+        wimmelState = {
+          door,
+          focusCamera,
+          status: 'playing',
+          foundIds: new Set(),
+          hintsLeft: 3,
+          hint: null,
+          effects: [],
+          startedAt: performance.now(),
+          lastTime: performance.now(),
+          rafId: 0,
+        };
+
+        el.wimmelEyebrow.textContent = `Türchen ${door.day} · Wimmelbild`;
+        el.wimmelTitle.textContent = door.wimmel.title;
+        el.wimmelIntro.textContent = door.wimmel.intro;
+        el.wimmelModal.classList.remove('hidden');
+        startWimmelRound();
+      }
+
       function closeRewardModal() {
         rewardDoor = null;
         el.rewardAudio.pause();
@@ -7617,6 +9111,12 @@
           ) {
             closeArcheryModal();
           }
+          if (
+            wimmelState &&
+            !checkDoorUnlock(wimmelState.door.day, activeDate, false).unlocked
+          ) {
+            closeWimmelModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -7709,6 +9209,13 @@
           openArcheryModal(content, focusCamera);
           return;
         }
+        if (!isCurrentlyOpen && content.wimmel) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openWimmelModal(content, focusCamera);
+          return;
+        }
 
         openDoorNow(day, focusCamera);
       }
@@ -7773,6 +9280,19 @@
         const cx = ((e.clientX - rect.left) / rect.width) * el.archeryCanvas.width;
         const cy = ((e.clientY - rect.top) / rect.height) * el.archeryCanvas.height;
         fireArcheryArrow(cx, cy);
+      });
+
+      el.wimmelCloseBtn.addEventListener('click', closeWimmelModal);
+      el.wimmelHintBtn.addEventListener('click', triggerWimmelHint);
+      el.wimmelRestartBtn.addEventListener('click', startWimmelRound);
+      el.wimmelReplayBtn.addEventListener('click', startWimmelRound);
+      el.wimmelContinueBtn.addEventListener('click', finishWimmelGame);
+      el.wimmelCanvas.addEventListener('pointerdown', (e) => {
+        if (!wimmelState || wimmelState.status !== 'playing') return;
+        const rect = el.wimmelCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * el.wimmelCanvas.width;
+        const cy = ((e.clientY - rect.top) / rect.height) * el.wimmelCanvas.height;
+        handleWimmelCanvasClick(cx, cy);
       });
 
       el.rewardCloseBtn.addEventListener('click', closeRewardModal);
@@ -7865,6 +9385,7 @@
         closeRiddleModal();
         closePuzzleModal();
         closeArcheryModal();
+        closeWimmelModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -7885,6 +9406,7 @@
         closeRiddleModal();
         closePuzzleModal();
         closeArcheryModal();
+        closeWimmelModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
