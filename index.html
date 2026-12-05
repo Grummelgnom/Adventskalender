@@ -1273,6 +1273,162 @@
           display: block;
         }
       }
+
+      /* Türchen 6: Nikolaus-Memory */
+      .modal-card--memory {
+        width: min(640px, 95vw);
+        max-height: 94vh;
+        overflow-y: auto;
+      }
+
+      .memory-hud {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem 1rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-subtle);
+        background-color: #101d37;
+      }
+
+      .memory-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .memory-grid {
+        margin-top: 0.85rem;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.65rem;
+        perspective: 900px;
+      }
+
+      .memory-card {
+        position: relative;
+        aspect-ratio: 1 / 1.08;
+        min-height: 82px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .memory-card:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+        border-radius: 0.6rem;
+      }
+
+      .memory-card.is-flipped,
+      .memory-card.is-matched {
+        transform: rotateY(180deg);
+      }
+
+      .memory-card.is-matched {
+        cursor: default;
+      }
+
+      .memory-card-face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        padding: 0.4rem;
+        border-radius: 0.6rem;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .memory-card-back {
+        border: 1px solid rgba(231, 193, 114, 0.48);
+        background: linear-gradient(145deg, #6b1523 0%, #3d0b15 100%);
+        color: var(--gold);
+        box-shadow: inset 0 0 0 4px rgba(244, 199, 103, 0.12);
+      }
+
+      .memory-card:hover:not(.is-flipped):not(.is-matched) .memory-card-back {
+        border-color: var(--gold);
+        background: linear-gradient(145deg, #7f1a2b 0%, #4b0f1b 100%);
+      }
+
+      .memory-card-star {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+
+      .memory-card-num {
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: rgba(247, 223, 164, 0.82);
+      }
+
+      .memory-card-front {
+        transform: rotateY(180deg);
+        border: 1px solid rgba(231, 193, 114, 0.45);
+        background-color: #152544;
+        color: var(--text-main);
+      }
+
+      .memory-card.is-matched .memory-card-front {
+        border-color: rgba(134, 239, 172, 0.72);
+        background-color: rgba(22, 101, 52, 0.34);
+      }
+
+      .memory-card-art {
+        width: 56%;
+        height: 56%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .memory-card-art svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .memory-card-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.15;
+        text-align: center;
+        color: #f4e8cd;
+      }
+
+      .memory-card.is-matched .memory-card-label {
+        color: #bbf7d0;
+      }
+
+      @media (max-width: 520px) {
+        .memory-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.5rem;
+        }
+
+        .memory-card {
+          min-height: 76px;
+        }
+
+        .memory-card-label {
+          font-size: 0.67rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1625,6 +1781,80 @@
           <p id="wimmel-feedback" role="status" class="wimmel-feedback">
             Klicke oder tippe in der Weihnachtsstube auf die 8 versteckten Gegenstände.
           </p>
+        </div>
+      </div>
+
+      <!-- Modales Nikolaus-Memory vor dem Öffnen (Türchen 6) -->
+      <div
+        id="memory-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="memory-modal-title"
+        data-testid="memory-modal"
+        data-game-state="idle"
+        data-matched-pairs="0"
+        data-total-pairs="6"
+        data-moves="0"
+      >
+        <div class="modal-card modal-card--memory">
+          <div class="modal-header">
+            <div>
+              <p id="memory-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="memory-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="memory-close-btn"
+              type="button"
+              aria-label="Nikolaus-Memory schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="memory-intro" class="modal-body-text"></p>
+
+          <div class="memory-hud">
+            <div class="memory-stats tabular-nums">
+              <span>Paare: <strong id="memory-pairs-label" class="archery-stat-highlight">0</strong> / <span id="memory-total-pairs-label">6</span></span>
+              <span aria-hidden="true" class="archery-stat-sep">·</span>
+              <span>Züge: <strong id="memory-moves-label">0</strong></span>
+            </div>
+            <button id="memory-restart-btn" type="button" class="wimmel-action-btn">
+              Neu mischen
+            </button>
+          </div>
+
+          <div
+            id="memory-grid"
+            data-testid="memory-grid"
+            class="memory-grid"
+            role="group"
+            aria-label="Nikolaus-Memory-Karten"
+          ></div>
+
+          <p id="memory-feedback" role="status" class="wimmel-feedback">
+            Decke jeweils zwei passende Nikolaus-Motive auf.
+          </p>
+
+          <p
+            id="memory-solved-banner"
+            role="status"
+            data-testid="memory-solved-banner"
+            class="puzzle-solved-banner hidden"
+          >
+            Alle sechs Paare gefunden! Türchen 6 öffnet sich gleich…
+          </p>
+
+          <div id="memory-actions" class="modal-actions hidden">
+            <button id="memory-continue-btn" type="button" class="primary-btn">
+              Überraschung öffnen
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2006,11 +2236,23 @@
         },
         6: {
           day: 6,
-          title: 'Nikolaustag',
+          title: 'Nikolausgrüße von Elmo & Krümelmonster',
           message:
-            'Fröhlichen Nikolaustag! Ein liebevoll verpacktes Päckchen wartet hinter dieser Tür.',
+            'Frohen Nikolaus, liebe Andrea! Elmo und das Krümelmonster haben ein warmes Video am Kamin für dich vorbereitet.',
           surpriseType: 'gift',
           theme: 'spruce',
+          memory: {
+            type: 'nikolaus-memory',
+            title: 'Nikolaus-Memory am Kaminfeuer',
+            intro:
+              'Bevor sich die Stiefel über dem Kamin füllen: Finde alle 6 zusammengehörenden Nikolaus-Paare, um Türchen 6 zu öffnen!',
+          },
+          reward: {
+            title: 'Nikolaus-Video für Türchen 6',
+            greeting:
+              'Alle sechs Paare gefunden! Frohen Nikolaus, liebe Andrea — Elmo und das Krümelmonster wünschen dir von ganzem Herzen einen wunderschönen 6. Dezember!',
+            videoUrl: 'assets/aistudio/06-12-2026_98e74fc5.mp4',
+          },
         },
         7: {
           day: 7,
@@ -2992,6 +3234,15 @@
           const now = this.ctx.currentTime;
           this.triggerCelestaVoice(NOTE.E5, now, 0.26, 0.16);
           this.triggerCelestaVoice(NOTE.B4 * 2, now + 0.08, 0.36, 0.16);
+        }
+
+        playMemoryFlip() {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx || !this.masterGain) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const now = this.ctx.currentTime;
+          this.triggerCelestaVoice(NOTE.G4, now, 0.16, 0.14);
         }
 
         playWimmelMiss() {
@@ -6568,6 +6819,9 @@
       let archeryAutoOpenTimer = null;
       let wimmelState = null;
       let wimmelAutoOpenTimer = null;
+      let memoryState = null;
+      let memoryFlipTimer = null;
+      let memoryAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -6638,6 +6892,20 @@
         wimmelTargets: document.getElementById('wimmel-targets'),
         wimmelFeedback: document.getElementById('wimmel-feedback'),
         wimmelCloseBtn: document.getElementById('wimmel-close-btn'),
+        memoryModal: document.getElementById('memory-modal'),
+        memoryEyebrow: document.getElementById('memory-eyebrow'),
+        memoryTitle: document.getElementById('memory-modal-title'),
+        memoryIntro: document.getElementById('memory-intro'),
+        memoryPairsLabel: document.getElementById('memory-pairs-label'),
+        memoryTotalPairsLabel: document.getElementById('memory-total-pairs-label'),
+        memoryMovesLabel: document.getElementById('memory-moves-label'),
+        memoryRestartBtn: document.getElementById('memory-restart-btn'),
+        memoryGrid: document.getElementById('memory-grid'),
+        memoryFeedback: document.getElementById('memory-feedback'),
+        memorySolvedBanner: document.getElementById('memory-solved-banner'),
+        memoryActions: document.getElementById('memory-actions'),
+        memoryContinueBtn: document.getElementById('memory-continue-btn'),
+        memoryCloseBtn: document.getElementById('memory-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -8997,6 +9265,234 @@
         startWimmelRound();
       }
 
+      /* =========================================================================
+       * 7c. NIKOLAUS-MEMORY-LOGIK (TÜRCHEN 6)
+       * ========================================================================= */
+
+      const MEMORY_PAIRS = [
+        {
+          pairId: 'boot',
+          label: 'Nikolausstiefel',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 14h20v22c0 4 4 6 10 8 4 1.3 6 4.2 6 7.5 0 4.2-3.4 7.5-7.6 7.5H20c-4.4 0-8-3.6-8-8V24l10-10z" fill="#c81e30" stroke="#7f1d1d" stroke-width="2.2"/><rect x="18" y="10" width="26" height="9" rx="4.5" fill="#f8fafc"/><circle cx="29" cy="11" r="4.5" fill="#f97316"/><path d="M35 12c0-4 5-4 5 0" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/></svg>',
+        },
+        {
+          pairId: 'cookie',
+          label: 'Schoko-Keks',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#c27c44" stroke="#854d20" stroke-width="2.4"/><circle cx="23" cy="24" r="3.4" fill="#431c0a"/><circle cx="38" cy="21" r="2.8" fill="#431c0a"/><circle cx="31" cy="34" r="3.8" fill="#431c0a"/><circle cx="42" cy="36" r="3.2" fill="#431c0a"/><circle cx="23" cy="41" r="3" fill="#431c0a"/></svg>',
+        },
+        {
+          pairId: 'mandarin',
+          label: 'Mandarine',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="35" rx="20" ry="18" fill="#ea580c" stroke="#9a3412" stroke-width="2"/><ellipse cx="26" cy="29" rx="6" ry="3.5" transform="rotate(-25 26 29)" fill="#fdba74" opacity="0.7"/><path d="M32 17c1-5 6-8 11-7-2 5-6 8-11 7z" fill="#16a34a"/><path d="M32 18V12" stroke="#451a03" stroke-width="3" stroke-linecap="round"/></svg>',
+        },
+        {
+          pairId: 'hat',
+          label: 'Nikolausmütze',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 44c3-16 14-27 25-29 6-1 11 4 12 11l-7 4c-2-5-4-7-8-6-5 1-8 7-10 20H14z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><rect x="11" y="42" width="38" height="10" rx="5" fill="#f8fafc"/><circle cx="51" cy="26" r="5.5" fill="#f8fafc"/></svg>',
+        },
+        {
+          pairId: 'chocolate',
+          label: 'Schokonikolaus',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="24" width="24" height="30" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="2"/><path d="M22 24l10-14 10 14z" fill="#b91c1c"/><circle cx="32" cy="26" r="8.5" fill="#fde68a"/><path d="M25 29c2 6 12 6 14 0l-7 10z" fill="#f8fafc"/><circle cx="29" cy="24" r="1.4" fill="#1e293b"/><circle cx="35" cy="24" r="1.4" fill="#1e293b"/><rect x="20" y="42" width="24" height="4" fill="#facc15"/></svg>',
+        },
+        {
+          pairId: 'candy',
+          label: 'Zuckerstange',
+          svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 22a10 10 0 0 0-20 0v30" fill="none" stroke="#f8fafc" stroke-width="9" stroke-linecap="round"/><path d="M40 22a10 10 0 0 0-20 0v30" fill="none" stroke="#dc2626" stroke-width="9" stroke-dasharray="7 7" stroke-linecap="round"/><path d="M15 36l10 4-10 4z" fill="#16a34a"/><path d="M31 36l-10 4 10 4z" fill="#15803d"/></svg>',
+        },
+      ];
+
+      function clearMemoryTimers() {
+        if (memoryFlipTimer !== null) {
+          window.clearTimeout(memoryFlipTimer);
+          memoryFlipTimer = null;
+        }
+        if (memoryAutoOpenTimer !== null) {
+          window.clearTimeout(memoryAutoOpenTimer);
+          memoryAutoOpenTimer = null;
+        }
+      }
+
+      function closeMemoryModal() {
+        clearMemoryTimers();
+        memoryState = null;
+        el.memoryModal.dataset.gameState = 'idle';
+        el.memoryModal.classList.add('hidden');
+      }
+
+      function finishMemoryGame() {
+        if (!memoryState) return;
+        const { door, focusCamera } = memoryState;
+        closeMemoryModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function buildShuffledMemoryDeck() {
+        const deck = [];
+        for (const pair of MEMORY_PAIRS) {
+          deck.push({ uid: `${pair.pairId}-a`, ...pair, flipped: false, matched: false });
+          deck.push({ uid: `${pair.pairId}-b`, ...pair, flipped: false, matched: false });
+        }
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        return deck;
+      }
+
+      function renderMemoryGrid() {
+        if (!memoryState) return;
+        const { cards, matchedPairs, moves, status } = memoryState;
+        el.memoryPairsLabel.textContent = String(matchedPairs);
+        el.memoryTotalPairsLabel.textContent = String(MEMORY_PAIRS.length);
+        el.memoryMovesLabel.textContent = String(moves);
+        el.memoryModal.dataset.gameState = status;
+        el.memoryModal.dataset.matchedPairs = String(matchedPairs);
+        el.memoryModal.dataset.moves = String(moves);
+
+        const won = status === 'won';
+        el.memorySolvedBanner.classList.toggle('hidden', !won);
+        el.memoryActions.classList.toggle('hidden', !won);
+
+        el.memoryGrid.innerHTML = '';
+        cards.forEach((card, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.cardIndex = String(idx);
+          btn.dataset.pairId = card.pairId;
+          btn.dataset.flipped = String(card.flipped || card.matched);
+          btn.dataset.matched = String(card.matched);
+          btn.className = `memory-card${card.flipped ? ' is-flipped' : ''}${
+            card.matched ? ' is-matched' : ''
+          }`;
+          btn.disabled = card.matched || won;
+          btn.setAttribute(
+            'aria-label',
+            card.flipped || card.matched
+              ? `${card.label}${card.matched ? ' (gefunden)' : ''}`
+              : `Verdeckte Karte ${idx + 1}`,
+          );
+          btn.setAttribute('aria-pressed', String(card.flipped || card.matched));
+
+          btn.innerHTML = `
+            <span class="memory-card-face memory-card-back" aria-hidden="true">
+              <svg class="memory-card-star" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
+                <polygon points="16,3 19.6,11.6 29,12.5 21.8,18.7 24,28 16,23 8,28 10.2,18.7 3,12.5 12.4,11.6" fill="rgba(244, 199, 103, 0.25)"/>
+              </svg>
+              <span class="memory-card-num">6</span>
+            </span>
+            <span class="memory-card-face memory-card-front" aria-hidden="true">
+              <span class="memory-card-art">${card.svg}</span>
+              <span class="memory-card-label">${card.label}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => handleMemoryCardClick(idx));
+          el.memoryGrid.appendChild(btn);
+        });
+      }
+
+      function handleMemoryCardClick(index) {
+        if (!memoryState || memoryState.status !== 'playing' || memoryState.locked) {
+          return;
+        }
+        const card = memoryState.cards[index];
+        if (!card || card.flipped || card.matched) return;
+
+        card.flipped = true;
+        memoryState.openIndices.push(index);
+        music.playMemoryFlip();
+        renderMemoryGrid();
+
+        if (memoryState.openIndices.length < 2) {
+          el.memoryFeedback.textContent = `${card.label} aufgedeckt — finde das passende Gegenstück!`;
+          el.memoryFeedback.classList.remove('is-success');
+          return;
+        }
+
+        memoryState.moves += 1;
+        const [firstIdx, secondIdx] = memoryState.openIndices;
+        const first = memoryState.cards[firstIdx];
+        const second = memoryState.cards[secondIdx];
+
+        if (first.pairId === second.pairId) {
+          first.matched = true;
+          second.matched = true;
+          memoryState.openIndices = [];
+          memoryState.matchedPairs += 1;
+          music.playWimmelFound(memoryState.matchedPairs);
+
+          if (memoryState.matchedPairs >= MEMORY_PAIRS.length) {
+            memoryState.status = 'won';
+            music.playVictoryFanfare();
+            el.memoryFeedback.textContent = `Geschafft in ${memoryState.moves} Zügen — Türchen 6 öffnet sich!`;
+            el.memoryFeedback.classList.add('is-success');
+            renderMemoryGrid();
+            memoryAutoOpenTimer = window.setTimeout(() => {
+              finishMemoryGame();
+            }, 1250);
+            return;
+          }
+
+          const rest = MEMORY_PAIRS.length - memoryState.matchedPairs;
+          el.memoryFeedback.textContent = `Paar gefunden: ${first.label}! Noch ${rest} ${
+            rest === 1 ? 'Paar' : 'Paare'
+          } übrig.`;
+          el.memoryFeedback.classList.add('is-success');
+          renderMemoryGrid();
+          return;
+        }
+
+        memoryState.locked = true;
+        music.playWimmelMiss();
+        el.memoryFeedback.textContent = 'Knapp daneben — merk dir die Positionen!';
+        el.memoryFeedback.classList.remove('is-success');
+        renderMemoryGrid();
+
+        memoryFlipTimer = window.setTimeout(() => {
+          memoryFlipTimer = null;
+          if (!memoryState) return;
+          first.flipped = false;
+          second.flipped = false;
+          memoryState.openIndices = [];
+          memoryState.locked = false;
+          renderMemoryGrid();
+        }, 620);
+      }
+
+      function startMemoryRound() {
+        if (!memoryState) return;
+        clearMemoryTimers();
+        memoryState.cards = buildShuffledMemoryDeck();
+        memoryState.openIndices = [];
+        memoryState.matchedPairs = 0;
+        memoryState.moves = 0;
+        memoryState.locked = false;
+        memoryState.status = 'playing';
+        el.memoryFeedback.textContent = 'Decke jeweils zwei passende Nikolaus-Motive auf.';
+        el.memoryFeedback.classList.remove('is-success');
+        renderMemoryGrid();
+      }
+
+      function openMemoryModal(door, focusCamera) {
+        if (!door.memory) return;
+        clearMemoryTimers();
+        memoryState = {
+          door,
+          focusCamera,
+          cards: [],
+          openIndices: [],
+          matchedPairs: 0,
+          moves: 0,
+          locked: false,
+          status: 'playing',
+        };
+        el.memoryEyebrow.textContent = `Türchen ${door.day} · Nikolaus-Memory`;
+        el.memoryTitle.textContent = door.memory.title;
+        el.memoryIntro.textContent = door.memory.intro;
+        el.memoryModal.classList.remove('hidden');
+        startMemoryRound();
+      }
+
       function closeRewardModal() {
         rewardDoor = null;
         el.rewardAudio.pause();
@@ -9117,6 +9613,12 @@
           ) {
             closeWimmelModal();
           }
+          if (
+            memoryState &&
+            !checkDoorUnlock(memoryState.door.day, activeDate, false).unlocked
+          ) {
+            closeMemoryModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -9216,6 +9718,13 @@
           openWimmelModal(content, focusCamera);
           return;
         }
+        if (!isCurrentlyOpen && content.memory) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openMemoryModal(content, focusCamera);
+          return;
+        }
 
         openDoorNow(day, focusCamera);
       }
@@ -9294,6 +9803,10 @@
         const cy = ((e.clientY - rect.top) / rect.height) * el.wimmelCanvas.height;
         handleWimmelCanvasClick(cx, cy);
       });
+
+      el.memoryCloseBtn.addEventListener('click', closeMemoryModal);
+      el.memoryRestartBtn.addEventListener('click', startMemoryRound);
+      el.memoryContinueBtn.addEventListener('click', finishMemoryGame);
 
       el.rewardCloseBtn.addEventListener('click', closeRewardModal);
       el.rewardDoneBtn.addEventListener('click', closeRewardModal);
@@ -9386,6 +9899,7 @@
         closePuzzleModal();
         closeArcheryModal();
         closeWimmelModal();
+        closeMemoryModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -9407,6 +9921,7 @@
         closePuzzleModal();
         closeArcheryModal();
         closeWimmelModal();
+        closeMemoryModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
