@@ -171,6 +171,51 @@
         color: #7f93b8;
       }
 
+      .header-badges {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.45rem;
+        pointer-events: none;
+      }
+
+      .follow-badge {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(244, 199, 103, 0.5);
+        background-color: rgba(11, 21, 41, 0.92);
+        padding: 0.42rem 0.75rem;
+        font-size: 0.78rem;
+        color: var(--text-main);
+        white-space: nowrap;
+      }
+
+      .follow-badge-name {
+        font-weight: 600;
+        color: var(--gold);
+      }
+
+      .follow-exit-btn {
+        border: 1px solid rgba(244, 199, 103, 0.45);
+        border-radius: 0.35rem;
+        background-color: rgba(244, 199, 103, 0.14);
+        padding: 0.2rem 0.55rem;
+        font-family: inherit;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #ffe7a8;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .follow-exit-btn:hover {
+        border-color: var(--gold);
+        background-color: rgba(244, 199, 103, 0.28);
+      }
+
       /* Hinweisbanner ("Noch ein bisschen Geduld!") */
       .door-notice {
         pointer-events: none;
@@ -205,6 +250,8 @@
 
       .modal-card {
         width: min(465px, 94vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
         border-radius: 0.8rem;
         border: 1px solid rgba(231, 193, 114, 0.52);
         background-color: #0b1529;
@@ -491,6 +538,23 @@
         color: #a9bad6;
       }
 
+      .audio-tracks-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .audio-track-item {
+        border-radius: 0.48rem;
+        border: 1px solid rgba(231, 193, 114, 0.24);
+        background-color: #0e1a32;
+        padding: 0.65rem 0.75rem;
+      }
+
+      .audio-track-item .audio-label {
+        margin-bottom: 0.42rem;
+      }
+
       .modal-actions {
         margin-top: 1rem;
         display: flex;
@@ -515,6 +579,43 @@
 
       .primary-btn:hover {
         background-color: var(--crimson-hover);
+      }
+
+      .skip-game-row {
+        margin-top: 0.85rem;
+        padding-top: 0.72rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .skip-game-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.5rem;
+        padding: 0 0.95rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(169, 186, 214, 0.34);
+        background-color: #132240;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #d6e2f5;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .skip-game-btn:hover {
+        border-color: rgba(244, 199, 103, 0.68);
+        background-color: #1a2f56;
+        color: #fffaf0;
+      }
+
+      .skip-game-btn:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
       }
 
       /* Bottom-Dock & schwebende Karten */
@@ -1627,6 +1728,376 @@
       .snowcatch-steer-btn:active {
         transform: scale(0.96);
       }
+
+      /* Türchen 9: Sternenklang-Harmonie */
+      .harmony-stage {
+        position: relative;
+        margin-top: 0.75rem;
+        padding: 1rem;
+        border-radius: 0.72rem;
+        border: 1px solid rgba(231, 193, 114, 0.24);
+        background: radial-gradient(circle at 50% 45%, rgba(28, 52, 92, 0.92), #0a1428 85%);
+      }
+
+      .harmony-status-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem 0.75rem;
+        margin-bottom: 0.85rem;
+        font-size: 0.86rem;
+        color: #d6e2f5;
+      }
+
+      .harmony-status-row > span {
+        white-space: nowrap;
+      }
+
+      .harmony-phase-text {
+        font-weight: 600;
+        color: #f4d996;
+      }
+
+      .harmony-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+
+      .harmony-pad {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-height: 112px;
+        padding: 0.85rem 0.75rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background-color: #11203b;
+        color: #eef4ff;
+        font-family: inherit;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 0.16s ease,
+          border-color 0.16s ease,
+          box-shadow 0.16s ease;
+      }
+
+      .harmony-pad:hover:not(:disabled) {
+        transform: translateY(-2px);
+        border-color: rgba(244, 199, 103, 0.65);
+      }
+
+      .harmony-pad:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+
+      .harmony-pad:disabled {
+        cursor: default;
+      }
+
+      .harmony-pad:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .harmony-pad-icon {
+        width: 34px;
+        height: 34px;
+        transition: transform 0.16s ease, filter 0.16s ease;
+      }
+
+      .harmony-pad-label {
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .harmony-pad-note {
+        font-size: 0.74rem;
+        color: #9cb2d6;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .harmony-pad[data-pad-id='0'] {
+        border-color: rgba(244, 199, 103, 0.36);
+        color: #fce7a8;
+      }
+
+      .harmony-pad[data-pad-id='1'] {
+        border-color: rgba(244, 96, 122, 0.36);
+        color: #fecdd3;
+      }
+
+      .harmony-pad[data-pad-id='2'] {
+        border-color: rgba(52, 211, 153, 0.36);
+        color: #bbf7d0;
+      }
+
+      .harmony-pad[data-pad-id='3'] {
+        border-color: rgba(96, 165, 250, 0.36);
+        color: #bae6fd;
+      }
+
+      .harmony-pad.is-lit {
+        transform: scale(1.03);
+      }
+
+      .harmony-pad.is-lit .harmony-pad-icon {
+        transform: scale(1.16);
+      }
+
+      .harmony-pad[data-pad-id='0'].is-lit {
+        background-color: #6b4e12;
+        border-color: #fde68a;
+        box-shadow: 0 0 24px rgba(244, 199, 103, 0.65);
+      }
+
+      .harmony-pad[data-pad-id='1'].is-lit {
+        background-color: #6e1529;
+        border-color: #fda4af;
+        box-shadow: 0 0 24px rgba(244, 63, 94, 0.65);
+      }
+
+      .harmony-pad[data-pad-id='2'].is-lit {
+        background-color: #0e4f3b;
+        border-color: #6ee7b7;
+        box-shadow: 0 0 24px rgba(16, 185, 129, 0.65);
+      }
+
+      .harmony-pad[data-pad-id='3'].is-lit {
+        background-color: #134475;
+        border-color: #7dd3fc;
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.65);
+      }
+
+      .harmony-controls {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+      }
+
+      @media (max-width: 520px) {
+        .harmony-stage {
+          padding: 0.75rem;
+        }
+
+        .harmony-pad {
+          min-height: 94px;
+          padding: 0.65rem 0.5rem;
+        }
+
+        .harmony-pad-icon {
+          width: 28px;
+          height: 28px;
+        }
+
+        .match3-grid {
+          gap: 0.3rem;
+          padding: 0.42rem;
+        }
+
+        .match3-cell {
+          border-radius: 0.48rem;
+        }
+      }
+
+      /* Türchen 10: Schneemann-Schmaus & Tausch (6x6 Match-3) */
+      .match3-stage {
+        margin-top: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .match3-stats {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+
+      .match3-stats > span {
+        white-space: nowrap;
+      }
+
+      .match3-grid {
+        width: min(100%, 388px);
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.42rem;
+        padding: 0.55rem;
+        border-radius: 0.85rem;
+        border: 1px solid rgba(231, 193, 114, 0.34);
+        background: radial-gradient(circle at 50% 25%, #162b52 0%, #0a1529 100%);
+      }
+
+      .match3-cell {
+        aspect-ratio: 1 / 1;
+        border-radius: 0.6rem;
+        border: 1px solid rgba(148, 178, 224, 0.28);
+        background: linear-gradient(155deg, rgba(30, 56, 102, 0.92), rgba(16, 31, 59, 0.95));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.25rem;
+        cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      }
+
+      .match3-cell:hover:not(:disabled) {
+        transform: translateY(-1px);
+        border-color: rgba(244, 199, 103, 0.72);
+      }
+
+      .match3-cell.is-selected {
+        border-color: #fde047;
+        background: linear-gradient(155deg, rgba(112, 82, 22, 0.9), rgba(68, 45, 14, 0.95));
+        box-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
+        transform: scale(1.06);
+      }
+
+      .match3-cell.is-matched {
+        border-color: #6ee7b7;
+        background: linear-gradient(155deg, rgba(22, 95, 68, 0.92), rgba(14, 62, 44, 0.95));
+        box-shadow: 0 0 18px rgba(52, 211, 153, 0.6);
+        transform: scale(0.92);
+      }
+
+      .match3-cell:disabled {
+        cursor: default;
+      }
+
+      .match3-icon {
+        width: 78%;
+        height: 78%;
+        pointer-events: none;
+      }
+
+      /* Türchen 11: Adventslichter entzünden (4x4 Lichter-Puzzle) */
+      .modal-card--lights {
+        width: min(560px, 94vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .lights-stage {
+        margin-top: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .lights-stats {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+
+      .lights-stats > span {
+        white-space: nowrap;
+      }
+
+      .lights-grid {
+        width: min(100%, 348px);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.55rem;
+        padding: 0.65rem;
+        border-radius: 0.9rem;
+        border: 1px solid rgba(231, 193, 114, 0.36);
+        background: radial-gradient(circle at 50% 25%, #162b52 0%, #0a1529 100%);
+      }
+
+      .lights-cell {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        min-height: 56px;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(148, 178, 224, 0.28);
+        background: linear-gradient(155deg, rgba(22, 42, 78, 0.94), rgba(12, 23, 45, 0.96));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.12rem;
+        padding: 0.3rem;
+        cursor: pointer;
+        color: #93a7c8;
+        transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease, filter 0.15s ease;
+      }
+
+      .lights-cell:hover:not(:disabled) {
+        transform: translateY(-2px);
+        border-color: rgba(244, 199, 103, 0.72);
+      }
+
+      .lights-cell:focus-visible {
+        outline: 2px solid #fde047;
+        outline-offset: 2px;
+      }
+
+      .lights-cell.is-lit {
+        border-color: #fde047;
+        background: radial-gradient(circle at 50% 35%, rgba(254, 240, 138, 0.28), rgba(146, 92, 16, 0.88) 72%, rgba(92, 52, 8, 0.96));
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.38);
+        color: #fef08a;
+      }
+
+      .lights-cell.is-hint {
+        border: 2px dashed #6ee7b7;
+        box-shadow: 0 0 16px rgba(52, 211, 153, 0.52);
+        transform: scale(1.04);
+      }
+
+      .lights-cell:disabled {
+        cursor: default;
+      }
+
+      .lights-cell-icon {
+        width: 58%;
+        height: 58%;
+        pointer-events: none;
+      }
+
+      .lights-cell-state {
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      @media (max-width: 520px) {
+        .lights-grid {
+          gap: 0.4rem;
+          padding: 0.5rem;
+        }
+
+        .lights-cell {
+          min-height: 52px;
+          border-radius: 0.52rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1668,11 +2139,19 @@
           </div>
         </div>
 
-        <!-- Dezenter Hover-Hinweis oben rechts -->
-        <div id="hover-badge" role="status" class="hover-badge hidden">
-          <span id="hover-badge-day" class="hover-badge-day"></span>
-          <span aria-hidden="true" class="hover-badge-sep">·</span>
-          <span id="hover-badge-state"></span>
+        <!-- Dezenter Hover-Hinweis & Tierchen-Verfolgen-Leiste oben rechts -->
+        <div class="header-badges">
+          <div id="follow-badge" data-testid="follow-badge" class="follow-badge hidden">
+            <span>Folge: <span id="follow-critter-name" class="follow-badge-name"></span></span>
+            <button id="follow-exit-btn" type="button" class="follow-exit-btn">
+              Zum Baum
+            </button>
+          </div>
+          <div id="hover-badge" role="status" class="hover-badge hidden">
+            <span id="hover-badge-day" class="hover-badge-day"></span>
+            <span aria-hidden="true" class="hover-badge-sep">·</span>
+            <span id="hover-badge-state"></span>
+          </div>
         </div>
       </header>
 
@@ -1721,6 +2200,11 @@
             data-testid="riddle-feedback"
             class="riddle-feedback hidden"
           ></p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="riddle">
+              Ich will nicht mehr
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1796,6 +2280,11 @@
           <div id="puzzle-actions" class="modal-actions hidden">
             <button id="puzzle-continue-btn" type="button" class="primary-btn">
               Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="puzzle">
+              Ich will nicht mehr
             </button>
           </div>
         </div>
@@ -1897,6 +2386,11 @@
           <p class="archery-footer-hint">
             Klicke oder tippe in die Winterlichtung, um einen Pfeil abzuschießen.
           </p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="archery">
+              Ich will nicht mehr
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1979,6 +2473,11 @@
           <p id="wimmel-feedback" role="status" class="wimmel-feedback">
             Klicke oder tippe in der Weihnachtsstube auf die 8 versteckten Gegenstände.
           </p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="wimmel">
+              Ich will nicht mehr
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2051,6 +2550,11 @@
           <div id="memory-actions" class="modal-actions hidden">
             <button id="memory-continue-btn" type="button" class="primary-btn">
               Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="memory">
+              Ich will nicht mehr
             </button>
           </div>
         </div>
@@ -2148,6 +2652,11 @@
           <div id="lightpath-actions" class="modal-actions hidden">
             <button id="lightpath-continue-btn" type="button" class="primary-btn">
               Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="lightpath">
+              Ich will nicht mehr
             </button>
           </div>
         </div>
@@ -2258,6 +2767,254 @@
           <p class="archery-footer-hint">
             Steuere den Korb mit Maus, Finger auf dem Spielfeld, den Pfeiltasten oder den Knöpfen.
           </p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="snowcatch">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Türchen 9: Sternenklang-Harmonie-Minispiel -->
+      <div
+        id="harmony-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="harmony-modal-title"
+        data-testid="harmony-modal"
+        data-game-state="idle"
+      >
+        <div class="modal-card modal-card--wimmel">
+          <div class="modal-header">
+            <div>
+              <p id="harmony-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="harmony-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="harmony-close-btn"
+              type="button"
+              aria-label="Harmonie-Spiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="harmony-intro" class="modal-body-text"></p>
+
+          <div class="harmony-stage">
+            <div class="harmony-status-row tabular-nums">
+              <span>
+                Runde: <strong id="harmony-round-label" class="archery-stat-highlight">1</strong> / <span id="harmony-total-rounds">4</span>
+                <span aria-hidden="true"> · </span>
+                Ton: <strong id="harmony-step-label">0</strong> / <span id="harmony-seq-len">3</span>
+              </span>
+              <span id="harmony-phase-label" class="harmony-phase-text">Bereit für den Klang</span>
+            </div>
+
+            <div class="harmony-grid" role="group" aria-label="Leuchtende Weihnachtsglocken">
+              <button type="button" class="harmony-pad" data-harmony-pad="0" data-pad-id="0" data-lit="false" aria-label="Goldglocke">
+                <svg class="harmony-pad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                </svg>
+                <span class="harmony-pad-label">Goldglocke</span>
+                <span class="harmony-pad-note">Do · C5</span>
+              </button>
+
+              <button type="button" class="harmony-pad" data-harmony-pad="1" data-pad-id="1" data-lit="false" aria-label="Rubinstern">
+                <svg class="harmony-pad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span class="harmony-pad-label">Rubinstern</span>
+                <span class="harmony-pad-note">Mi · E5</span>
+              </button>
+
+              <button type="button" class="harmony-pad" data-harmony-pad="2" data-pad-id="2" data-lit="false" aria-label="Tannenlicht">
+                <svg class="harmony-pad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 3-5 6h3l-4 6h4l-3 5h10l-3-5h4l-4-6h3z" />
+                </svg>
+                <span class="harmony-pad-label">Tannenlicht</span>
+                <span class="harmony-pad-note">Sol · G5</span>
+              </button>
+
+              <button type="button" class="harmony-pad" data-harmony-pad="3" data-pad-id="3" data-lit="false" aria-label="Eiskristall">
+                <svg class="harmony-pad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <line x1="12" y1="2" x2="12" y2="22" />
+                  <path d="m20 16-4-4 4-4" />
+                  <path d="m4 8 4 4-4 4" />
+                  <path d="m16 4-4 4-4-4" />
+                  <path d="m8 20 4-4 4 4" />
+                </svg>
+                <span class="harmony-pad-label">Eiskristall</span>
+                <span class="harmony-pad-note">Do' · C6</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="harmony-feedback" class="puzzle-feedback"></p>
+
+          <div id="harmony-solved-banner" class="puzzle-solved-banner hidden">
+            Wunderbare Harmonie! Alle Lichter erklingen — dein Lied für den 9. Dezember öffnet sich…
+          </div>
+
+          <div class="harmony-controls">
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button id="harmony-start-btn" type="button" class="primary-btn">
+                Melodie starten
+              </button>
+              <button id="harmony-replay-btn" type="button" class="puzzle-shuffle-btn hidden">
+                Nochmal vorspielen
+              </button>
+              <button id="harmony-restart-btn" type="button" class="puzzle-shuffle-btn hidden">
+                Neu starten
+              </button>
+            </div>
+            <button id="harmony-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="harmony">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Türchen 10: Schneemann-Schmaus & Tausch (Match-3) -->
+      <div
+        id="match3-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="match3-modal-title"
+        data-testid="match3-modal"
+        data-game-state="idle"
+      >
+        <div class="modal-card modal-card--wimmel">
+          <div class="modal-header">
+            <div>
+              <p id="match3-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="match3-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="match3-close-btn"
+              type="button"
+              aria-label="Tausch-Spiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="match3-intro" class="modal-body-text"></p>
+
+          <div class="match3-stage">
+            <div class="match3-stats tabular-nums">
+              <span>
+                Punkte: <strong id="match3-score-label" class="archery-stat-highlight">0</strong> / <span id="match3-target-label">120</span>
+              </span>
+              <span>Züge: <strong id="match3-moves-label">0</strong></span>
+            </div>
+
+            <div id="match3-grid" class="match3-grid" role="grid" aria-label="6x6 Weihnachts-Tauschfeld"></div>
+          </div>
+
+          <p id="match3-feedback" class="puzzle-feedback"></p>
+
+          <div id="match3-solved-banner" class="puzzle-solved-banner hidden">
+            Geschafft! Der Schneemann ist bestens versorgt — deine Video-Überraschung für den 10. Dezember öffnet sich…
+          </div>
+
+          <div id="match3-actions" class="puzzle-actions">
+            <button id="match3-shuffle-btn" type="button" class="puzzle-shuffle-btn">
+              Neu mischen
+            </button>
+            <button id="match3-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="match3">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Türchen 11: Adventslichter entzünden (4x4 Lichter-Puzzle) -->
+      <div
+        id="lights-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lights-modal-title"
+        data-testid="lights-modal"
+        data-game-state="idle"
+      >
+        <div class="modal-card modal-card--lights">
+          <div class="modal-header">
+            <div>
+              <p id="lights-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="lights-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="lights-close-btn"
+              type="button"
+              aria-label="Lichter-Spiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="lights-intro" class="modal-body-text"></p>
+
+          <div class="lights-stage">
+            <div class="lights-stats tabular-nums">
+              <span>
+                Leuchtende Sterne: <strong id="lights-lit-label" class="archery-stat-highlight">0</strong> / <span id="lights-target-label">16</span>
+              </span>
+              <span>Züge: <strong id="lights-moves-label">0</strong></span>
+            </div>
+
+            <div id="lights-grid" class="lights-grid" role="grid" aria-label="4x4 Adventslichter-Feld"></div>
+          </div>
+
+          <p id="lights-feedback" class="puzzle-feedback"></p>
+
+          <div id="lights-solved-banner" class="puzzle-solved-banner hidden">
+            Wunderbar! Alle 16 Adventslichter strahlen — deine beiden Lieder für den 11. Dezember öffnen sich…
+          </div>
+
+          <div id="lights-actions" class="puzzle-actions">
+            <button id="lights-hint-btn" type="button" class="puzzle-shuffle-btn">
+              Tipp zeigen
+            </button>
+            <button id="lights-restart-btn" type="button" class="puzzle-shuffle-btn">
+              Neu mischen
+            </button>
+            <button id="lights-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="lights">
+              Ich will nicht mehr
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2297,6 +3054,9 @@
             <p id="reward-audio-error" class="audio-error hidden">
               Die Audiodatei konnte aktuell nicht geladen werden.
             </p>
+          </div>
+          <div id="reward-tracks-box" class="audio-box hidden">
+            <div id="reward-tracks-list" class="audio-tracks-list"></div>
           </div>
           <div id="reward-video-box" class="audio-box hidden">
             <p id="reward-video-label" class="audio-label"></p>
@@ -2699,27 +3459,74 @@
         },
         9: {
           day: 9,
-          title: 'Kerzenschein',
+          title: 'Licht & Harmonie im Dezember',
           message:
-            'Platzhalter-Überraschung für Tag 9: Nimm dir heute fünf Minuten Ruhe bei warmem Kerzenlicht.',
+            'Ein goldenes Dezemberlied voller Wärme, Kraft und Harmonie — nur für dich, Andrea!',
           surpriseType: 'candle',
           theme: 'crimson',
+          harmony: {
+            type: 'star-harmony',
+            title: 'Sternenklang-Harmonie',
+            intro:
+              'Lausche den vier leuchtenden Weihnachtsklängen und spiele jede Melodie-Folge über 4 kurze Runden in der richtigen Reihenfolge nach!',
+          },
+          reward: {
+            title: 'Weihnachtslied für Türchen 9',
+            greeting:
+              'Wundervoll gespielt, Andrea! Dein Licht und deine Harmonie erstrahlen — genieße dein ganz persönliches Lied für den 9. Dezember.',
+            audioUrl: 'assets/aistudio/09.12.2026_01a42045.mp3',
+          },
         },
         10: {
           day: 10,
-          title: 'Zuckersüßes Detail',
+          title: 'Schneemann-Schmaus & Tausch',
           message:
-            'Platzhalter-Überraschung für Tag 10: Eine gestreifte Zuckerstange als kleiner Glücksbringer.',
-          surpriseType: 'candycane',
-          theme: 'spruce',
+            'Türchen 10 öffnet sich! Ein zauberhafter Winterbesuch vor der gemütlich beleuchteten Schneehütte wartet auf dich.',
+          surpriseType: 'snowman',
+          theme: 'crimson',
+          match3: {
+            title: 'Schneemann-Schmaus & Tausch',
+            intro:
+              'Tausche jeweils zwei benachbarte Wintersymbole, sodass 3 oder mehr gleiche Zeichen in einer Reihe oder Spalte stehen — sammle 120 Punkte für den 10. Dezember!',
+            targetScore: 120,
+            gridSize: 6,
+          },
+          reward: {
+            title: 'Winter-Überraschung für Türchen 10',
+            greeting:
+              'Schau mal, Andrea! Elmo, Krümelmonster und das kleine graue Häschen haben extra im tiefen Schnee einen fröhlichen Schneemann für dich gebaut — alles Liebe zum 10. Dezember!',
+            videoUrl: 'assets/aistudio/10.12.2026_4fe35443.mp4',
+          },
         },
         11: {
           day: 11,
-          title: 'Winterwunder',
+          title: 'Adventslichter entzünden',
           message:
-            'Platzhalter-Überraschung für Tag 11: Draußen tanzen die Schneeflocken im Abendwind.',
-          surpriseType: 'snowman',
-          theme: 'midnight',
+            'Türchen 11 öffnet sich! Zwei ganz besondere Adventslieder voller Kraft und Harmonie warten heute auf dich.',
+          surpriseType: 'candle',
+          theme: 'gold',
+          lights: {
+            title: 'Adventslichter entzünden',
+            intro:
+              'Bringe alle 16 Adventssterne zum Leuchten! Ein Klick schaltet das gewählte Licht sowie seine direkten Nachbarn (oben, unten, links, rechts) um.',
+            gridSize: 4,
+            scrambleSteps: 5,
+          },
+          reward: {
+            title: 'Zwei Weihnachtslieder für Türchen 11',
+            greeting:
+              '11. Dezember — der Winter hält Wacht, doch in deinem Herzen strahlen Kraft und Harmonie! Hier warten gleich zwei musikalische Versionen deines heutigen Liedes für dich, Andrea.',
+            audioTracks: [
+              {
+                label: 'Version 1 · Winterballade (Orchester-Mix)',
+                url: 'assets/aistudio/11.12.2026-a_893912d1.mp3',
+              },
+              {
+                label: 'Version 2 · Fröhlicher Pfeif- & Tanzmix',
+                url: 'assets/aistudio/11.12.2026-b_55580fe1.mp3',
+              },
+            ],
+          },
         },
         12: {
           day: 12,
@@ -3309,6 +4116,8 @@
         constructor(initialMelodyId = null) {
           this.ctx = null;
           this.masterGain = null;
+          this.sfxGain = null;
+          this.gameToneGain = null;
           this.delayNode = null;
           this.muted = false;
           this.tempPaused = false;
@@ -3370,7 +4179,17 @@
           const master = ctx.createGain();
           master.gain.value = this.muted || this.tempPaused ? 0 : this.baseGain;
 
-          // Sanftes Spieluhr-Echo für räumliche Wärme
+          // Eigener Sound-Bus für Minispiele & Feedback (wird durch tempPaused NICHT stummgeschaltet!)
+          const sfx = ctx.createGain();
+          sfx.gain.value = this.muted ? 0 : this.baseGain;
+          sfx.connect(ctx.destination);
+
+          // Separater Klang-Bus für das Musik-Minispiel (Tür 9), auch bei pausierter Hintergrundmusik aktiv
+          const gameTone = ctx.createGain();
+          gameTone.gain.value = 0.42;
+          gameTone.connect(ctx.destination);
+
+          // Sanftes Spieluhr-Echo für räumliche Wärme der Hintergrundmelodie
           const delay = ctx.createDelay(1.0);
           delay.delayTime.value = 0.28;
           const feedback = ctx.createGain();
@@ -3388,6 +4207,8 @@
 
           this.ctx = ctx;
           this.masterGain = master;
+          this.sfxGain = sfx;
+          this.gameToneGain = gameTone;
           this.delayNode = delay;
         }
 
@@ -3459,15 +4280,17 @@
           if (!this.ctx || !this.masterGain || this.muted || this.tempPaused) return;
           const dur = Math.max(0.24, step.beats * beatDuration);
           if (step.freq) {
-            this.triggerCelestaVoice(step.freq, startTime, dur * 1.15, 0.34);
+            this.triggerCelestaVoice(step.freq, startTime, dur * 1.15, 0.34, this.masterGain, true);
           }
           if (step.bassFreq) {
             this.triggerBassPad(step.bassFreq, startTime, dur * 1.4, 0.14);
           }
         }
 
-        triggerCelestaVoice(freq, time, duration, peakGain) {
-          if (!this.ctx || !this.masterGain) return;
+        triggerCelestaVoice(freq, time, duration, peakGain, targetBus = null, withEcho = false) {
+          if (!this.ctx) return;
+          const bus = targetBus || this.sfxGain || this.masterGain;
+          if (!bus) return;
           const osc = this.ctx.createOscillator();
           const overtone = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
@@ -3489,8 +4312,8 @@
           overtone.connect(overtoneGain);
           overtoneGain.connect(gain);
 
-          gain.connect(this.masterGain);
-          if (this.delayNode) {
+          gain.connect(bus);
+          if (withEcho && this.delayNode && bus === this.masterGain) {
             gain.connect(this.delayNode);
           }
 
@@ -3528,9 +4351,9 @@
         }
 
         playLockedFeedback() {
-          if (this.muted) return;
+          if (this.muted && !this.tempPaused) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
@@ -3541,7 +4364,7 @@
           gain.gain.setValueAtTime(0.18, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
           osc.connect(gain);
-          gain.connect(this.masterGain);
+          gain.connect(this.tempPaused ? (this.gameToneGain || this.sfxGain) : this.sfxGain);
           osc.start(now);
           osc.stop(now + 0.15);
         }
@@ -3549,7 +4372,7 @@
         playCritterChirp(pitch = 1.0) {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           const base = 520 * pitch;
@@ -3565,7 +4388,7 @@
             gain.gain.linearRampToValueAtTime(0.16, now + offset + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.09);
             osc.connect(gain);
-            gain.connect(this.masterGain);
+            gain.connect(this.sfxGain);
             osc.start(now + offset);
             osc.stop(now + offset + 0.1);
           });
@@ -3574,7 +4397,7 @@
         playBowShoot() {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
@@ -3587,7 +4410,7 @@
           gain.gain.linearRampToValueAtTime(0.2, now + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
           osc.connect(gain);
-          gain.connect(this.masterGain);
+          gain.connect(this.sfxGain);
           osc.start(now);
           osc.stop(now + 0.16);
         }
@@ -3595,7 +4418,7 @@
         playEvilHit() {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           this.triggerCelestaVoice(NOTE.G5, now, 0.28, 0.25);
@@ -3605,7 +4428,7 @@
         playCatchGood(isStar = false) {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           if (isStar) {
@@ -3621,7 +4444,7 @@
         playFriendlyPenalty() {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
@@ -3632,26 +4455,64 @@
           gain.gain.setValueAtTime(0.14, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
           osc.connect(gain);
-          gain.connect(this.masterGain);
+          gain.connect(this.sfxGain);
           osc.start(now);
           osc.stop(now + 0.28);
         }
 
         playVictoryFanfare() {
-          if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const bus = this.muted ? null : (this.gameToneGain || this.sfxGain);
+          if (!bus) return;
           const now = this.ctx.currentTime;
           [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C5 * 2].forEach((freq, i) => {
-            this.triggerCelestaVoice(freq, now + i * 0.09, 0.55, 0.26);
+            this.triggerCelestaVoice(freq, now + i * 0.09, 0.55, 0.28, bus);
           });
+        }
+
+        playHarmonyTone(freq) {
+          this.initAudioContext();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') {
+            void this.ctx.resume();
+          }
+          const now = this.ctx.currentTime;
+          const bus = this.gameToneGain || this.sfxGain || this.masterGain;
+          this.triggerCelestaVoice(freq, now, 0.52, 0.36, bus);
+        }
+
+        playMatchSwap(combo = 1) {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const scale = [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C5 * 2];
+          const base = scale[Math.min(scale.length - 1, Math.max(0, combo - 1))];
+          const now = this.ctx.currentTime;
+          this.triggerCelestaVoice(base, now, 0.26, 0.24);
+          this.triggerCelestaVoice(base * 1.25, now + 0.06, 0.34, 0.22);
+        }
+
+        playLightsToggle(litCount = 1, totalCount = 16) {
+          if (this.muted) return;
+          this.initAudioContext();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const bus = this.gameToneGain || this.sfxGain;
+          if (!bus) return;
+          const scale = [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A4 * 2, NOTE.C5 * 2];
+          const ratio = Math.max(0, Math.min(1, litCount / Math.max(1, totalCount)));
+          const idx = Math.min(scale.length - 1, Math.floor(ratio * scale.length));
+          const now = this.ctx.currentTime;
+          this.triggerCelestaVoice(scale[idx], now, 0.32, 0.26, bus);
         }
 
         playWimmelFound(foundCount = 1) {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           const scale = [
@@ -3672,7 +4533,7 @@
         playWimmelHint() {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           this.triggerCelestaVoice(NOTE.E5, now, 0.26, 0.16);
@@ -3682,7 +4543,7 @@
         playMemoryFlip() {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           this.triggerCelestaVoice(NOTE.G4, now, 0.16, 0.14);
@@ -3691,7 +4552,7 @@
         playLightRotate(poweredCount = 0) {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           const chimeScale = [
@@ -3711,7 +4572,7 @@
         playWimmelMiss() {
           if (this.muted) return;
           this.initAudioContext();
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx || !this.sfxGain) return;
           if (this.ctx.state === 'suspended') void this.ctx.resume();
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
@@ -3722,18 +4583,24 @@
           gain.gain.setValueAtTime(0.09, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
           osc.connect(gain);
-          gain.connect(this.masterGain);
+          gain.connect(this.sfxGain);
           osc.start(now);
           osc.stop(now + 0.11);
         }
 
         syncGain() {
-          if (!this.ctx || !this.masterGain) return;
+          if (!this.ctx) return;
           const now = this.ctx.currentTime;
-          const active = !this.muted && !this.tempPaused;
-          this.masterGain.gain.cancelScheduledValues(now);
-          this.masterGain.gain.setTargetAtTime(active ? this.baseGain : 0, now, 0.05);
-          if (active && this.ctx.state === 'suspended') {
+          const bgActive = !this.muted && !this.tempPaused;
+          if (this.masterGain) {
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(bgActive ? this.baseGain : 0, now, 0.05);
+          }
+          if (this.sfxGain) {
+            this.sfxGain.gain.cancelScheduledValues(now);
+            this.sfxGain.gain.setTargetAtTime(this.muted ? 0 : this.baseGain, now, 0.03);
+          }
+          if (bgActive && this.ctx.state === 'suspended') {
             void this.ctx.resume();
           }
         }
@@ -5452,6 +6319,22 @@
           }
         }
 
+        // Leuchtender Boden-Ring für Hover & Tierchen-Verfolgen-Modus
+        const ringGeo = new THREE.RingGeometry(0.32, 0.4, 24);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0xf4c767,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+        });
+        const followRing = new THREE.Mesh(ringGeo, ringMat);
+        followRing.rotation.x = -Math.PI / 2;
+        followRing.position.y = 0.024;
+        followRing.visible = false;
+        root.add(followRing);
+        disposables.push(ringGeo, ringMat);
+
         // Unsichtbare Hitbox für müheloses Anklicken auf Layer 1
         const hitGeo = new THREE.CylinderGeometry(0.32, 0.34, 0.78, 10);
         const hitMat = new THREE.MeshBasicMaterial({ visible: false });
@@ -5483,6 +6366,8 @@
           root,
           bodyGroup,
           hitbox,
+          followRing,
+          ringMat,
           bubbleSprite,
           bubbleMat,
           animParts,
@@ -5554,7 +6439,13 @@
           this.disposed = false;
           this.clock = new THREE.Clock();
           this.cameraAnimActive = false;
+          this.followedCritterId = null;
+          this.followTransitionActive = false;
+          this.hoverLockTimer = 0;
+          this.hoverLockTargetId = null;
           this.pointerDownPos = { x: 0, y: 0 };
+          this.lastPointerClient = null;
+          this.isPointerDragging = false;
           this.lastHoverRaycast = 0;
           this.disposables = [];
 
@@ -6981,7 +7872,7 @@
 
           critter.bubbleTimer = 6.0;
           critter.bubblePop = 0.05;
-          critter.pauseTimer = 3.0;
+          critter.pauseTimer = 0.95;
           critter.reactTimer = 0.75;
 
           // Direkt zur Kamera drehen, damit man das Tierchen & den Spruch schön sieht
@@ -6998,14 +7889,40 @@
           return { critter, quote };
         }
 
+        followCritter(critterId) {
+          const critter = this.critters.find((c) => c.id === critterId);
+          if (!critter) return null;
+          this.followedCritterId = critterId;
+          this.cameraAnimActive = false;
+          this.followTransitionActive = true;
+          this.controls.minDistance = 2.0;
+          if (this.callbacks.onFollowCritterChange) {
+            this.callbacks.onFollowCritterChange(critter.spec);
+          }
+          return critter.spec;
+        }
+
+        stopFollowCritter() {
+          if (this.followedCritterId === null) return;
+          this.followedCritterId = null;
+          this.followTransitionActive = false;
+          this.controls.minDistance = 3.2;
+          if (this.callbacks.onFollowCritterChange) {
+            this.callbacks.onFollowCritterChange(null);
+          }
+        }
+
         bindEvents() {
           const canvas = this.renderer.domElement;
 
           const onPointerDown = (e) => {
             this.pointerDownPos = { x: e.clientX, y: e.clientY };
+            this.lastPointerClient = { x: e.clientX, y: e.clientY };
+            this.isPointerDragging = true;
           };
 
           const onPointerUp = (e) => {
+            this.isPointerDragging = false;
             const dist = Math.hypot(
               e.clientX - this.pointerDownPos.x,
               e.clientY - this.pointerDownPos.y,
@@ -7020,38 +7937,33 @@
               }
             } else if (target.type === 'critter') {
               const spoken = this.triggerCritterSpeak(target.id);
+              this.followCritter(target.id);
               if (spoken && this.callbacks.onCritterClick) {
                 this.callbacks.onCritterClick(spoken.critter.spec, spoken.quote);
               }
             } else if (target.type === 'door') {
+              this.stopFollowCritter();
               this.callbacks.onDoorClick(target.day);
             }
           };
 
           const onPointerMove = (e) => {
+            this.lastPointerClient = { x: e.clientX, y: e.clientY };
             const now = performance.now();
             if (now - this.lastHoverRaycast < 45) return;
             this.lastHoverRaycast = now;
+            this.updateHoverAt(e.clientX, e.clientY);
+          };
 
-            const target = this.pickTargetAt(e.clientX, e.clientY);
-            const nextDay = target && target.type === 'door' ? target.day : null;
-            const nextStar = Boolean(target && target.type === 'star');
-            const nextCritter =
-              target && target.type === 'critter'
-                ? this.critters.find((c) => c.id === target.id)?.spec || null
-                : null;
-
-            if (
-              nextDay !== this.hoveredDay ||
-              nextStar !== this.hoveredStar ||
-              nextCritter !== this.hoveredCritter
-            ) {
-              this.hoveredDay = nextDay;
-              this.hoveredStar = nextStar;
-              this.hoveredCritter = nextCritter;
-              this.renderer.domElement.style.cursor =
-                nextDay !== null || nextStar || nextCritter ? 'pointer' : 'grab';
-              this.callbacks.onDoorHover(nextDay, nextCritter);
+          const onPointerLeave = () => {
+            this.lastPointerClient = null;
+            this.isPointerDragging = false;
+            if (this.hoveredDay !== null || this.hoveredStar || this.hoveredCritter) {
+              this.hoveredDay = null;
+              this.hoveredStar = false;
+              this.hoveredCritter = null;
+              this.renderer.domElement.style.cursor = 'grab';
+              this.callbacks.onDoorHover(null, null);
             }
           };
 
@@ -7060,6 +7972,7 @@
           canvas.addEventListener('pointerdown', onPointerDown);
           canvas.addEventListener('pointerup', onPointerUp);
           canvas.addEventListener('pointermove', onPointerMove);
+          canvas.addEventListener('pointerleave', onPointerLeave);
           window.addEventListener('resize', onResize);
 
           this.disposables.push({
@@ -7067,9 +7980,33 @@
               canvas.removeEventListener('pointerdown', onPointerDown);
               canvas.removeEventListener('pointerup', onPointerUp);
               canvas.removeEventListener('pointermove', onPointerMove);
+              canvas.removeEventListener('pointerleave', onPointerLeave);
               window.removeEventListener('resize', onResize);
             },
           });
+        }
+
+        updateHoverAt(clientX, clientY) {
+          const target = this.pickTargetAt(clientX, clientY);
+          const nextDay = target && target.type === 'door' ? target.day : null;
+          const nextStar = Boolean(target && target.type === 'star');
+          const nextCritter =
+            target && target.type === 'critter'
+              ? this.critters.find((c) => c.id === target.id)?.spec || null
+              : null;
+
+          if (
+            nextDay !== this.hoveredDay ||
+            nextStar !== this.hoveredStar ||
+            nextCritter !== this.hoveredCritter
+          ) {
+            this.hoveredDay = nextDay;
+            this.hoveredStar = nextStar;
+            this.hoveredCritter = nextCritter;
+            this.renderer.domElement.style.cursor =
+              nextDay !== null || nextStar || nextCritter ? 'pointer' : 'grab';
+            this.callbacks.onDoorHover(nextDay, nextCritter);
+          }
         }
 
         pickTargetAt(clientX, clientY) {
@@ -7134,6 +8071,7 @@
         }
 
         focusDoor(day) {
+          this.stopFollowCritter();
           const rig = this.doors.get(day);
           if (!rig) return;
           _targetLookAt.copy(rig.worldCenter);
@@ -7145,6 +8083,7 @@
         }
 
         resetCamera() {
+          this.stopFollowCritter();
           _targetCamPos.copy(this.defaultCamPos);
           _targetLookAt.copy(this.defaultTarget);
           this.cameraAnimActive = true;
@@ -7497,6 +8436,18 @@
                 : Math.sin(elapsed * 1.45 + i * 1.3) * 0.24;
             }
 
+            if (c.followRing) {
+              const isFollowed = this.followedCritterId === c.id;
+              const isCritterHovered = this.hoveredCritter && this.hoveredCritter.day === c.id;
+              c.followRing.visible = isFollowed || Boolean(isCritterHovered);
+              if (c.followRing.visible) {
+                c.ringMat.color.setHex(isFollowed ? 0x6ee7b7 : 0xf4c767);
+                c.ringMat.opacity = isFollowed ? 0.85 + Math.sin(elapsed * 4.2) * 0.15 : 0.72;
+                const rs = 1 + Math.sin(elapsed * 3.5) * 0.06;
+                c.followRing.scale.set(rs, rs, 1);
+              }
+            }
+
             // Sprechblase sanft ein- und ausblenden
             if (c.bubbleTimer > 0) {
               c.bubbleTimer = Math.max(0, c.bubbleTimer - dt);
@@ -7507,6 +8458,79 @@
               if (c.bubbleTimer <= 0) {
                 c.bubbleSprite.visible = false;
               }
+            }
+          }
+
+          // Laufendes Hover-Update: wenn ein Tierchen unter dem Mauszeiger wegwandert,
+          // verliert es den Fokus – man muss also geschickt mit der Maus dranbleiben (oder klicken)
+          if (this.lastPointerClient && !this.isPointerDragging) {
+            const nowHover = performance.now();
+            if (nowHover - this.lastHoverRaycast >= 85) {
+              this.lastHoverRaycast = nowHover;
+              this.updateHoverAt(this.lastPointerClient.x, this.lastPointerClient.y);
+            }
+          }
+
+          // Hover-auf-Tierchen: Wenn die Maus ca. 0,65 s auf einem laufenden Tierchen bleibt,
+          // schaltet sich automatisch die Verfolgungskamera ein!
+          if (this.hoveredCritter && this.hoveredCritter.day !== this.followedCritterId) {
+            if (this.hoverLockTargetId === this.hoveredCritter.day) {
+              this.hoverLockTimer += dt;
+              if (this.hoverLockTimer >= 0.65) {
+                const lockedDay = this.hoveredCritter.day;
+                this.hoverLockTimer = 0;
+                const spoken = this.triggerCritterSpeak(lockedDay);
+                this.followCritter(lockedDay);
+                if (spoken && this.callbacks.onCritterClick) {
+                  this.callbacks.onCritterClick(spoken.critter.spec, spoken.quote);
+                }
+              }
+            } else {
+              this.hoverLockTargetId = this.hoveredCritter.day;
+              this.hoverLockTimer = 0;
+            }
+          } else {
+            this.hoverLockTargetId = null;
+            this.hoverLockTimer = 0;
+          }
+
+          // Kamera im Verfolgen-Modus sanft mit dem Tierchen durch die Winterlandschaft bewegen
+          if (this.followedCritterId !== null) {
+            const fc = this.critters.find((cr) => cr.id === this.followedCritterId);
+            if (fc) {
+              const fcY = getSnowGroundHeight(fc.x, fc.z) + 0.44;
+              _targetLookAt.set(fc.x, fcY, fc.z);
+              if (this.followTransitionActive) {
+                const alpha = 1 - Math.exp(-5.0 * dt);
+                const dirX = this.camera.position.x - fc.x;
+                const dirZ = this.camera.position.z - fc.z;
+                const len = Math.max(0.01, Math.hypot(dirX, dirZ));
+                _targetCamPos.set(
+                  fc.x + (dirX / len) * 3.55,
+                  fcY + 1.32,
+                  fc.z + (dirZ / len) * 3.55,
+                );
+                this.controls.target.lerp(_targetLookAt, alpha);
+                this.camera.position.lerp(_targetCamPos, alpha);
+                if (
+                  this.controls.target.distanceTo(_targetLookAt) < 0.04 &&
+                  this.camera.position.distanceTo(_targetCamPos) < 0.06
+                ) {
+                  this.followTransitionActive = false;
+                }
+              } else {
+                const dx = _targetLookAt.x - this.controls.target.x;
+                const dy = _targetLookAt.y - this.controls.target.y;
+                const dz = _targetLookAt.z - this.controls.target.z;
+                this.controls.target.x += dx;
+                this.controls.target.y += dy;
+                this.controls.target.z += dz;
+                this.camera.position.x += dx;
+                this.camera.position.y += dy;
+                this.camera.position.z += dz;
+              }
+            } else {
+              this.stopFollowCritter();
             }
           }
         }
@@ -7529,6 +8553,7 @@
       let activeDoor = null;
       let hoveredDay = null;
       let hoveredCritter = null;
+      let followedCritter = null;
       let muted = false;
       let dockCollapsed = false;
       let showDoorGrid = false;
@@ -7547,6 +8572,14 @@
       let lightpathAutoOpenTimer = null;
       let snowcatchState = null;
       let snowcatchAutoOpenTimer = null;
+      let harmonyState = null;
+      let harmonyPlaybackTimers = [];
+      let harmonyAutoOpenTimer = null;
+      let match3State = null;
+      let match3CascadeTimer = null;
+      let match3AutoOpenTimer = null;
+      let lightsState = null;
+      let lightsAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -7562,6 +8595,9 @@
         dateLabel: document.getElementById('date-label'),
         openCountLabel: document.getElementById('open-count-label'),
         adminBadge: document.getElementById('admin-badge'),
+        followBadge: document.getElementById('follow-badge'),
+        followCritterName: document.getElementById('follow-critter-name'),
+        followExitBtn: document.getElementById('follow-exit-btn'),
         hoverBadge: document.getElementById('hover-badge'),
         hoverBadgeDay: document.getElementById('hover-badge-day'),
         hoverBadgeState: document.getElementById('hover-badge-state'),
@@ -7665,6 +8701,51 @@
         snowcatchLeftBtn: document.getElementById('snowcatch-left-btn'),
         snowcatchRightBtn: document.getElementById('snowcatch-right-btn'),
         snowcatchDiffButtons: Array.from(document.querySelectorAll('[data-snowcatch-diff]')),
+        harmonyModal: document.getElementById('harmony-modal'),
+        harmonyEyebrow: document.getElementById('harmony-eyebrow'),
+        harmonyTitle: document.getElementById('harmony-modal-title'),
+        harmonyIntro: document.getElementById('harmony-intro'),
+        harmonyRoundLabel: document.getElementById('harmony-round-label'),
+        harmonyTotalRounds: document.getElementById('harmony-total-rounds'),
+        harmonyStepLabel: document.getElementById('harmony-step-label'),
+        harmonySeqLen: document.getElementById('harmony-seq-len'),
+        harmonyPhaseLabel: document.getElementById('harmony-phase-label'),
+        harmonyFeedback: document.getElementById('harmony-feedback'),
+        harmonySolvedBanner: document.getElementById('harmony-solved-banner'),
+        harmonyStartBtn: document.getElementById('harmony-start-btn'),
+        harmonyReplayBtn: document.getElementById('harmony-replay-btn'),
+        harmonyRestartBtn: document.getElementById('harmony-restart-btn'),
+        harmonyContinueBtn: document.getElementById('harmony-continue-btn'),
+        harmonyCloseBtn: document.getElementById('harmony-close-btn'),
+        harmonyPads: Array.from(document.querySelectorAll('[data-harmony-pad]')),
+        match3Modal: document.getElementById('match3-modal'),
+        match3Eyebrow: document.getElementById('match3-eyebrow'),
+        match3Title: document.getElementById('match3-modal-title'),
+        match3Intro: document.getElementById('match3-intro'),
+        match3ScoreLabel: document.getElementById('match3-score-label'),
+        match3TargetLabel: document.getElementById('match3-target-label'),
+        match3MovesLabel: document.getElementById('match3-moves-label'),
+        match3ShuffleBtn: document.getElementById('match3-shuffle-btn'),
+        match3Grid: document.getElementById('match3-grid'),
+        match3Feedback: document.getElementById('match3-feedback'),
+        match3SolvedBanner: document.getElementById('match3-solved-banner'),
+        match3Actions: document.getElementById('match3-actions'),
+        match3ContinueBtn: document.getElementById('match3-continue-btn'),
+        match3CloseBtn: document.getElementById('match3-close-btn'),
+        lightsModal: document.getElementById('lights-modal'),
+        lightsEyebrow: document.getElementById('lights-eyebrow'),
+        lightsTitle: document.getElementById('lights-modal-title'),
+        lightsIntro: document.getElementById('lights-intro'),
+        lightsLitLabel: document.getElementById('lights-lit-label'),
+        lightsTargetLabel: document.getElementById('lights-target-label'),
+        lightsMovesLabel: document.getElementById('lights-moves-label'),
+        lightsGrid: document.getElementById('lights-grid'),
+        lightsFeedback: document.getElementById('lights-feedback'),
+        lightsSolvedBanner: document.getElementById('lights-solved-banner'),
+        lightsHintBtn: document.getElementById('lights-hint-btn'),
+        lightsRestartBtn: document.getElementById('lights-restart-btn'),
+        lightsContinueBtn: document.getElementById('lights-continue-btn'),
+        lightsCloseBtn: document.getElementById('lights-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -7673,6 +8754,8 @@
         rewardAudioLabel: document.getElementById('reward-audio-label'),
         rewardAudio: document.getElementById('reward-audio'),
         rewardAudioError: document.getElementById('reward-audio-error'),
+        rewardTracksBox: document.getElementById('reward-tracks-box'),
+        rewardTracksList: document.getElementById('reward-tracks-list'),
         rewardVideoBox: document.getElementById('reward-video-box'),
         rewardVideoLabel: document.getElementById('reward-video-label'),
         rewardVideo: document.getElementById('reward-video'),
@@ -7725,8 +8808,25 @@
           hoveredCritter = critterSpec || null;
           renderHoverBadge();
         },
+        onFollowCritterChange: (critterSpec) => {
+          followedCritter = critterSpec || null;
+          renderFollowBadge();
+          renderHoverBadge();
+        },
       });
       treeScene.syncOpenDoors(openDoors, true);
+
+      function renderFollowBadge() {
+        if (!el.followBadge) return;
+        if (followedCritter) {
+          el.followCritterName.textContent = followedCritter.name;
+          el.followBadge.classList.remove('hidden');
+          el.root.dataset.followingCritter = String(followedCritter.day);
+        } else {
+          el.followBadge.classList.add('hidden');
+          delete el.root.dataset.followingCritter;
+        }
+      }
 
       function showNotice(text) {
         el.doorNotice.textContent = text;
@@ -7762,7 +8862,10 @@
       function renderHoverBadge() {
         if (hoveredCritter) {
           el.hoverBadgeDay.textContent = hoveredCritter.name;
-          el.hoverBadgeState.textContent = 'Klicken für Spruch';
+          el.hoverBadgeState.textContent =
+            followedCritter && followedCritter.day === hoveredCritter.day
+              ? 'Läuft mit · Klick für Spruch'
+              : 'Maus halten oder klicken zum Folgen';
           el.hoverBadge.classList.remove('hidden');
           return;
         }
@@ -11053,11 +12156,811 @@
         drawSnowcatchFrame();
       }
 
+      /* =========================================================================
+       * 7f. STERNENKLANG-HARMONIE (TÜRCHEN 9)
+       * ========================================================================= */
+
+      const HARMONY_TONES = [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C5 * 2];
+      const HARMONY_ROUND_LENGTHS = [3, 4, 5, 6];
+
+      function clearHarmonyTimers() {
+        while (harmonyPlaybackTimers.length > 0) {
+          window.clearTimeout(harmonyPlaybackTimers.pop());
+        }
+        if (harmonyAutoOpenTimer !== null) {
+          window.clearTimeout(harmonyAutoOpenTimer);
+          harmonyAutoOpenTimer = null;
+        }
+      }
+
+      function setHarmonyPadLit(padIndex, lit) {
+        const pad = el.harmonyPads.find((p) => Number(p.dataset.harmonyPad) === padIndex);
+        if (!pad) return;
+        pad.classList.toggle('is-lit', lit);
+        pad.dataset.lit = lit ? 'true' : 'false';
+      }
+
+      function clearAllHarmonyPadLights() {
+        for (const pad of el.harmonyPads) {
+          pad.classList.remove('is-lit');
+          pad.dataset.lit = 'false';
+        }
+      }
+
+      function closeHarmonyModal() {
+        clearHarmonyTimers();
+        clearAllHarmonyPadLights();
+        harmonyState = null;
+        music.setTemporarilyPaused(false);
+        el.harmonyModal.dataset.gameState = 'idle';
+        el.harmonyModal.classList.add('hidden');
+      }
+
+      function finishHarmonyGame() {
+        if (!harmonyState) return;
+        const { door, focusCamera } = harmonyState;
+        closeHarmonyModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function syncHarmonyUi() {
+        if (!harmonyState) return;
+        const totalRounds = HARMONY_ROUND_LENGTHS.length;
+        const roundDisplay = Math.min(totalRounds, harmonyState.roundIndex + 1);
+        const seqLen = harmonyState.sequence.length;
+        el.harmonyRoundLabel.textContent = String(roundDisplay);
+        el.harmonyTotalRounds.textContent = String(totalRounds);
+        el.harmonyStepLabel.textContent = String(harmonyState.inputIndex);
+        el.harmonySeqLen.textContent = String(seqLen);
+
+        el.harmonyModal.dataset.gameState = harmonyState.status;
+        el.harmonyModal.dataset.round = String(roundDisplay);
+        el.harmonyModal.dataset.sequence = harmonyState.sequence.join(',');
+
+        const isIdle = harmonyState.status === 'idle';
+        const isShowing = harmonyState.status === 'showing';
+        const isInput = harmonyState.status === 'input';
+        const isWon = harmonyState.status === 'won';
+
+        if (isIdle) {
+          el.harmonyPhaseLabel.textContent = 'Bereit für den ersten Klang';
+        } else if (isShowing) {
+          el.harmonyPhaseLabel.textContent = 'Zuhören & merken…';
+        } else if (isInput) {
+          el.harmonyPhaseLabel.textContent = `Jetzt nachspielen (${harmonyState.inputIndex + 1}/${seqLen})`;
+        } else {
+          el.harmonyPhaseLabel.textContent = 'Harmonie vollendet!';
+        }
+
+        for (const pad of el.harmonyPads) {
+          pad.disabled = !isInput;
+        }
+
+        el.harmonyStartBtn.classList.toggle('hidden', !isIdle);
+        el.harmonyReplayBtn.classList.toggle('hidden', !isInput);
+        el.harmonyRestartBtn.classList.toggle('hidden', isIdle || isWon);
+        el.harmonySolvedBanner.classList.toggle('hidden', !isWon);
+        el.harmonyContinueBtn.classList.toggle('hidden', !isWon);
+      }
+
+      function buildHarmonySequence(len) {
+        const seq = [];
+        for (let i = 0; i < len; i++) {
+          let next = Math.floor(Math.random() * 4);
+          if (i > 1 && seq[i - 1] === next && seq[i - 2] === next) {
+            next = (next + 1 + Math.floor(Math.random() * 3)) % 4;
+          }
+          seq.push(next);
+        }
+        return seq;
+      }
+
+      function playHarmonySequence() {
+        if (!harmonyState) return;
+        clearHarmonyTimers();
+        clearAllHarmonyPadLights();
+        harmonyState.status = 'showing';
+        harmonyState.inputIndex = 0;
+        syncHarmonyUi();
+
+        const seq = harmonyState.sequence;
+        const stepMs = 540;
+        const litMs = 340;
+
+        seq.forEach((padIndex, i) => {
+          const onTimer = window.setTimeout(() => {
+            if (!harmonyState) return;
+            setHarmonyPadLit(padIndex, true);
+            music.playHarmonyTone(HARMONY_TONES[padIndex]);
+            const offTimer = window.setTimeout(() => {
+              setHarmonyPadLit(padIndex, false);
+            }, litMs);
+            harmonyPlaybackTimers.push(offTimer);
+          }, 280 + i * stepMs);
+          harmonyPlaybackTimers.push(onTimer);
+        });
+
+        const doneTimer = window.setTimeout(() => {
+          if (!harmonyState) return;
+          harmonyState.status = 'input';
+          el.harmonyFeedback.textContent =
+            'Klicke die leuchtenden Weihnachtssymbole jetzt in derselben Reihenfolge an!';
+          el.harmonyFeedback.classList.remove('is-success');
+          syncHarmonyUi();
+        }, 280 + seq.length * stepMs + 120);
+        harmonyPlaybackTimers.push(doneTimer);
+      }
+
+      function startHarmonyGameRound(roundIndex = 0) {
+        if (!harmonyState) return;
+        clearHarmonyTimers();
+        harmonyState.roundIndex = roundIndex;
+        harmonyState.sequence = buildHarmonySequence(HARMONY_ROUND_LENGTHS[roundIndex]);
+        harmonyState.inputIndex = 0;
+        el.harmonyFeedback.textContent = `Runde ${roundIndex + 1} von ${HARMONY_ROUND_LENGTHS.length}: Merke dir die Reihenfolge…`;
+        el.harmonyFeedback.classList.remove('is-success');
+        playHarmonySequence();
+      }
+
+      function handleHarmonyPadClick(padIndex) {
+        if (!harmonyState || harmonyState.status !== 'input') return;
+        setHarmonyPadLit(padIndex, true);
+        const flashOff = window.setTimeout(() => setHarmonyPadLit(padIndex, false), 220);
+        harmonyPlaybackTimers.push(flashOff);
+
+        const expected = harmonyState.sequence[harmonyState.inputIndex];
+        if (padIndex !== expected) {
+          music.playLockedFeedback();
+          harmonyState.inputIndex = 0;
+          el.harmonyFeedback.textContent =
+            'Fast! Ich spiele dir die Melodie dieser Runde gleich noch einmal vor…';
+          el.harmonyFeedback.classList.remove('is-success');
+          syncHarmonyUi();
+          const retryTimer = window.setTimeout(() => {
+            if (harmonyState) playHarmonySequence();
+          }, 820);
+          harmonyPlaybackTimers.push(retryTimer);
+          return;
+        }
+
+        music.playHarmonyTone(HARMONY_TONES[padIndex]);
+        harmonyState.inputIndex += 1;
+
+        if (harmonyState.inputIndex < harmonyState.sequence.length) {
+          el.harmonyFeedback.textContent = `Richtig! Noch ${harmonyState.sequence.length - harmonyState.inputIndex} Klang…`;
+          syncHarmonyUi();
+          return;
+        }
+
+        // Runde abgeschlossen!
+        if (harmonyState.roundIndex + 1 < HARMONY_ROUND_LENGTHS.length) {
+          const nextRound = harmonyState.roundIndex + 1;
+          harmonyState.status = 'showing';
+          el.harmonyFeedback.textContent = `Runde ${harmonyState.roundIndex + 1} geschafft! Gleich folgt die nächste Harmonie…`;
+          el.harmonyFeedback.classList.add('is-success');
+          syncHarmonyUi();
+          const nextTimer = window.setTimeout(() => {
+            if (harmonyState) startHarmonyGameRound(nextRound);
+          }, 850);
+          harmonyPlaybackTimers.push(nextTimer);
+          return;
+        }
+
+        // Alle 4 Runden gewonnen!
+        harmonyState.status = 'won';
+        music.playVictoryFanfare();
+        el.harmonyFeedback.textContent = 'Alle 4 Klangrunden gemeistert — strahlender Dezemberzauber!';
+        el.harmonyFeedback.classList.add('is-success');
+        syncHarmonyUi();
+        harmonyAutoOpenTimer = window.setTimeout(() => {
+          finishHarmonyGame();
+        }, 1250);
+      }
+
+      function openHarmonyModal(door, focusCamera) {
+        if (!door.harmony) return;
+        clearHarmonyTimers();
+        clearAllHarmonyPadLights();
+        music.setTemporarilyPaused(true);
+
+        harmonyState = {
+          door,
+          focusCamera,
+          roundIndex: 0,
+          sequence: buildHarmonySequence(HARMONY_ROUND_LENGTHS[0]),
+          inputIndex: 0,
+          status: 'idle',
+        };
+
+        el.harmonyEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.harmonyTitle.textContent = door.harmony.title;
+        el.harmonyIntro.textContent = door.harmony.intro;
+        el.harmonyFeedback.textContent =
+          'Klicke auf „Melodie starten“, um die erste kurze Tonfolge anzuhören.';
+        el.harmonyFeedback.classList.remove('is-success');
+        el.harmonyModal.classList.remove('hidden');
+        syncHarmonyUi();
+      }
+
+      // Türchen 10: Schneemann-Schmaus & Tausch (6x6 Match-3)
+      const MATCH3_TYPES = [
+        {
+          id: 'carrot',
+          label: 'Schneemann-Karotte',
+          svg: `<svg class="match3-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M18 48 L48 22 L42 16 Z" fill="#f97316" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M44 18 C48 11 54 11 54 16 C51 17 48 19 45 20 Z" fill="#22c55e"/>
+            <path d="M43 16 C42 9 46 6 49 10 C48 13 46 15 44 17 Z" fill="#4ade80"/>
+            <path d="M27 37 L31 41 M34 30 L38 34" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+        },
+        {
+          id: 'cookie',
+          label: 'Schoko-Keks',
+          svg: `<svg class="match3-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="20" fill="#d97706" stroke="#92400e" stroke-width="2.5"/>
+            <circle cx="24" cy="25" r="3.2" fill="#451a03"/>
+            <circle cx="38" cy="23" r="2.8" fill="#451a03"/>
+            <circle cx="26" cy="38" r="2.8" fill="#451a03"/>
+            <circle cx="40" cy="37" r="3.4" fill="#451a03"/>
+            <circle cx="32" cy="31" r="2.6" fill="#451a03"/>
+          </svg>`,
+        },
+        {
+          id: 'snowball',
+          label: 'Schneeball',
+          svg: `<svg class="match3-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="20" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2.5"/>
+            <circle cx="26" cy="25" r="6" fill="#ffffff" opacity="0.85"/>
+            <path d="M38 38 L44 44 M44 38 L38 44" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`,
+        },
+        {
+          id: 'bunny',
+          label: 'Winterhäschen',
+          svg: `<svg class="match3-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <ellipse cx="25" cy="18" rx="4.5" ry="11" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+            <ellipse cx="39" cy="18" rx="4.5" ry="11" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+            <circle cx="32" cy="37" r="14" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+            <circle cx="27" cy="35" r="2.2" fill="#0f172a"/>
+            <circle cx="37" cy="35" r="2.2" fill="#0f172a"/>
+            <ellipse cx="32" cy="40" rx="3" ry="2.2" fill="#f472b6"/>
+          </svg>`,
+        },
+        {
+          id: 'star',
+          label: 'Goldstern',
+          svg: `<svg class="match3-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <polygon points="32,10 38.5,24.2 54,26 42.5,36.8 45.5,52 32,44.4 18.5,52 21.5,36.8 10,26 25.5,24.2" fill="#fde047" stroke="#ca8a04" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>`,
+        },
+        {
+          id: 'hat',
+          label: 'Nikolausmütze',
+          svg: `<svg class="match3-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M16 42 C18 22 33 14 46 22 L42 42 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="13" y="40" width="32" height="8" rx="4" fill="#f8fafc"/>
+            <circle cx="49" cy="24" r="5" fill="#f8fafc"/>
+          </svg>`,
+        },
+      ];
+
+      function clearMatch3Timers() {
+        if (match3CascadeTimer !== null) {
+          window.clearTimeout(match3CascadeTimer);
+          match3CascadeTimer = null;
+        }
+        if (match3AutoOpenTimer !== null) {
+          window.clearTimeout(match3AutoOpenTimer);
+          match3AutoOpenTimer = null;
+        }
+      }
+
+      function closeMatch3Modal() {
+        clearMatch3Timers();
+        match3State = null;
+        el.match3Modal.dataset.gameState = 'idle';
+        el.match3Modal.classList.add('hidden');
+      }
+
+      function finishMatch3Game() {
+        if (!match3State) return;
+        const { door, focusCamera } = match3State;
+        closeMatch3Modal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function findMatch3Matches(grid) {
+        const size = grid.length;
+        const matched = new Set();
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c <= size; c++) {
+            if (c < size && grid[r][c] === grid[r][c - 1] && grid[r][c] !== null) {
+              run += 1;
+            } else {
+              if (run >= 3) {
+                for (let k = c - run; k < c; k++) matched.add(`${r},${k}`);
+              }
+              run = 1;
+            }
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r <= size; r++) {
+            if (r < size && grid[r][c] === grid[r - 1][c] && grid[r][c] !== null) {
+              run += 1;
+            } else {
+              if (run >= 3) {
+                for (let k = r - run; k < r; k++) matched.add(`${k},${c}`);
+              }
+              run = 1;
+            }
+          }
+        }
+        return matched;
+      }
+
+      function findFirstValidMatch3Move(grid) {
+        const size = grid.length;
+        const dirs = [[0, 1], [1, 0]];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            for (const [dr, dc] of dirs) {
+              const nr = r + dr;
+              const nc = c + dc;
+              if (nr >= size || nc >= size) continue;
+              if (grid[r][c] === grid[nr][nc]) continue;
+              const copy = grid.map((row) => row.slice());
+              [copy[r][c], copy[nr][nc]] = [copy[nr][nc], copy[r][c]];
+              if (findMatch3Matches(copy).size > 0) {
+                return [{ r, c }, { r: nr, c: nc }];
+              }
+            }
+          }
+        }
+        return null;
+      }
+
+      function createPlayableMatch3Grid(size = 6) {
+        for (let attempt = 0; attempt < 40; attempt++) {
+          const grid = Array.from({ length: size }, () => Array(size).fill(''));
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              const pool = MATCH3_TYPES.filter((t) => {
+                if (c >= 2 && grid[r][c - 1] === t.id && grid[r][c - 2] === t.id) return false;
+                if (r >= 2 && grid[r - 1][c] === t.id && grid[r - 2][c] === t.id) return false;
+                return true;
+              });
+              const pick = (pool.length ? pool : MATCH3_TYPES)[
+                Math.floor(Math.random() * (pool.length ? pool.length : MATCH3_TYPES.length))
+              ];
+              grid[r][c] = pick.id;
+            }
+          }
+          if (findMatch3Matches(grid).size === 0 && findFirstValidMatch3Move(grid)) {
+            return grid;
+          }
+        }
+        return createPlayableMatch3Grid(size);
+      }
+
+      function renderMatch3Board() {
+        if (!match3State) return;
+        const { grid, selected, matchedCells, score, targetScore, moves, busy, won } = match3State;
+        el.match3ScoreLabel.textContent = String(score);
+        el.match3TargetLabel.textContent = String(targetScore);
+        el.match3MovesLabel.textContent = String(moves);
+        el.match3Modal.dataset.gameState = won ? 'won' : busy ? 'busy' : 'playing';
+        el.match3SolvedBanner.classList.toggle('hidden', !won);
+        el.match3ContinueBtn.classList.toggle('hidden', !won);
+        el.match3ShuffleBtn.classList.toggle('hidden', won);
+
+        el.match3Grid.innerHTML = '';
+        for (let r = 0; r < grid.length; r++) {
+          for (let c = 0; c < grid[r].length; c++) {
+            const kind = grid[r][c];
+            const spec = MATCH3_TYPES.find((t) => t.id === kind) || MATCH3_TYPES[0];
+            const isSel = selected && selected.r === r && selected.c === c;
+            const isMatched = matchedCells && matchedCells.has(`${r},${c}`);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `match3-cell ${isSel ? 'is-selected' : ''} ${isMatched ? 'is-matched' : ''}`.trim();
+            btn.dataset.row = String(r);
+            btn.dataset.col = String(c);
+            btn.dataset.kind = spec.id;
+            btn.disabled = busy || won;
+            btn.setAttribute('aria-label', `${spec.label} Reihe ${r + 1} Spalte ${c + 1}`);
+            btn.setAttribute('aria-pressed', String(Boolean(isSel)));
+            btn.innerHTML = spec.svg;
+            btn.addEventListener('click', () => handleMatch3CellClick(r, c));
+            el.match3Grid.appendChild(btn);
+          }
+        }
+      }
+
+      function resolveMatch3Cascade(combo = 1) {
+        if (!match3State) return;
+        const matched = findMatch3Matches(match3State.grid);
+        if (matched.size === 0) {
+          match3State.matchedCells = null;
+          if (!match3State.won && !findFirstValidMatch3Move(match3State.grid)) {
+            match3State.grid = createPlayableMatch3Grid(match3State.grid.length);
+            el.match3Feedback.textContent = 'Keine Züge mehr frei — Spielfeld frisch gemischt!';
+          }
+          match3State.busy = false;
+          renderMatch3Board();
+          return;
+        }
+
+        const gained = matched.size * 10 + (combo > 1 ? (combo - 1) * 10 : 0);
+        match3State.score += gained;
+        match3State.matchedCells = matched;
+        music.playMatchSwap(combo);
+        el.match3Feedback.textContent =
+          combo > 1
+            ? `Super-Kombo ×${combo}! +${gained} Punkte für den Schneemann!`
+            : `Treffer! +${gained} Punkte!`;
+        el.match3Feedback.classList.add('is-success');
+        renderMatch3Board();
+
+        match3CascadeTimer = window.setTimeout(() => {
+          if (!match3State) return;
+          const size = match3State.grid.length;
+          for (const key of matched) {
+            const [mr, mc] = key.split(',').map(Number);
+            match3State.grid[mr][mc] = null;
+          }
+          // Schwerkraft & neue Symbole von oben
+          for (let c = 0; c < size; c++) {
+            let writeR = size - 1;
+            for (let r = size - 1; r >= 0; r--) {
+              if (match3State.grid[r][c] !== null) {
+                match3State.grid[writeR][c] = match3State.grid[r][c];
+                writeR -= 1;
+              }
+            }
+            for (let r = writeR; r >= 0; r--) {
+              match3State.grid[r][c] =
+                MATCH3_TYPES[Math.floor(Math.random() * MATCH3_TYPES.length)].id;
+            }
+          }
+          match3State.matchedCells = null;
+
+          if (match3State.score >= match3State.targetScore && !match3State.won) {
+            match3State.won = true;
+            match3State.busy = false;
+            music.playVictoryFanfare();
+            el.match3Feedback.textContent = '120+ Punkte erreicht — auf zur Winter-Überraschung!';
+            el.match3Feedback.classList.add('is-success');
+            renderMatch3Board();
+            match3AutoOpenTimer = window.setTimeout(() => {
+              finishMatch3Game();
+            }, 1250);
+            return;
+          }
+
+          resolveMatch3Cascade(combo + 1);
+        }, 230);
+      }
+
+      function handleMatch3CellClick(r, c) {
+        if (!match3State || match3State.busy || match3State.won) return;
+        const { selected, grid } = match3State;
+        if (!selected) {
+          match3State.selected = { r, c };
+          renderMatch3Board();
+          return;
+        }
+        if (selected.r === r && selected.c === c) {
+          match3State.selected = null;
+          renderMatch3Board();
+          return;
+        }
+        const dist = Math.abs(selected.r - r) + Math.abs(selected.c - c);
+        if (dist !== 1) {
+          match3State.selected = { r, c };
+          renderMatch3Board();
+          return;
+        }
+
+        // Nachbarn probeweise tauschen
+        [grid[selected.r][selected.c], grid[r][c]] = [grid[r][c], grid[selected.r][selected.c]];
+        const hasMatch = findMatch3Matches(grid).size > 0;
+        if (!hasMatch) {
+          // Zurücktauschen falls keine 3er-Reihe entsteht
+          [grid[selected.r][selected.c], grid[r][c]] = [grid[r][c], grid[selected.r][selected.c]];
+          match3State.selected = null;
+          music.playLockedFeedback();
+          el.match3Feedback.textContent = 'Dieser Tausch bildet noch keine 3er-Reihe — probier ein anderes Paar!';
+          el.match3Feedback.classList.remove('is-success');
+          renderMatch3Board();
+          return;
+        }
+
+        match3State.selected = null;
+        match3State.moves += 1;
+        match3State.busy = true;
+        resolveMatch3Cascade(1);
+      }
+
+      function openMatch3Modal(door, focusCamera) {
+        if (!door.match3) return;
+        clearMatch3Timers();
+        const size = door.match3.gridSize || 6;
+        match3State = {
+          door,
+          focusCamera,
+          grid: createPlayableMatch3Grid(size),
+          selected: null,
+          matchedCells: null,
+          score: 0,
+          targetScore: door.match3.targetScore || 120,
+          moves: 0,
+          busy: false,
+          won: false,
+        };
+        el.match3Eyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.match3Title.textContent = door.match3.title;
+        el.match3Intro.textContent = door.match3.intro;
+        el.match3Feedback.textContent = 'Wähle zwei benachbarte Symbole, um 3 oder mehr gleiche Zeichen zu verbinden.';
+        el.match3Feedback.classList.remove('is-success');
+        el.match3Modal.classList.remove('hidden');
+        renderMatch3Board();
+      }
+
+      // Türchen 11: Adventslichter entzünden (4x4 Lichter-Puzzle)
+      function clearLightsTimers() {
+        if (lightsAutoOpenTimer !== null) {
+          window.clearTimeout(lightsAutoOpenTimer);
+          lightsAutoOpenTimer = null;
+        }
+      }
+
+      function closeLightsModal() {
+        clearLightsTimers();
+        lightsState = null;
+        el.lightsModal.dataset.gameState = 'idle';
+        el.lightsModal.classList.add('hidden');
+      }
+
+      function finishLightsGame() {
+        if (!lightsState) return;
+        const { door, focusCamera } = lightsState;
+        closeLightsModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function toggleLightsCellOnGrid(grid, r, c) {
+        const size = grid.length;
+        const offsets = [
+          [0, 0],
+          [-1, 0],
+          [1, 0],
+          [0, -1],
+          [0, 1],
+        ];
+        for (const [dr, dc] of offsets) {
+          const nr = r + dr;
+          const nc = c + dc;
+          if (nr >= 0 && nr < size && nc >= 0 && nc < size) {
+            grid[nr][nc] = !grid[nr][nc];
+          }
+        }
+      }
+
+      function countLitCells(grid) {
+        let count = 0;
+        for (let r = 0; r < grid.length; r++) {
+          for (let c = 0; c < grid[r].length; c++) {
+            if (grid[r][c]) count += 1;
+          }
+        }
+        return count;
+      }
+
+      function createPlayableLightsBoard(size = 4, scrambleSteps = 5) {
+        for (let attempt = 0; attempt < 30; attempt++) {
+          const grid = Array.from({ length: size }, () => Array(size).fill(true));
+          const solution = Array.from({ length: size }, () => Array(size).fill(false));
+          const coords = [];
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              coords.push([r, c]);
+            }
+          }
+          for (let i = coords.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [coords[i], coords[j]] = [coords[j], coords[i]];
+          }
+          const picks = coords.slice(0, Math.min(scrambleSteps, coords.length));
+          for (const [r, c] of picks) {
+            toggleLightsCellOnGrid(grid, r, c);
+            solution[r][c] = !solution[r][c];
+          }
+          const lit = countLitCells(grid);
+          if (lit >= 4 && lit <= size * size - 4) {
+            return { grid, solution };
+          }
+        }
+        const grid = Array.from({ length: size }, () => Array(size).fill(true));
+        const solution = Array.from({ length: size }, () => Array(size).fill(false));
+        const fallback = [[1, 1], [2, 2], [0, 3]];
+        for (const [r, c] of fallback) {
+          toggleLightsCellOnGrid(grid, r, c);
+          solution[r][c] = !solution[r][c];
+        }
+        return { grid, solution };
+      }
+
+      function getNextLightsHintCell(solution) {
+        for (let r = 0; r < solution.length; r++) {
+          for (let c = 0; c < solution[r].length; c++) {
+            if (solution[r][c]) return { r, c };
+          }
+        }
+        return null;
+      }
+
+      function renderLightsBoard() {
+        if (!lightsState) return;
+        const { grid, moves, won, hintCell } = lightsState;
+        const size = grid.length;
+        const total = size * size;
+        const lit = countLitCells(grid);
+
+        el.lightsLitLabel.textContent = String(lit);
+        el.lightsTargetLabel.textContent = String(total);
+        el.lightsMovesLabel.textContent = String(moves);
+        el.lightsModal.dataset.gameState = won ? 'won' : 'playing';
+        el.lightsSolvedBanner.classList.toggle('hidden', !won);
+        el.lightsContinueBtn.classList.toggle('hidden', !won);
+        el.lightsHintBtn.classList.toggle('hidden', won);
+        el.lightsRestartBtn.classList.toggle('hidden', won);
+
+        el.lightsGrid.innerHTML = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const isLit = grid[r][c];
+            const isHint = Boolean(!won && hintCell && hintCell.r === r && hintCell.c === c);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `lights-cell ${isLit ? 'is-lit' : ''} ${isHint ? 'is-hint' : ''}`.trim();
+            btn.dataset.row = String(r);
+            btn.dataset.col = String(c);
+            btn.dataset.lit = isLit ? 'true' : 'false';
+            btn.dataset.hint = isHint ? 'true' : 'false';
+            btn.disabled = won;
+            btn.setAttribute(
+              'aria-label',
+              `Stern Reihe ${r + 1} Spalte ${c + 1} (${isLit ? 'An' : 'Aus'})`,
+            );
+            btn.setAttribute('aria-pressed', String(isLit));
+            btn.innerHTML = isLit
+              ? `<svg class="lights-cell-icon" viewBox="0 0 64 64" aria-hidden="true">
+                  <polygon points="32,8 39,23 55,25 43,36 46,52 32,44 18,52 21,36 9,25 25,23" fill="#fde047" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="lights-cell-state">An</span>`
+              : `<svg class="lights-cell-icon" viewBox="0 0 64 64" aria-hidden="true">
+                  <polygon points="32,10 38,24 53,26 42,36 45,51 32,43 19,51 22,36 11,26 26,24" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linejoin="round"/>
+                </svg>
+                <span class="lights-cell-state">Aus</span>`;
+            btn.addEventListener('click', () => handleLightsCellClick(r, c));
+            el.lightsGrid.appendChild(btn);
+          }
+        }
+      }
+
+      function handleLightsCellClick(r, c) {
+        if (!lightsState || lightsState.won) return;
+        toggleLightsCellOnGrid(lightsState.grid, r, c);
+        lightsState.solution[r][c] = !lightsState.solution[r][c];
+        lightsState.moves += 1;
+        lightsState.hintCell = null;
+
+        const size = lightsState.grid.length;
+        const total = size * size;
+        const lit = countLitCells(lightsState.grid);
+
+        if (lit === total) {
+          lightsState.won = true;
+          music.playVictoryFanfare();
+          el.lightsFeedback.textContent = 'Alle 16 Adventssterne leuchten hell für Andrea!';
+          el.lightsFeedback.classList.add('is-success');
+          renderLightsBoard();
+          lightsAutoOpenTimer = window.setTimeout(() => {
+            finishLightsGame();
+          }, 1150);
+          return;
+        }
+
+        music.playLightsToggle(lit, total);
+        el.lightsFeedback.textContent = `Noch ${total - lit} Licht${total - lit === 1 ? '' : 'er'} bis zum vollen Adventsglanz.`;
+        el.lightsFeedback.classList.remove('is-success');
+        renderLightsBoard();
+      }
+
+      function triggerLightsHint() {
+        if (!lightsState || lightsState.won) return;
+        const hint = getNextLightsHintCell(lightsState.solution);
+        if (!hint) return;
+        lightsState.hintCell = hint;
+        music.playWimmelHint();
+        el.lightsFeedback.textContent = `Tipp: Klicke auf den grün markierten Stern (Reihe ${hint.r + 1}, Spalte ${hint.c + 1}).`;
+        el.lightsFeedback.classList.remove('is-success');
+        renderLightsBoard();
+      }
+
+      function restartLightsRound() {
+        if (!lightsState || lightsState.won) return;
+        const size = lightsState.door.lights?.gridSize || 4;
+        const steps = lightsState.door.lights?.scrambleSteps || 5;
+        const board = createPlayableLightsBoard(size, steps);
+        lightsState.grid = board.grid;
+        lightsState.solution = board.solution;
+        lightsState.moves = 0;
+        lightsState.hintCell = null;
+        el.lightsFeedback.textContent = 'Sterne neu gemischt — entzünde alle 16 Lichter!';
+        el.lightsFeedback.classList.remove('is-success');
+        renderLightsBoard();
+      }
+
+      function openLightsModal(door, focusCamera) {
+        if (!door.lights) return;
+        clearLightsTimers();
+        const size = door.lights.gridSize || 4;
+        const steps = door.lights.scrambleSteps || 5;
+        const board = createPlayableLightsBoard(size, steps);
+        lightsState = {
+          door,
+          focusCamera,
+          grid: board.grid,
+          solution: board.solution,
+          moves: 0,
+          hintCell: null,
+          won: false,
+        };
+        el.lightsEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.lightsTitle.textContent = door.lights.title;
+        el.lightsIntro.textContent = door.lights.intro;
+        el.lightsFeedback.textContent = 'Klicke ein Feld an, um es und seine Nachbarsterne umzuschalten.';
+        el.lightsFeedback.classList.remove('is-success');
+        el.lightsModal.classList.remove('hidden');
+        renderLightsBoard();
+      }
+
+      function syncRewardTracksPauseState() {
+        const trackAudios = el.rewardTracksList
+          ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
+          : [];
+        const anyPlaying =
+          (!el.rewardAudio.paused && !el.rewardAudio.ended) ||
+          (!el.rewardVideo.paused && !el.rewardVideo.ended) ||
+          trackAudios.some((a) => !a.paused && !a.ended);
+        music.setTemporarilyPaused(anyPlaying);
+      }
+
+      function clearRewardTracksList() {
+        if (!el.rewardTracksList) return;
+        const audios = Array.from(el.rewardTracksList.querySelectorAll('audio'));
+        for (const audio of audios) {
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+        }
+        el.rewardTracksList.innerHTML = '';
+        el.rewardTracksBox.classList.add('hidden');
+      }
+
       function closeRewardModal() {
         rewardDoor = null;
         el.rewardAudio.pause();
         el.rewardAudio.removeAttribute('src');
         el.rewardAudio.load();
+        clearRewardTracksList();
         el.rewardVideo.pause();
         el.rewardVideo.removeAttribute('src');
         el.rewardVideo.load();
@@ -11073,6 +12976,7 @@
         el.rewardGreeting.textContent = door.reward.greeting;
 
         el.rewardAudio.pause();
+        clearRewardTracksList();
         el.rewardVideo.pause();
         el.rewardAudioError.classList.add('hidden');
         el.rewardVideoError.classList.add('hidden');
@@ -11086,6 +12990,62 @@
           el.rewardVideoLabel.textContent = `Video-Überraschung für Tag ${door.day}`;
           el.rewardVideo.src = door.reward.videoUrl;
           el.rewardVideo.load();
+        } else if (Array.isArray(door.reward.audioTracks) && door.reward.audioTracks.length > 0) {
+          el.rewardVideoBox.classList.add('hidden');
+          el.rewardVideo.removeAttribute('src');
+          el.rewardAudioBox.classList.add('hidden');
+          el.rewardAudio.removeAttribute('src');
+          el.rewardTracksBox.classList.remove('hidden');
+
+          door.reward.audioTracks.forEach((track, idx) => {
+            const item = document.createElement('div');
+            item.className = 'audio-track-item';
+
+            const label = document.createElement('p');
+            label.className = 'audio-label';
+            label.textContent = track.label;
+
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.preload = 'metadata';
+            audio.dataset.trackIndex = String(idx);
+            audio.textContent = 'Dein Browser unterstützt den HTML5-Audio-Player nicht.';
+
+            const errorText = document.createElement('p');
+            errorText.className = 'audio-error hidden';
+            errorText.textContent = 'Die Audiodatei konnte aktuell nicht geladen werden.';
+
+            audio.addEventListener('play', () => {
+              const allAudios = Array.from(el.rewardTracksList.querySelectorAll('audio'));
+              for (const other of allAudios) {
+                if (other !== audio && !other.paused) {
+                  other.pause();
+                }
+              }
+              syncRewardTracksPauseState();
+            });
+            audio.addEventListener('pause', syncRewardTracksPauseState);
+            audio.addEventListener('ended', syncRewardTracksPauseState);
+            audio.addEventListener('error', () => {
+              const currentSrc = audio.getAttribute('src') || '';
+              if (!currentSrc) return;
+              if (currentSrc.startsWith('assets/') && !audio.dataset.fallbackTried) {
+                audio.dataset.fallbackTried = '1';
+                audio.src = `public/${currentSrc}`;
+                audio.load();
+                return;
+              }
+              errorText.classList.remove('hidden');
+            });
+
+            audio.src = track.url;
+            audio.load();
+
+            item.appendChild(label);
+            item.appendChild(audio);
+            item.appendChild(errorText);
+            el.rewardTracksList.appendChild(item);
+          });
         } else if (door.reward.audioUrl) {
           el.rewardVideoBox.classList.add('hidden');
           el.rewardVideo.removeAttribute('src');
@@ -11190,6 +13150,24 @@
             !checkDoorUnlock(snowcatchState.door.day, activeDate, false).unlocked
           ) {
             closeSnowcatchModal();
+          }
+          if (
+            harmonyState &&
+            !checkDoorUnlock(harmonyState.door.day, activeDate, false).unlocked
+          ) {
+            closeHarmonyModal();
+          }
+          if (
+            match3State &&
+            !checkDoorUnlock(match3State.door.day, activeDate, false).unlocked
+          ) {
+            closeMatch3Modal();
+          }
+          if (
+            lightsState &&
+            !checkDoorUnlock(lightsState.door.day, activeDate, false).unlocked
+          ) {
+            closeLightsModal();
           }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
@@ -11309,6 +13287,27 @@
           showMelodyMenu = false;
           renderAllUI();
           openSnowcatchModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.harmony) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openHarmonyModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.match3) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openMatch3Modal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.lights) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openLightsModal(content, focusCamera);
           return;
         }
 
@@ -11436,6 +13435,76 @@
       bindSteerButton(el.snowcatchLeftBtn, 'moveLeft');
       bindSteerButton(el.snowcatchRightBtn, 'moveRight');
 
+      el.harmonyCloseBtn.addEventListener('click', closeHarmonyModal);
+      el.harmonyStartBtn.addEventListener('click', () => startHarmonyGameRound(0));
+      el.harmonyReplayBtn.addEventListener('click', () => {
+        if (harmonyState && harmonyState.status === 'input') {
+          playHarmonySequence();
+        }
+      });
+      el.harmonyRestartBtn.addEventListener('click', () => startHarmonyGameRound(0));
+      el.harmonyContinueBtn.addEventListener('click', finishHarmonyGame);
+      for (const pad of el.harmonyPads) {
+        pad.addEventListener('click', () => {
+          const idx = Number(pad.dataset.harmonyPad);
+          if (!Number.isNaN(idx)) handleHarmonyPadClick(idx);
+        });
+      }
+
+      el.match3CloseBtn.addEventListener('click', closeMatch3Modal);
+      el.match3ContinueBtn.addEventListener('click', finishMatch3Game);
+      el.match3ShuffleBtn.addEventListener('click', () => {
+        if (!match3State || match3State.busy || match3State.won) return;
+        match3State.grid = createPlayableMatch3Grid(match3State.grid.length);
+        match3State.selected = null;
+        el.match3Feedback.textContent = 'Spielfeld frisch gemischt!';
+        el.match3Feedback.classList.remove('is-success');
+        renderMatch3Board();
+      });
+
+      el.lightsCloseBtn.addEventListener('click', closeLightsModal);
+      el.lightsHintBtn.addEventListener('click', triggerLightsHint);
+      el.lightsRestartBtn.addEventListener('click', restartLightsRound);
+      el.lightsContinueBtn.addEventListener('click', finishLightsGame);
+
+      function skipMiniGame(gameKey) {
+        if (gameKey === 'riddle') {
+          if (!riddleState) return;
+          const { door, focusCamera } = riddleState;
+          closeRiddleModal();
+          openDoorNow(door.day, focusCamera, door.day);
+        } else if (gameKey === 'puzzle') {
+          finishSnowmanPuzzle();
+        } else if (gameKey === 'archery') {
+          finishArcheryGame();
+        } else if (gameKey === 'wimmel') {
+          finishWimmelGame();
+        } else if (gameKey === 'memory') {
+          finishMemoryGame();
+        } else if (gameKey === 'lightpath') {
+          finishLightpathGame();
+        } else if (gameKey === 'snowcatch') {
+          finishSnowcatchGame();
+        } else if (gameKey === 'harmony') {
+          finishHarmonyGame();
+        } else if (gameKey === 'match3') {
+          finishMatch3Game();
+        } else if (gameKey === 'lights') {
+          finishLightsGame();
+        }
+      }
+
+      for (const skipBtn of document.querySelectorAll('[data-skip-game]')) {
+        skipBtn.addEventListener('click', () => {
+          const gameKey = skipBtn.dataset.skipGame;
+          if (gameKey) skipMiniGame(gameKey);
+        });
+      }
+
+      el.followExitBtn.addEventListener('click', () => {
+        treeScene.resetCamera();
+      });
+
       el.rewardCloseBtn.addEventListener('click', closeRewardModal);
       el.rewardDoneBtn.addEventListener('click', closeRewardModal);
 
@@ -11530,6 +13599,9 @@
         closeMemoryModal();
         closeLightpathModal();
         closeSnowcatchModal();
+        closeHarmonyModal();
+        closeMatch3Modal();
+        closeLightsModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -11554,6 +13626,9 @@
         closeMemoryModal();
         closeLightpathModal();
         closeSnowcatchModal();
+        closeHarmonyModal();
+        closeMatch3Modal();
+        closeLightsModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
@@ -11562,6 +13637,9 @@
       });
 
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && followedCritter) {
+          treeScene.resetCamera();
+        }
         if (snowcatchState && snowcatchState.status === 'playing') {
           if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
             snowcatchState.moveLeft = true;
