@@ -2964,6 +2964,246 @@
           font-size: 0.9rem;
         }
       }
+
+      /* Türchen 19: Winter-2048 (Frostige Schneemann-Schmiede) */
+      .modal-card--winter2048 {
+        width: min(500px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .winter2048-stage {
+        margin-top: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .winter2048-stats {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.45rem;
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+
+      .winter2048-stats > span {
+        white-space: nowrap;
+      }
+
+      .winter2048-legend {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.28rem;
+        padding: 0.35rem 0.45rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(125, 211, 252, 0.24);
+        background: rgba(9, 20, 42, 0.65);
+      }
+
+      .winter2048-tier-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        padding: 0.16rem 0.38rem;
+        border-radius: 0.42rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #cbd5e1;
+        background: rgba(30, 58, 95, 0.45);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+      }
+
+      .winter2048-tier-pill.is-reached {
+        color: #fef3c7;
+        border-color: rgba(250, 204, 21, 0.55);
+        background: rgba(146, 92, 16, 0.4);
+      }
+
+      .winter2048-grid {
+        width: min(100%, 284px);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.38rem;
+        padding: 0.52rem;
+        border-radius: 0.9rem;
+        border: 2px solid rgba(125, 211, 252, 0.42);
+        background: radial-gradient(circle at 50% 25%, #163156 0%, #09152b 100%);
+        box-shadow: inset 0 0 22px rgba(125, 211, 252, 0.14);
+        touch-action: none;
+        user-select: none;
+      }
+
+      .winter2048-cell {
+        aspect-ratio: 1 / 1;
+        border-radius: 0.58rem;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: rgba(15, 29, 54, 0.78);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.06rem;
+        line-height: 1;
+        transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .winter2048-cell[data-val="2"] {
+        background: linear-gradient(155deg, rgba(186, 230, 253, 0.22), rgba(56, 189, 248, 0.16));
+        border-color: rgba(186, 230, 253, 0.45);
+        color: #e0f2fe;
+      }
+
+      .winter2048-cell[data-val="4"] {
+        background: linear-gradient(155deg, rgba(125, 211, 252, 0.34), rgba(14, 165, 233, 0.24));
+        border-color: rgba(125, 211, 252, 0.62);
+        color: #f0f9ff;
+      }
+
+      .winter2048-cell[data-val="8"] {
+        background: linear-gradient(155deg, rgba(45, 212, 191, 0.38), rgba(15, 118, 110, 0.44));
+        border-color: rgba(94, 234, 212, 0.68);
+        color: #f0fdfa;
+      }
+
+      .winter2048-cell[data-val="16"] {
+        background: linear-gradient(155deg, rgba(244, 63, 94, 0.46), rgba(159, 18, 57, 0.56));
+        border-color: rgba(253, 164, 175, 0.72);
+        color: #fff1f2;
+      }
+
+      .winter2048-cell[data-val="32"] {
+        background: linear-gradient(155deg, rgba(168, 85, 247, 0.48), rgba(88, 28, 135, 0.62));
+        border-color: rgba(216, 180, 254, 0.78);
+        color: #faf5ff;
+      }
+
+      .winter2048-cell[data-val="64"],
+      .winter2048-cell[data-val="128"] {
+        background: linear-gradient(155deg, rgba(254, 240, 138, 0.92), rgba(217, 119, 6, 0.85));
+        border: 2px solid #fef08a;
+        color: #1e293b;
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.52);
+      }
+
+      .winter2048-cell.is-pop {
+        transform: scale(1.06);
+      }
+
+      .winter2048-cell-emoji {
+        font-size: 1.42rem;
+        line-height: 1;
+      }
+
+      .winter2048-cell-num {
+        font-size: 0.72rem;
+        font-weight: 800;
+        opacity: 0.95;
+      }
+
+      .winter2048-dpad {
+        display: grid;
+        grid-template-columns: repeat(3, 56px);
+        grid-template-rows: repeat(2, 40px);
+        gap: 0.34rem;
+        justify-content: center;
+      }
+
+      .winter2048-dir-btn {
+        border-radius: 0.58rem;
+        border: 1px solid rgba(125, 211, 252, 0.42);
+        background: rgba(17, 36, 68, 0.9);
+        color: #f8fafc;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+      }
+
+      .winter2048-dir-btn:hover:not(:disabled) {
+        border-color: rgba(244, 199, 103, 0.8);
+        background: rgba(28, 57, 102, 0.95);
+      }
+
+      .winter2048-dir-btn:active:not(:disabled) {
+        transform: scale(0.95);
+      }
+
+      .winter2048-dir-btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .winter2048-dir-up {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .winter2048-dir-left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .winter2048-dir-down {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .winter2048-dir-right {
+        grid-column: 3;
+        grid-row: 2;
+      }
+
+      @media (max-width: 520px) {
+        .modal-card--winter2048 {
+          padding: 0.9rem 0.9rem 0.8rem;
+        }
+
+        .winter2048-stage {
+          margin-top: 0.42rem;
+          gap: 0.4rem;
+        }
+
+        .winter2048-legend {
+          padding: 0.26rem 0.32rem;
+          gap: 0.22rem;
+        }
+
+        .winter2048-tier-pill {
+          font-size: 0.66rem;
+          padding: 0.12rem 0.3rem;
+        }
+
+        .winter2048-grid {
+          width: min(100%, 242px);
+          gap: 0.28rem;
+          padding: 0.4rem;
+        }
+
+        .winter2048-cell-emoji {
+          font-size: 1.24rem;
+        }
+
+        .winter2048-cell-num {
+          font-size: 0.66rem;
+        }
+
+        .winter2048-dpad {
+          grid-template-columns: repeat(3, 50px);
+          grid-template-rows: repeat(2, 36px);
+          gap: 0.28rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4492,6 +4732,99 @@
         </div>
       </div>
 
+      <!-- Türchen 19: Winter-2048 (Frostige Schneemann-Schmiede) -->
+      <div
+        id="winter2048-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="winter2048-modal-title"
+        data-testid="winter2048-modal"
+        data-game-state="idle"
+        data-best-tile="2"
+        data-moves="0"
+      >
+        <div class="modal-card modal-card--winter2048">
+          <div class="modal-header">
+            <div>
+              <p id="winter2048-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="winter2048-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="winter2048-close-btn"
+              type="button"
+              aria-label="Schneemann-Schmiede schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="winter2048-intro" class="modal-body-text"></p>
+
+          <div class="winter2048-stage">
+            <div class="winter2048-stats tabular-nums">
+              <span>
+                Bestes: <strong id="winter2048-best-label" class="archery-stat-highlight">❄️ 2</strong> / <span id="winter2048-target-label">⛄ 64</span>
+              </span>
+              <span>Züge: <strong id="winter2048-moves-label">0</strong></span>
+            </div>
+
+            <div id="winter2048-legend" class="winter2048-legend" aria-label="Entwicklungsstufen"></div>
+
+            <div
+              id="winter2048-grid"
+              data-testid="winter2048-grid"
+              class="winter2048-grid"
+              role="grid"
+              aria-label="4x4 Schneemann-Schmiede"
+            ></div>
+
+            <div class="winter2048-dpad" role="group" aria-label="Richtungssteuerung">
+              <button type="button" class="winter2048-dir-btn winter2048-dir-up" data-winter2048-dir="U" aria-label="Nach oben schieben">
+                ↑
+              </button>
+              <button type="button" class="winter2048-dir-btn winter2048-dir-left" data-winter2048-dir="L" aria-label="Nach links schieben">
+                ←
+              </button>
+              <button type="button" class="winter2048-dir-btn winter2048-dir-down" data-winter2048-dir="D" aria-label="Nach unten schieben">
+                ↓
+              </button>
+              <button type="button" class="winter2048-dir-btn winter2048-dir-right" data-winter2048-dir="R" aria-label="Nach rechts schieben">
+                →
+              </button>
+            </div>
+          </div>
+
+          <p id="winter2048-feedback" class="puzzle-feedback"></p>
+
+          <div id="winter2048-solved-banner" class="puzzle-solved-banner hidden">
+            Hurra! Der frostige Schneemann (⛄ 64) ist vollendet — deine beiden Lieder für den 19. Dezember öffnen sich…
+          </div>
+
+          <div id="winter2048-actions" class="puzzle-actions">
+            <button id="winter2048-undo-btn" type="button" class="puzzle-shuffle-btn" disabled>
+              Rückgängig
+            </button>
+            <button id="winter2048-restart-btn" type="button" class="puzzle-shuffle-btn">
+              Neu starten
+            </button>
+            <button id="winter2048-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="winter2048">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -5194,9 +5527,30 @@
           day: 19,
           title: 'Frostiger Freund',
           message:
-            'Platzhalter-Überraschung für Tag 19: Ein kleiner Schneemann mit Zylinder und Schal.',
+            'In der stillen Dezembernacht wächst aus glitzernden Schneeflocken Stück für Stück ein fröhlicher Schneemann mit Schal und Zylinder.',
           surpriseType: 'snowman',
           theme: 'midnight',
+          winter2048: {
+            title: 'Frostige Schneemann-Schmiede',
+            intro:
+              'Schiebe gleiche Winter-Plättchen zusammen, bis ein ganzer Schneemann (⛄ 64) entsteht! Pfeiltasten, Wischen oder Richtungstasten genügen.',
+            targetValue: 64,
+          },
+          reward: {
+            title: 'Zwei Weihnachtslieder für Türchen 19',
+            greeting:
+              '19. Dezember — das Licht wird immer klarer und der hellste aller Sterne leuchtet über uns. Hier warten zwei gefühlvolle Versionen deines heutigen Liedes als ein Band reiner Wärme auf dich, liebe Andrea!',
+            audioTracks: [
+              {
+                label: 'Version 1 · 19. Dezember (Frauenstimme)',
+                url: 'assets/aistudio/19-12-2026-b_fa70bdf7.mp3',
+              },
+              {
+                label: 'Version 2 · 19. Dezember (Männerstimme)',
+                url: 'assets/aistudio/19-12-2026-a_e9e0b387.mp3',
+              },
+            ],
+          },
         },
         20: {
           day: 20,
@@ -10225,6 +10579,8 @@
       let sudokuAutoOpenTimer = null;
       let cookiestackState = null;
       let cookiestackAutoOpenTimer = null;
+      let winter2048State = null;
+      let winter2048AutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -10503,6 +10859,22 @@
         cookiestackContinueBtn: document.getElementById('cookiestack-continue-btn'),
         cookiestackDropBtn: document.getElementById('cookiestack-drop-btn'),
         cookiestackCloseBtn: document.getElementById('cookiestack-close-btn'),
+        winter2048Modal: document.getElementById('winter2048-modal'),
+        winter2048Eyebrow: document.getElementById('winter2048-eyebrow'),
+        winter2048Title: document.getElementById('winter2048-modal-title'),
+        winter2048Intro: document.getElementById('winter2048-intro'),
+        winter2048BestLabel: document.getElementById('winter2048-best-label'),
+        winter2048TargetLabel: document.getElementById('winter2048-target-label'),
+        winter2048MovesLabel: document.getElementById('winter2048-moves-label'),
+        winter2048Legend: document.getElementById('winter2048-legend'),
+        winter2048Grid: document.getElementById('winter2048-grid'),
+        winter2048Feedback: document.getElementById('winter2048-feedback'),
+        winter2048SolvedBanner: document.getElementById('winter2048-solved-banner'),
+        winter2048UndoBtn: document.getElementById('winter2048-undo-btn'),
+        winter2048RestartBtn: document.getElementById('winter2048-restart-btn'),
+        winter2048ContinueBtn: document.getElementById('winter2048-continue-btn'),
+        winter2048CloseBtn: document.getElementById('winter2048-close-btn'),
+        winter2048DirBtns: Array.from(document.querySelectorAll('[data-winter2048-dir]')),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -17207,6 +17579,306 @@
         el.cookiestackModal.classList.remove('hidden');
       }
 
+      // Türchen 19: Winter-2048 (Frostige Schneemann-Schmiede)
+      const WINTER2048_TIERS = {
+        2: { emoji: '❄️', name: 'Flocke', tone: 523.25 },
+        4: { emoji: '🧊', name: 'Eiswürfel', tone: 587.33 },
+        8: { emoji: '🧤', name: 'Fäustling', tone: 659.25 },
+        16: { emoji: '🧣', name: 'Schal', tone: 698.46 },
+        32: { emoji: '🎩', name: 'Zylinder', tone: 783.99 },
+        64: { emoji: '⛄', name: 'Schneemann', tone: 880.0 },
+        128: { emoji: '🌟', name: 'Sternenglanz', tone: 1046.5 },
+      };
+
+      const WINTER2048_TIER_ORDER = [2, 4, 8, 16, 32, 64];
+
+      function clearWinter2048Timers() {
+        if (winter2048AutoOpenTimer !== null) {
+          window.clearTimeout(winter2048AutoOpenTimer);
+          winter2048AutoOpenTimer = null;
+        }
+      }
+
+      function closeWinter2048Modal() {
+        clearWinter2048Timers();
+        winter2048State = null;
+        el.winter2048Modal.dataset.gameState = 'idle';
+        el.winter2048Modal.classList.add('hidden');
+      }
+
+      function finishWinter2048Game() {
+        if (!winter2048State) return;
+        const { door, focusCamera } = winter2048State;
+        closeWinter2048Modal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function cloneWinter2048Grid(grid) {
+        return grid.map((row) => row.slice());
+      }
+
+      function getWinter2048BestTile(grid) {
+        let maxVal = 2;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            if (grid[r][c] > maxVal) maxVal = grid[r][c];
+          }
+        }
+        return maxVal;
+      }
+
+      function spawnWinter2048Tile(grid, forcedVal = null) {
+        const empty = [];
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            if (grid[r][c] === 0) empty.push({ r, c });
+          }
+        }
+        if (empty.length === 0) return null;
+        const pick = empty[Math.floor(Math.random() * empty.length)];
+        const val = forcedVal ?? (Math.random() < 0.85 ? 2 : 4);
+        grid[pick.r][pick.c] = val;
+        return `${pick.r},${pick.c}`;
+      }
+
+      function createFreshWinter2048Grid() {
+        const grid = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+        spawnWinter2048Tile(grid, 2);
+        spawnWinter2048Tile(grid, Math.random() < 0.5 ? 4 : 2);
+        return grid;
+      }
+
+      function slideWinter2048Line(line) {
+        const nonZero = line.filter((n) => n > 0);
+        const result = [];
+        let highestMerged = 0;
+        for (let i = 0; i < nonZero.length; i++) {
+          if (i + 1 < nonZero.length && nonZero[i] === nonZero[i + 1]) {
+            const mergedVal = nonZero[i] * 2;
+            result.push(mergedVal);
+            if (mergedVal > highestMerged) highestMerged = mergedVal;
+            i += 1;
+          } else {
+            result.push(nonZero[i]);
+          }
+        }
+        while (result.length < 4) result.push(0);
+        const changed = result.some((val, idx) => val !== line[idx]);
+        return { result, changed, highestMerged };
+      }
+
+      function canWinter2048Move(grid) {
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const v = grid[r][c];
+            if (v === 0) return true;
+            if (r + 1 < 4 && grid[r + 1][c] === v) return true;
+            if (c + 1 < 4 && grid[r][c + 1] === v) return true;
+          }
+        }
+        return false;
+      }
+
+      function renderWinter2048Board() {
+        if (!winter2048State) return;
+        const { grid, bestTile, targetValue, moves, won, popKeys, history } = winter2048State;
+        const bestTier = WINTER2048_TIERS[bestTile] || WINTER2048_TIERS[2];
+        const targetTier = WINTER2048_TIERS[targetValue] || WINTER2048_TIERS[64];
+
+        el.winter2048BestLabel.textContent = `${bestTier.emoji} ${bestTile}`;
+        el.winter2048TargetLabel.textContent = `${targetTier.emoji} ${targetValue}`;
+        el.winter2048MovesLabel.textContent = String(moves);
+        el.winter2048Modal.dataset.gameState = won ? 'won' : 'playing';
+        el.winter2048Modal.dataset.bestTile = String(bestTile);
+        el.winter2048Modal.dataset.moves = String(moves);
+
+        el.winter2048Legend.innerHTML = '';
+        for (const tierVal of WINTER2048_TIER_ORDER) {
+          const tInfo = WINTER2048_TIERS[tierVal];
+          const pill = document.createElement('span');
+          pill.className = 'winter2048-tier-pill';
+          if (bestTile >= tierVal) pill.classList.add('is-reached');
+          pill.textContent = `${tInfo.emoji} ${tierVal}`;
+          el.winter2048Legend.appendChild(pill);
+        }
+
+        el.winter2048Grid.innerHTML = '';
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const val = grid[r][c];
+            const cell = document.createElement('div');
+            cell.className = 'winter2048-cell';
+            cell.setAttribute('role', 'gridcell');
+            if (val > 0) {
+              const tier = WINTER2048_TIERS[val] || WINTER2048_TIERS[128];
+              cell.dataset.val = String(val);
+              cell.setAttribute('aria-label', `${tier.name} ${val}`);
+              if (popKeys.has(`${r},${c}`)) {
+                cell.classList.add('is-pop');
+              }
+              const emojiSpan = document.createElement('span');
+              emojiSpan.className = 'winter2048-cell-emoji';
+              emojiSpan.textContent = tier.emoji;
+
+              const numSpan = document.createElement('span');
+              numSpan.className = 'winter2048-cell-num tabular-nums';
+              numSpan.textContent = String(val);
+
+              cell.appendChild(emojiSpan);
+              cell.appendChild(numSpan);
+            } else {
+              cell.setAttribute('aria-label', 'Freies Eisfeld');
+            }
+            el.winter2048Grid.appendChild(cell);
+          }
+        }
+
+        el.winter2048SolvedBanner.classList.toggle('hidden', !won);
+        el.winter2048ContinueBtn.classList.toggle('hidden', !won);
+        el.winter2048UndoBtn.disabled = won || history.length === 0;
+        el.winter2048RestartBtn.disabled = won;
+        for (const btn of el.winter2048DirBtns) {
+          btn.disabled = won;
+        }
+      }
+
+      function moveWinter2048(dir) {
+        if (!winter2048State || winter2048State.won) return;
+        const prevGrid = winter2048State.grid;
+        const nextGrid = cloneWinter2048Grid(prevGrid);
+        let anyChanged = false;
+        let maxMerged = 0;
+
+        for (let i = 0; i < 4; i++) {
+          let line;
+          if (dir === 'L') {
+            line = [nextGrid[i][0], nextGrid[i][1], nextGrid[i][2], nextGrid[i][3]];
+          } else if (dir === 'R') {
+            line = [nextGrid[i][3], nextGrid[i][2], nextGrid[i][1], nextGrid[i][0]];
+          } else if (dir === 'U') {
+            line = [nextGrid[0][i], nextGrid[1][i], nextGrid[2][i], nextGrid[3][i]];
+          } else {
+            line = [nextGrid[3][i], nextGrid[2][i], nextGrid[1][i], nextGrid[0][i]];
+          }
+
+          const { result, changed, highestMerged } = slideWinter2048Line(line);
+          if (changed) anyChanged = true;
+          if (highestMerged > maxMerged) maxMerged = highestMerged;
+
+          if (dir === 'L') {
+            for (let k = 0; k < 4; k++) nextGrid[i][k] = result[k];
+          } else if (dir === 'R') {
+            for (let k = 0; k < 4; k++) nextGrid[i][3 - k] = result[k];
+          } else if (dir === 'U') {
+            for (let k = 0; k < 4; k++) nextGrid[k][i] = result[k];
+          } else {
+            for (let k = 0; k < 4; k++) nextGrid[3 - k][i] = result[k];
+          }
+        }
+
+        if (!anyChanged) {
+          if (!canWinter2048Move(prevGrid)) {
+            music.playLockedFeedback();
+            el.winter2048Feedback.textContent = 'Keine Züge mehr frei — nutze „Rückgängig“ oder „Neu starten“!';
+            el.winter2048Feedback.classList.remove('is-success');
+          }
+          return;
+        }
+
+        winter2048State.history.push({
+          grid: cloneWinter2048Grid(prevGrid),
+          moves: winter2048State.moves,
+          bestTile: winter2048State.bestTile,
+        });
+        if (winter2048State.history.length > 30) {
+          winter2048State.history.shift();
+        }
+
+        const spawnedKey = spawnWinter2048Tile(nextGrid);
+        winter2048State.grid = nextGrid;
+        winter2048State.moves += 1;
+        winter2048State.bestTile = getWinter2048BestTile(nextGrid);
+        winter2048State.popKeys = spawnedKey ? new Set([spawnedKey]) : new Set();
+
+        if (winter2048State.bestTile >= winter2048State.targetValue) {
+          winter2048State.won = true;
+          music.playVictoryFanfare();
+          el.winter2048Feedback.textContent =
+            'Juhu! Der frostige Schneemann (⛄ 64) strahlt im Winterlicht — Türchen 19 öffnet sich!';
+          el.winter2048Feedback.classList.add('is-success');
+          renderWinter2048Board();
+          winter2048AutoOpenTimer = window.setTimeout(() => {
+            finishWinter2048Game();
+          }, 1250);
+          return;
+        }
+
+        if (maxMerged > 0) {
+          const tierInfo = WINTER2048_TIERS[maxMerged] || WINTER2048_TIERS[2];
+          music.playHarmonyTone(tierInfo.tone);
+          el.winter2048Feedback.textContent = `Verschmolzen zu ${tierInfo.emoji} ${tierInfo.name} (${maxMerged})! Weiter bis zum ⛄ Schneemann (64).`;
+          el.winter2048Feedback.classList.remove('is-success');
+        } else if (!canWinter2048Move(nextGrid)) {
+          music.playLockedFeedback();
+          el.winter2048Feedback.textContent = 'Keine Züge mehr frei — nutze „Rückgängig“ oder „Neu starten“!';
+          el.winter2048Feedback.classList.remove('is-success');
+        } else {
+          el.winter2048Feedback.textContent = 'Schiebe gleiche Winter-Plättchen zusammen — Ziel: ⛄ 64!';
+          el.winter2048Feedback.classList.remove('is-success');
+        }
+
+        renderWinter2048Board();
+      }
+
+      function undoWinter2048Move() {
+        if (!winter2048State || winter2048State.won || winter2048State.history.length === 0) return;
+        const prev = winter2048State.history.pop();
+        winter2048State.grid = prev.grid;
+        winter2048State.moves = prev.moves;
+        winter2048State.bestTile = prev.bestTile;
+        winter2048State.popKeys = new Set();
+        el.winter2048Feedback.textContent = 'Letzter Zug zurückgenommen!';
+        el.winter2048Feedback.classList.remove('is-success');
+        renderWinter2048Board();
+      }
+
+      function restartWinter2048Round() {
+        if (!winter2048State || winter2048State.won) return;
+        winter2048State.grid = createFreshWinter2048Grid();
+        winter2048State.bestTile = getWinter2048BestTile(winter2048State.grid);
+        winter2048State.moves = 0;
+        winter2048State.history = [];
+        winter2048State.popKeys = new Set();
+        el.winter2048Feedback.textContent = 'Neues Eisfeld bereit — schiebe gleiche Plättchen bis zum ⛄ Schneemann (64)!';
+        el.winter2048Feedback.classList.remove('is-success');
+        renderWinter2048Board();
+      }
+
+      function openWinter2048Modal(door, focusCamera) {
+        if (!door.winter2048) return;
+        clearWinter2048Timers();
+        const grid = createFreshWinter2048Grid();
+        winter2048State = {
+          door,
+          focusCamera,
+          targetValue: door.winter2048.targetValue || 64,
+          grid,
+          bestTile: getWinter2048BestTile(grid),
+          moves: 0,
+          history: [],
+          popKeys: new Set(),
+          swipeStart: null,
+          won: false,
+        };
+        el.winter2048Eyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.winter2048Title.textContent = door.winter2048.title;
+        el.winter2048Intro.textContent = door.winter2048.intro;
+        el.winter2048Feedback.textContent = 'Nutze Pfeiltasten, Wischen oder die Tasten unter dem Brett — Ziel: ⛄ 64!';
+        el.winter2048Feedback.classList.remove('is-success');
+        el.winter2048Modal.classList.remove('hidden');
+        renderWinter2048Board();
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -17486,6 +18158,12 @@
           ) {
             closeCookiestackModal();
           }
+          if (
+            winter2048State &&
+            !checkDoorUnlock(winter2048State.door.day, activeDate, false).unlocked
+          ) {
+            closeWinter2048Modal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -17674,6 +18352,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openCookiestackModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.winter2048) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openWinter2048Modal(content, focusCamera);
           return;
         }
 
@@ -17967,6 +18652,37 @@
         dropActiveCookie();
       });
 
+      el.winter2048CloseBtn.addEventListener('click', closeWinter2048Modal);
+      el.winter2048UndoBtn.addEventListener('click', undoWinter2048Move);
+      el.winter2048RestartBtn.addEventListener('click', restartWinter2048Round);
+      el.winter2048ContinueBtn.addEventListener('click', finishWinter2048Game);
+      for (const dirBtn of el.winter2048DirBtns) {
+        dirBtn.addEventListener('click', () => {
+          const dir = dirBtn.dataset.winter2048Dir;
+          if (dir) moveWinter2048(dir);
+        });
+      }
+      el.winter2048Grid.addEventListener('pointerdown', (e) => {
+        if (!winter2048State || winter2048State.won) return;
+        winter2048State.swipeStart = { x: e.clientX, y: e.clientY };
+      });
+      el.winter2048Grid.addEventListener('pointerup', (e) => {
+        if (!winter2048State || !winter2048State.swipeStart || winter2048State.won) return;
+        const start = winter2048State.swipeStart;
+        winter2048State.swipeStart = null;
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        if (Math.hypot(dx, dy) < 22) return;
+        if (Math.abs(dx) >= Math.abs(dy)) {
+          moveWinter2048(dx > 0 ? 'R' : 'L');
+        } else {
+          moveWinter2048(dy > 0 ? 'D' : 'U');
+        }
+      });
+      el.winter2048Grid.addEventListener('pointercancel', () => {
+        if (winter2048State) winter2048State.swipeStart = null;
+      });
+
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
           if (!riddleState) return;
@@ -18005,6 +18721,8 @@
           finishSudokuGame();
         } else if (gameKey === 'cookiestack') {
           finishCookiestackGame();
+        } else if (gameKey === 'winter2048') {
+          finishWinter2048Game();
         }
       }
 
@@ -18123,6 +18841,7 @@
         closeRhythmModal();
         closeSudokuModal();
         closeCookiestackModal();
+        closeWinter2048Modal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -18157,6 +18876,7 @@
         closeRhythmModal();
         closeSudokuModal();
         closeCookiestackModal();
+        closeWinter2048Modal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
@@ -18194,6 +18914,22 @@
           if (e.key === ' ' || e.key === 'Enter') {
             e.preventDefault();
             dropActiveCookie();
+          }
+        }
+        if (winter2048State && !winter2048State.won) {
+          const lower = e.key.toLowerCase();
+          if (e.key === 'ArrowUp' || lower === 'w') {
+            e.preventDefault();
+            moveWinter2048('U');
+          } else if (e.key === 'ArrowDown' || lower === 's') {
+            e.preventDefault();
+            moveWinter2048('D');
+          } else if (e.key === 'ArrowLeft' || lower === 'a') {
+            e.preventDefault();
+            moveWinter2048('L');
+          } else if (e.key === 'ArrowRight' || lower === 'd') {
+            e.preventDefault();
+            moveWinter2048('R');
           }
         }
         if (icerinkState && !icerinkState.won) {
