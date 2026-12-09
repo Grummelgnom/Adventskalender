@@ -3488,6 +3488,19 @@
           font-size: 1.08rem;
         }
       }
+
+      /* Türchen 22: Waldbühnen-Feuerwerk */
+      .modal-card--waldbuehne {
+        width: min(640px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      @media (max-width: 520px) {
+        .modal-card--waldbuehne {
+          padding: 0.92rem 0.92rem 0.82rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -5308,6 +5321,95 @@
         </div>
       </div>
 
+      <!-- Türchen 22: Waldbühnen-Feuerwerk -->
+      <div
+        id="waldbuehne-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="waldbuehne-modal-title"
+        data-testid="waldbuehne-modal"
+        data-game-state="idle"
+        data-score="0"
+        data-target="15"
+      >
+        <div class="modal-card modal-card--archery modal-card--waldbuehne">
+          <div class="modal-header">
+            <div>
+              <p id="waldbuehne-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="waldbuehne-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="waldbuehne-close-btn"
+              type="button"
+              aria-label="Waldbühnen-Feuerwerk schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="waldbuehne-intro" class="modal-body-text"></p>
+
+          <div class="archery-hud">
+            <div class="archery-stats tabular-nums">
+              <span>
+                Feuerwerke: <strong id="waldbuehne-score-label" class="archery-stat-highlight">0</strong> / <span id="waldbuehne-target-label">15</span>
+              </span>
+              <span aria-hidden="true" class="archery-stat-sep">·</span>
+              <span>Zeit: <strong id="waldbuehne-time-label">35s</strong></span>
+            </div>
+          </div>
+
+          <div class="archery-arena-wrap">
+            <canvas
+              id="waldbuehne-canvas"
+              data-testid="waldbuehne-canvas"
+              class="archery-canvas"
+              width="760"
+              height="420"
+            ></canvas>
+
+            <div id="waldbuehne-start-overlay" class="archery-overlay">
+              <h3 class="archery-overlay-title">Waldbühnen-Feuerwerk</h3>
+              <p class="archery-overlay-desc">
+                Zünde 15 leuchtende Pyro-Raketen am Nachthimmel über der Waldbühne, um das große Rock-Konzert zu starten!
+              </p>
+              <div class="archery-overlay-actions">
+                <button id="waldbuehne-start-btn" type="button" class="primary-btn">
+                  Show starten
+                </button>
+              </div>
+            </div>
+
+            <div id="waldbuehne-end-overlay" class="archery-overlay hidden">
+              <h3 id="waldbuehne-end-title" class="archery-overlay-title"></h3>
+              <p id="waldbuehne-end-desc" class="archery-overlay-desc"></p>
+              <div class="archery-overlay-actions">
+                <button id="waldbuehne-retry-btn" type="button" class="puzzle-shuffle-btn">
+                  Nochmal starten
+                </button>
+                <button id="waldbuehne-continue-btn" type="button" class="primary-btn hidden">
+                  Überraschung öffnen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="archery-footer-hint">
+            Klicke oder tippe auf die aufsteigenden Feuerwerks-Kugeln (goldene Zugabe-Kugeln zählen doppelt!).
+          </p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="waldbuehne">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -6088,9 +6190,22 @@
           day: 22,
           title: 'Vorbereitungen',
           message:
-            'Platzhalter-Überraschung für Tag 22: Bald ist Bescherung – noch ein kleines Päckchen vorab.',
+            'Vor der großen Bescherung wird auf der verschneiten Waldbühne noch einmal richtig abgerockt!',
           surpriseType: 'gift',
           theme: 'spruce',
+          waldbuehne: {
+            title: 'Waldbühnen-Feuerwerk',
+            intro:
+              'Bringe 15 funkelnde Pyro-Kugeln über der verschneiten Waldbühne zum Leuchten, dann startet die Band!',
+            targetCount: 15,
+            durationSec: 35,
+          },
+          reward: {
+            title: 'Waldbühnen-Konzert für Türchen 22',
+            greeting:
+              'Zugabe auf der verschneiten Berliner Waldbühne! Zausel an der Gitarre, Elmo, Krümelmonster am Schlagzeug und das kleine graue Häschen wünschen dir, liebe Andrea, einen rockig-schönen 22. Dezember!',
+            videoUrl: 'assets/aistudio/22-12-2026_0e174dbc.mp4',
+          },
         },
         23: {
           day: 23,
@@ -11101,6 +11216,8 @@
       let curlingAutoOpenTimer = null;
       let solsticeState = null;
       let solsticeAutoOpenTimer = null;
+      let waldbuehneState = null;
+      let waldbuehneAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -11431,6 +11548,22 @@
         solsticeRestartBtn: document.getElementById('solstice-restart-btn'),
         solsticeContinueBtn: document.getElementById('solstice-continue-btn'),
         solsticeCloseBtn: document.getElementById('solstice-close-btn'),
+        waldbuehneModal: document.getElementById('waldbuehne-modal'),
+        waldbuehneEyebrow: document.getElementById('waldbuehne-eyebrow'),
+        waldbuehneTitle: document.getElementById('waldbuehne-modal-title'),
+        waldbuehneIntro: document.getElementById('waldbuehne-intro'),
+        waldbuehneScoreLabel: document.getElementById('waldbuehne-score-label'),
+        waldbuehneTargetLabel: document.getElementById('waldbuehne-target-label'),
+        waldbuehneTimeLabel: document.getElementById('waldbuehne-time-label'),
+        waldbuehneCanvas: document.getElementById('waldbuehne-canvas'),
+        waldbuehneStartOverlay: document.getElementById('waldbuehne-start-overlay'),
+        waldbuehneStartBtn: document.getElementById('waldbuehne-start-btn'),
+        waldbuehneEndOverlay: document.getElementById('waldbuehne-end-overlay'),
+        waldbuehneEndTitle: document.getElementById('waldbuehne-end-title'),
+        waldbuehneEndDesc: document.getElementById('waldbuehne-end-desc'),
+        waldbuehneRetryBtn: document.getElementById('waldbuehne-retry-btn'),
+        waldbuehneContinueBtn: document.getElementById('waldbuehne-continue-btn'),
+        waldbuehneCloseBtn: document.getElementById('waldbuehne-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -19322,6 +19455,400 @@
         el.solsticeModal.classList.remove('hidden');
       }
 
+      // Türchen 22: Waldbühnen-Feuerwerk
+      const WALDBUEHNE_ROCKET_TYPES = [
+        { color: '#ef4444', glow: 'rgba(239, 68, 68, 0.55)', points: 1, tone: 523.25 },
+        { color: '#38bdf8', glow: 'rgba(56, 189, 248, 0.55)', points: 1, tone: 587.33 },
+        { color: '#34d399', glow: 'rgba(52, 211, 153, 0.55)', points: 1, tone: 659.25 },
+        { color: '#facc15', glow: 'rgba(250, 204, 21, 0.65)', points: 2, tone: 783.99, bonus: true },
+      ];
+
+      function clearWaldbuehneTimers() {
+        if (waldbuehneAutoOpenTimer !== null) {
+          window.clearTimeout(waldbuehneAutoOpenTimer);
+          waldbuehneAutoOpenTimer = null;
+        }
+        if (waldbuehneState && waldbuehneState.rafId) {
+          window.cancelAnimationFrame(waldbuehneState.rafId);
+          waldbuehneState.rafId = 0;
+        }
+      }
+
+      function closeWaldbuehneModal() {
+        clearWaldbuehneTimers();
+        waldbuehneState = null;
+        el.waldbuehneModal.dataset.gameState = 'idle';
+        el.waldbuehneModal.classList.add('hidden');
+      }
+
+      function finishWaldbuehneGame() {
+        if (!waldbuehneState) return;
+        const { door, focusCamera } = waldbuehneState;
+        closeWaldbuehneModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function updateWaldbuehneHud() {
+        if (!waldbuehneState) return;
+        const { score, targetCount, timeLeft, status } = waldbuehneState;
+        el.waldbuehneScoreLabel.textContent = String(score);
+        el.waldbuehneTargetLabel.textContent = String(targetCount);
+        el.waldbuehneTimeLabel.textContent = `${Math.ceil(timeLeft)}s`;
+        el.waldbuehneModal.dataset.score = String(score);
+        el.waldbuehneModal.dataset.target = String(targetCount);
+        el.waldbuehneModal.dataset.gameState = status;
+      }
+
+      function spawnWaldbuehneBurst(x, y, color, count) {
+        if (!waldbuehneState) return;
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const spd = 65 + Math.random() * 165;
+          waldbuehneState.sparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 2.2 + Math.random() * 2.8,
+            color,
+            life: 0.72 + Math.random() * 0.4,
+          });
+        }
+      }
+
+      function spawnWaldbuehneRocket() {
+        if (!waldbuehneState) return;
+        const isBonus = Math.random() < 0.25;
+        const spec = isBonus
+          ? WALDBUEHNE_ROCKET_TYPES[3]
+          : WALDBUEHNE_ROCKET_TYPES[Math.floor(Math.random() * 3)];
+        const x = 95 + Math.random() * 570;
+        const apexY = 66 + Math.random() * 145;
+        waldbuehneState.rockets.push({
+          x,
+          y: 350,
+          vx: (Math.random() - 0.5) * 44,
+          vy: -(165 + Math.random() * 45),
+          apexY,
+          r: isBonus ? 24 : 21,
+          spec,
+          hoverTime: 1.45,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      function drawWaldbuehneScene() {
+        const canvas = el.waldbuehneCanvas;
+        const ctx = canvas.getContext('2d');
+        if (!ctx || !waldbuehneState) return;
+        const t = waldbuehneState.elapsed;
+
+        // Nachthimmel über der Waldbühne
+        const sky = ctx.createLinearGradient(0, 0, 0, 420);
+        sky.addColorStop(0, '#040917');
+        sky.addColorStop(0.6, '#0b1834');
+        sky.addColorStop(1, '#112242');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, 760, 420);
+
+        // Funkelnde Sterne
+        for (const st of waldbuehneState.stars) {
+          const alpha = 0.45 + 0.45 * Math.sin(t * 2.3 + st.phase);
+          ctx.fillStyle = `rgba(248, 250, 252, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Bühnen-Scheinwerferkegel von links und rechts
+        for (let i = 0; i < 4; i++) {
+          const baseX = i < 2 ? 185 + i * 70 : 505 + (i - 2) * 70;
+          const sway = Math.sin(t * 1.4 + i * 1.2) * 58;
+          ctx.save();
+          const beamGrad = ctx.createLinearGradient(baseX, 340, baseX + sway, 30);
+          beamGrad.addColorStop(0, i % 2 === 0 ? 'rgba(56, 189, 248, 0.24)' : 'rgba(250, 204, 21, 0.22)');
+          beamGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = beamGrad;
+          ctx.beginPath();
+          ctx.moveTo(baseX - 10, 340);
+          ctx.lineTo(baseX + sway - 46, 20);
+          ctx.lineTo(baseX + sway + 46, 20);
+          ctx.lineTo(baseX + 10, 340);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Verschneite Tannen-Silhouetten links & rechts (Amphitheater)
+        const treeXs = [32, 74, 114, 646, 686, 728];
+        for (let i = 0; i < treeXs.length; i++) {
+          const tx = treeXs[i];
+          const h = 64 + (i % 2) * 16;
+          ctx.fillStyle = '#0f2933';
+          ctx.beginPath();
+          ctx.moveTo(tx, 340 - h);
+          ctx.lineTo(tx - 24, 340);
+          ctx.lineTo(tx + 24, 340);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.moveTo(tx, 340 - h);
+          ctx.lineTo(tx - 10, 340 - h + 20);
+          ctx.lineTo(tx + 10, 340 - h + 20);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Waldbühne Bogen-Dach & Bühne unten
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.roundRect(145, 314, 470, 38, [18, 18, 0, 0]);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 348, 760, 72);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(0, 346, 760, 5);
+
+        // Leuchtender Stern auf der Bühne + Band-Icons
+        ctx.font = '600 13px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.fillText('WALDBÜHNE', 380, 332);
+        ctx.font = '24px system-ui, sans-serif';
+        ctx.fillText('🎸   🥁   🐰   🔥', 380, 386);
+
+        // Aufsteigende Pyro-Kugeln
+        for (const r of waldbuehneState.rockets) {
+          const pulse = 1 + 0.08 * Math.sin(t * 7 + r.phase);
+          ctx.save();
+          ctx.shadowColor = r.spec.color;
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = r.spec.glow;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.r * 1.35 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = r.spec.color;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.r * pulse, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          ctx.font = r.spec.bonus ? '700 18px system-ui, sans-serif' : '700 16px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(r.spec.bonus ? '★' : '✦', r.x, r.y + 1);
+          ctx.restore();
+        }
+
+        // Feuerwerk-Funken
+        for (const sp of waldbuehneState.sparks) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, sp.life * 1.35));
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Schwebende Punkte-Popups
+        for (const pop of waldbuehneState.popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, pop.life * 1.4));
+          ctx.font = '700 19px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+      }
+
+      function endWaldbuehneRound(won) {
+        if (!waldbuehneState || waldbuehneState.status !== 'playing') return;
+        waldbuehneState.status = won ? 'won' : 'lost';
+        if (waldbuehneState.rafId) {
+          window.cancelAnimationFrame(waldbuehneState.rafId);
+          waldbuehneState.rafId = 0;
+        }
+        if (won) {
+          spawnWaldbuehneBurst(240, 120, '#facc15', 24);
+          spawnWaldbuehneBurst(520, 120, '#38bdf8', 24);
+          music.playVictoryFanfare();
+          el.waldbuehneEndTitle.textContent = 'Zugabe auf der Waldbühne!';
+          el.waldbuehneEndDesc.textContent = 'Alle Feuerwerke leuchten — das Winter-Rockkonzert öffnet sich…';
+          el.waldbuehneContinueBtn.classList.remove('hidden');
+          el.waldbuehneRetryBtn.classList.add('hidden');
+          waldbuehneAutoOpenTimer = window.setTimeout(() => {
+            finishWaldbuehneGame();
+          }, 1150);
+        } else {
+          music.playLockedFeedback();
+          el.waldbuehneEndTitle.textContent = 'Noch nicht genug Pyro!';
+          el.waldbuehneEndDesc.textContent = `Du hast ${waldbuehneState.score} von ${waldbuehneState.targetCount} Feuerwerken gezündet — gleich nochmal!`;
+          el.waldbuehneContinueBtn.classList.add('hidden');
+          el.waldbuehneRetryBtn.classList.remove('hidden');
+        }
+        el.waldbuehneEndOverlay.classList.remove('hidden');
+        updateWaldbuehneHud();
+        drawWaldbuehneScene();
+      }
+
+      function popWaldbuehneRocketAt(cx, cy) {
+        if (!waldbuehneState || waldbuehneState.status !== 'playing') return;
+        let hitIdx = -1;
+        let bestDist = Infinity;
+        for (let i = waldbuehneState.rockets.length - 1; i >= 0; i--) {
+          const r = waldbuehneState.rockets[i];
+          const d = Math.hypot(cx - r.x, cy - r.y);
+          if (d <= r.r + 24 && d < bestDist) {
+            bestDist = d;
+            hitIdx = i;
+          }
+        }
+        if (hitIdx === -1) {
+          spawnWaldbuehneBurst(cx, cy, 'rgba(248, 250, 252, 0.55)', 6);
+          return;
+        }
+        const [hit] = waldbuehneState.rockets.splice(hitIdx, 1);
+        const pts = hit.spec.points || 1;
+        waldbuehneState.score = Math.min(
+          waldbuehneState.targetCount,
+          waldbuehneState.score + pts,
+        );
+        music.playHarmonyTone(hit.spec.tone || 587.33);
+        spawnWaldbuehneBurst(hit.x, hit.y, hit.spec.color, hit.spec.bonus ? 28 : 18);
+        waldbuehneState.popups.push({
+          x: hit.x,
+          y: hit.y - 12,
+          text: hit.spec.bonus ? '+2 Zugabe!' : '+1',
+          color: hit.spec.bonus ? '#fde047' : '#ffffff',
+          life: 0.75,
+        });
+        updateWaldbuehneHud();
+        if (waldbuehneState.score >= waldbuehneState.targetCount) {
+          endWaldbuehneRound(true);
+        }
+      }
+
+      function stepWaldbuehneLoop(now) {
+        if (!waldbuehneState || waldbuehneState.status !== 'playing') return;
+        const dt = Math.min(0.05, Math.max(0.001, (now - waldbuehneState.lastTime) / 1000));
+        waldbuehneState.lastTime = now;
+        waldbuehneState.elapsed += dt;
+        waldbuehneState.timeLeft = Math.max(0, waldbuehneState.timeLeft - dt);
+
+        waldbuehneState.spawnTimer -= dt;
+        if (waldbuehneState.spawnTimer <= 0) {
+          spawnWaldbuehneRocket();
+          waldbuehneState.spawnTimer = 0.65;
+        }
+
+        const nextRockets = [];
+        for (const r of waldbuehneState.rockets) {
+          if (r.y > r.apexY) {
+            r.x += r.vx * dt;
+            r.y += r.vy * dt;
+            r.vy *= 0.992;
+            r.x = Math.max(55, Math.min(705, r.x));
+            nextRockets.push(r);
+          } else {
+            r.hoverTime -= dt;
+            r.x += Math.sin(waldbuehneState.elapsed * 2.5 + r.phase) * 14 * dt;
+            if (r.hoverTime > 0) nextRockets.push(r);
+          }
+        }
+        waldbuehneState.rockets = nextRockets;
+
+        waldbuehneState.sparks = waldbuehneState.sparks.filter((sp) => {
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vy += 120 * dt;
+          sp.life -= dt;
+          return sp.life > 0;
+        });
+
+        waldbuehneState.popups = waldbuehneState.popups.filter((p) => {
+          p.y -= 28 * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        updateWaldbuehneHud();
+        drawWaldbuehneScene();
+
+        if (waldbuehneState.timeLeft <= 0) {
+          endWaldbuehneRound(waldbuehneState.score >= waldbuehneState.targetCount);
+          return;
+        }
+
+        waldbuehneState.rafId = window.requestAnimationFrame(stepWaldbuehneLoop);
+      }
+
+      function startWaldbuehneRound() {
+        if (!waldbuehneState) return;
+        clearWaldbuehneTimers();
+        waldbuehneState.score = 0;
+        waldbuehneState.timeLeft = waldbuehneState.durationSec;
+        waldbuehneState.rockets = [];
+        waldbuehneState.sparks = [];
+        waldbuehneState.popups = [];
+        waldbuehneState.spawnTimer = 0.2;
+        waldbuehneState.status = 'playing';
+        waldbuehneState.lastTime = performance.now();
+        el.waldbuehneStartOverlay.classList.add('hidden');
+        el.waldbuehneEndOverlay.classList.add('hidden');
+        spawnWaldbuehneRocket();
+        spawnWaldbuehneRocket();
+        updateWaldbuehneHud();
+        drawWaldbuehneScene();
+        waldbuehneState.rafId = window.requestAnimationFrame(stepWaldbuehneLoop);
+      }
+
+      function openWaldbuehneModal(door, focusCamera) {
+        if (!door.waldbuehne) return;
+        clearWaldbuehneTimers();
+        const stars = Array.from({ length: 36 }, () => ({
+          x: Math.random() * 760,
+          y: 12 + Math.random() * 210,
+          r: 0.9 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+        }));
+        waldbuehneState = {
+          door,
+          focusCamera,
+          targetCount: door.waldbuehne.targetCount || 15,
+          durationSec: door.waldbuehne.durationSec || 35,
+          timeLeft: door.waldbuehne.durationSec || 35,
+          score: 0,
+          elapsed: 0,
+          lastTime: performance.now(),
+          spawnTimer: 0.25,
+          rockets: [],
+          sparks: [],
+          popups: [],
+          stars,
+          status: 'idle',
+          rafId: 0,
+        };
+        el.waldbuehneEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.waldbuehneTitle.textContent = door.waldbuehne.title;
+        el.waldbuehneIntro.textContent = door.waldbuehne.intro;
+        el.waldbuehneStartOverlay.classList.remove('hidden');
+        el.waldbuehneEndOverlay.classList.add('hidden');
+        updateWaldbuehneHud();
+        drawWaldbuehneScene();
+        el.waldbuehneModal.classList.remove('hidden');
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -19619,6 +20146,12 @@
           ) {
             closeSolsticeModal();
           }
+          if (
+            waldbuehneState &&
+            !checkDoorUnlock(waldbuehneState.door.day, activeDate, false).unlocked
+          ) {
+            closeWaldbuehneModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -19828,6 +20361,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openSolsticeModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.waldbuehne) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openWaldbuehneModal(content, focusCamera);
           return;
         }
 
@@ -20330,6 +20870,19 @@
       el.solsticeBoard.addEventListener('pointerup', stopSolsticeDrag);
       el.solsticeBoard.addEventListener('pointercancel', stopSolsticeDrag);
 
+      el.waldbuehneCloseBtn.addEventListener('click', closeWaldbuehneModal);
+      el.waldbuehneStartBtn.addEventListener('click', startWaldbuehneRound);
+      el.waldbuehneRetryBtn.addEventListener('click', startWaldbuehneRound);
+      el.waldbuehneContinueBtn.addEventListener('click', finishWaldbuehneGame);
+      el.waldbuehneCanvas.addEventListener('pointerdown', (e) => {
+        if (!waldbuehneState || waldbuehneState.status !== 'playing') return;
+        e.preventDefault();
+        const rect = el.waldbuehneCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * el.waldbuehneCanvas.width;
+        const cy = ((e.clientY - rect.top) / rect.height) * el.waldbuehneCanvas.height;
+        popWaldbuehneRocketAt(cx, cy);
+      });
+
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
           if (!riddleState) return;
@@ -20374,6 +20927,8 @@
           finishCurlingGame();
         } else if (gameKey === 'solstice') {
           finishSolsticeGame();
+        } else if (gameKey === 'waldbuehne') {
+          finishWaldbuehneGame();
         }
       }
 
@@ -20495,6 +21050,7 @@
         closeWinter2048Modal();
         closeCurlingModal();
         closeSolsticeModal();
+        closeWaldbuehneModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -20532,6 +21088,7 @@
         closeWinter2048Modal();
         closeCurlingModal();
         closeSolsticeModal();
+        closeWaldbuehneModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
