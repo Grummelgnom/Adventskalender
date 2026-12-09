@@ -2729,6 +2729,202 @@
           min-height: 0;
         }
       }
+
+      /* Türchen 17: Kerzenschein-Sudoku (4x4 Festtags-Sudoku) */
+      .modal-card--sudoku {
+        width: min(540px, 94vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .sudoku-stage {
+        margin-top: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .sudoku-stats {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+
+      .sudoku-stats > span {
+        white-space: nowrap;
+      }
+
+      .sudoku-grid {
+        width: min(100%, 308px);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+        padding: 0.55rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(231, 193, 114, 0.42);
+        background: radial-gradient(circle at 50% 25%, #2a1829 0%, #101930 100%);
+      }
+
+      .sudoku-box {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.34rem;
+        padding: 0.34rem;
+        border-radius: 0.62rem;
+        background: rgba(10, 18, 35, 0.56);
+        border: 1px solid rgba(244, 199, 103, 0.24);
+      }
+
+      .sudoku-cell {
+        aspect-ratio: 1 / 1;
+        min-height: 52px;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(148, 178, 224, 0.28);
+        background: linear-gradient(155deg, rgba(24, 42, 74, 0.92), rgba(13, 24, 46, 0.96));
+        color: #f8fafc;
+        font-size: 1.5rem;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      }
+
+      .sudoku-cell:hover:not(:disabled) {
+        transform: translateY(-1px);
+        border-color: rgba(244, 199, 103, 0.72);
+      }
+
+      .sudoku-cell:focus-visible {
+        outline: 2px solid #fde047;
+        outline-offset: 2px;
+      }
+
+      .sudoku-cell.is-fixed {
+        cursor: default;
+        background: linear-gradient(155deg, rgba(120, 41, 61, 0.72), rgba(66, 22, 36, 0.88));
+        border-color: rgba(251, 191, 36, 0.48);
+      }
+
+      .sudoku-cell.is-selected {
+        border: 2px solid #fde047;
+        box-shadow: 0 0 14px rgba(253, 224, 71, 0.45);
+        transform: scale(1.03);
+      }
+
+      .sudoku-cell.is-conflict {
+        border: 2px solid #fb7185;
+        background: rgba(159, 18, 57, 0.58);
+        box-shadow: 0 0 12px rgba(244, 63, 94, 0.45);
+      }
+
+      .sudoku-cell.is-hint {
+        border: 2px dashed #6ee7b7;
+        box-shadow: 0 0 14px rgba(52, 211, 153, 0.5);
+      }
+
+      .sudoku-cell.is-solved {
+        border-color: rgba(110, 231, 183, 0.65);
+        background: linear-gradient(155deg, rgba(16, 86, 65, 0.82), rgba(10, 52, 42, 0.92));
+      }
+
+      .sudoku-palette {
+        width: min(100%, 360px);
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.4rem;
+      }
+
+      .sudoku-sym-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.14rem;
+        min-height: 48px;
+        padding: 0.38rem 0.2rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(148, 178, 224, 0.34);
+        background: rgba(15, 29, 52, 0.88);
+        color: #f8fafc;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .sudoku-sym-btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+        border-color: rgba(244, 199, 103, 0.75);
+      }
+
+      .sudoku-sym-btn.is-active {
+        border: 2px solid #fde047;
+        background: rgba(146, 92, 16, 0.55);
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+      }
+
+      .sudoku-sym-btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .sudoku-sym-glyph {
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      .sudoku-sym-label {
+        font-size: 0.66rem;
+        font-weight: 600;
+        color: var(--text-soft);
+        white-space: nowrap;
+      }
+
+      @media (max-width: 520px) {
+        .modal-card--sudoku {
+          padding: 0.95rem 0.95rem 0.85rem;
+        }
+
+        .sudoku-stage {
+          margin-top: 0.45rem;
+          gap: 0.48rem;
+        }
+
+        .sudoku-grid {
+          width: min(100%, 268px);
+          gap: 0.42rem;
+          padding: 0.42rem;
+        }
+
+        .sudoku-box {
+          gap: 0.28rem;
+          padding: 0.28rem;
+        }
+
+        .sudoku-cell {
+          min-height: 46px;
+          font-size: 1.32rem;
+        }
+
+        .sudoku-palette {
+          gap: 0.3rem;
+        }
+
+        .sudoku-sym-btn {
+          min-height: 44px;
+          padding: 0.3rem 0.15rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4071,6 +4267,96 @@
         </div>
       </div>
 
+      <!-- Türchen 17: Kerzenschein-Sudoku (4x4 Festtags-Sudoku) -->
+      <div
+        id="sudoku-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sudoku-modal-title"
+        data-testid="sudoku-modal"
+        data-game-state="idle"
+      >
+        <div class="modal-card modal-card--sudoku">
+          <div class="modal-header">
+            <div>
+              <p id="sudoku-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="sudoku-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="sudoku-close-btn"
+              type="button"
+              aria-label="Sudoku-Spiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="sudoku-intro" class="modal-body-text"></p>
+
+          <div class="sudoku-stage">
+            <div class="sudoku-stats tabular-nums">
+              <span>
+                Felder: <strong id="sudoku-filled-label" class="archery-stat-highlight">0</strong> / <span id="sudoku-total-label">16</span>
+              </span>
+              <span>Züge: <strong id="sudoku-moves-label">0</strong></span>
+            </div>
+
+            <div id="sudoku-grid" class="sudoku-grid" role="grid" aria-label="4x4 Kerzenschein-Sudoku"></div>
+
+            <div class="sudoku-palette" role="group" aria-label="Symbole auswählen">
+              <button type="button" class="sudoku-sym-btn" data-sudoku-sym="1">
+                <span class="sudoku-sym-glyph">🕯️</span>
+                <span class="sudoku-sym-label">Kerze</span>
+              </button>
+              <button type="button" class="sudoku-sym-btn" data-sudoku-sym="2">
+                <span class="sudoku-sym-glyph">⭐</span>
+                <span class="sudoku-sym-label">Stern</span>
+              </button>
+              <button type="button" class="sudoku-sym-btn" data-sudoku-sym="3">
+                <span class="sudoku-sym-glyph">❤️</span>
+                <span class="sudoku-sym-label">Herz</span>
+              </button>
+              <button type="button" class="sudoku-sym-btn" data-sudoku-sym="4">
+                <span class="sudoku-sym-glyph">🎄</span>
+                <span class="sudoku-sym-label">Tanne</span>
+              </button>
+              <button type="button" class="sudoku-sym-btn" data-sudoku-sym="0">
+                <span class="sudoku-sym-glyph">✕</span>
+                <span class="sudoku-sym-label">Frei</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="sudoku-feedback" class="puzzle-feedback"></p>
+
+          <div id="sudoku-solved-banner" class="puzzle-solved-banner hidden">
+            Wunderbar! Jeder Kerzen-Quadrant leuchtet im perfekten Einklang — deine beiden Lieder für den 17. Dezember öffnen sich…
+          </div>
+
+          <div id="sudoku-actions" class="puzzle-actions">
+            <button id="sudoku-hint-btn" type="button" class="puzzle-shuffle-btn">
+              Tipp zeigen
+            </button>
+            <button id="sudoku-restart-btn" type="button" class="puzzle-shuffle-btn">
+              Neu mischen
+            </button>
+            <button id="sudoku-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="sudoku">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -4724,9 +5010,29 @@
           day: 17,
           title: 'Warmes Licht',
           message:
-            'Platzhalter-Überraschung für Tag 17: Eine flackernde Kerze spendet Geborgenheit.',
+            'Eine flackernde Kerze spendet Geborgenheit und erinnert daran, dass wir zusammen leuchten.',
           surpriseType: 'candle',
           theme: 'crimson',
+          sudoku: {
+            title: 'Kerzenschein-Sudoku',
+            intro:
+              'Fülle jedes freie Feld so aus, dass in jeder Reihe, jeder Spalte und jedem 2×2-Kästchen alle vier Symbole (🕯️ ⭐ ❤️ 🎄) genau einmal leuchten.',
+          },
+          reward: {
+            title: 'Zwei Weihnachtslieder für Türchen 17',
+            greeting:
+              '17. Dezember — auch wenn der Weg sich weit zieht, brennt unser Licht hell und klar. Hier warten zwei gefühlvolle Versionen deines heutigen Liedes voller Wärme und Nähe auf dich, liebe Andrea!',
+            audioTracks: [
+              {
+                label: 'Version 1 · 17. Dezember (Frauenstimme)',
+                url: 'assets/aistudio/17-12-2026-b_5e7c9caa.mp3',
+              },
+              {
+                label: 'Version 2 · 17. Dezember (Männerstimme)',
+                url: 'assets/aistudio/17-12-2026-a_1b0026cb.mp3',
+              },
+            ],
+          },
         },
         18: {
           day: 18,
@@ -9767,6 +10073,8 @@
       let wordsearchAutoOpenTimer = null;
       let rhythmState = null;
       let rhythmAutoOpenTimer = null;
+      let sudokuState = null;
+      let sudokuAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -10013,6 +10321,21 @@
         rhythmContinueBtn: document.getElementById('rhythm-continue-btn'),
         rhythmCloseBtn: document.getElementById('rhythm-close-btn'),
         rhythmPadBtns: Array.from(document.querySelectorAll('[data-rhythm-lane]')),
+        sudokuModal: document.getElementById('sudoku-modal'),
+        sudokuEyebrow: document.getElementById('sudoku-eyebrow'),
+        sudokuTitle: document.getElementById('sudoku-modal-title'),
+        sudokuIntro: document.getElementById('sudoku-intro'),
+        sudokuFilledLabel: document.getElementById('sudoku-filled-label'),
+        sudokuTotalLabel: document.getElementById('sudoku-total-label'),
+        sudokuMovesLabel: document.getElementById('sudoku-moves-label'),
+        sudokuGrid: document.getElementById('sudoku-grid'),
+        sudokuFeedback: document.getElementById('sudoku-feedback'),
+        sudokuSolvedBanner: document.getElementById('sudoku-solved-banner'),
+        sudokuHintBtn: document.getElementById('sudoku-hint-btn'),
+        sudokuRestartBtn: document.getElementById('sudoku-restart-btn'),
+        sudokuContinueBtn: document.getElementById('sudoku-continue-btn'),
+        sudokuCloseBtn: document.getElementById('sudoku-close-btn'),
+        sudokuSymBtns: Array.from(document.querySelectorAll('[data-sudoku-sym]')),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -15993,6 +16316,296 @@
         el.rhythmModal.classList.remove('hidden');
       }
 
+      // Türchen 17: Kerzenschein-Sudoku (4x4 Festtags-Sudoku)
+      const SUDOKU_SYMBOLS = ['', '🕯️', '⭐', '❤️', '🎄'];
+      const SUDOKU_NAMES = ['Frei', 'Kerze', 'Stern', 'Herz', 'Tanne'];
+      const SUDOKU_TONES = [261.63, 523.25, 659.25, 783.99, 1046.5];
+
+      function createPlayableSudokuPuzzle() {
+        const perm = [1, 2, 3, 4].sort(() => Math.random() - 0.5);
+        const mapVal = (v) => (v === 0 ? 0 : perm[v - 1]);
+        const baseSolution = [
+          [1, 2, 3, 4],
+          [3, 4, 1, 2],
+          [2, 1, 4, 3],
+          [4, 3, 2, 1],
+        ];
+        const baseClues = [
+          [1, 2, 0, 0],
+          [0, 4, 1, 0],
+          [0, 1, 4, 0],
+          [0, 0, 2, 1],
+        ];
+        const solution = baseSolution.map((row) => row.map((v) => mapVal(v)));
+        const fixed = baseClues.map((row) => row.map((v) => v > 0));
+        const grid = baseClues.map((row) => row.map((v) => mapVal(v)));
+        return { solution, fixed, grid };
+      }
+
+      function clearSudokuTimers() {
+        if (sudokuAutoOpenTimer !== null) {
+          window.clearTimeout(sudokuAutoOpenTimer);
+          sudokuAutoOpenTimer = null;
+        }
+      }
+
+      function closeSudokuModal() {
+        clearSudokuTimers();
+        sudokuState = null;
+        el.sudokuModal.dataset.gameState = 'idle';
+        el.sudokuModal.classList.add('hidden');
+      }
+
+      function finishSudokuGame() {
+        if (!sudokuState) return;
+        const { door, focusCamera } = sudokuState;
+        closeSudokuModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function findSudokuConflicts(grid) {
+        const conflicts = new Set();
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const val = grid[r][c];
+            if (val === 0) continue;
+            for (let cc = 0; cc < 4; cc++) {
+              if (cc !== c && grid[r][cc] === val) {
+                conflicts.add(`${r},${c}`);
+              }
+            }
+            for (let rr = 0; rr < 4; rr++) {
+              if (rr !== r && grid[rr][c] === val) {
+                conflicts.add(`${r},${c}`);
+              }
+            }
+            const br = Math.floor(r / 2) * 2;
+            const bc = Math.floor(c / 2) * 2;
+            for (let rr = br; rr < br + 2; rr++) {
+              for (let cc = bc; cc < bc + 2; cc++) {
+                if ((rr !== r || cc !== c) && grid[rr][cc] === val) {
+                  conflicts.add(`${r},${c}`);
+                }
+              }
+            }
+          }
+        }
+        return conflicts;
+      }
+
+      function isSudokuSolved(grid, conflicts) {
+        if (conflicts.size > 0) return false;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            if (grid[r][c] === 0) return false;
+          }
+        }
+        return true;
+      }
+
+      function renderSudokuBoard() {
+        if (!sudokuState) return;
+        const { grid, fixed, selectedCell, activeSymbol, hintCell, won, moves } = sudokuState;
+        const conflicts = findSudokuConflicts(grid);
+        let filled = 0;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            if (grid[r][c] !== 0) filled += 1;
+          }
+        }
+
+        el.sudokuFilledLabel.textContent = String(filled);
+        el.sudokuTotalLabel.textContent = '16';
+        el.sudokuMovesLabel.textContent = String(moves);
+        el.sudokuModal.dataset.gameState = won ? 'won' : 'playing';
+        el.sudokuSolvedBanner.classList.toggle('hidden', !won);
+        el.sudokuContinueBtn.classList.toggle('hidden', !won);
+        el.sudokuHintBtn.disabled = won;
+        el.sudokuRestartBtn.disabled = won;
+
+        for (const btn of el.sudokuSymBtns) {
+          const sym = Number(btn.dataset.sudokuSym);
+          btn.disabled = won;
+          btn.classList.toggle('is-active', !won && activeSymbol === sym);
+        }
+
+        el.sudokuGrid.innerHTML = '';
+        for (let br = 0; br < 2; br++) {
+          for (let bc = 0; bc < 2; bc++) {
+            const box = document.createElement('div');
+            box.className = 'sudoku-box';
+            for (let dr = 0; dr < 2; dr++) {
+              for (let dc = 0; dc < 2; dc++) {
+                const r = br * 2 + dr;
+                const c = bc * 2 + dc;
+                const val = grid[r][c];
+                const isFixed = fixed[r][c];
+                const isSelected = Boolean(selectedCell && selectedCell.r === r && selectedCell.c === c);
+                const isConflict = conflicts.has(`${r},${c}`);
+                const isHint = Boolean(hintCell && hintCell.r === r && hintCell.c === c);
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'sudoku-cell';
+                cell.dataset.row = String(r);
+                cell.dataset.col = String(c);
+                cell.disabled = isFixed || won;
+                if (isFixed) cell.classList.add('is-fixed');
+                if (isSelected && !won) cell.classList.add('is-selected');
+                if (isConflict) cell.classList.add('is-conflict');
+                if (isHint && !won) cell.classList.add('is-hint');
+                if (won) cell.classList.add('is-solved');
+
+                cell.textContent = SUDOKU_SYMBOLS[val] || '';
+                const labelName = val > 0 ? SUDOKU_NAMES[val] : 'Leer';
+                cell.setAttribute(
+                  'aria-label',
+                  `Reihe ${r + 1}, Spalte ${c + 1}: ${labelName}${isFixed ? ' (vorgegeben)' : ''}`,
+                );
+                if (!isFixed && !won) {
+                  cell.addEventListener('click', () => handleSudokuCellClick(r, c));
+                }
+                box.appendChild(cell);
+              }
+            }
+            el.sudokuGrid.appendChild(box);
+          }
+        }
+      }
+
+      function applySudokuValue(r, c, val) {
+        if (!sudokuState || sudokuState.won || sudokuState.fixed[r][c]) return;
+        const prev = sudokuState.grid[r][c];
+        if (prev === val) return;
+
+        sudokuState.grid[r][c] = val;
+        sudokuState.moves += 1;
+        sudokuState.hintCell = null;
+
+        const conflicts = findSudokuConflicts(sudokuState.grid);
+        if (isSudokuSolved(sudokuState.grid, conflicts)) {
+          sudokuState.won = true;
+          sudokuState.selectedCell = null;
+          music.playVictoryFanfare();
+          el.sudokuFeedback.textContent = 'Alle 16 Felder harmonisch beleuchtet — Türchen 17 öffnet sich!';
+          el.sudokuFeedback.classList.add('is-success');
+          renderSudokuBoard();
+          sudokuAutoOpenTimer = window.setTimeout(() => {
+            finishSudokuGame();
+          }, 1150);
+          return;
+        }
+
+        if (conflicts.size > 0) {
+          music.playLockedFeedback();
+          el.sudokuFeedback.textContent = 'Achtung: Ein Symbol kommt in derselben Reihe, Spalte oder Box doppelt vor.';
+          el.sudokuFeedback.classList.remove('is-success');
+        } else {
+          music.playHarmonyTone(SUDOKU_TONES[val] || 523.25);
+          const remaining = 16 - sudokuState.grid.flat().filter((n) => n > 0).length;
+          el.sudokuFeedback.textContent =
+            remaining > 0
+              ? `Noch ${remaining} freie${remaining === 1 ? 's Feld' : ' Felder'} bis zum vollen Kerzenschein.`
+              : 'Fast geschafft — prüfe noch die rot markierten Felder.';
+          el.sudokuFeedback.classList.remove('is-success');
+        }
+
+        renderSudokuBoard();
+      }
+
+      function handleSudokuCellClick(r, c) {
+        if (!sudokuState || sudokuState.won || sudokuState.fixed[r][c]) return;
+        sudokuState.selectedCell = { r, c };
+        if (sudokuState.activeSymbol !== null) {
+          const nextVal =
+            sudokuState.grid[r][c] === sudokuState.activeSymbol ? 0 : sudokuState.activeSymbol;
+          applySudokuValue(r, c, nextVal);
+          return;
+        }
+        music.playHarmonyTone(SUDOKU_TONES[sudokuState.grid[r][c]] || 392.0);
+        el.sudokuFeedback.textContent = `Feld (Reihe ${r + 1}, Spalte ${c + 1}) ausgewählt — wähle jetzt ein Symbol unten.`;
+        el.sudokuFeedback.classList.remove('is-success');
+        renderSudokuBoard();
+      }
+
+      function handleSudokuSymbolSelect(sym) {
+        if (!sudokuState || sudokuState.won) return;
+        sudokuState.activeSymbol = sudokuState.activeSymbol === sym ? null : sym;
+        if (sudokuState.selectedCell && !sudokuState.fixed[sudokuState.selectedCell.r][sudokuState.selectedCell.c]) {
+          const { r, c } = sudokuState.selectedCell;
+          sudokuState.activeSymbol = sym;
+          applySudokuValue(r, c, sym);
+          return;
+        }
+        el.sudokuFeedback.textContent =
+          sudokuState.activeSymbol === null
+            ? 'Klicke ein freies Feld an und wähle ein Symbol.'
+            : sudokuState.activeSymbol === 0
+              ? 'Radiergummi aktiv — klicke auf ein Feld zum Leeren.'
+              : `${SUDOKU_SYMBOLS[sym]} ${SUDOKU_NAMES[sym]} gewählt — tippe auf ein freies Feld!`;
+        el.sudokuFeedback.classList.remove('is-success');
+        renderSudokuBoard();
+      }
+
+      function triggerSudokuHint() {
+        if (!sudokuState || sudokuState.won) return;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            if (!sudokuState.fixed[r][c] && sudokuState.grid[r][c] !== sudokuState.solution[r][c]) {
+              sudokuState.selectedCell = { r, c };
+              sudokuState.hintCell = { r, c };
+              const correctVal = sudokuState.solution[r][c];
+              applySudokuValue(r, c, correctVal);
+              if (sudokuState && !sudokuState.won) {
+                el.sudokuFeedback.textContent = `Tipp eingesetzt: ${SUDOKU_SYMBOLS[correctVal]} ${SUDOKU_NAMES[correctVal]} in Reihe ${r + 1}, Spalte ${c + 1}.`;
+                renderSudokuBoard();
+              }
+              return;
+            }
+          }
+        }
+      }
+
+      function restartSudokuRound() {
+        if (!sudokuState || sudokuState.won) return;
+        const board = createPlayableSudokuPuzzle();
+        sudokuState.solution = board.solution;
+        sudokuState.fixed = board.fixed;
+        sudokuState.grid = board.grid;
+        sudokuState.selectedCell = null;
+        sudokuState.activeSymbol = 1;
+        sudokuState.hintCell = null;
+        sudokuState.moves = 0;
+        el.sudokuFeedback.textContent = 'Frisch gemischt — platziere 🕯️, ⭐, ❤️ und 🎄 in jede Reihe, Spalte und Box!';
+        el.sudokuFeedback.classList.remove('is-success');
+        renderSudokuBoard();
+      }
+
+      function openSudokuModal(door, focusCamera) {
+        if (!door.sudoku) return;
+        clearSudokuTimers();
+        const board = createPlayableSudokuPuzzle();
+        sudokuState = {
+          door,
+          focusCamera,
+          solution: board.solution,
+          fixed: board.fixed,
+          grid: board.grid,
+          selectedCell: null,
+          activeSymbol: 1,
+          hintCell: null,
+          moves: 0,
+          won: false,
+        };
+        el.sudokuEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.sudokuTitle.textContent = door.sudoku.title;
+        el.sudokuIntro.textContent = door.sudoku.intro;
+        el.sudokuFeedback.textContent = '🕯️ Kerze ist vorgewählt — tippe ein freies Feld an oder wähle ein anderes Symbol.';
+        el.sudokuFeedback.classList.remove('is-success');
+        el.sudokuModal.classList.remove('hidden');
+        renderSudokuBoard();
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -16260,6 +16873,12 @@
           ) {
             closeRhythmModal();
           }
+          if (
+            sudokuState &&
+            !checkDoorUnlock(sudokuState.door.day, activeDate, false).unlocked
+          ) {
+            closeSudokuModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -16434,6 +17053,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openRhythmModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.sudoku) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openSudokuModal(content, focusCamera);
           return;
         }
 
@@ -16705,6 +17331,17 @@
         strikeRhythmLane(lane);
       });
 
+      el.sudokuCloseBtn.addEventListener('click', closeSudokuModal);
+      el.sudokuHintBtn.addEventListener('click', triggerSudokuHint);
+      el.sudokuRestartBtn.addEventListener('click', restartSudokuRound);
+      el.sudokuContinueBtn.addEventListener('click', finishSudokuGame);
+      for (const symBtn of el.sudokuSymBtns) {
+        symBtn.addEventListener('click', () => {
+          const sym = Number(symBtn.dataset.sudokuSym);
+          if (!Number.isNaN(sym)) handleSudokuSymbolSelect(sym);
+        });
+      }
+
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
           if (!riddleState) return;
@@ -16739,6 +17376,8 @@
           finishWordsearchGame();
         } else if (gameKey === 'rhythm') {
           finishRhythmGame();
+        } else if (gameKey === 'sudoku') {
+          finishSudokuGame();
         }
       }
 
@@ -16855,6 +17494,7 @@
         closeIcerinkModal();
         closeWordsearchModal();
         closeRhythmModal();
+        closeSudokuModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -16887,6 +17527,7 @@
         closeIcerinkModal();
         closeWordsearchModal();
         closeRhythmModal();
+        closeSudokuModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
@@ -16909,6 +17550,15 @@
           } else if (lower === 'd' || e.key === '3' || e.key === 'ArrowRight') {
             e.preventDefault();
             strikeRhythmLane(2);
+          }
+        }
+        if (sudokuState && !sudokuState.won && !e.repeat) {
+          if (['1', '2', '3', '4', '0'].includes(e.key)) {
+            e.preventDefault();
+            handleSudokuSymbolSelect(Number(e.key));
+          } else if (e.key === 'Backspace' || e.key === 'Delete') {
+            e.preventDefault();
+            handleSudokuSymbolSelect(0);
           }
         }
         if (icerinkState && !icerinkState.won) {
