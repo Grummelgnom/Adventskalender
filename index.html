@@ -2625,6 +2625,110 @@
           font-size: 0.9rem;
         }
       }
+
+      /* Türchen 16: Rhythmus des Winters (3-Spur-Lagerfeuer-Trommeln) */
+      .modal-card--rhythm {
+        width: min(640px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .rhythm-pads {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.55rem;
+        margin-top: 0.6rem;
+      }
+
+      .rhythm-pad-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.14rem;
+        padding: 0.58rem 0.45rem;
+        border-radius: 0.72rem;
+        border: 2px solid rgba(148, 163, 184, 0.38);
+        background: rgba(15, 29, 52, 0.88);
+        color: #f8fafc;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition: transform 0.08s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      }
+
+      .rhythm-pad-btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      .rhythm-pad-btn:active:not(:disabled),
+      .rhythm-pad-btn.is-flash {
+        transform: scale(0.96);
+      }
+
+      .rhythm-pad-btn[data-rhythm-lane="0"] {
+        border-color: rgba(244, 63, 94, 0.55);
+      }
+
+      .rhythm-pad-btn[data-rhythm-lane="0"].is-flash {
+        background: rgba(190, 18, 60, 0.55);
+        border-color: #fda4af;
+        box-shadow: 0 0 16px rgba(244, 63, 94, 0.65);
+      }
+
+      .rhythm-pad-btn[data-rhythm-lane="1"] {
+        border-color: rgba(251, 191, 36, 0.58);
+      }
+
+      .rhythm-pad-btn[data-rhythm-lane="1"].is-flash {
+        background: rgba(180, 83, 9, 0.55);
+        border-color: #fde68a;
+        box-shadow: 0 0 16px rgba(251, 191, 36, 0.65);
+      }
+
+      .rhythm-pad-btn[data-rhythm-lane="2"] {
+        border-color: rgba(52, 211, 153, 0.55);
+      }
+
+      .rhythm-pad-btn[data-rhythm-lane="2"].is-flash {
+        background: rgba(4, 120, 87, 0.55);
+        border-color: #6ee7b7;
+        box-shadow: 0 0 16px rgba(52, 211, 153, 0.65);
+      }
+
+      .rhythm-pad-name {
+        font-size: 0.88rem;
+      }
+
+      .rhythm-pad-key {
+        font-size: 0.72rem;
+        color: var(--text-soft);
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 520px) {
+        .modal-card--rhythm {
+          padding: 0.95rem 0.95rem 0.85rem;
+        }
+
+        .rhythm-pads {
+          gap: 0.38rem;
+          margin-top: 0.45rem;
+        }
+
+        .rhythm-pad-btn {
+          padding: 0.46rem 0.3rem;
+        }
+
+        .rhythm-pad-name {
+          font-size: 0.78rem;
+        }
+
+        .rhythm-canvas {
+          min-height: 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -3864,6 +3968,109 @@
         </div>
       </div>
 
+      <!-- Türchen 16: Rhythmus des Winters (Lagerfeuer-Trommelrhythmus) -->
+      <div
+        id="rhythm-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="rhythm-modal-title"
+        data-testid="rhythm-modal"
+        data-game-state="idle"
+        data-hits="0"
+        data-target-hits="12"
+      >
+        <div class="modal-card modal-card--archery modal-card--rhythm">
+          <div class="modal-header">
+            <div>
+              <p id="rhythm-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="rhythm-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="rhythm-close-btn"
+              type="button"
+              aria-label="Trommel-Spiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="rhythm-intro" class="modal-body-text"></p>
+
+          <div class="archery-hud">
+            <div class="archery-stats tabular-nums">
+              <span>
+                Treffer: <strong id="rhythm-hits-label" class="archery-stat-highlight">0</strong> / <span id="rhythm-target-label">12</span>
+              </span>
+              <span>Zeit: <strong id="rhythm-time-label">30</strong> s</span>
+            </div>
+          </div>
+
+          <div class="archery-arena-wrap">
+            <canvas
+              id="rhythm-canvas"
+              data-testid="rhythm-canvas"
+              class="archery-canvas rhythm-canvas"
+              width="760"
+              height="420"
+            ></canvas>
+
+            <div id="rhythm-start-overlay" class="archery-overlay">
+              <h3 class="archery-overlay-title">Lagerfeuer-Trommeln</h3>
+              <p class="archery-overlay-desc">
+                Trommle unterm Nordlicht im Takt! Schlage jede leuchtende Note genau dann an, wenn sie den unteren Trommelring erreicht.
+              </p>
+              <div class="archery-overlay-actions">
+                <button id="rhythm-start-btn" type="button" class="primary-btn">
+                  Trommeln starten
+                </button>
+              </div>
+            </div>
+
+            <div id="rhythm-end-overlay" class="archery-overlay hidden">
+              <h3 id="rhythm-end-title" class="archery-overlay-title"></h3>
+              <p id="rhythm-end-desc" class="archery-overlay-desc"></p>
+              <div class="archery-overlay-actions">
+                <button id="rhythm-retry-btn" type="button" class="puzzle-shuffle-btn">
+                  Nochmal trommeln
+                </button>
+                <button id="rhythm-continue-btn" type="button" class="primary-btn hidden">
+                  Überraschung öffnen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rhythm-pads" aria-label="Trommelfelder">
+            <button id="rhythm-pad-0" type="button" class="rhythm-pad-btn" data-rhythm-lane="0">
+              <span class="rhythm-pad-name">Rubin-Trommel</span>
+              <span class="rhythm-pad-key">Taste A / ←</span>
+            </button>
+            <button id="rhythm-pad-1" type="button" class="rhythm-pad-btn" data-rhythm-lane="1">
+              <span class="rhythm-pad-name">Sternen-Trommel</span>
+              <span class="rhythm-pad-key">Taste S / ↓</span>
+            </button>
+            <button id="rhythm-pad-2" type="button" class="rhythm-pad-btn" data-rhythm-lane="2">
+              <span class="rhythm-pad-name">Nordlicht-Glocke</span>
+              <span class="rhythm-pad-key">Taste D / →</span>
+            </button>
+          </div>
+
+          <p class="archery-footer-hint">
+            Klicke oder tippe auf die drei Trommeln — oder nutze die Tasten A / S / D bzw. die Pfeiltasten.
+          </p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="rhythm">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -4496,9 +4703,22 @@
           day: 16,
           title: 'Rhythmus des Winters',
           message:
-            'Platzhalter-Überraschung für Tag 16: Eine bunte Spielzeugtrommel aus der Weihnachtswerkstatt.',
+            'Türchen 16 öffnet sich! Am knisternden Lagerfeuer unterm Polarlicht schwingen Zausel, Elmo, Krümelmonster und das kleine Häschen festliche Takte.',
           surpriseType: 'drum',
           theme: 'gold',
+          rhythm: {
+            title: 'Lagerfeuer-Trommelrhythmus',
+            intro:
+              'Schlage die drei festlichen Trommeln unterm Polarlicht an! Triff 12 leuchtende Takte innerhalb von 30 Sekunden, um Türchen 16 zu öffnen.',
+            targetHits: 12,
+            durationSec: 30,
+          },
+          reward: {
+            title: 'Nordlicht-Video für Türchen 16',
+            greeting:
+              'Wunderbarer Rhythmus, liebe Andrea! Zausel, Elmo, Krümelmonster und das kleine graue Häschen grüßen dich am Lagerfeuer unterm Nordlicht und wünschen dir einen wunderschönen 16. Dezember!',
+            videoUrl: 'assets/aistudio/16-12-2026_acd3f6d8.mp4',
+          },
         },
         17: {
           day: 17,
@@ -5402,6 +5622,31 @@
           [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C5 * 2].forEach((freq, i) => {
             this.triggerCelestaVoice(freq, now + i * 0.09, 0.55, 0.28, bus);
           });
+        }
+
+        playDrumBeat(lane = 0, hit = true) {
+          this.initAudioContext();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          const bus = this.muted ? null : (this.gameToneGain || this.sfxGain || this.masterGain);
+          if (!bus) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          const baseFreq = lane === 0 ? 130 : lane === 1 ? 165 : 196;
+          osc.frequency.setValueAtTime(baseFreq * 1.45, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.55, now + 0.14);
+          gain.gain.setValueAtTime(hit ? 0.3 : 0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(bus);
+          osc.start(now);
+          osc.stop(now + 0.17);
+          if (hit) {
+            const notes = [NOTE.C5, NOTE.E5, NOTE.G5];
+            this.triggerCelestaVoice(notes[lane % notes.length], now, 0.34, 0.24, bus);
+          }
         }
 
         playHarmonyTone(freq) {
@@ -9520,6 +9765,8 @@
       let icerinkAutoOpenTimer = null;
       let wordsearchState = null;
       let wordsearchAutoOpenTimer = null;
+      let rhythmState = null;
+      let rhythmAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -9749,6 +9996,23 @@
         wordsearchRestartBtn: document.getElementById('wordsearch-restart-btn'),
         wordsearchContinueBtn: document.getElementById('wordsearch-continue-btn'),
         wordsearchCloseBtn: document.getElementById('wordsearch-close-btn'),
+        rhythmModal: document.getElementById('rhythm-modal'),
+        rhythmEyebrow: document.getElementById('rhythm-eyebrow'),
+        rhythmTitle: document.getElementById('rhythm-modal-title'),
+        rhythmIntro: document.getElementById('rhythm-intro'),
+        rhythmHitsLabel: document.getElementById('rhythm-hits-label'),
+        rhythmTargetLabel: document.getElementById('rhythm-target-label'),
+        rhythmTimeLabel: document.getElementById('rhythm-time-label'),
+        rhythmCanvas: document.getElementById('rhythm-canvas'),
+        rhythmStartOverlay: document.getElementById('rhythm-start-overlay'),
+        rhythmStartBtn: document.getElementById('rhythm-start-btn'),
+        rhythmEndOverlay: document.getElementById('rhythm-end-overlay'),
+        rhythmEndTitle: document.getElementById('rhythm-end-title'),
+        rhythmEndDesc: document.getElementById('rhythm-end-desc'),
+        rhythmRetryBtn: document.getElementById('rhythm-retry-btn'),
+        rhythmContinueBtn: document.getElementById('rhythm-continue-btn'),
+        rhythmCloseBtn: document.getElementById('rhythm-close-btn'),
+        rhythmPadBtns: Array.from(document.querySelectorAll('[data-rhythm-lane]')),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -15365,6 +15629,370 @@
         renderWordsearchBoard();
       }
 
+      // Türchen 16: Rhythmus des Winters (Lagerfeuer-Trommelrhythmus)
+      const RHYTHM_LANES = [
+        { x: 210, color: '#f43f5e', glow: 'rgba(244, 63, 94, 0.45)', label: 'Rubin' },
+        { x: 380, color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.45)', label: 'Stern' },
+        { x: 550, color: '#34d399', glow: 'rgba(52, 211, 153, 0.45)', label: 'Nordlicht' },
+      ];
+      const RHYTHM_HIT_Y = 352;
+      const RHYTHM_HIT_WINDOW = 64;
+
+      function clearRhythmTimers() {
+        if (rhythmState && rhythmState.rafId) {
+          window.cancelAnimationFrame(rhythmState.rafId);
+          rhythmState.rafId = 0;
+        }
+        if (rhythmAutoOpenTimer !== null) {
+          window.clearTimeout(rhythmAutoOpenTimer);
+          rhythmAutoOpenTimer = null;
+        }
+      }
+
+      function closeRhythmModal() {
+        clearRhythmTimers();
+        rhythmState = null;
+        el.rhythmModal.dataset.gameState = 'idle';
+        el.rhythmModal.classList.add('hidden');
+      }
+
+      function finishRhythmGame() {
+        if (!rhythmState) return;
+        const { door, focusCamera } = rhythmState;
+        closeRhythmModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function updateRhythmHud() {
+        if (!rhythmState) return;
+        el.rhythmHitsLabel.textContent = String(rhythmState.hits);
+        el.rhythmTargetLabel.textContent = String(rhythmState.targetHits);
+        el.rhythmTimeLabel.textContent = String(Math.max(0, Math.ceil(rhythmState.timeLeft)));
+        el.rhythmModal.dataset.gameState = rhythmState.status;
+        el.rhythmModal.dataset.hits = String(rhythmState.hits);
+        el.rhythmModal.dataset.targetHits = String(rhythmState.targetHits);
+      }
+
+      function flashRhythmPad(lane) {
+        const btn = el.rhythmPadBtns[lane];
+        if (!btn) return;
+        btn.classList.add('is-flash');
+        window.setTimeout(() => {
+          btn.classList.remove('is-flash');
+        }, 140);
+      }
+
+      function strikeRhythmLane(lane) {
+        if (!rhythmState || rhythmState.status !== 'playing') return;
+        if (lane < 0 || lane > 2) return;
+        rhythmState.laneFlash[lane] = 0.22;
+        flashRhythmPad(lane);
+
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        for (let i = 0; i < rhythmState.notes.length; i++) {
+          const n = rhythmState.notes[i];
+          if (n.lane !== lane || n.hit) continue;
+          const dist = Math.abs(n.y - RHYTHM_HIT_Y);
+          if (dist <= RHYTHM_HIT_WINDOW && dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+
+        if (bestIdx >= 0) {
+          const note = rhythmState.notes[bestIdx];
+          note.hit = true;
+          rhythmState.hits += 1;
+          const isPerfect = bestDist <= 26;
+          music.playDrumBeat(lane, true);
+          rhythmState.popups.push({
+            x: RHYTHM_LANES[lane].x,
+            y: RHYTHM_HIT_Y - 26,
+            text: isPerfect ? 'PERFEKT!' : 'TREFFER!',
+            color: RHYTHM_LANES[lane].color,
+            life: 0.72,
+          });
+          updateRhythmHud();
+          if (rhythmState.hits >= rhythmState.targetHits) {
+            endRhythmRound(true);
+          }
+        } else {
+          music.playDrumBeat(lane, false);
+          rhythmState.popups.push({
+            x: RHYTHM_LANES[lane].x,
+            y: RHYTHM_HIT_Y - 22,
+            text: 'DANEBEN',
+            color: '#94a3b8',
+            life: 0.48,
+          });
+        }
+      }
+
+      function drawRhythmScene() {
+        if (!rhythmState) return;
+        const ctx = el.rhythmCanvas.getContext('2d');
+        if (!ctx) return;
+        const w = el.rhythmCanvas.width;
+        const h = el.rhythmCanvas.height;
+
+        // Polarlicht-Nachthimmel
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#040d1e');
+        sky.addColorStop(0.55, '#0a2239');
+        sky.addColorStop(1, '#111b2e');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Nordlicht-Schleier
+        const t = rhythmState.elapsed;
+        for (let band = 0; band < 2; band++) {
+          ctx.save();
+          const grad = ctx.createLinearGradient(0, 20, 0, 175);
+          grad.addColorStop(0, 'rgba(52, 211, 153, 0)');
+          grad.addColorStop(0.5, band === 0 ? 'rgba(52, 211, 153, 0.22)' : 'rgba(56, 189, 248, 0.16)');
+          grad.addColorStop(1, 'rgba(52, 211, 153, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, 140);
+          for (let x = 0; x <= w; x += 38) {
+            const y = 70 + band * 24 + Math.sin(x * 0.012 + t * 1.1 + band) * 20;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, 175);
+          ctx.lineTo(0, 175);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Sterne
+        ctx.fillStyle = '#fef9c3';
+        for (const st of rhythmState.stars) {
+          ctx.globalAlpha = 0.4 + 0.5 * Math.abs(Math.sin(t * 2 + st.phase));
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Schneehügel & Lagerfeuer-Schein links
+        ctx.fillStyle = '#0c1f33';
+        ctx.beginPath();
+        ctx.moveTo(0, 250);
+        ctx.quadraticCurveTo(180, 205, 380, 245);
+        ctx.quadraticCurveTo(580, 200, w, 240);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        const fireGlow = ctx.createRadialGradient(78, 355, 6, 78, 355, 82);
+        fireGlow.addColorStop(0, 'rgba(251, 146, 60, 0.65)');
+        fireGlow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+        ctx.fillStyle = fireGlow;
+        ctx.beginPath();
+        ctx.arc(78, 355, 82, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lagerfeuer-Flammen links
+        const flameFlicker = Math.sin(t * 14) * 3;
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(64, 368);
+        ctx.quadraticCurveTo(78, 322 + flameFlicker, 92, 368);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.moveTo(70, 368);
+        ctx.quadraticCurveTo(78, 336 - flameFlicker, 86, 368);
+        ctx.closePath();
+        ctx.fill();
+
+        // Drei Rhythmus-Bahnen & Ziel-Trommelringe
+        for (let i = 0; i < RHYTHM_LANES.length; i++) {
+          const lane = RHYTHM_LANES[i];
+          const flash = rhythmState.laneFlash[i];
+
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(lane.x, 22);
+          ctx.lineTo(lane.x, RHYTHM_HIT_Y);
+          ctx.stroke();
+
+          // Trefferring
+          ctx.save();
+          ctx.fillStyle = flash > 0 ? lane.glow : 'rgba(15, 29, 52, 0.85)';
+          ctx.strokeStyle = flash > 0 ? '#ffffff' : lane.color;
+          ctx.lineWidth = flash > 0 ? 4 : 3;
+          ctx.beginPath();
+          ctx.arc(lane.x, RHYTHM_HIT_Y, 27 + flash * 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Fallende Takte
+        for (const note of rhythmState.notes) {
+          if (note.hit) continue;
+          const lane = RHYTHM_LANES[note.lane];
+          ctx.save();
+          ctx.shadowColor = lane.color;
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = lane.color;
+          ctx.beginPath();
+          ctx.arc(lane.x, note.y, 19, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#fef9c3';
+          ctx.stroke();
+
+          // Innenstern / Note
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(lane.x, note.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Feedback-Popups
+        for (const pop of rhythmState.popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, pop.life / 0.45));
+          ctx.font = '700 17px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+      }
+
+      function endRhythmRound(won) {
+        if (!rhythmState || rhythmState.status !== 'playing') return;
+        rhythmState.status = won ? 'won' : 'lost';
+        if (rhythmState.rafId) {
+          window.cancelAnimationFrame(rhythmState.rafId);
+          rhythmState.rafId = 0;
+        }
+        updateRhythmHud();
+        drawRhythmScene();
+        el.rhythmEndOverlay.classList.remove('hidden');
+
+        if (won) {
+          music.playVictoryFanfare();
+          el.rhythmEndTitle.textContent = 'Starker Winter-Rhythmus!';
+          el.rhythmEndDesc.textContent = `Alle ${rhythmState.targetHits} Takte unterm Polarlicht getrommelt — deine Video-Überraschung öffnet sich…`;
+          el.rhythmContinueBtn.classList.remove('hidden');
+          el.rhythmRetryBtn.classList.add('hidden');
+          rhythmAutoOpenTimer = window.setTimeout(() => {
+            finishRhythmGame();
+          }, 1150);
+        } else {
+          music.playLockedFeedback();
+          el.rhythmEndTitle.textContent = 'Fast geschafft!';
+          el.rhythmEndDesc.textContent = `Du hast ${rhythmState.hits} von ${rhythmState.targetHits} Takten getroffen — schnapp dir die Trommelstöcke gleich nochmal!`;
+          el.rhythmContinueBtn.classList.add('hidden');
+          el.rhythmRetryBtn.classList.remove('hidden');
+        }
+      }
+
+      function stepRhythmLoop(now) {
+        if (!rhythmState || rhythmState.status !== 'playing') return;
+        const dt = Math.min(0.05, Math.max(0.001, (now - rhythmState.lastTime) / 1000));
+        rhythmState.lastTime = now;
+        rhythmState.elapsed += dt;
+        rhythmState.timeLeft = Math.max(0, rhythmState.timeLeft - dt);
+
+        for (let i = 0; i < 3; i++) {
+          if (rhythmState.laneFlash[i] > 0) {
+            rhythmState.laneFlash[i] = Math.max(0, rhythmState.laneFlash[i] - dt);
+          }
+        }
+
+        rhythmState.spawnTimer -= dt;
+        if (rhythmState.spawnTimer <= 0) {
+          const lane = Math.floor(Math.random() * 3);
+          rhythmState.notes.push({ lane, y: -18, hit: false });
+          rhythmState.spawnTimer = 0.72;
+        }
+
+        for (const n of rhythmState.notes) {
+          n.y += 215 * dt;
+        }
+        rhythmState.notes = rhythmState.notes.filter((n) => !n.hit && n.y < 445);
+        rhythmState.popups = rhythmState.popups.filter((p) => {
+          p.y -= 28 * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        updateRhythmHud();
+        drawRhythmScene();
+
+        if (rhythmState.timeLeft <= 0) {
+          endRhythmRound(rhythmState.hits >= rhythmState.targetHits);
+          return;
+        }
+
+        rhythmState.rafId = window.requestAnimationFrame(stepRhythmLoop);
+      }
+
+      function startRhythmRound() {
+        if (!rhythmState) return;
+        clearRhythmTimers();
+        rhythmState.hits = 0;
+        rhythmState.timeLeft = rhythmState.durationSec;
+        rhythmState.notes = [{ lane: 1, y: 120, hit: false }];
+        rhythmState.popups = [];
+        rhythmState.laneFlash = [0, 0, 0];
+        rhythmState.spawnTimer = 0.55;
+        rhythmState.status = 'playing';
+        rhythmState.lastTime = performance.now();
+        el.rhythmStartOverlay.classList.add('hidden');
+        el.rhythmEndOverlay.classList.add('hidden');
+        updateRhythmHud();
+        drawRhythmScene();
+        rhythmState.rafId = window.requestAnimationFrame(stepRhythmLoop);
+      }
+
+      function openRhythmModal(door, focusCamera) {
+        if (!door.rhythm) return;
+        clearRhythmTimers();
+        const stars = Array.from({ length: 34 }, () => ({
+          x: Math.random() * 760,
+          y: 14 + Math.random() * 195,
+          r: 0.9 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+        }));
+        rhythmState = {
+          door,
+          focusCamera,
+          targetHits: door.rhythm.targetHits || 12,
+          durationSec: door.rhythm.durationSec || 30,
+          timeLeft: door.rhythm.durationSec || 30,
+          hits: 0,
+          elapsed: 0,
+          lastTime: performance.now(),
+          spawnTimer: 0.55,
+          notes: [],
+          popups: [],
+          laneFlash: [0, 0, 0],
+          stars,
+          status: 'idle',
+          rafId: 0,
+        };
+        el.rhythmEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.rhythmTitle.textContent = door.rhythm.title;
+        el.rhythmIntro.textContent = door.rhythm.intro;
+        el.rhythmStartOverlay.classList.remove('hidden');
+        el.rhythmEndOverlay.classList.add('hidden');
+        updateRhythmHud();
+        drawRhythmScene();
+        el.rhythmModal.classList.remove('hidden');
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -15626,6 +16254,12 @@
           ) {
             closeWordsearchModal();
           }
+          if (
+            rhythmState &&
+            !checkDoorUnlock(rhythmState.door.day, activeDate, false).unlocked
+          ) {
+            closeRhythmModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -15793,6 +16427,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openWordsearchModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.rhythm) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openRhythmModal(content, focusCamera);
           return;
         }
 
@@ -16040,6 +16681,30 @@
         renderWordsearchBoard();
       });
 
+      el.rhythmCloseBtn.addEventListener('click', closeRhythmModal);
+      el.rhythmStartBtn.addEventListener('click', startRhythmRound);
+      el.rhythmRetryBtn.addEventListener('click', startRhythmRound);
+      el.rhythmContinueBtn.addEventListener('click', finishRhythmGame);
+      for (const padBtn of el.rhythmPadBtns) {
+        padBtn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const lane = Number(padBtn.dataset.rhythmLane);
+          if (!Number.isNaN(lane)) strikeRhythmLane(lane);
+        });
+        padBtn.addEventListener('click', (e) => {
+          if (e.detail !== 0) return;
+          const lane = Number(padBtn.dataset.rhythmLane);
+          if (!Number.isNaN(lane)) strikeRhythmLane(lane);
+        });
+      }
+      el.rhythmCanvas.addEventListener('pointerdown', (e) => {
+        if (!rhythmState || rhythmState.status !== 'playing') return;
+        const rect = el.rhythmCanvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * el.rhythmCanvas.width;
+        const lane = cx < 295 ? 0 : cx > 465 ? 2 : 1;
+        strikeRhythmLane(lane);
+      });
+
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
           if (!riddleState) return;
@@ -16072,6 +16737,8 @@
           finishIcerinkGame();
         } else if (gameKey === 'wordsearch') {
           finishWordsearchGame();
+        } else if (gameKey === 'rhythm') {
+          finishRhythmGame();
         }
       }
 
@@ -16187,6 +16854,7 @@
         closeSortModal();
         closeIcerinkModal();
         closeWordsearchModal();
+        closeRhythmModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -16218,6 +16886,7 @@
         closeSortModal();
         closeIcerinkModal();
         closeWordsearchModal();
+        closeRhythmModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
@@ -16228,6 +16897,19 @@
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && followedCritter) {
           treeScene.resetCamera();
+        }
+        if (rhythmState && rhythmState.status === 'playing' && !e.repeat) {
+          const lower = e.key.toLowerCase();
+          if (lower === 'a' || e.key === '1' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            strikeRhythmLane(0);
+          } else if (lower === 's' || e.key === '2' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            strikeRhythmLane(1);
+          } else if (lower === 'd' || e.key === '3' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            strikeRhythmLane(2);
+          }
         }
         if (icerinkState && !icerinkState.won) {
           const lower = e.key.toLowerCase();
