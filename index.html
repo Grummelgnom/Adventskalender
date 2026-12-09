@@ -2462,6 +2462,169 @@
           grid-template-rows: repeat(2, 38px);
         }
       }
+
+      /* Türchen 15: Winterwort-Suche (7x7 Suchrätsel im Winterwald) */
+      .modal-card--wordsearch {
+        width: min(560px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .wordsearch-stage {
+        margin-top: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .wordsearch-stats {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+
+      .wordsearch-stats > span {
+        white-space: nowrap;
+      }
+
+      .wordsearch-words {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.42rem;
+      }
+
+      .wordsearch-word-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.32rem 0.62rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: rgba(15, 29, 52, 0.82);
+        color: #e2e8f0;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+      }
+
+      .wordsearch-word-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      .wordsearch-word-tag.is-found {
+        background: rgba(16, 85, 62, 0.55);
+        border-color: rgba(110, 231, 183, 0.65);
+        color: #a7f3d0;
+        text-decoration: line-through;
+      }
+
+      .wordsearch-grid {
+        width: min(100%, 364px);
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 0.26rem;
+        padding: 0.52rem;
+        border-radius: 0.9rem;
+        border: 2px solid rgba(110, 231, 183, 0.42);
+        background: radial-gradient(circle at 50% 25%, #163a35 0%, #091d24 100%);
+        box-shadow: inset 0 0 22px rgba(52, 211, 153, 0.12);
+        touch-action: none;
+        user-select: none;
+      }
+
+      .wordsearch-cell {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        border-radius: 0.44rem;
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        background: rgba(15, 36, 46, 0.86);
+        color: #f1f5f9;
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+        transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .wordsearch-cell:hover:not(:disabled) {
+        border-color: rgba(253, 224, 71, 0.72);
+      }
+
+      .wordsearch-cell:focus-visible {
+        outline: 2px solid #fde047;
+        outline-offset: 1px;
+      }
+
+      .wordsearch-cell.is-selected {
+        border-color: #fde047;
+        background: rgba(202, 138, 4, 0.45);
+        color: #fef9c3;
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+        transform: scale(1.04);
+      }
+
+      .wordsearch-cell.is-preview {
+        border-color: rgba(253, 224, 71, 0.85);
+        background: rgba(234, 179, 8, 0.28);
+        color: #fef08a;
+      }
+
+      .wordsearch-cell.is-hint {
+        border: 2px dashed #6ee7b7;
+        box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+      }
+
+      .wordsearch-cell.is-found {
+        color: #ffffff;
+        font-weight: 800;
+      }
+
+      @media (max-width: 520px) {
+        .modal-card--wordsearch {
+          padding: 0.95rem 0.95rem 0.85rem;
+        }
+
+        .wordsearch-stage {
+          margin-top: 0.4rem;
+          gap: 0.42rem;
+        }
+
+        .wordsearch-words {
+          gap: 0.3rem;
+        }
+
+        .wordsearch-word-tag {
+          padding: 0.22rem 0.48rem;
+          font-size: 0.74rem;
+        }
+
+        .wordsearch-grid {
+          width: min(100%, 304px);
+          gap: 0.18rem;
+          padding: 0.34rem;
+        }
+
+        .wordsearch-cell {
+          font-size: 0.9rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -3631,6 +3794,76 @@
         </div>
       </div>
 
+      <!-- Türchen 15: Winterwort-Suche im Winterwald -->
+      <div
+        id="wordsearch-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wordsearch-modal-title"
+        data-testid="wordsearch-modal"
+        data-game-state="idle"
+        data-found="0"
+      >
+        <div class="modal-card modal-card--wordsearch">
+          <div class="modal-header">
+            <div>
+              <p id="wordsearch-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="wordsearch-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="wordsearch-close-btn"
+              type="button"
+              aria-label="Winterwort-Suche schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="wordsearch-intro" class="modal-body-text"></p>
+
+          <div class="wordsearch-stage">
+            <div class="wordsearch-stats tabular-nums">
+              <span>
+                Gefunden: <strong id="wordsearch-found-label" class="archery-stat-highlight">0</strong> / <span id="wordsearch-total-label">5</span>
+              </span>
+              <span>Tipps genutzt: <strong id="wordsearch-hints-label">0</strong></span>
+            </div>
+
+            <div id="wordsearch-words" class="wordsearch-words" aria-label="Gesuchte Winterwörter"></div>
+
+            <div id="wordsearch-grid" class="wordsearch-grid" role="grid" aria-label="7x7 Buchstabengitter"></div>
+          </div>
+
+          <p id="wordsearch-feedback" class="puzzle-feedback"></p>
+
+          <div id="wordsearch-solved-banner" class="puzzle-solved-banner hidden">
+            Wunderbar entdeckt! Alle fünf Winterwörter leuchten im verschneiten Tannenwald — deine musikalische Überraschung für den 15. Dezember öffnet sich…
+          </div>
+
+          <div id="wordsearch-actions" class="puzzle-actions">
+            <button id="wordsearch-hint-btn" type="button" class="puzzle-shuffle-btn">
+              Tipp zeigen
+            </button>
+            <button id="wordsearch-restart-btn" type="button" class="puzzle-shuffle-btn">
+              Neu starten
+            </button>
+            <button id="wordsearch-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="wordsearch">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -4219,9 +4452,45 @@
           day: 15,
           title: 'Winterwald',
           message:
-            'Platzhalter-Überraschung für Tag 15: Der Duft von frischen Tannennadeln liegt in der Luft.',
+            'Türchen 15 öffnet sich! Zwischen tief verschneiten Tannen leuchtet heute Abend dein ganz persönliches Winterwunder.',
           surpriseType: 'minitree',
           theme: 'midnight',
+          wordsearch: {
+            title: 'Winterwort-Suche',
+            intro:
+              'Finde alle 5 versteckten Winterwörter im verschneiten Tannenwald! Klicke erst auf den Anfangs- und dann auf den Endbuchstaben eines Wortes (waagerecht oder senkrecht) — oder ziehe direkt darüber.',
+            grid: [
+              'SCHNEEM',
+              'SLIROPB',
+              'TTANNEK',
+              'EFGUMLO',
+              'RPKERZE',
+              'NBVOIGH',
+              'MOWALDR',
+            ],
+            words: [
+              { word: 'SCHNEE', label: 'Schnee', color: '#38bdf8' },
+              { word: 'TANNE', label: 'Tanne', color: '#34d399' },
+              { word: 'KERZE', label: 'Kerze', color: '#fbbf24' },
+              { word: 'STERN', label: 'Stern', color: '#f472b6' },
+              { word: 'WALD', label: 'Wald', color: '#a78bfa' },
+            ],
+          },
+          reward: {
+            title: 'Zwei Weihnachtslieder für Türchen 15',
+            greeting:
+              '15. Dezember — der Winter hält den Atem an, doch für dich, Andrea, ist jedes Wunder aufgewacht. Hier warten zwei kraftvolle Versionen deines heutigen Liedes voller Licht und Harmonie auf dich.',
+            audioTracks: [
+              {
+                label: 'Version 1 · Winterwunder (Klavier- & Streichermix)',
+                url: 'assets/aistudio/15-12-2026-b_29eb1d01.mp3',
+              },
+              {
+                label: 'Version 2 · Winterwunder (Symphonic-Rock-Mix)',
+                url: 'assets/aistudio/15-12-2026-a_d86d705a.mp3',
+              },
+            ],
+          },
         },
         16: {
           day: 16,
@@ -9249,6 +9518,8 @@
       let sortAutoOpenTimer = null;
       let icerinkState = null;
       let icerinkAutoOpenTimer = null;
+      let wordsearchState = null;
+      let wordsearchAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -9463,6 +9734,21 @@
         icerinkContinueBtn: document.getElementById('icerink-continue-btn'),
         icerinkCloseBtn: document.getElementById('icerink-close-btn'),
         icerinkDirBtns: Array.from(document.querySelectorAll('[data-icerink-dir]')),
+        wordsearchModal: document.getElementById('wordsearch-modal'),
+        wordsearchEyebrow: document.getElementById('wordsearch-eyebrow'),
+        wordsearchTitle: document.getElementById('wordsearch-modal-title'),
+        wordsearchIntro: document.getElementById('wordsearch-intro'),
+        wordsearchFoundLabel: document.getElementById('wordsearch-found-label'),
+        wordsearchTotalLabel: document.getElementById('wordsearch-total-label'),
+        wordsearchHintsLabel: document.getElementById('wordsearch-hints-label'),
+        wordsearchWords: document.getElementById('wordsearch-words'),
+        wordsearchGrid: document.getElementById('wordsearch-grid'),
+        wordsearchFeedback: document.getElementById('wordsearch-feedback'),
+        wordsearchSolvedBanner: document.getElementById('wordsearch-solved-banner'),
+        wordsearchHintBtn: document.getElementById('wordsearch-hint-btn'),
+        wordsearchRestartBtn: document.getElementById('wordsearch-restart-btn'),
+        wordsearchContinueBtn: document.getElementById('wordsearch-continue-btn'),
+        wordsearchCloseBtn: document.getElementById('wordsearch-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -14806,6 +15092,279 @@
         renderIcerinkBoard();
       }
 
+      // Türchen 15: Winterwort-Suche im Winterwald
+      function clearWordsearchTimers() {
+        if (wordsearchAutoOpenTimer !== null) {
+          window.clearTimeout(wordsearchAutoOpenTimer);
+          wordsearchAutoOpenTimer = null;
+        }
+      }
+
+      function closeWordsearchModal() {
+        clearWordsearchTimers();
+        wordsearchState = null;
+        el.wordsearchModal.dataset.gameState = 'idle';
+        el.wordsearchModal.classList.add('hidden');
+      }
+
+      function finishWordsearchGame() {
+        if (!wordsearchState) return;
+        const { door, focusCamera } = wordsearchState;
+        closeWordsearchModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function extractWordsearchLine(grid, start, end) {
+        if (!start || !end) return null;
+        const dr = end.r - start.r;
+        const dc = end.c - start.c;
+        if (dr !== 0 && dc !== 0) return null;
+        const steps = Math.max(Math.abs(dr), Math.abs(dc));
+        const stepR = dr === 0 ? 0 : dr > 0 ? 1 : -1;
+        const stepC = dc === 0 ? 0 : dc > 0 ? 1 : -1;
+        const cells = [];
+        let letters = '';
+        for (let i = 0; i <= steps; i++) {
+          const r = start.r + stepR * i;
+          const c = start.c + stepC * i;
+          cells.push(`${r},${c}`);
+          letters += grid[r][c];
+        }
+        return { cells, letters };
+      }
+
+      function findWordStartCellInGrid(grid, targetWord) {
+        const rows = grid.length;
+        const cols = grid[0].length;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (c + targetWord.length <= cols) {
+              let matchH = true;
+              for (let k = 0; k < targetWord.length; k++) {
+                if (grid[r][c + k] !== targetWord[k]) {
+                  matchH = false;
+                  break;
+                }
+              }
+              if (matchH) return `${r},${c}`;
+            }
+            if (r + targetWord.length <= rows) {
+              let matchV = true;
+              for (let k = 0; k < targetWord.length; k++) {
+                if (grid[r + k][c] !== targetWord[k]) {
+                  matchV = false;
+                  break;
+                }
+              }
+              if (matchV) return `${r},${c}`;
+            }
+          }
+        }
+        return null;
+      }
+
+      function renderWordsearchBoard() {
+        if (!wordsearchState) return;
+        const { grid, words, foundWords, cellColors, selectedStart, previewCells, hintCell, hintsUsed, won } =
+          wordsearchState;
+        el.wordsearchFoundLabel.textContent = String(foundWords.size);
+        el.wordsearchTotalLabel.textContent = String(words.length);
+        el.wordsearchHintsLabel.textContent = String(hintsUsed);
+        el.wordsearchModal.dataset.gameState = won ? 'won' : 'playing';
+        el.wordsearchModal.dataset.found = String(foundWords.size);
+
+        el.wordsearchSolvedBanner.classList.toggle('hidden', !won);
+        el.wordsearchContinueBtn.classList.toggle('hidden', !won);
+        el.wordsearchHintBtn.classList.toggle('hidden', won);
+        el.wordsearchRestartBtn.classList.toggle('hidden', won);
+
+        el.wordsearchWords.innerHTML = '';
+        for (const item of words) {
+          const isFound = foundWords.has(item.word);
+          const tag = document.createElement('span');
+          tag.className = `wordsearch-word-tag${isFound ? ' is-found' : ''}`;
+          tag.dataset.word = item.word;
+          const dot = document.createElement('span');
+          dot.className = 'wordsearch-word-dot';
+          dot.style.backgroundColor = item.color;
+          const text = document.createElement('span');
+          text.textContent = item.label.toUpperCase();
+          tag.appendChild(dot);
+          tag.appendChild(text);
+          el.wordsearchWords.appendChild(tag);
+        }
+
+        el.wordsearchGrid.innerHTML = '';
+        for (let r = 0; r < grid.length; r++) {
+          for (let c = 0; c < grid[r].length; c++) {
+            const key = `${r},${c}`;
+            const isSelected = selectedStart && selectedStart.r === r && selectedStart.c === c;
+            const isPreview = previewCells.has(key);
+            const foundColor = cellColors.get(key) || null;
+            const isHint = hintCell === key;
+
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = [
+              'wordsearch-cell',
+              isSelected ? 'is-selected' : '',
+              isPreview ? 'is-preview' : '',
+              foundColor ? 'is-found' : '',
+              isHint ? 'is-hint' : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
+            cell.textContent = grid[r][c];
+            cell.dataset.row = String(r);
+            cell.dataset.col = String(c);
+            cell.disabled = won;
+            cell.setAttribute('aria-label', `Buchstabe ${grid[r][c]} in Zeile ${r + 1} Spalte ${c + 1}`);
+            if (foundColor) {
+              cell.style.background = `linear-gradient(145deg, ${foundColor}44, ${foundColor}26)`;
+              cell.style.borderColor = foundColor;
+              cell.style.boxShadow = `0 0 10px ${foundColor}55`;
+            }
+            el.wordsearchGrid.appendChild(cell);
+          }
+        }
+      }
+
+      function tryWordsearchSelection(start, end) {
+        if (!wordsearchState || wordsearchState.won) return false;
+        const line = extractWordsearchLine(wordsearchState.grid, start, end);
+        if (!line || line.cells.length < 2) {
+          wordsearchState.selectedStart = null;
+          wordsearchState.previewCells = new Set();
+          el.wordsearchFeedback.textContent =
+            'Bitte wähle Start- und Endbuchstabe in derselben Reihe oder Spalte!';
+          el.wordsearchFeedback.classList.remove('is-success');
+          renderWordsearchBoard();
+          return false;
+        }
+
+        const reversed = line.letters.split('').reverse().join('');
+        const matched = wordsearchState.words.find(
+          (w) => !wordsearchState.foundWords.has(w.word) && (w.word === line.letters || w.word === reversed),
+        );
+
+        if (!matched) {
+          music.playLockedFeedback();
+          wordsearchState.selectedStart = null;
+          wordsearchState.previewCells = new Set();
+          el.wordsearchFeedback.textContent =
+            'Das ist leider keines der gesuchten Winterwörter — versuch eine andere Kombination!';
+          el.wordsearchFeedback.classList.remove('is-success');
+          renderWordsearchBoard();
+          return false;
+        }
+
+        wordsearchState.foundWords.add(matched.word);
+        for (const key of line.cells) {
+          wordsearchState.cellColors.set(key, matched.color);
+        }
+        wordsearchState.selectedStart = null;
+        wordsearchState.previewCells = new Set();
+        wordsearchState.hintCell = null;
+
+        const foundCount = wordsearchState.foundWords.size;
+        if (foundCount >= wordsearchState.words.length) {
+          wordsearchState.won = true;
+          music.playVictoryFanfare();
+          el.wordsearchFeedback.textContent = 'Alle 5 Winterwörter entdeckt — fantastisch!';
+          el.wordsearchFeedback.classList.add('is-success');
+          renderWordsearchBoard();
+          wordsearchAutoOpenTimer = window.setTimeout(() => {
+            finishWordsearchGame();
+          }, 1150);
+          return true;
+        }
+
+        music.playWimmelFound(foundCount);
+        el.wordsearchFeedback.textContent = `„${matched.label}“ gefunden! Noch ${
+          wordsearchState.words.length - foundCount
+        } Wort${wordsearchState.words.length - foundCount === 1 ? '' : 'e'}.`;
+        el.wordsearchFeedback.classList.add('is-success');
+        renderWordsearchBoard();
+        return true;
+      }
+
+      function handleWordsearchCellTap(r, c) {
+        if (!wordsearchState || wordsearchState.won) return;
+        const prev = wordsearchState.selectedStart;
+        if (!prev) {
+          wordsearchState.selectedStart = { r, c };
+          wordsearchState.previewCells = new Set();
+          music.playMemoryFlip();
+          el.wordsearchFeedback.textContent = `Start „${wordsearchState.grid[r][c]}“ gewählt — klicke jetzt auf den letzten Buchstaben des Wortes!`;
+          el.wordsearchFeedback.classList.remove('is-success');
+          renderWordsearchBoard();
+          return;
+        }
+        if (prev.r === r && prev.c === c) {
+          wordsearchState.selectedStart = null;
+          wordsearchState.previewCells = new Set();
+          el.wordsearchFeedback.textContent = 'Auswahl aufgehoben.';
+          el.wordsearchFeedback.classList.remove('is-success');
+          renderWordsearchBoard();
+          return;
+        }
+        tryWordsearchSelection(prev, { r, c });
+      }
+
+      function triggerWordsearchHint() {
+        if (!wordsearchState || wordsearchState.won) return;
+        const nextWord = wordsearchState.words.find((w) => !wordsearchState.foundWords.has(w.word));
+        if (!nextWord) return;
+        const startKey = findWordStartCellInGrid(wordsearchState.grid, nextWord.word);
+        if (!startKey) return;
+        wordsearchState.hintCell = startKey;
+        wordsearchState.hintsUsed += 1;
+        music.playWimmelHint();
+        el.wordsearchFeedback.textContent = `Tipp: Der Anfangsbuchstabe von „${nextWord.label}“ glitzert grün umrahmt!`;
+        el.wordsearchFeedback.classList.remove('is-success');
+        renderWordsearchBoard();
+      }
+
+      function restartWordsearchGame() {
+        if (!wordsearchState || wordsearchState.won) return;
+        wordsearchState.foundWords = new Set();
+        wordsearchState.cellColors = new Map();
+        wordsearchState.selectedStart = null;
+        wordsearchState.previewCells = new Set();
+        wordsearchState.dragStart = null;
+        wordsearchState.hintCell = null;
+        wordsearchState.hintsUsed = 0;
+        el.wordsearchFeedback.textContent = 'Suche neu gestartet — viel Spaß im Winterwald!';
+        el.wordsearchFeedback.classList.remove('is-success');
+        renderWordsearchBoard();
+      }
+
+      function openWordsearchModal(door, focusCamera) {
+        if (!door.wordsearch) return;
+        clearWordsearchTimers();
+        wordsearchState = {
+          door,
+          focusCamera,
+          grid: door.wordsearch.grid,
+          words: door.wordsearch.words,
+          foundWords: new Set(),
+          cellColors: new Map(),
+          selectedStart: null,
+          previewCells: new Set(),
+          dragStart: null,
+          hintCell: null,
+          hintsUsed: 0,
+          won: false,
+        };
+        el.wordsearchEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.wordsearchTitle.textContent = door.wordsearch.title;
+        el.wordsearchIntro.textContent = door.wordsearch.intro;
+        el.wordsearchFeedback.textContent = 'Wähle zuerst den Anfangsbuchstaben und dann den Endbuchstaben eines Wortes!';
+        el.wordsearchFeedback.classList.remove('is-success');
+        el.wordsearchModal.classList.remove('hidden');
+        renderWordsearchBoard();
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -15061,6 +15620,12 @@
           ) {
             closeIcerinkModal();
           }
+          if (
+            wordsearchState &&
+            !checkDoorUnlock(wordsearchState.door.day, activeDate, false).unlocked
+          ) {
+            closeWordsearchModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -15221,6 +15786,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openIcerinkModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.wordsearch) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openWordsearchModal(content, focusCamera);
           return;
         }
 
@@ -15416,6 +15988,58 @@
         });
       }
 
+      el.wordsearchCloseBtn.addEventListener('click', closeWordsearchModal);
+      el.wordsearchHintBtn.addEventListener('click', triggerWordsearchHint);
+      el.wordsearchRestartBtn.addEventListener('click', restartWordsearchGame);
+      el.wordsearchContinueBtn.addEventListener('click', finishWordsearchGame);
+      const getWordsearchCellFromPoint = (clientX, clientY) => {
+        const target = document.elementFromPoint(clientX, clientY);
+        const btn = target && target.closest ? target.closest('.wordsearch-cell') : null;
+        if (!btn) return null;
+        return { r: Number(btn.dataset.row), c: Number(btn.dataset.col) };
+      };
+      el.wordsearchGrid.addEventListener('pointerdown', (e) => {
+        if (!wordsearchState || wordsearchState.won) return;
+        const coords = getWordsearchCellFromPoint(e.clientX, e.clientY);
+        if (!coords) return;
+        wordsearchState.dragStart = coords;
+      });
+      el.wordsearchGrid.addEventListener('pointermove', (e) => {
+        if (!wordsearchState || wordsearchState.won || !wordsearchState.dragStart) return;
+        const coords = getWordsearchCellFromPoint(e.clientX, e.clientY);
+        if (!coords) return;
+        const line = extractWordsearchLine(wordsearchState.grid, wordsearchState.dragStart, coords);
+        const nextPreview = line ? new Set(line.cells) : new Set();
+        const prevKeys = Array.from(wordsearchState.previewCells).join('|');
+        const nextKeys = Array.from(nextPreview).join('|');
+        if (prevKeys !== nextKeys) {
+          wordsearchState.previewCells = nextPreview;
+          for (const cell of el.wordsearchGrid.children) {
+            const k = `${cell.dataset.row},${cell.dataset.col}`;
+            cell.classList.toggle('is-preview', nextPreview.has(k));
+          }
+        }
+      });
+      const finishWordsearchPointer = (e) => {
+        if (!wordsearchState || !wordsearchState.dragStart) return;
+        const start = wordsearchState.dragStart;
+        wordsearchState.dragStart = null;
+        wordsearchState.previewCells = new Set();
+        const end = getWordsearchCellFromPoint(e.clientX, e.clientY);
+        if (end && (end.r !== start.r || end.c !== start.c)) {
+          tryWordsearchSelection(start, end);
+        } else {
+          handleWordsearchCellTap(start.r, start.c);
+        }
+      };
+      el.wordsearchGrid.addEventListener('pointerup', finishWordsearchPointer);
+      el.wordsearchGrid.addEventListener('pointercancel', () => {
+        if (!wordsearchState) return;
+        wordsearchState.dragStart = null;
+        wordsearchState.previewCells = new Set();
+        renderWordsearchBoard();
+      });
+
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
           if (!riddleState) return;
@@ -15446,6 +16070,8 @@
           finishSortGame();
         } else if (gameKey === 'icerink') {
           finishIcerinkGame();
+        } else if (gameKey === 'wordsearch') {
+          finishWordsearchGame();
         }
       }
 
@@ -15560,6 +16186,7 @@
         closeSledModal();
         closeSortModal();
         closeIcerinkModal();
+        closeWordsearchModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -15590,6 +16217,7 @@
         closeSledModal();
         closeSortModal();
         closeIcerinkModal();
+        closeWordsearchModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
