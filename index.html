@@ -3204,6 +3204,290 @@
           gap: 0.28rem;
         }
       }
+
+      /* Türchen 20: Festtags-Eisstockschießen (Curling im Winterdorf) */
+      .modal-card--curling {
+        width: min(640px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .curling-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        margin-top: 0.6rem;
+      }
+
+      .curling-shoot-btn {
+        width: min(100%, 300px);
+        min-height: 46px;
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+
+      .curling-nudge-btn {
+        min-width: 44px;
+        min-height: 46px;
+        padding: 0.4rem 0.7rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: rgba(15, 29, 54, 0.85);
+        color: #f8fafc;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition: border-color 0.14s ease, background 0.14s ease;
+      }
+
+      .curling-nudge-btn:hover:not(:disabled) {
+        border-color: rgba(244, 199, 103, 0.75);
+        background: rgba(28, 52, 92, 0.92);
+      }
+
+      .curling-nudge-btn:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+
+      @media (max-width: 520px) {
+        .modal-card--curling {
+          padding: 0.92rem 0.92rem 0.82rem;
+        }
+
+        .curling-controls {
+          margin-top: 0.45rem;
+          gap: 0.4rem;
+        }
+
+        .curling-shoot-btn,
+        .curling-nudge-btn {
+          min-height: 42px;
+        }
+
+        .curling-shoot-btn {
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Türchen 21: Sonnenwende-Sternenbild (5x5 Nonogramm) */
+      .modal-card--solstice {
+        width: min(500px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .solstice-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 0.5rem;
+      }
+
+      .solstice-stats {
+        width: min(100%, 332px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.84rem;
+        color: var(--text-soft);
+      }
+
+      .solstice-toolbar {
+        width: min(100%, 332px);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+      }
+
+      .solstice-tool-btn {
+        min-height: 38px;
+        padding: 0.35rem 0.65rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(148, 178, 224, 0.34);
+        background: rgba(15, 29, 52, 0.88);
+        color: #e2e8f0;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+        transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .solstice-tool-btn:hover:not(:disabled) {
+        border-color: rgba(244, 199, 103, 0.72);
+      }
+
+      .solstice-tool-btn.is-active {
+        border: 2px solid #fde047;
+        background: rgba(146, 92, 16, 0.58);
+        color: #fef9c3;
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.32);
+      }
+
+      .solstice-tool-btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .solstice-board {
+        width: min(100%, 332px);
+        display: grid;
+        grid-template-columns: 46px repeat(5, minmax(0, 1fr));
+        gap: 0.28rem;
+        padding: 0.55rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(251, 191, 36, 0.28);
+        background: rgba(9, 17, 36, 0.92);
+        box-shadow: inset 0 0 24px rgba(2, 6, 23, 0.75);
+        touch-action: none;
+        user-select: none;
+      }
+
+      .solstice-corner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+        background: rgba(251, 191, 36, 0.1);
+        border: 1px solid rgba(251, 191, 36, 0.24);
+        color: #fde047;
+        font-size: 1.05rem;
+      }
+
+      .solstice-col-clue,
+      .solstice-row-clue {
+        display: flex;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        font-size: 0.82rem;
+        line-height: 1.15;
+        color: #fde68a;
+        background: rgba(20, 35, 64, 0.74);
+        border: 1px solid rgba(148, 178, 224, 0.22);
+        border-radius: 0.5rem;
+        transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .solstice-col-clue {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        min-height: 42px;
+        padding: 0.22rem 0.12rem;
+        gap: 0.08rem;
+      }
+
+      .solstice-row-clue {
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0.15rem 0.42rem;
+        gap: 0.28rem;
+      }
+
+      .solstice-col-clue.is-done,
+      .solstice-row-clue.is-done {
+        background: rgba(16, 86, 65, 0.78);
+        border-color: rgba(110, 231, 183, 0.5);
+        color: #6ee7b7;
+      }
+
+      .solstice-cell {
+        aspect-ratio: 1 / 1;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.52rem;
+        border: 1px solid rgba(148, 178, 224, 0.3);
+        background: rgba(16, 30, 56, 0.9);
+        color: rgba(148, 163, 184, 0.85);
+        font-size: 1.24rem;
+        line-height: 1;
+        cursor: pointer;
+        user-select: none;
+        touch-action: none;
+        transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .solstice-cell:hover:not(:disabled) {
+        border-color: rgba(244, 199, 103, 0.78);
+      }
+
+      .solstice-cell:focus-visible {
+        outline: 2px solid #fde047;
+        outline-offset: 2px;
+      }
+
+      .solstice-cell.is-lit {
+        background: linear-gradient(145deg, rgba(245, 158, 11, 0.92), rgba(217, 119, 6, 0.95));
+        border-color: #fef08a;
+        color: #fffbeb;
+        box-shadow: 0 0 12px rgba(251, 191, 36, 0.42);
+      }
+
+      .solstice-cell.is-marked {
+        background: rgba(11, 20, 39, 0.95);
+        border-color: rgba(100, 116, 139, 0.32);
+        color: rgba(148, 163, 184, 0.88);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .solstice-cell.is-hint {
+        border: 2px dashed #6ee7b7;
+        box-shadow: 0 0 12px rgba(52, 211, 153, 0.5);
+      }
+
+      .solstice-cell.is-solved.is-lit {
+        background: linear-gradient(145deg, rgba(250, 204, 21, 0.96), rgba(234, 179, 8, 0.98));
+        border-color: #a7f3d0;
+        box-shadow: 0 0 16px rgba(253, 224, 71, 0.6);
+      }
+
+      @media (max-width: 520px) {
+        .modal-card--solstice {
+          padding: 0.9rem 0.9rem 0.8rem;
+        }
+
+        .solstice-stage {
+          margin-top: 0.4rem;
+          gap: 0.42rem;
+        }
+
+        .solstice-tool-btn {
+          min-height: 36px;
+          font-size: 0.8rem;
+        }
+
+        .solstice-board {
+          width: min(100%, 284px);
+          grid-template-columns: 40px repeat(5, minmax(0, 1fr));
+          gap: 0.24rem;
+          padding: 0.44rem;
+        }
+
+        .solstice-col-clue {
+          min-height: 36px;
+          font-size: 0.76rem;
+        }
+
+        .solstice-row-clue {
+          font-size: 0.76rem;
+          padding: 0.12rem 0.32rem;
+        }
+
+        .solstice-cell {
+          min-height: 38px;
+          font-size: 1.08rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4825,6 +5109,205 @@
         </div>
       </div>
 
+      <!-- Türchen 20: Festtags-Eisstockschießen (Curling im Winterdorf) -->
+      <div
+        id="curling-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="curling-modal-title"
+        data-testid="curling-modal"
+        data-game-state="idle"
+        data-score="0"
+        data-target-score="120"
+        data-shots="0"
+      >
+        <div class="modal-card modal-card--archery modal-card--curling">
+          <div class="modal-header">
+            <div>
+              <p id="curling-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="curling-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="curling-close-btn"
+              type="button"
+              aria-label="Eisstockschießen schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="curling-intro" class="modal-body-text"></p>
+
+          <div class="archery-hud">
+            <div class="archery-stats tabular-nums">
+              <span>
+                Punkte: <strong id="curling-score-label" class="archery-stat-highlight">0</strong> / <span id="curling-target-label">120</span>
+              </span>
+              <span aria-hidden="true" class="archery-stat-sep">·</span>
+              <span>Eisstöcke: <strong id="curling-shots-label">6 / 6</strong></span>
+            </div>
+          </div>
+
+          <div class="archery-arena-wrap">
+            <canvas
+              id="curling-canvas"
+              data-testid="curling-canvas"
+              class="archery-canvas"
+              width="760"
+              height="420"
+            ></canvas>
+
+            <div id="curling-start-overlay" class="archery-overlay">
+              <h3 class="archery-overlay-title">Festtags-Eisstockschießen</h3>
+              <p class="archery-overlay-desc">
+                Schiebe die funkelnden Glanz-Eisstöcke ins Zielhaus (20 / 40 / 60 Pkt) und erreiche 120 Punkte mit maximal 6 Würfen!
+              </p>
+              <div class="archery-overlay-actions">
+                <button id="curling-start-btn" type="button" class="primary-btn">
+                  Auf die Eisbahn
+                </button>
+              </div>
+            </div>
+
+            <div id="curling-end-overlay" class="archery-overlay hidden">
+              <h3 id="curling-end-title" class="archery-overlay-title"></h3>
+              <p id="curling-end-desc" class="archery-overlay-desc"></p>
+              <div class="archery-overlay-actions">
+                <button id="curling-retry-btn" type="button" class="puzzle-shuffle-btn">
+                  Nochmal spielen
+                </button>
+                <button id="curling-continue-btn" type="button" class="primary-btn hidden">
+                  Überraschung öffnen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="curling-controls">
+            <button id="curling-up-btn" type="button" class="curling-nudge-btn" aria-label="Winkel nach oben" disabled>
+              ▲
+            </button>
+            <button id="curling-shoot-btn" type="button" class="primary-btn curling-shoot-btn" disabled>
+              Eisstock abstoßen
+            </button>
+            <button id="curling-down-btn" type="button" class="curling-nudge-btn" aria-label="Winkel nach unten" disabled>
+              ▼
+            </button>
+          </div>
+
+          <p class="archery-footer-hint">
+            Ziele mit der Maus auf das Zielhaus &amp; klicke (oder ziehe zurück), bzw. nutze Leertaste / „Eisstock abstoßen“.
+          </p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="curling">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Türchen 21: Sonnenwende-Sternenbild (5x5 Nonogramm) -->
+      <div
+        id="solstice-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="solstice-modal-title"
+        data-testid="solstice-modal"
+        data-game-state="idle"
+        data-lit="0"
+        data-target-lit="13"
+        data-moves="0"
+      >
+        <div class="modal-card modal-card--solstice">
+          <div class="modal-header">
+            <div>
+              <p id="solstice-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="solstice-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="solstice-close-btn"
+              type="button"
+              aria-label="Sonnenwende-Sternenbild schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="solstice-intro" class="modal-body-text"></p>
+
+          <div class="solstice-stage">
+            <div class="solstice-stats tabular-nums">
+              <span>
+                Sterne: <strong id="solstice-lit-label" class="archery-stat-highlight">0</strong> / <span id="solstice-target-label">13</span>
+              </span>
+              <span>Motiv: <strong id="solstice-motif-label">Morgenstern</strong></span>
+              <span>Züge: <strong id="solstice-moves-label">0</strong></span>
+            </div>
+
+            <div class="solstice-toolbar" role="group" aria-label="Werkzeug wählen">
+              <button
+                id="solstice-mode-lit"
+                type="button"
+                class="solstice-tool-btn is-active"
+                data-solstice-mode="lit"
+              >
+                🌟 Licht setzen
+              </button>
+              <button
+                id="solstice-mode-mark"
+                type="button"
+                class="solstice-tool-btn"
+                data-solstice-mode="mark"
+              >
+                ✕ Leer markieren
+              </button>
+            </div>
+
+            <div
+              id="solstice-board"
+              data-testid="solstice-board"
+              class="solstice-board"
+              role="grid"
+              aria-label="5x5 Sonnenwende-Nonogramm"
+            ></div>
+          </div>
+
+          <p id="solstice-feedback" class="puzzle-feedback"></p>
+
+          <div id="solstice-solved-banner" class="puzzle-solved-banner hidden">
+            Die längste Nacht weicht dem Licht — deine beiden Lieder zur Wintersonnenwende öffnen sich…
+          </div>
+
+          <div id="solstice-actions" class="puzzle-actions">
+            <button id="solstice-hint-btn" type="button" class="puzzle-shuffle-btn">
+              Licht-Tipp
+            </button>
+            <button id="solstice-restart-btn" type="button" class="puzzle-shuffle-btn">
+              Anderes Motiv
+            </button>
+            <button id="solstice-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="solstice">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -5556,9 +6039,22 @@
           day: 20,
           title: 'Festtagsglanz',
           message:
-            'Platzhalter-Überraschung für Tag 20: Eine tiefrote Glaskugel reflektiert die Lichter.',
+            'Im schimmernden Polarlicht des Winterdorfs funkelt eine tiefrote Glaskugel neben den leuchtenden Hütten.',
           surpriseType: 'bauble',
           theme: 'gold',
+          curling: {
+            title: 'Festtags-Eisstockschießen',
+            intro:
+              'Lasse deine Glanz-Eisstöcke über das glitzernde Eis ins Zielhaus gleiten und sammle 120 Punkte!',
+            targetScore: 120,
+            maxShots: 6,
+          },
+          reward: {
+            title: 'Winterdorf-Video für Türchen 20',
+            greeting:
+              'Volltreffer auf der Eisbahn, liebe Andrea! Zausel, Elmo, Krümelmonster und das kleine graue Häschen grüßen dich unter dem Polarlicht des Winterdorfs und wünschen dir einen wunderschönen 20. Dezember!',
+            videoUrl: 'assets/aistudio/20-12-2026_d7a26e21.mp4',
+          },
         },
         21: {
           day: 21,
@@ -5567,6 +6063,26 @@
             'Ab heute werden die Tage wieder länger. Ein goldenes Glöckchen begrüßt das neue Licht.',
           surpriseType: 'bell',
           theme: 'crimson',
+          solstice: {
+            title: 'Sonnenwende-Sternenbild',
+            intro:
+              'Entzünde das verborgene Sternenbild in der längsten Nacht: Die Zahlen links und oben zeigen, wie viele Sterne zusammenhängen!',
+          },
+          reward: {
+            title: 'Zwei Weihnachtslieder für Türchen 21',
+            greeting:
+              '21. Dezember — heute ist Wintersonnenwende, die längste Nacht weicht langsam dem neuen Licht. Hier warten zwei strahlende Versionen deines heutigen Liedes für dich, liebe Andrea – voller Wärme und Zuversicht!',
+            audioTracks: [
+              {
+                label: 'Version 1 · 21. Dezember (Männerstimme)',
+                url: 'assets/aistudio/21-12-2026-b_9a3a905e.mp3',
+              },
+              {
+                label: 'Version 2 · 21. Dezember (Duett / Frauenstimme)',
+                url: 'assets/aistudio/21-12-2026-a_d0283c30.mp3',
+              },
+            ],
+          },
         },
         22: {
           day: 22,
@@ -10581,6 +11097,10 @@
       let cookiestackAutoOpenTimer = null;
       let winter2048State = null;
       let winter2048AutoOpenTimer = null;
+      let curlingState = null;
+      let curlingAutoOpenTimer = null;
+      let solsticeState = null;
+      let solsticeAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -10875,6 +11395,42 @@
         winter2048ContinueBtn: document.getElementById('winter2048-continue-btn'),
         winter2048CloseBtn: document.getElementById('winter2048-close-btn'),
         winter2048DirBtns: Array.from(document.querySelectorAll('[data-winter2048-dir]')),
+        curlingModal: document.getElementById('curling-modal'),
+        curlingEyebrow: document.getElementById('curling-eyebrow'),
+        curlingTitle: document.getElementById('curling-modal-title'),
+        curlingIntro: document.getElementById('curling-intro'),
+        curlingScoreLabel: document.getElementById('curling-score-label'),
+        curlingTargetLabel: document.getElementById('curling-target-label'),
+        curlingShotsLabel: document.getElementById('curling-shots-label'),
+        curlingCanvas: document.getElementById('curling-canvas'),
+        curlingStartOverlay: document.getElementById('curling-start-overlay'),
+        curlingStartBtn: document.getElementById('curling-start-btn'),
+        curlingEndOverlay: document.getElementById('curling-end-overlay'),
+        curlingEndTitle: document.getElementById('curling-end-title'),
+        curlingEndDesc: document.getElementById('curling-end-desc'),
+        curlingRetryBtn: document.getElementById('curling-retry-btn'),
+        curlingContinueBtn: document.getElementById('curling-continue-btn'),
+        curlingUpBtn: document.getElementById('curling-up-btn'),
+        curlingShootBtn: document.getElementById('curling-shoot-btn'),
+        curlingDownBtn: document.getElementById('curling-down-btn'),
+        curlingCloseBtn: document.getElementById('curling-close-btn'),
+        solsticeModal: document.getElementById('solstice-modal'),
+        solsticeEyebrow: document.getElementById('solstice-eyebrow'),
+        solsticeTitle: document.getElementById('solstice-modal-title'),
+        solsticeIntro: document.getElementById('solstice-intro'),
+        solsticeLitLabel: document.getElementById('solstice-lit-label'),
+        solsticeTargetLabel: document.getElementById('solstice-target-label'),
+        solsticeMotifLabel: document.getElementById('solstice-motif-label'),
+        solsticeMovesLabel: document.getElementById('solstice-moves-label'),
+        solsticeModeLitBtn: document.getElementById('solstice-mode-lit'),
+        solsticeModeMarkBtn: document.getElementById('solstice-mode-mark'),
+        solsticeBoard: document.getElementById('solstice-board'),
+        solsticeFeedback: document.getElementById('solstice-feedback'),
+        solsticeSolvedBanner: document.getElementById('solstice-solved-banner'),
+        solsticeHintBtn: document.getElementById('solstice-hint-btn'),
+        solsticeRestartBtn: document.getElementById('solstice-restart-btn'),
+        solsticeContinueBtn: document.getElementById('solstice-continue-btn'),
+        solsticeCloseBtn: document.getElementById('solstice-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -17879,6 +18435,893 @@
         renderWinter2048Board();
       }
 
+      // Türchen 20: Festtags-Eisstockschießen (Curling im Winterdorf)
+      const CURLING_TARGET_X = 595;
+      const CURLING_TARGET_Y = 210;
+      const CURLING_SPAWN_X = 115;
+      const CURLING_SPAWN_Y = 210;
+      const CURLING_STONE_R = 20;
+      const CURLING_BUMPERS = [
+        { x: 385, y: 108, r: 16 },
+        { x: 385, y: 312, r: 16 },
+      ];
+      const CURLING_COLORS = [
+        { main: '#e11d48', rim: '#fde047', inner: '#fda4af' },
+        { main: '#0284c7', rim: '#fde047', inner: '#bae6fd' },
+        { main: '#d97706', rim: '#fef9c3', inner: '#fde68a' },
+      ];
+
+      function clearCurlingTimers() {
+        if (curlingAutoOpenTimer !== null) {
+          window.clearTimeout(curlingAutoOpenTimer);
+          curlingAutoOpenTimer = null;
+        }
+        if (curlingState && curlingState.rafId) {
+          window.cancelAnimationFrame(curlingState.rafId);
+          curlingState.rafId = 0;
+        }
+      }
+
+      function closeCurlingModal() {
+        clearCurlingTimers();
+        curlingState = null;
+        el.curlingModal.dataset.gameState = 'idle';
+        el.curlingShootBtn.disabled = true;
+        el.curlingUpBtn.disabled = true;
+        el.curlingDownBtn.disabled = true;
+        el.curlingModal.classList.add('hidden');
+      }
+
+      function finishCurlingGame() {
+        if (!curlingState) return;
+        const { door, focusCamera } = curlingState;
+        closeCurlingModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function updateCurlingHud() {
+        if (!curlingState) return;
+        const remaining = Math.max(0, curlingState.maxShots - curlingState.shotsUsed);
+        el.curlingScoreLabel.textContent = String(curlingState.score);
+        el.curlingTargetLabel.textContent = String(curlingState.targetScore);
+        el.curlingShotsLabel.textContent = `${remaining} / ${curlingState.maxShots}`;
+        el.curlingModal.dataset.gameState = curlingState.status;
+        el.curlingModal.dataset.score = String(curlingState.score);
+        el.curlingModal.dataset.targetScore = String(curlingState.targetScore);
+        el.curlingModal.dataset.shots = String(curlingState.shotsUsed);
+
+        const canAim = curlingState.status === 'aiming';
+        el.curlingShootBtn.disabled = !canAim;
+        el.curlingUpBtn.disabled = !canAim;
+        el.curlingDownBtn.disabled = !canAim;
+      }
+
+      function spawnCurlingSparkles(x, y, color, count) {
+        if (!curlingState) return;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 35 + Math.random() * 115;
+          curlingState.particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 0.45 + Math.random() * 0.35,
+            maxLife: 0.8,
+            size: 2 + Math.random() * 3,
+            color,
+          });
+        }
+      }
+
+      function evaluateCurlingShotScore(stone) {
+        const dist = Math.hypot(stone.x - CURLING_TARGET_X, stone.y - CURLING_TARGET_Y);
+        if (dist <= 38) return { pts: 60, label: '+60 Gold-Volltreffer!', color: '#fde047' };
+        if (dist <= 80) return { pts: 40, label: '+40 Rubin-Ring!', color: '#fda4af' };
+        if (dist <= 128) return { pts: 20, label: '+20 Eis-Ring!', color: '#bae6fd' };
+        return { pts: 0, label: 'Knapp vorbei!', color: '#cbd5e1' };
+      }
+
+      function prepareNextCurlingStone() {
+        if (!curlingState) return;
+        const palette = CURLING_COLORS[curlingState.shotsUsed % CURLING_COLORS.length];
+        curlingState.activeStone = {
+          x: CURLING_SPAWN_X,
+          y: CURLING_SPAWN_Y,
+          vx: 0,
+          vy: 0,
+          r: CURLING_STONE_R,
+          palette,
+          scored: false,
+        };
+        curlingState.status = 'aiming';
+        curlingState.dragging = false;
+        curlingState.dragStart = null;
+        curlingState.dragVec = null;
+        curlingState.manualAngleLock = Boolean(curlingState.pointerPos);
+        updateCurlingHud();
+      }
+
+      function launchCurlingStone(vx, vy) {
+        if (!curlingState || curlingState.status !== 'aiming' || !curlingState.activeStone) return;
+        curlingState.activeStone.vx = vx;
+        curlingState.activeStone.vy = vy;
+        curlingState.shotsUsed += 1;
+        curlingState.dragging = false;
+        curlingState.dragStart = null;
+        curlingState.dragVec = null;
+        curlingState.status = 'sliding';
+        curlingState.stones.push(curlingState.activeStone);
+        music.playHarmonyTone(523.25);
+        updateCurlingHud();
+      }
+
+      function shootCurlingCurrentAim() {
+        if (!curlingState || curlingState.status !== 'aiming') return;
+        const angle = curlingState.aimAngle;
+        const speed = curlingState.aimSpeed || 552;
+        launchCurlingStone(Math.cos(angle) * speed, Math.sin(angle) * speed);
+      }
+
+      function nudgeCurlingAngle(delta) {
+        if (!curlingState || curlingState.status !== 'aiming') return;
+        curlingState.manualAngleLock = true;
+        curlingState.aimSpeed = 552;
+        curlingState.aimAngle = Math.max(-0.55, Math.min(0.55, curlingState.aimAngle + delta));
+        drawCurlingScene();
+      }
+
+      function drawCurlingScene() {
+        const ctx = el.curlingCanvas.getContext('2d');
+        if (!ctx || !curlingState) return;
+        const W = 760;
+        const H = 420;
+        ctx.clearRect(0, 0, W, H);
+
+        // Nachthimmel & Polarlicht am Rand + vereiste Holzbande
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#07142b');
+        bgGrad.addColorStop(0.55, '#0e2447');
+        bgGrad.addColorStop(1, '#091b38');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Eisbahn-Fläche
+        const iceX = 24;
+        const iceY = 32;
+        const iceW = W - 48;
+        const iceH = H - 64;
+        const iceGrad = ctx.createLinearGradient(iceX, iceY, iceX + iceW, iceY);
+        iceGrad.addColorStop(0, '#cfe8fb');
+        iceGrad.addColorStop(0.5, '#e6f4ff');
+        iceGrad.addColorStop(1, '#d9efff');
+        ctx.fillStyle = iceGrad;
+        ctx.beginPath();
+        ctx.roundRect(iceX, iceY, iceW, iceH, 18);
+        ctx.fill();
+
+        // Subtile Glanzlinien auf dem Eis
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(160, iceY);
+        ctx.lineTo(160, iceY + iceH);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.moveTo(CURLING_SPAWN_X, CURLING_SPAWN_Y);
+        ctx.lineTo(CURLING_TARGET_X, CURLING_TARGET_Y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Zielhaus (Ringe 20 / 40 / 60)
+        const rings = [
+          { r: 128, fill: 'rgba(14, 165, 233, 0.22)', stroke: '#0284c7', label: '20' },
+          { r: 80, fill: 'rgba(225, 29, 72, 0.26)', stroke: '#be123c', label: '40' },
+          { r: 38, fill: 'rgba(250, 204, 21, 0.45)', stroke: '#d97706', label: '60' },
+        ];
+        for (const ring of rings) {
+          ctx.fillStyle = ring.fill;
+          ctx.strokeStyle = ring.stroke;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(CURLING_TARGET_X, CURLING_TARGET_Y, ring.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '700 12px Inter, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (ring.r > 40) {
+            ctx.fillText(ring.label, CURLING_TARGET_X + ring.r - 16, CURLING_TARGET_Y);
+          } else {
+            ctx.fillText('60', CURLING_TARGET_X, CURLING_TARGET_Y);
+          }
+        }
+
+        // Holzbande außen
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.roundRect(iceX, iceY, iceW, iceH, 18);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(iceX + 3, iceY + 3, iceW - 6, iceH - 6, 15);
+        ctx.stroke();
+
+        // Schneepfosten (Bumper)
+        for (const bmp of CURLING_BUMPERS) {
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#7dd3fc';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(bmp.x, bmp.y, bmp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.arc(bmp.x, bmp.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Wurfpunkt-Markierung
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(CURLING_SPAWN_X, CURLING_SPAWN_Y, 27, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Zielpfeil & voraussichtlicher Landepunkt beim Zielen
+        if (curlingState.status === 'aiming' && curlingState.activeStone) {
+          const st = curlingState.activeStone;
+          let ang = curlingState.aimAngle;
+          let speed = curlingState.aimSpeed || 552;
+          if (curlingState.dragging && curlingState.dragVec) {
+            ang = curlingState.dragVec.angle;
+            speed = curlingState.dragVec.speed;
+          }
+          const stopDist = Math.min(610, speed / 1.15);
+          const predX = Math.max(48, Math.min(716, st.x + Math.cos(ang) * stopDist));
+          const predY = Math.max(52, Math.min(368, st.y + Math.sin(ang) * stopDist));
+          const guideLen = Math.min(stopDist, 185);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(217, 119, 6, 0.42)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(predX, predY);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x + Math.cos(ang) * guideLen, st.y + Math.sin(ang) * guideLen);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Voraussichtlicher Zielkreis auf dem Eis
+          ctx.strokeStyle = 'rgba(217, 119, 6, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(predX, predY, CURLING_STONE_R, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(predX, predY, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Eisstöcke zeichnen
+        for (const stone of curlingState.stones) {
+          drawSingleCurlingStone(ctx, stone);
+        }
+        if (curlingState.status === 'aiming' && curlingState.activeStone) {
+          drawSingleCurlingStone(ctx, curlingState.activeStone);
+        }
+
+        // Funkel-Partikel
+        for (const p of curlingState.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Punkte-Popups
+        for (const pop of curlingState.popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, pop.life / 0.8));
+          ctx.font = '800 18px Inter, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(pop.text, pop.x + 1, pop.y + 1);
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+      }
+
+      function drawSingleCurlingStone(ctx, stone) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
+        ctx.beginPath();
+        ctx.ellipse(stone.x + 2, stone.y + 5, stone.r, stone.r * 0.88, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const g = ctx.createRadialGradient(
+          stone.x - 6,
+          stone.y - 6,
+          3,
+          stone.x,
+          stone.y,
+          stone.r,
+        );
+        g.addColorStop(0, stone.palette.inner);
+        g.addColorStop(0.55, stone.palette.main);
+        g.addColorStop(1, '#1e293b');
+        ctx.fillStyle = g;
+        ctx.strokeStyle = stone.palette.rim;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(stone.x, stone.y, stone.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Griff oben auf dem Eisstock
+        ctx.fillStyle = '#fef3c7';
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(stone.x - 8, stone.y - 3, 16, 6, 3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function stepCurlingLoop(now) {
+        if (!curlingState) return;
+        const dt = Math.min(0.032, Math.max(0.004, (now - curlingState.lastTime) / 1000));
+        curlingState.lastTime = now;
+        curlingState.elapsed += dt;
+
+        // Sanftes automatisches Schwenken beim Zielen (falls nicht manuell verriegelt/gezogen)
+        if (curlingState.status === 'aiming' && !curlingState.dragging && !curlingState.manualAngleLock) {
+          curlingState.aimAngle = Math.sin(curlingState.elapsed * 2.15) * 0.34;
+        }
+
+        // Physik der gleitenden Steine
+        if (curlingState.status === 'sliding') {
+          const friction = Math.exp(-1.15 * dt);
+          let anyMoving = false;
+          for (const st of curlingState.stones) {
+            st.x += st.vx * dt;
+            st.y += st.vy * dt;
+            st.vx *= friction;
+            st.vy *= friction;
+
+            // Bande Kollision
+            if (st.x < 24 + st.r) {
+              st.x = 24 + st.r;
+              st.vx = Math.abs(st.vx) * 0.78;
+            } else if (st.x > 736 - st.r) {
+              st.x = 736 - st.r;
+              st.vx = -Math.abs(st.vx) * 0.78;
+            }
+            if (st.y < 32 + st.r) {
+              st.y = 32 + st.r;
+              st.vy = Math.abs(st.vy) * 0.78;
+            } else if (st.y > 388 - st.r) {
+              st.y = 388 - st.r;
+              st.vy = -Math.abs(st.vy) * 0.78;
+            }
+
+            // Schneepfosten Kollision
+            for (const bmp of CURLING_BUMPERS) {
+              const dx = st.x - bmp.x;
+              const dy = st.y - bmp.y;
+              const d = Math.hypot(dx, dy);
+              const minD = st.r + bmp.r;
+              if (d > 0.01 && d < minD) {
+                const nx = dx / d;
+                const ny = dy / d;
+                st.x = bmp.x + nx * minD;
+                st.y = bmp.y + ny * minD;
+                const dot = st.vx * nx + st.vy * ny;
+                if (dot < 0) {
+                  st.vx -= 1.8 * dot * nx;
+                  st.vy -= 1.8 * dot * ny;
+                  spawnCurlingSparkles(bmp.x + nx * bmp.r, bmp.y + ny * bmp.r, '#ffffff', 6);
+                }
+              }
+            }
+          }
+
+          // Stein-zu-Stein-Kollisionen
+          for (let i = 0; i < curlingState.stones.length; i++) {
+            for (let j = i + 1; j < curlingState.stones.length; j++) {
+              const a = curlingState.stones[i];
+              const b = curlingState.stones[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const d = Math.hypot(dx, dy);
+              const minD = a.r + b.r;
+              if (d > 0.01 && d < minD) {
+                const nx = dx / d;
+                const ny = dy / d;
+                const overlap = (minD - d) * 0.5;
+                a.x -= nx * overlap;
+                a.y -= ny * overlap;
+                b.x += nx * overlap;
+                b.y += ny * overlap;
+                const rvx = b.vx - a.vx;
+                const rvy = b.vy - a.vy;
+                const velAlong = rvx * nx + rvy * ny;
+                if (velAlong < 0) {
+                  const imp = -(1 + 0.85) * velAlong * 0.5;
+                  a.vx -= imp * nx;
+                  a.vy -= imp * ny;
+                  b.vx += imp * nx;
+                  b.vy += imp * ny;
+                  spawnCurlingSparkles((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, '#fde047', 6);
+                }
+              }
+            }
+          }
+
+          for (const st of curlingState.stones) {
+            if (Math.hypot(st.vx, st.vy) < 15) {
+              st.vx = 0;
+              st.vy = 0;
+            } else {
+              anyMoving = true;
+            }
+          }
+
+          if (!anyMoving) {
+            const thrown = curlingState.activeStone;
+            if (thrown && !thrown.scored) {
+              thrown.scored = true;
+              const res = evaluateCurlingShotScore(thrown);
+              curlingState.score += res.pts;
+              curlingState.popups.push({
+                x: Math.max(90, Math.min(670, thrown.x)),
+                y: Math.max(65, thrown.y - 26),
+                text: res.label,
+                color: res.color,
+                life: 1.25,
+              });
+              if (res.pts > 0) {
+                music.playHarmonyTone(res.pts >= 60 ? 880 : res.pts >= 40 ? 783.99 : 659.25);
+                spawnCurlingSparkles(thrown.x, thrown.y, res.color, 14);
+              } else {
+                music.playLockedFeedback();
+              }
+            }
+
+            if (curlingState.score >= curlingState.targetScore) {
+              curlingState.status = 'won';
+              updateCurlingHud();
+              music.playVictoryFanfare();
+              el.curlingEndTitle.textContent = 'Meisterhaft auf dem Eis!';
+              el.curlingEndDesc.textContent = `Du hast ${curlingState.score} Punkte geholt — Türchen 20 öffnet sich!`;
+              el.curlingContinueBtn.classList.remove('hidden');
+              el.curlingEndOverlay.classList.remove('hidden');
+              curlingAutoOpenTimer = window.setTimeout(() => {
+                finishCurlingGame();
+              }, 1450);
+            } else if (curlingState.shotsUsed >= curlingState.maxShots) {
+              curlingState.status = 'lost';
+              updateCurlingHud();
+              music.playLockedFeedback();
+              el.curlingEndTitle.textContent = 'Alle Eisstöcke gespielt';
+              el.curlingEndDesc.textContent = `Du hast ${curlingState.score} von ${curlingState.targetScore} Punkten erreicht. Versuch es gleich noch einmal!`;
+              el.curlingContinueBtn.classList.add('hidden');
+              el.curlingEndOverlay.classList.remove('hidden');
+            } else {
+              prepareNextCurlingStone();
+            }
+          }
+        }
+
+        // Partikel & Popups aktualisieren
+        curlingState.particles = curlingState.particles.filter((p) => {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+        curlingState.popups = curlingState.popups.filter((pop) => {
+          pop.y -= 26 * dt;
+          pop.life -= dt;
+          return pop.life > 0;
+        });
+
+        drawCurlingScene();
+        if (curlingState && (curlingState.status === 'aiming' || curlingState.status === 'sliding' || curlingState.particles.length > 0 || curlingState.popups.length > 0)) {
+          curlingState.rafId = window.requestAnimationFrame(stepCurlingLoop);
+        }
+      }
+
+      function startCurlingRound() {
+        if (!curlingState) return;
+        clearCurlingTimers();
+        curlingState.score = 0;
+        curlingState.shotsUsed = 0;
+        curlingState.stones = [];
+        curlingState.particles = [];
+        curlingState.popups = [];
+        curlingState.aimAngle = 0;
+        curlingState.aimSpeed = 552;
+        curlingState.manualAngleLock = false;
+        curlingState.pointerPos = null;
+        curlingState.dragging = false;
+        curlingState.dragStart = null;
+        curlingState.dragVec = null;
+        curlingState.elapsed = 0;
+        curlingState.lastTime = performance.now();
+        el.curlingStartOverlay.classList.add('hidden');
+        el.curlingEndOverlay.classList.add('hidden');
+        prepareNextCurlingStone();
+        drawCurlingScene();
+        curlingState.rafId = window.requestAnimationFrame(stepCurlingLoop);
+      }
+
+      function openCurlingModal(door, focusCamera) {
+        if (!door.curling) return;
+        clearCurlingTimers();
+        curlingState = {
+          door,
+          focusCamera,
+          targetScore: door.curling.targetScore || 120,
+          maxShots: door.curling.maxShots || 6,
+          score: 0,
+          shotsUsed: 0,
+          stones: [],
+          activeStone: null,
+          particles: [],
+          popups: [],
+          aimAngle: 0,
+          aimSpeed: 552,
+          manualAngleLock: false,
+          pointerPos: null,
+          dragging: false,
+          dragStart: null,
+          dragVec: null,
+          elapsed: 0,
+          lastTime: performance.now(),
+          status: 'idle',
+          rafId: 0,
+        };
+        el.curlingEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.curlingTitle.textContent = door.curling.title;
+        el.curlingIntro.textContent = door.curling.intro;
+        el.curlingStartOverlay.classList.remove('hidden');
+        el.curlingEndOverlay.classList.add('hidden');
+        updateCurlingHud();
+        drawCurlingScene();
+        el.curlingModal.classList.remove('hidden');
+      }
+
+      // Türchen 21: Sonnenwende-Sternenbild (5x5 Nonogramm)
+      const SOLSTICE_PUZZLES = [
+        {
+          name: 'Morgenstern',
+          pattern: [
+            [0, 0, 1, 0, 0],
+            [0, 1, 1, 1, 0],
+            [1, 1, 1, 1, 1],
+            [0, 1, 1, 1, 0],
+            [0, 0, 1, 0, 0],
+          ],
+        },
+        {
+          name: 'Winterherz',
+          pattern: [
+            [0, 1, 0, 1, 0],
+            [1, 1, 1, 1, 1],
+            [1, 1, 1, 1, 1],
+            [0, 1, 1, 1, 0],
+            [0, 0, 1, 0, 0],
+          ],
+        },
+        {
+          name: 'Lichtertanne',
+          pattern: [
+            [0, 0, 1, 0, 0],
+            [0, 1, 1, 1, 0],
+            [1, 1, 1, 1, 1],
+            [0, 0, 1, 0, 0],
+            [0, 1, 1, 1, 0],
+          ],
+        },
+      ];
+
+      function computeNonogramRuns(line) {
+        const runs = [];
+        let cur = 0;
+        for (const v of line) {
+          if (v === 1) {
+            cur += 1;
+          } else if (cur > 0) {
+            runs.push(cur);
+            cur = 0;
+          }
+        }
+        if (cur > 0) runs.push(cur);
+        return runs.length > 0 ? runs : [0];
+      }
+
+      function sameNonogramRuns(a, b) {
+        return a.length === b.length && a.every((v, i) => v === b[i]);
+      }
+
+      function clearSolsticeTimers() {
+        if (solsticeAutoOpenTimer !== null) {
+          window.clearTimeout(solsticeAutoOpenTimer);
+          solsticeAutoOpenTimer = null;
+        }
+      }
+
+      function closeSolsticeModal() {
+        clearSolsticeTimers();
+        solsticeState = null;
+        el.solsticeModal.dataset.gameState = 'idle';
+        el.solsticeModal.classList.add('hidden');
+      }
+
+      function finishSolsticeGame() {
+        if (!solsticeState) return;
+        const { door, focusCamera } = solsticeState;
+        closeSolsticeModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function isSolsticeSolved(board, pattern) {
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const isLit = board[r][c] === 1;
+            const shouldLit = pattern[r][c] === 1;
+            if (isLit !== shouldLit) return false;
+          }
+        }
+        return true;
+      }
+
+      function renderSolsticeBoard() {
+        if (!solsticeState) return;
+        const { board, puzzle, mode, moves, won, hintCell } = solsticeState;
+        const pattern = puzzle.pattern;
+        const litCount = board.flat().filter((v) => v === 1).length;
+        const targetLit = pattern.flat().filter((v) => v === 1).length;
+
+        el.solsticeLitLabel.textContent = String(litCount);
+        el.solsticeTargetLabel.textContent = String(targetLit);
+        el.solsticeMotifLabel.textContent = puzzle.name;
+        el.solsticeMovesLabel.textContent = String(moves);
+        el.solsticeModal.dataset.lit = String(litCount);
+        el.solsticeModal.dataset.targetLit = String(targetLit);
+        el.solsticeModal.dataset.moves = String(moves);
+        el.solsticeModal.dataset.gameState = won ? 'won' : 'playing';
+
+        el.solsticeModeLitBtn.classList.toggle('is-active', mode === 'lit');
+        el.solsticeModeMarkBtn.classList.toggle('is-active', mode === 'mark');
+        el.solsticeModeLitBtn.disabled = won;
+        el.solsticeModeMarkBtn.disabled = won;
+        el.solsticeHintBtn.disabled = won;
+        el.solsticeRestartBtn.disabled = won;
+        el.solsticeSolvedBanner.classList.toggle('hidden', !won);
+        el.solsticeContinueBtn.classList.toggle('hidden', !won);
+
+        el.solsticeBoard.innerHTML = '';
+
+        const corner = document.createElement('div');
+        corner.className = 'solstice-corner';
+        corner.setAttribute('aria-hidden', 'true');
+        corner.textContent = won ? '🌟' : '✨';
+        el.solsticeBoard.appendChild(corner);
+
+        for (let c = 0; c < 5; c++) {
+          const targetCol = pattern.map((row) => row[c]);
+          const currentCol = board.map((row) => (row[c] === 1 ? 1 : 0));
+          const targetRuns = computeNonogramRuns(targetCol);
+          const colDone = sameNonogramRuns(computeNonogramRuns(currentCol), targetRuns);
+          const clueEl = document.createElement('div');
+          clueEl.className = `solstice-col-clue${colDone ? ' is-done' : ''}`;
+          clueEl.setAttribute('aria-label', `Spalte ${c + 1} Hinweis: ${targetRuns.join(', ')}`);
+          for (const num of targetRuns) {
+            const span = document.createElement('span');
+            span.textContent = String(num);
+            clueEl.appendChild(span);
+          }
+          el.solsticeBoard.appendChild(clueEl);
+        }
+
+        for (let r = 0; r < 5; r++) {
+          const targetRow = pattern[r];
+          const currentRow = board[r].map((v) => (v === 1 ? 1 : 0));
+          const targetRuns = computeNonogramRuns(targetRow);
+          const rowDone = sameNonogramRuns(computeNonogramRuns(currentRow), targetRuns);
+          const rowClueEl = document.createElement('div');
+          rowClueEl.className = `solstice-row-clue${rowDone ? ' is-done' : ''}`;
+          rowClueEl.setAttribute('aria-label', `Reihe ${r + 1} Hinweis: ${targetRuns.join(', ')}`);
+          for (const num of targetRuns) {
+            const span = document.createElement('span');
+            span.textContent = String(num);
+            rowClueEl.appendChild(span);
+          }
+          el.solsticeBoard.appendChild(rowClueEl);
+
+          for (let c = 0; c < 5; c++) {
+            const val = board[r][c];
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'solstice-cell';
+            cell.dataset.row = String(r);
+            cell.dataset.col = String(c);
+            cell.disabled = won;
+            if (val === 1) {
+              cell.classList.add('is-lit');
+              cell.textContent = '🌟';
+            } else if (val === 2) {
+              cell.classList.add('is-marked');
+              cell.textContent = '✕';
+            }
+            if (hintCell && hintCell.r === r && hintCell.c === c && !won) {
+              cell.classList.add('is-hint');
+            }
+            if (won) cell.classList.add('is-solved');
+            const stateDesc = val === 1 ? 'Stern gesetzt' : val === 2 ? 'Leer markiert' : 'Unbekannt';
+            cell.setAttribute('aria-label', `Reihe ${r + 1}, Spalte ${c + 1}: ${stateDesc}`);
+            cell.addEventListener('click', (e) => {
+              if (e.detail !== 0) return;
+              toggleSolsticeCellByKeyboard(r, c);
+            });
+            el.solsticeBoard.appendChild(cell);
+          }
+        }
+      }
+
+      function setSolsticeCellState(r, c, nextVal) {
+        if (!solsticeState || solsticeState.won) return false;
+        const prev = solsticeState.board[r][c];
+        if (prev === nextVal) return false;
+        solsticeState.board[r][c] = nextVal;
+        solsticeState.moves += 1;
+        solsticeState.hintCell = null;
+
+        if (isSolsticeSolved(solsticeState.board, solsticeState.puzzle.pattern)) {
+          solsticeState.won = true;
+          solsticeState.dragPaintValue = null;
+          music.playVictoryFanfare();
+          el.solsticeFeedback.textContent = `Wunderschön! Das ${solsticeState.puzzle.name}-Licht strahlt — Türchen 21 öffnet sich!`;
+          el.solsticeFeedback.classList.add('is-success');
+          renderSolsticeBoard();
+          solsticeAutoOpenTimer = window.setTimeout(() => {
+            finishSolsticeGame();
+          }, 1150);
+          return true;
+        }
+
+        if (nextVal === 1) {
+          music.playHarmonyTone(587.33 + (r + c) * 32);
+        } else {
+          music.playHarmonyTone(392.0);
+        }
+
+        const litNow = solsticeState.board.flat().filter((v) => v === 1).length;
+        const targetLit = solsticeState.puzzle.pattern.flat().filter((v) => v === 1).length;
+        const diff = targetLit - litNow;
+        if (diff > 0) {
+          el.solsticeFeedback.textContent = `Noch ${diff} ${diff === 1 ? 'Stern' : 'Sterne'} bis das ${solsticeState.puzzle.name}-Bild leuchtet.`;
+        } else if (diff < 0) {
+          el.solsticeFeedback.textContent = `Es leuchten ${Math.abs(diff)} zu viele Sterne — prüfe die Zahlenhinweise.`;
+        } else {
+          el.solsticeFeedback.textContent = 'Anzahl stimmt — prüfe noch die Zeilen- und Spaltenhinweise!';
+        }
+        el.solsticeFeedback.classList.remove('is-success');
+        renderSolsticeBoard();
+        return true;
+      }
+
+      function computeSolsticeToggleTarget(r, c, useMarkMode) {
+        if (!solsticeState) return 0;
+        const cur = solsticeState.board[r][c];
+        if (useMarkMode) {
+          return cur === 2 ? 0 : 2;
+        }
+        return cur === 1 ? 0 : 1;
+      }
+
+      function toggleSolsticeCellByKeyboard(r, c) {
+        if (!solsticeState || solsticeState.won) return;
+        const nextVal = computeSolsticeToggleTarget(r, c, solsticeState.mode === 'mark');
+        setSolsticeCellState(r, c, nextVal);
+      }
+
+      function triggerSolsticeHint() {
+        if (!solsticeState || solsticeState.won) return;
+        const pattern = solsticeState.puzzle.pattern;
+        const board = solsticeState.board;
+        // Zuerst falsch gesetzten Stern entfernen, sonst fehlenden Stern setzen
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (board[r][c] === 1 && pattern[r][c] === 0) {
+              solsticeState.hintCell = { r, c };
+              setSolsticeCellState(r, c, 2);
+              if (solsticeState && !solsticeState.won) {
+                el.solsticeFeedback.textContent = `Licht-Tipp: Feld (${r + 1}, ${c + 1}) gehört zur Nacht (✕).`;
+                renderSolsticeBoard();
+              }
+              return;
+            }
+          }
+        }
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (pattern[r][c] === 1 && board[r][c] !== 1) {
+              solsticeState.hintCell = { r, c };
+              setSolsticeCellState(r, c, 1);
+              if (solsticeState && !solsticeState.won) {
+                el.solsticeFeedback.textContent = `Licht-Tipp: Stern in Reihe ${r + 1}, Spalte ${c + 1} entzündet!`;
+                renderSolsticeBoard();
+              }
+              return;
+            }
+          }
+        }
+      }
+
+      function switchSolsticePuzzle() {
+        if (!solsticeState || solsticeState.won) return;
+        solsticeState.puzzleIdx = (solsticeState.puzzleIdx + 1) % SOLSTICE_PUZZLES.length;
+        solsticeState.puzzle = SOLSTICE_PUZZLES[solsticeState.puzzleIdx];
+        solsticeState.board = Array.from({ length: 5 }, () => Array(5).fill(0));
+        solsticeState.moves = 0;
+        solsticeState.hintCell = null;
+        solsticeState.dragPaintValue = null;
+        el.solsticeFeedback.textContent = `Neues Motiv „${solsticeState.puzzle.name}“ — tippe oder ziehe über die Felder!`;
+        el.solsticeFeedback.classList.remove('is-success');
+        renderSolsticeBoard();
+      }
+
+      function openSolsticeModal(door, focusCamera) {
+        if (!door.solstice) return;
+        clearSolsticeTimers();
+        const puzzleIdx = 0;
+        const puzzle = SOLSTICE_PUZZLES[puzzleIdx];
+        solsticeState = {
+          door,
+          focusCamera,
+          puzzleIdx,
+          puzzle,
+          board: Array.from({ length: 5 }, () => Array(5).fill(0)),
+          mode: 'lit',
+          moves: 0,
+          won: false,
+          hintCell: null,
+          dragPaintValue: null,
+        };
+        el.solsticeEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.solsticeTitle.textContent = door.solstice.title;
+        el.solsticeIntro.textContent = door.solstice.intro;
+        el.solsticeFeedback.textContent = 'Tippe oder ziehe mit der Maus über die Kästchen (Rechtsklick markiert ✕).';
+        el.solsticeFeedback.classList.remove('is-success');
+        renderSolsticeBoard();
+        el.solsticeModal.classList.remove('hidden');
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -18164,6 +19607,18 @@
           ) {
             closeWinter2048Modal();
           }
+          if (
+            curlingState &&
+            !checkDoorUnlock(curlingState.door.day, activeDate, false).unlocked
+          ) {
+            closeCurlingModal();
+          }
+          if (
+            solsticeState &&
+            !checkDoorUnlock(solsticeState.door.day, activeDate, false).unlocked
+          ) {
+            closeSolsticeModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -18359,6 +19814,20 @@
           showMelodyMenu = false;
           renderAllUI();
           openWinter2048Modal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.curling) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openCurlingModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.solstice) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openSolsticeModal(content, focusCamera);
           return;
         }
 
@@ -18665,8 +20134,14 @@
       el.winter2048Grid.addEventListener('pointerdown', (e) => {
         if (!winter2048State || winter2048State.won) return;
         winter2048State.swipeStart = { x: e.clientX, y: e.clientY };
+        try { el.winter2048Grid.setPointerCapture(e.pointerId); } catch {}
       });
       el.winter2048Grid.addEventListener('pointerup', (e) => {
+        try {
+          if (el.winter2048Grid.hasPointerCapture(e.pointerId)) {
+            el.winter2048Grid.releasePointerCapture(e.pointerId);
+          }
+        } catch {}
         if (!winter2048State || !winter2048State.swipeStart || winter2048State.won) return;
         const start = winter2048State.swipeStart;
         winter2048State.swipeStart = null;
@@ -18682,6 +20157,178 @@
       el.winter2048Grid.addEventListener('pointercancel', () => {
         if (winter2048State) winter2048State.swipeStart = null;
       });
+
+      el.curlingCloseBtn.addEventListener('click', closeCurlingModal);
+      el.curlingStartBtn.addEventListener('click', startCurlingRound);
+      el.curlingRetryBtn.addEventListener('click', startCurlingRound);
+      el.curlingContinueBtn.addEventListener('click', finishCurlingGame);
+      el.curlingShootBtn.addEventListener('click', shootCurlingCurrentAim);
+      el.curlingUpBtn.addEventListener('click', () => nudgeCurlingAngle(-0.08));
+      el.curlingDownBtn.addEventListener('click', () => nudgeCurlingAngle(0.08));
+      const getCurlingCanvasPos = (e) => {
+        const rect = el.curlingCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * el.curlingCanvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * el.curlingCanvas.height,
+        };
+      };
+      const computeAimToPoint = (cx, cy) => {
+        const dx = Math.max(24, cx - CURLING_SPAWN_X);
+        const dy = cy - CURLING_SPAWN_Y;
+        const angle = Math.max(-0.62, Math.min(0.62, Math.atan2(dy, dx)));
+        const dist = Math.hypot(cx - CURLING_SPAWN_X, dy);
+        const speed = Math.max(250, Math.min(760, dist * 1.15));
+        return { angle, speed };
+      };
+      const updateCurlingPointer = (e) => {
+        if (!curlingState || curlingState.status !== 'aiming') return;
+        const pos = getCurlingCanvasPos(e);
+        curlingState.pointerPos = pos;
+
+        if (!curlingState.dragging) {
+          if (pos.x > CURLING_SPAWN_X + 12) {
+            const aim = computeAimToPoint(pos.x, pos.y);
+            curlingState.manualAngleLock = true;
+            curlingState.aimAngle = aim.angle;
+            curlingState.aimSpeed = aim.speed;
+          }
+          return;
+        }
+
+        const start = curlingState.dragStart;
+        if (!start) return;
+        const moveDx = pos.x - start.x;
+        const moveDy = pos.y - start.y;
+        const dragDist = Math.hypot(moveDx, moveDy);
+        if (dragDist < 12) {
+          curlingState.dragVec = null;
+          return;
+        }
+        if (moveDx < -6) {
+          // Zurückziehen (Slingshot von jedem Startpunkt aus)
+          const pullDx = Math.max(12, -moveDx);
+          const pullDy = -moveDy;
+          const clamped = Math.min(200, dragDist);
+          const angle = Math.max(-0.62, Math.min(0.62, Math.atan2(pullDy, pullDx)));
+          const speed = 260 + (clamped / 200) * 500;
+          curlingState.dragVec = { angle, speed };
+        } else {
+          // Nach vorne ziehen / direktes Zielen zum Cursor
+          curlingState.dragVec = computeAimToPoint(pos.x, pos.y);
+        }
+      };
+      el.curlingCanvas.addEventListener('pointerdown', (e) => {
+        if (!curlingState || curlingState.status !== 'aiming') return;
+        e.preventDefault();
+        const pos = getCurlingCanvasPos(e);
+        curlingState.dragging = true;
+        curlingState.dragStart = pos;
+        curlingState.dragVec = null;
+        curlingState.pointerPos = pos;
+        if (pos.x > CURLING_SPAWN_X + 12) {
+          const aim = computeAimToPoint(pos.x, pos.y);
+          curlingState.manualAngleLock = true;
+          curlingState.aimAngle = aim.angle;
+          curlingState.aimSpeed = aim.speed;
+        }
+        try { el.curlingCanvas.setPointerCapture(e.pointerId); } catch {}
+      });
+      el.curlingCanvas.addEventListener('pointermove', updateCurlingPointer);
+      el.curlingCanvas.addEventListener('pointerleave', () => {
+        if (!curlingState || curlingState.dragging) return;
+        curlingState.pointerPos = null;
+        curlingState.manualAngleLock = false;
+      });
+      const releaseCurlingDrag = (e) => {
+        try {
+          if (e && el.curlingCanvas.hasPointerCapture(e.pointerId)) {
+            el.curlingCanvas.releasePointerCapture(e.pointerId);
+          }
+        } catch {}
+        if (!curlingState || !curlingState.dragging) return;
+        const vec = curlingState.dragVec;
+        const start = curlingState.dragStart;
+        curlingState.dragging = false;
+        curlingState.dragStart = null;
+        curlingState.dragVec = null;
+        if (curlingState.status !== 'aiming') return;
+
+        if (vec) {
+          launchCurlingStone(Math.cos(vec.angle) * vec.speed, Math.sin(vec.angle) * vec.speed);
+        } else if (start) {
+          // Direkter Mausklick auf die Eisbahn ohne Ziehen
+          if (start.x > CURLING_SPAWN_X + 12) {
+            const aim = computeAimToPoint(start.x, start.y);
+            launchCurlingStone(Math.cos(aim.angle) * aim.speed, Math.sin(aim.angle) * aim.speed);
+          } else {
+            shootCurlingCurrentAim();
+          }
+        }
+      };
+      el.curlingCanvas.addEventListener('pointerup', releaseCurlingDrag);
+      el.curlingCanvas.addEventListener('pointercancel', (e) => {
+        try {
+          if (el.curlingCanvas.hasPointerCapture(e.pointerId)) {
+            el.curlingCanvas.releasePointerCapture(e.pointerId);
+          }
+        } catch {}
+        if (curlingState) {
+          curlingState.dragging = false;
+          curlingState.dragStart = null;
+          curlingState.dragVec = null;
+        }
+      });
+
+      el.solsticeCloseBtn.addEventListener('click', closeSolsticeModal);
+      el.solsticeHintBtn.addEventListener('click', triggerSolsticeHint);
+      el.solsticeRestartBtn.addEventListener('click', switchSolsticePuzzle);
+      el.solsticeContinueBtn.addEventListener('click', finishSolsticeGame);
+      el.solsticeModeLitBtn.addEventListener('click', () => {
+        if (!solsticeState || solsticeState.won) return;
+        solsticeState.mode = 'lit';
+        renderSolsticeBoard();
+      });
+      el.solsticeModeMarkBtn.addEventListener('click', () => {
+        if (!solsticeState || solsticeState.won) return;
+        solsticeState.mode = 'mark';
+        renderSolsticeBoard();
+      });
+      const getSolsticeCellFromPoint = (clientX, clientY) => {
+        const target = document.elementFromPoint(clientX, clientY);
+        const btn = target && target.closest ? target.closest('.solstice-cell') : null;
+        if (!btn) return null;
+        return { r: Number(btn.dataset.row), c: Number(btn.dataset.col) };
+      };
+      el.solsticeBoard.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+      });
+      el.solsticeBoard.addEventListener('pointerdown', (e) => {
+        if (!solsticeState || solsticeState.won) return;
+        const coords = getSolsticeCellFromPoint(e.clientX, e.clientY);
+        if (!coords) return;
+        e.preventDefault();
+        const useMark = e.button === 2 || solsticeState.mode === 'mark';
+        const targetVal = computeSolsticeToggleTarget(coords.r, coords.c, useMark);
+        solsticeState.dragPaintValue = targetVal;
+        try { el.solsticeBoard.setPointerCapture(e.pointerId); } catch {}
+        setSolsticeCellState(coords.r, coords.c, targetVal);
+      });
+      el.solsticeBoard.addEventListener('pointermove', (e) => {
+        if (!solsticeState || solsticeState.won || solsticeState.dragPaintValue === null) return;
+        const coords = getSolsticeCellFromPoint(e.clientX, e.clientY);
+        if (!coords) return;
+        setSolsticeCellState(coords.r, coords.c, solsticeState.dragPaintValue);
+      });
+      const stopSolsticeDrag = (e) => {
+        try {
+          if (e && el.solsticeBoard.hasPointerCapture(e.pointerId)) {
+            el.solsticeBoard.releasePointerCapture(e.pointerId);
+          }
+        } catch {}
+        if (solsticeState) solsticeState.dragPaintValue = null;
+      };
+      el.solsticeBoard.addEventListener('pointerup', stopSolsticeDrag);
+      el.solsticeBoard.addEventListener('pointercancel', stopSolsticeDrag);
 
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
@@ -18723,6 +20370,10 @@
           finishCookiestackGame();
         } else if (gameKey === 'winter2048') {
           finishWinter2048Game();
+        } else if (gameKey === 'curling') {
+          finishCurlingGame();
+        } else if (gameKey === 'solstice') {
+          finishSolsticeGame();
         }
       }
 
@@ -18842,6 +20493,8 @@
         closeSudokuModal();
         closeCookiestackModal();
         closeWinter2048Modal();
+        closeCurlingModal();
+        closeSolsticeModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -18877,6 +20530,8 @@
         closeSudokuModal();
         closeCookiestackModal();
         closeWinter2048Modal();
+        closeCurlingModal();
+        closeSolsticeModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
@@ -18930,6 +20585,18 @@
           } else if (e.key === 'ArrowRight' || lower === 'd') {
             e.preventDefault();
             moveWinter2048('R');
+          }
+        }
+        if (curlingState && curlingState.status === 'aiming') {
+          if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+            e.preventDefault();
+            shootCurlingCurrentAim();
+          } else if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') {
+            e.preventDefault();
+            nudgeCurlingAngle(-0.07);
+          } else if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            nudgeCurlingAngle(0.07);
           }
         }
         if (icerinkState && !icerinkState.won) {
