@@ -2290,6 +2290,178 @@
           height: 24px;
         }
       }
+
+      /* Türchen 14: Eislauf-Gleitbahn (Eissee-Gleitpuzzle) */
+      .modal-card--icerink {
+        width: min(560px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .icerink-stage {
+        margin-top: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .icerink-stats {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+
+      .icerink-stats > span {
+        white-space: nowrap;
+      }
+
+      .icerink-grid {
+        width: min(100%, 342px);
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0.28rem;
+        padding: 0.55rem;
+        border-radius: 0.9rem;
+        border: 2px solid rgba(125, 211, 252, 0.52);
+        background: radial-gradient(circle at 50% 30%, #1e4068 0%, #0d223d 100%);
+        box-shadow: inset 0 0 22px rgba(186, 230, 253, 0.16);
+      }
+
+      .icerink-cell {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(186, 230, 253, 0.28);
+        background: linear-gradient(145deg, rgba(186, 230, 253, 0.22), rgba(125, 211, 252, 0.1));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+      }
+
+      .icerink-cell:hover:not(:disabled) {
+        border-color: rgba(253, 224, 71, 0.72);
+      }
+
+      .icerink-cell:focus-visible {
+        outline: 2px solid #fde047;
+        outline-offset: 1px;
+      }
+
+      .icerink-cell:disabled {
+        cursor: default;
+      }
+
+      .icerink-cell.is-visited {
+        background: linear-gradient(145deg, rgba(125, 211, 252, 0.34), rgba(56, 189, 248, 0.18));
+        border-color: rgba(186, 230, 253, 0.48);
+      }
+
+      .icerink-cell.is-wall {
+        background: linear-gradient(155deg, rgba(30, 58, 95, 0.95), rgba(15, 31, 56, 0.98));
+        border-color: rgba(148, 163, 184, 0.32);
+        cursor: default;
+      }
+
+      .icerink-cell.is-goal {
+        border-color: #fde047;
+        background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.35), rgba(146, 92, 16, 0.65));
+        box-shadow: 0 0 14px rgba(250, 204, 21, 0.42);
+      }
+
+      .icerink-cell.is-skater {
+        border-color: #fde047;
+        background: radial-gradient(circle at 50% 45%, rgba(254, 249, 195, 0.42), rgba(56, 189, 248, 0.36));
+        box-shadow: 0 0 16px rgba(253, 224, 71, 0.55);
+      }
+
+      .icerink-cell.is-reachable {
+        border-color: rgba(167, 243, 208, 0.6);
+      }
+
+      .icerink-icon {
+        width: 82%;
+        height: 82%;
+        pointer-events: none;
+      }
+
+      .icerink-dpad {
+        display: grid;
+        grid-template-columns: repeat(3, 54px);
+        grid-template-rows: repeat(2, 40px);
+        gap: 0.32rem;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .icerink-dir-btn {
+        height: 40px;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(186, 230, 253, 0.38);
+        background: rgba(15, 34, 64, 0.88);
+        color: #e0f2fe;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .icerink-dir-btn:hover:not(:disabled) {
+        border-color: #fde047;
+        background: rgba(30, 64, 112, 0.94);
+      }
+
+      .icerink-dir-btn.is-hint {
+        border: 2px dashed #6ee7b7;
+        background: rgba(16, 85, 62, 0.68);
+        color: #a7f3d0;
+        box-shadow: 0 0 12px rgba(52, 211, 153, 0.48);
+      }
+
+      .icerink-dir-btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .icerink-dir-up {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .icerink-dir-left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .icerink-dir-down {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .icerink-dir-right {
+        grid-column: 3;
+        grid-row: 2;
+      }
+
+      @media (max-width: 520px) {
+        .icerink-grid {
+          gap: 0.22rem;
+          padding: 0.42rem;
+        }
+
+        .icerink-dpad {
+          grid-template-columns: repeat(3, 50px);
+          grid-template-rows: repeat(2, 38px);
+        }
+      }
     </style>
   </head>
   <body>
@@ -3380,6 +3552,85 @@
         </div>
       </div>
 
+      <!-- Türchen 14: Eislauf-Gleitbahn (Eissee-Gleitpuzzle) -->
+      <div
+        id="icerink-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="icerink-modal-title"
+        data-testid="icerink-modal"
+        data-game-state="idle"
+        data-round="1"
+        data-moves="0"
+      >
+        <div class="modal-card modal-card--icerink">
+          <div class="modal-header">
+            <div>
+              <p id="icerink-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="icerink-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="icerink-close-btn"
+              type="button"
+              aria-label="Eislauf-Spiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="icerink-intro" class="modal-body-text"></p>
+
+          <div class="icerink-stage">
+            <div class="icerink-stats tabular-nums">
+              <span>
+                Runde: <strong id="icerink-round-label" class="archery-stat-highlight">1</strong> / <span id="icerink-total-rounds">2</span>
+              </span>
+              <span>Züge: <strong id="icerink-moves-label">0</strong></span>
+            </div>
+
+            <div id="icerink-grid" class="icerink-grid" role="grid" aria-label="6x6 Eislauf-Spielfeld"></div>
+
+            <div class="icerink-dpad" aria-label="Richtungssteuerung">
+              <button id="icerink-up-btn" type="button" class="icerink-dir-btn icerink-dir-up" data-icerink-dir="U" aria-label="Nach oben gleiten">↑</button>
+              <button id="icerink-left-btn" type="button" class="icerink-dir-btn icerink-dir-left" data-icerink-dir="L" aria-label="Nach links gleiten">←</button>
+              <button id="icerink-down-btn" type="button" class="icerink-dir-btn icerink-dir-down" data-icerink-dir="D" aria-label="Nach unten gleiten">↓</button>
+              <button id="icerink-right-btn" type="button" class="icerink-dir-btn icerink-dir-right" data-icerink-dir="R" aria-label="Nach rechts gleiten">→</button>
+            </div>
+          </div>
+
+          <p id="icerink-feedback" class="puzzle-feedback"></p>
+
+          <div id="icerink-solved-banner" class="puzzle-solved-banner hidden">
+            Wunderbare Pirouetten! Elmo, Krümelmonster und das kleine Häschen sind sicher über den Eissee geglitten — deine Video-Überraschung für den 14. Dezember öffnet sich…
+          </div>
+
+          <div id="icerink-actions" class="puzzle-actions">
+            <button id="icerink-undo-btn" type="button" class="puzzle-shuffle-btn">
+              Rückgängig
+            </button>
+            <button id="icerink-hint-btn" type="button" class="puzzle-shuffle-btn">
+              Tipp zeigen
+            </button>
+            <button id="icerink-restart-btn" type="button" class="puzzle-shuffle-btn">
+              Neu starten
+            </button>
+            <button id="icerink-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="icerink">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -3943,11 +4194,26 @@
         },
         14: {
           day: 14,
-          title: 'Kleine Aufmerksamkeit',
+          title: 'Eistanz vor der Winterhütte',
           message:
-            'Platzhalter-Überraschung für Tag 14: Hinter der Tür verbirgt sich ein festliches Geschenk.',
+            'Türchen 14 öffnet sich! Elmo, Krümelmonster und das kleine graue Häschen drehen für dich fröhliche Runden auf dem Eis.',
           surpriseType: 'gift',
           theme: 'spruce',
+          icerink: {
+            title: 'Eislauf-Gleitbahn',
+            intro:
+              'Gleite mit Elmo, Krümelmonster und dem kleinen Häschen über das spiegelglatte Eis bis zum goldenen Zielstern! Sie rutschen immer so weit, bis ein Schneehaufen oder der Rand sie bremst.',
+            rounds: [
+              ['......', '.#....', 'S.....', '.....#', '...##G', '#.....'],
+              ['......', '...#S.', 'G...#.', '..#...', '.#.#..', '..#..#'],
+            ],
+          },
+          reward: {
+            title: 'Eislauf-Überraschung für Türchen 14',
+            greeting:
+              'Juhu, Andrea! Elmo, Krümelmonster und das kleine graue Häschen drehen auf Schlittschuhen fröhliche Pirouetten auf dem Eis und wünschen dir einen wunderschönen 14. Dezember!',
+            videoUrl: 'assets/aistudio/14-12-2026_60b169b7.mp4',
+          },
         },
         15: {
           day: 15,
@@ -8981,6 +9247,8 @@
       let sledAutoOpenTimer = null;
       let sortState = null;
       let sortAutoOpenTimer = null;
+      let icerinkState = null;
+      let icerinkAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -9179,6 +9447,22 @@
         sortRestartBtn: document.getElementById('sort-restart-btn'),
         sortContinueBtn: document.getElementById('sort-continue-btn'),
         sortCloseBtn: document.getElementById('sort-close-btn'),
+        icerinkModal: document.getElementById('icerink-modal'),
+        icerinkEyebrow: document.getElementById('icerink-eyebrow'),
+        icerinkTitle: document.getElementById('icerink-modal-title'),
+        icerinkIntro: document.getElementById('icerink-intro'),
+        icerinkRoundLabel: document.getElementById('icerink-round-label'),
+        icerinkTotalRounds: document.getElementById('icerink-total-rounds'),
+        icerinkMovesLabel: document.getElementById('icerink-moves-label'),
+        icerinkGrid: document.getElementById('icerink-grid'),
+        icerinkFeedback: document.getElementById('icerink-feedback'),
+        icerinkSolvedBanner: document.getElementById('icerink-solved-banner'),
+        icerinkUndoBtn: document.getElementById('icerink-undo-btn'),
+        icerinkHintBtn: document.getElementById('icerink-hint-btn'),
+        icerinkRestartBtn: document.getElementById('icerink-restart-btn'),
+        icerinkContinueBtn: document.getElementById('icerink-continue-btn'),
+        icerinkCloseBtn: document.getElementById('icerink-close-btn'),
+        icerinkDirBtns: Array.from(document.querySelectorAll('[data-icerink-dir]')),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -14214,6 +14498,314 @@
         renderSortBoard();
       }
 
+      // Türchen 14: Eislauf-Gleitbahn (Eissee-Gleitpuzzle)
+      const ICERINK_DIRS = {
+        U: [-1, 0, 'Oben'],
+        D: [1, 0, 'Unten'],
+        L: [0, -1, 'Links'],
+        R: [0, 1, 'Rechts'],
+      };
+
+      function clearIcerinkTimers() {
+        if (icerinkAutoOpenTimer !== null) {
+          window.clearTimeout(icerinkAutoOpenTimer);
+          icerinkAutoOpenTimer = null;
+        }
+      }
+
+      function closeIcerinkModal() {
+        clearIcerinkTimers();
+        icerinkState = null;
+        el.icerinkModal.dataset.gameState = 'idle';
+        el.icerinkModal.classList.add('hidden');
+      }
+
+      function finishIcerinkGame() {
+        if (!icerinkState) return;
+        const { door, focusCamera } = icerinkState;
+        closeIcerinkModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function parseIcerinkBoard(rows) {
+        const size = rows.length;
+        let start = { r: 0, c: 0 };
+        let goal = { r: size - 1, c: size - 1 };
+        const walls = new Set();
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const ch = rows[r][c];
+            if (ch === 'S') start = { r, c };
+            else if (ch === 'G') goal = { r, c };
+            else if (ch === '#') walls.add(`${r},${c}`);
+          }
+        }
+        return { size, start, goal, walls };
+      }
+
+      function computeIcerinkSlide(board, pos, dirKey) {
+        const spec = ICERINK_DIRS[dirKey];
+        if (!spec) return { dest: pos, trail: [] };
+        const [dr, dc] = spec;
+        let nr = pos.r;
+        let nc = pos.c;
+        const trail = [];
+        while (
+          nr + dr >= 0 &&
+          nr + dr < board.size &&
+          nc + dc >= 0 &&
+          nc + dc < board.size &&
+          !board.walls.has(`${nr + dr},${nc + dc}`)
+        ) {
+          nr += dr;
+          nc += dc;
+          trail.push(`${nr},${nc}`);
+        }
+        return { dest: { r: nr, c: nc }, trail };
+      }
+
+      function findNextIcerinkHintDir(board, pos) {
+        const q = [{ r: pos.r, c: pos.c, firstDir: null }];
+        const seen = new Set([`${pos.r},${pos.c}`]);
+        while (q.length > 0) {
+          const cur = q.shift();
+          if (cur.r === board.goal.r && cur.c === board.goal.c) {
+            return cur.firstDir;
+          }
+          for (const dirKey of Object.keys(ICERINK_DIRS)) {
+            const { dest } = computeIcerinkSlide(board, cur, dirKey);
+            const k = `${dest.r},${dest.c}`;
+            if (!seen.has(k)) {
+              seen.add(k);
+              q.push({ r: dest.r, c: dest.c, firstDir: cur.firstDir || dirKey });
+            }
+          }
+        }
+        return null;
+      }
+
+      function loadIcerinkRound(roundIdx) {
+        if (!icerinkState) return;
+        const rows = icerinkState.rounds[roundIdx];
+        const board = parseIcerinkBoard(rows);
+        icerinkState.roundIndex = roundIdx;
+        icerinkState.board = board;
+        icerinkState.pos = { ...board.start };
+        icerinkState.visited = new Set([`${board.start.r},${board.start.c}`]);
+        icerinkState.history = [];
+        icerinkState.hintDir = null;
+      }
+
+      function renderIcerinkBoard() {
+        if (!icerinkState) return;
+        const { board, pos, visited, roundIndex, rounds, moves, won, hintDir, history } = icerinkState;
+        el.icerinkRoundLabel.textContent = String(roundIndex + 1);
+        el.icerinkTotalRounds.textContent = String(rounds.length);
+        el.icerinkMovesLabel.textContent = String(moves);
+        el.icerinkModal.dataset.gameState = won ? 'won' : 'playing';
+        el.icerinkModal.dataset.round = String(roundIndex + 1);
+        el.icerinkModal.dataset.moves = String(moves);
+
+        el.icerinkSolvedBanner.classList.toggle('hidden', !won);
+        el.icerinkContinueBtn.classList.toggle('hidden', !won);
+        el.icerinkUndoBtn.classList.toggle('hidden', won);
+        el.icerinkHintBtn.classList.toggle('hidden', won);
+        el.icerinkRestartBtn.classList.toggle('hidden', won);
+        el.icerinkUndoBtn.disabled = history.length === 0;
+
+        for (const btn of el.icerinkDirBtns) {
+          const dirKey = btn.dataset.icerinkDir;
+          btn.disabled = won;
+          btn.classList.toggle('is-hint', !won && hintDir === dirKey);
+        }
+
+        el.icerinkGrid.innerHTML = '';
+        for (let r = 0; r < board.size; r++) {
+          for (let c = 0; c < board.size; c++) {
+            const key = `${r},${c}`;
+            const isWall = board.walls.has(key);
+            const isSkater = pos.r === r && pos.c === c;
+            const isGoal = board.goal.r === r && board.goal.c === c;
+            const isVisited = visited.has(key);
+            const alignedDir =
+              !won && !isWall && !isSkater
+                ? r === pos.r
+                  ? c < pos.c
+                    ? 'L'
+                    : 'R'
+                  : c === pos.c
+                    ? r < pos.r
+                      ? 'U'
+                      : 'D'
+                    : null
+                : null;
+
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = [
+              'icerink-cell',
+              isWall ? 'is-wall' : '',
+              isVisited ? 'is-visited' : '',
+              isGoal ? 'is-goal' : '',
+              isSkater ? 'is-skater' : '',
+              alignedDir ? 'is-reachable' : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
+            cell.dataset.row = String(r);
+            cell.dataset.col = String(c);
+            cell.disabled = won || isWall;
+
+            if (isSkater) {
+              cell.setAttribute('aria-label', `Schlittschuh-Trio auf Feld ${r + 1},${c + 1}`);
+              cell.innerHTML = `<svg class="icerink-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="22" cy="26" r="11" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+                <circle cx="42" cy="24" r="12" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+                <circle cx="32" cy="39" r="9" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+                <path d="M16 52h32" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>`;
+            } else if (isGoal) {
+              cell.setAttribute('aria-label', `Goldener Zielstern auf Feld ${r + 1},${c + 1}`);
+              cell.innerHTML = `<svg class="icerink-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <polygon points="32,8 39,23 55,25 43,36 46,52 32,44 18,52 21,36 9,25 25,23" fill="#fde047" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>`;
+            } else if (isWall) {
+              cell.setAttribute('aria-label', `Schneehaufen auf Feld ${r + 1},${c + 1}`);
+              cell.innerHTML = `<svg class="icerink-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <polygon points="32,12 16,38 48,38" fill="#14532d" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                <ellipse cx="32" cy="46" rx="20" ry="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+              </svg>`;
+            } else {
+              cell.setAttribute('aria-label', `Eisfeld ${r + 1},${c + 1}`);
+            }
+
+            if (alignedDir) {
+              cell.addEventListener('click', () => moveIcerinkSkater(alignedDir));
+            } else if (!isWall && !isSkater) {
+              cell.addEventListener('click', () => {
+                if (!icerinkState || icerinkState.won) return;
+                el.icerinkFeedback.textContent =
+                  'Klicke auf ein Feld in derselben Reihe oder Spalte — oder nutze die Pfeil-Knöpfe!';
+                el.icerinkFeedback.classList.remove('is-success');
+              });
+            }
+            el.icerinkGrid.appendChild(cell);
+          }
+        }
+      }
+
+      function moveIcerinkSkater(dirKey) {
+        if (!icerinkState || icerinkState.won) return;
+        const { board, pos } = icerinkState;
+        const { dest, trail } = computeIcerinkSlide(board, pos, dirKey);
+        if (dest.r === pos.r && dest.c === pos.c) {
+          music.playLockedFeedback();
+          el.icerinkFeedback.textContent = 'Hier blockiert der Eisrand oder ein Schneehaufen — wähle eine andere Richtung!';
+          el.icerinkFeedback.classList.remove('is-success');
+          return;
+        }
+
+        icerinkState.history.push({
+          pos: { ...pos },
+          visited: new Set(icerinkState.visited),
+        });
+        icerinkState.pos = dest;
+        for (const t of trail) icerinkState.visited.add(t);
+        icerinkState.moves += 1;
+        icerinkState.hintDir = null;
+
+        if (dest.r === board.goal.r && dest.c === board.goal.c) {
+          const nextRound = icerinkState.roundIndex + 1;
+          if (nextRound < icerinkState.rounds.length) {
+            music.playWimmelFound(nextRound);
+            loadIcerinkRound(nextRound);
+            el.icerinkFeedback.textContent = `Runde ${nextRound} geschafft! Auf geht’s in die zweite Eis-Pirouette!`;
+            el.icerinkFeedback.classList.add('is-success');
+            renderIcerinkBoard();
+            return;
+          }
+
+          icerinkState.won = true;
+          music.playVictoryFanfare();
+          el.icerinkFeedback.textContent = 'Alle Eisrunden mit Bravour gemeistert!';
+          el.icerinkFeedback.classList.add('is-success');
+          renderIcerinkBoard();
+          icerinkAutoOpenTimer = window.setTimeout(() => {
+            finishIcerinkGame();
+          }, 1150);
+          return;
+        }
+
+        music.playMemoryFlip();
+        el.icerinkFeedback.textContent = `Nach ${ICERINK_DIRS[dirKey][2]} geschlittert — weiter zum goldenen Zielstern!`;
+        el.icerinkFeedback.classList.remove('is-success');
+        renderIcerinkBoard();
+      }
+
+      function undoIcerinkMove() {
+        if (!icerinkState || icerinkState.won || icerinkState.history.length === 0) return;
+        const prev = icerinkState.history.pop();
+        icerinkState.pos = prev.pos;
+        icerinkState.visited = prev.visited;
+        icerinkState.moves = Math.max(0, icerinkState.moves - 1);
+        icerinkState.hintDir = null;
+        music.playMemoryFlip();
+        el.icerinkFeedback.textContent = 'Letzten Gleitzug zurückgenommen.';
+        el.icerinkFeedback.classList.remove('is-success');
+        renderIcerinkBoard();
+      }
+
+      function triggerIcerinkHint() {
+        if (!icerinkState || icerinkState.won) return;
+        const hint = findNextIcerinkHintDir(icerinkState.board, icerinkState.pos);
+        if (!hint) {
+          music.playLockedFeedback();
+          el.icerinkFeedback.textContent = 'Von hier aus geht es nicht direkt weiter — klicke auf „Rückgängig“ oder „Neu starten“!';
+          el.icerinkFeedback.classList.remove('is-success');
+          return;
+        }
+        icerinkState.hintDir = hint;
+        music.playWimmelHint();
+        el.icerinkFeedback.textContent = `Tipp: Gleite als Nächstes nach ${ICERINK_DIRS[hint][2]} (grün markierter Pfeil).`;
+        el.icerinkFeedback.classList.remove('is-success');
+        renderIcerinkBoard();
+      }
+
+      function restartIcerinkRound() {
+        if (!icerinkState || icerinkState.won) return;
+        loadIcerinkRound(icerinkState.roundIndex);
+        el.icerinkFeedback.textContent = 'Runde neu gestartet — schwing dich wieder aufs Eis!';
+        el.icerinkFeedback.classList.remove('is-success');
+        renderIcerinkBoard();
+      }
+
+      function openIcerinkModal(door, focusCamera) {
+        if (!door.icerink) return;
+        clearIcerinkTimers();
+        const rounds = door.icerink.rounds || [];
+        icerinkState = {
+          door,
+          focusCamera,
+          rounds,
+          roundIndex: 0,
+          board: null,
+          pos: { r: 0, c: 0 },
+          visited: new Set(),
+          history: [],
+          moves: 0,
+          hintDir: null,
+          won: false,
+        };
+        loadIcerinkRound(0);
+        el.icerinkEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.icerinkTitle.textContent = door.icerink.title;
+        el.icerinkIntro.textContent = door.icerink.intro;
+        el.icerinkFeedback.textContent = 'Nutze Pfeiltasten, die Richtungsknöpfe oder klicke direkt auf das Eis!';
+        el.icerinkFeedback.classList.remove('is-success');
+        el.icerinkModal.classList.remove('hidden');
+        renderIcerinkBoard();
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -14463,6 +15055,12 @@
           ) {
             closeSortModal();
           }
+          if (
+            icerinkState &&
+            !checkDoorUnlock(icerinkState.door.day, activeDate, false).unlocked
+          ) {
+            closeIcerinkModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -14616,6 +15214,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openSortModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.icerink) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openIcerinkModal(content, focusCamera);
           return;
         }
 
@@ -14799,6 +15404,18 @@
       el.sortRestartBtn.addEventListener('click', restartSortRound);
       el.sortContinueBtn.addEventListener('click', finishSortGame);
 
+      el.icerinkCloseBtn.addEventListener('click', closeIcerinkModal);
+      el.icerinkUndoBtn.addEventListener('click', undoIcerinkMove);
+      el.icerinkHintBtn.addEventListener('click', triggerIcerinkHint);
+      el.icerinkRestartBtn.addEventListener('click', restartIcerinkRound);
+      el.icerinkContinueBtn.addEventListener('click', finishIcerinkGame);
+      for (const btn of el.icerinkDirBtns) {
+        btn.addEventListener('click', () => {
+          const dirKey = btn.dataset.icerinkDir;
+          if (dirKey) moveIcerinkSkater(dirKey);
+        });
+      }
+
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
           if (!riddleState) return;
@@ -14827,6 +15444,8 @@
           finishSledGame();
         } else if (gameKey === 'sort') {
           finishSortGame();
+        } else if (gameKey === 'icerink') {
+          finishIcerinkGame();
         }
       }
 
@@ -14940,6 +15559,7 @@
         closeLightsModal();
         closeSledModal();
         closeSortModal();
+        closeIcerinkModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -14969,6 +15589,7 @@
         closeLightsModal();
         closeSledModal();
         closeSortModal();
+        closeIcerinkModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
@@ -14979,6 +15600,22 @@
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && followedCritter) {
           treeScene.resetCamera();
+        }
+        if (icerinkState && !icerinkState.won) {
+          const lower = e.key.toLowerCase();
+          if (e.key === 'ArrowUp' || lower === 'w') {
+            e.preventDefault();
+            moveIcerinkSkater('U');
+          } else if (e.key === 'ArrowDown' || lower === 's') {
+            e.preventDefault();
+            moveIcerinkSkater('D');
+          } else if (e.key === 'ArrowLeft' || lower === 'a') {
+            e.preventDefault();
+            moveIcerinkSkater('L');
+          } else if (e.key === 'ArrowRight' || lower === 'd') {
+            e.preventDefault();
+            moveIcerinkSkater('R');
+          }
         }
         if (sledState && sledState.status === 'playing') {
           if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
