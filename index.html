@@ -2098,6 +2098,198 @@
           border-radius: 0.52rem;
         }
       }
+
+      /* Türchen 13: Silberglocken-Sortieren (Weihnachts-Röhren-Sortierspiel) */
+      .modal-card--sort {
+        width: min(600px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .sort-stage {
+        margin-top: 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .sort-stats {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+
+      .sort-stats > span {
+        white-space: nowrap;
+      }
+
+      .sort-tubes {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.75rem;
+        padding: 1.55rem 0.75rem 0.85rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(231, 193, 114, 0.36);
+        background: radial-gradient(circle at 50% 20%, #172e58 0%, #091426 100%);
+      }
+
+      .sort-tube {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.25rem 0.15rem 0.35rem;
+        border: none;
+        background: transparent;
+        color: var(--text-soft);
+        cursor: pointer;
+        transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .sort-tube:hover:not(:disabled) {
+        transform: translateY(-2px);
+      }
+
+      .sort-tube:focus-visible {
+        outline: 2px solid #fde047;
+        outline-offset: 3px;
+        border-radius: 0.75rem;
+      }
+
+      .sort-tube:disabled {
+        cursor: default;
+      }
+
+      .sort-tube-glass {
+        position: relative;
+        width: 100%;
+        max-width: 78px;
+        min-height: 174px;
+        padding: 0.45rem 0.32rem 0.42rem;
+        border-radius: 0.65rem 0.65rem 1.85rem 1.85rem;
+        border: 2px solid rgba(191, 219, 254, 0.45);
+        border-top-width: 3px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.14) 0%,
+          rgba(148, 190, 245, 0.06) 45%,
+          rgba(255, 255, 255, 0.12) 100%
+        );
+        box-shadow:
+          inset 0 0 14px rgba(191, 219, 254, 0.12),
+          0 8px 18px rgba(4, 10, 22, 0.45);
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0.32rem;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .sort-tube.is-selected .sort-tube-glass {
+        border-color: #fde047;
+        box-shadow:
+          0 0 20px rgba(250, 204, 21, 0.45),
+          inset 0 0 14px rgba(254, 240, 138, 0.18);
+      }
+
+      .sort-tube.is-complete .sort-tube-glass {
+        border-color: #6ee7b7;
+        background: linear-gradient(
+          180deg,
+          rgba(52, 211, 153, 0.18) 0%,
+          rgba(16, 85, 62, 0.34) 100%
+        );
+        box-shadow:
+          0 0 20px rgba(52, 211, 153, 0.4),
+          inset 0 0 14px rgba(110, 231, 183, 0.22);
+      }
+
+      .sort-orb {
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid rgba(255, 255, 255, 0.55);
+        box-shadow:
+          inset 0 -4px 8px rgba(0, 0, 0, 0.28),
+          0 3px 8px rgba(0, 0, 0, 0.35);
+        transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .sort-orb.is-lifted {
+        transform: translateY(-22px) scale(1.09);
+        box-shadow:
+          0 12px 20px rgba(250, 204, 21, 0.42),
+          inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+      }
+
+      .sort-orb--star {
+        background: radial-gradient(circle at 32% 28%, #fef9c3, #eab308 62%, #a16207 100%);
+      }
+
+      .sort-orb--bell {
+        background: radial-gradient(circle at 32% 28%, #f8fafc, #94a3b8 62%, #475569 100%);
+      }
+
+      .sort-orb--heart {
+        background: radial-gradient(circle at 32% 28%, #fecdd3, #e11d48 62%, #881337 100%);
+      }
+
+      .sort-orb-icon {
+        width: 30px;
+        height: 30px;
+        pointer-events: none;
+      }
+
+      .sort-tube-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #cbd5e1;
+      }
+
+      .sort-tube.is-complete .sort-tube-label {
+        color: #6ee7b7;
+      }
+
+      @media (max-width: 520px) {
+        .sort-tubes {
+          gap: 0.35rem;
+          padding: 1.3rem 0.4rem 0.65rem;
+        }
+
+        .sort-tube-glass {
+          min-height: 142px;
+          padding: 0.32rem 0.18rem;
+          border-radius: 0.5rem 0.5rem 1.35rem 1.35rem;
+          gap: 0.24rem;
+        }
+
+        .sort-orb {
+          width: 38px;
+          height: 38px;
+        }
+
+        .sort-orb.is-lifted {
+          transform: translateY(-16px) scale(1.07);
+        }
+
+        .sort-orb-icon {
+          width: 24px;
+          height: 24px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -3119,6 +3311,75 @@
         </div>
       </div>
 
+      <!-- Türchen 13: Silberglocken-Sortieren (Weihnachts-Röhren-Sortierspiel) -->
+      <div
+        id="sort-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sort-modal-title"
+        data-testid="sort-modal"
+        data-game-state="idle"
+        data-sorted="0"
+        data-moves="0"
+      >
+        <div class="modal-card modal-card--sort">
+          <div class="modal-header">
+            <div>
+              <p id="sort-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="sort-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="sort-close-btn"
+              type="button"
+              aria-label="Sortier-Spiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="sort-intro" class="modal-body-text"></p>
+
+          <div class="sort-stage">
+            <div class="sort-stats tabular-nums">
+              <span>
+                Sortierte Gläser: <strong id="sort-done-label" class="archery-stat-highlight">0</strong> / <span id="sort-target-label">3</span>
+              </span>
+              <span>Züge: <strong id="sort-moves-label">0</strong></span>
+            </div>
+
+            <div id="sort-tubes" class="sort-tubes" role="group" aria-label="Fünf Weihnachtsglasröhren zum Sortieren"></div>
+          </div>
+
+          <p id="sort-feedback" class="puzzle-feedback"></p>
+
+          <div id="sort-solved-banner" class="puzzle-solved-banner hidden">
+            Klangvoll sortiert! Alle drei Glasröhren strahlen in reiner Harmonie — deine beiden Lieder für den 13. Dezember öffnen sich…
+          </div>
+
+          <div id="sort-actions" class="puzzle-actions">
+            <button id="sort-undo-btn" type="button" class="puzzle-shuffle-btn">
+              Rückgängig
+            </button>
+            <button id="sort-restart-btn" type="button" class="puzzle-shuffle-btn">
+              Neu mischen
+            </button>
+            <button id="sort-continue-btn" type="button" class="primary-btn hidden">
+              Überraschung öffnen
+            </button>
+          </div>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="sort">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -3654,9 +3915,31 @@
           day: 13,
           title: 'Silberner Klang',
           message:
-            'Platzhalter-Überraschung für Tag 13: Ein zarter Glockenklang begleitet dich durch den Tag.',
+            'Türchen 13 öffnet sich! Ein zarter Schleier aus Silber und Licht begleitet deine beiden heutigen Winterlieder.',
           surpriseType: 'bell',
           theme: 'crimson',
+          sort: {
+            title: 'Silberglocken-Sortieren',
+            intro:
+              'Sortiere die festlichen Kugeln in die gläsernen Röhren, bis in jedem gefüllten Glas drei gleiche Motive schimmern — Goldstern, Silberglocke und Rubinherz!',
+            tubeCapacity: 3,
+            totalTubes: 5,
+          },
+          reward: {
+            title: 'Zwei Weihnachtslieder für Türchen 13',
+            greeting:
+              '13. Dezember — die Zeit steht still, ein zarter Schleier aus Silber und Licht legt sich über den Winterabend. Hier warten zwei gefühlvolle Versionen deines heutigen Liedes für dich, Andrea.',
+            audioTracks: [
+              {
+                label: 'Version 1 · Silber und Licht (Männerstimme)',
+                url: 'assets/aistudio/13.12.2026-a_e7d1396d.mp3',
+              },
+              {
+                label: 'Version 2 · Silber und Licht (Frauenstimme)',
+                url: 'assets/aistudio/13.12.2026-b_94f9bc97.mp3',
+              },
+            ],
+          },
         },
         14: {
           day: 14,
@@ -8696,6 +8979,8 @@
       let lightsAutoOpenTimer = null;
       let sledState = null;
       let sledAutoOpenTimer = null;
+      let sortState = null;
+      let sortAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -8880,6 +9165,20 @@
         sledCloseBtn: document.getElementById('sled-close-btn'),
         sledLeftBtn: document.getElementById('sled-left-btn'),
         sledRightBtn: document.getElementById('sled-right-btn'),
+        sortModal: document.getElementById('sort-modal'),
+        sortEyebrow: document.getElementById('sort-eyebrow'),
+        sortTitle: document.getElementById('sort-modal-title'),
+        sortIntro: document.getElementById('sort-intro'),
+        sortDoneLabel: document.getElementById('sort-done-label'),
+        sortTargetLabel: document.getElementById('sort-target-label'),
+        sortMovesLabel: document.getElementById('sort-moves-label'),
+        sortTubes: document.getElementById('sort-tubes'),
+        sortFeedback: document.getElementById('sort-feedback'),
+        sortSolvedBanner: document.getElementById('sort-solved-banner'),
+        sortUndoBtn: document.getElementById('sort-undo-btn'),
+        sortRestartBtn: document.getElementById('sort-restart-btn'),
+        sortContinueBtn: document.getElementById('sort-continue-btn'),
+        sortCloseBtn: document.getElementById('sort-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -13655,6 +13954,266 @@
         drawSledFrame();
       }
 
+      // Türchen 13: Silberglocken-Sortieren (Weihnachts-Röhren-Sortierspiel)
+      const SORT_KINDS = ['star', 'bell', 'heart'];
+      const SORT_KIND_LABELS = {
+        star: 'Goldstern',
+        bell: 'Silberglocke',
+        heart: 'Rubinherz',
+      };
+
+      function clearSortTimers() {
+        if (sortAutoOpenTimer !== null) {
+          window.clearTimeout(sortAutoOpenTimer);
+          sortAutoOpenTimer = null;
+        }
+      }
+
+      function closeSortModal() {
+        clearSortTimers();
+        sortState = null;
+        el.sortModal.dataset.gameState = 'idle';
+        el.sortModal.classList.add('hidden');
+      }
+
+      function finishSortGame() {
+        if (!sortState) return;
+        const { door, focusCamera } = sortState;
+        closeSortModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function isSortTubeComplete(tube, capacity = 3) {
+        return tube.length === capacity && tube.every((item) => item === tube[0]);
+      }
+
+      function countSortedTubes(tubes, capacity = 3) {
+        return tubes.filter((tube) => isSortTubeComplete(tube, capacity)).length;
+      }
+
+      function createPlayableSortTubes(capacity = 3, totalTubes = 5) {
+        const pool = [];
+        for (const kind of SORT_KINDS) {
+          for (let i = 0; i < capacity; i++) pool.push(kind);
+        }
+        for (let attempt = 0; attempt < 25; attempt++) {
+          const mixed = pool.slice().sort(() => Math.random() - 0.5);
+          const tubes = [
+            mixed.slice(0, capacity),
+            mixed.slice(capacity, capacity * 2),
+            mixed.slice(capacity * 2, capacity * 3),
+          ];
+          while (tubes.length < totalTubes) {
+            tubes.push([]);
+          }
+          const anySolved = tubes.some((tube) => isSortTubeComplete(tube, capacity));
+          if (!anySolved) return tubes;
+        }
+        return [
+          ['star', 'bell', 'heart'],
+          ['bell', 'heart', 'star'],
+          ['heart', 'star', 'bell'],
+          [],
+          [],
+        ];
+      }
+
+      function getSortOrbSvg(kind) {
+        if (kind === 'star') {
+          return `<svg class="sort-orb-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <polygon points="32,8 39,23 55,25 43,36 46,52 32,44 18,52 21,36 9,25 25,23" fill="#fef9c3" stroke="#92400e" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (kind === 'bell') {
+          return `<svg class="sort-orb-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 10c-9 0-15 7-15 17v11l-5 7h40l-5-7V27c0-10-6-17-15-17Z" fill="#f8fafc" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="32" cy="50" r="5" fill="#fde047" stroke="#334155" stroke-width="2"/>
+          </svg>`;
+        }
+        return `<svg class="sort-orb-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 53s-18-11-18-24a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 13-18 24-18 24Z" fill="#ffe4e6" stroke="#881337" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>`;
+      }
+
+      function renderSortBoard() {
+        if (!sortState) return;
+        const { tubes, capacity, selectedTube, moves, won, history } = sortState;
+        const sortedCount = countSortedTubes(tubes, capacity);
+        const totalTargets = SORT_KINDS.length;
+
+        el.sortDoneLabel.textContent = String(sortedCount);
+        el.sortTargetLabel.textContent = String(totalTargets);
+        el.sortMovesLabel.textContent = String(moves);
+        el.sortModal.dataset.gameState = won ? 'won' : 'playing';
+        el.sortModal.dataset.sorted = String(sortedCount);
+        el.sortModal.dataset.moves = String(moves);
+        el.sortSolvedBanner.classList.toggle('hidden', !won);
+        el.sortContinueBtn.classList.toggle('hidden', !won);
+        el.sortUndoBtn.classList.toggle('hidden', won);
+        el.sortRestartBtn.classList.toggle('hidden', won);
+        el.sortUndoBtn.disabled = history.length === 0;
+
+        el.sortTubes.innerHTML = '';
+        tubes.forEach((tube, idx) => {
+          const isSelected = !won && selectedTube === idx;
+          const isComplete = isSortTubeComplete(tube, capacity);
+          const tubeBtn = document.createElement('button');
+          tubeBtn.type = 'button';
+          tubeBtn.className = `sort-tube ${isSelected ? 'is-selected' : ''} ${isComplete ? 'is-complete' : ''}`.trim();
+          tubeBtn.dataset.tubeIndex = String(idx);
+          tubeBtn.dataset.contents = tube.join(',');
+          tubeBtn.disabled = won;
+
+          const topLabel = tube.length > 0 ? SORT_KIND_LABELS[tube[tube.length - 1]] : 'Leer';
+          tubeBtn.setAttribute(
+            'aria-label',
+            `Glas ${idx + 1} (${tube.length} von ${capacity}, oben: ${topLabel})`,
+          );
+          tubeBtn.setAttribute('aria-pressed', String(isSelected));
+
+          const glass = document.createElement('div');
+          glass.className = 'sort-tube-glass';
+
+          tube.forEach((kind, slotIdx) => {
+            const isTopLifted = isSelected && slotIdx === tube.length - 1;
+            const orb = document.createElement('div');
+            orb.className = `sort-orb sort-orb--${kind} ${isTopLifted ? 'is-lifted' : ''}`.trim();
+            orb.dataset.kind = kind;
+            orb.innerHTML = getSortOrbSvg(kind);
+            glass.appendChild(orb);
+          });
+
+          const label = document.createElement('span');
+          label.className = 'sort-tube-label';
+          label.textContent = isComplete ? 'Fertig ✓' : `Glas ${idx + 1}`;
+
+          tubeBtn.appendChild(glass);
+          tubeBtn.appendChild(label);
+          tubeBtn.addEventListener('click', () => handleSortTubeClick(idx));
+          el.sortTubes.appendChild(tubeBtn);
+        });
+      }
+
+      function handleSortTubeClick(index) {
+        if (!sortState || sortState.won) return;
+        const { tubes, capacity, selectedTube } = sortState;
+        const clickedTube = tubes[index];
+
+        if (selectedTube === null) {
+          if (clickedTube.length === 0) {
+            el.sortFeedback.textContent = 'Dieses Glas ist noch leer — wähle zuerst ein Glas mit Kugeln.';
+            el.sortFeedback.classList.remove('is-success');
+            return;
+          }
+          sortState.selectedTube = index;
+          music.playMemoryFlip();
+          const pickedKind = SORT_KIND_LABELS[clickedTube[clickedTube.length - 1]];
+          el.sortFeedback.textContent = `${pickedKind} angehoben — wähle jetzt ein passendes Zielglas.`;
+          el.sortFeedback.classList.remove('is-success');
+          renderSortBoard();
+          return;
+        }
+
+        if (selectedTube === index) {
+          sortState.selectedTube = null;
+          el.sortFeedback.textContent = 'Auswahl aufgehoben. Wähle ein beliebiges Glas aus.';
+          el.sortFeedback.classList.remove('is-success');
+          renderSortBoard();
+          return;
+        }
+
+        const sourceTube = tubes[selectedTube];
+        const movingKind = sourceTube[sourceTube.length - 1];
+        const canPlace =
+          clickedTube.length < capacity &&
+          (clickedTube.length === 0 || clickedTube[clickedTube.length - 1] === movingKind);
+
+        if (!canPlace) {
+          music.playLockedFeedback();
+          if (clickedTube.length >= capacity) {
+            el.sortFeedback.textContent = 'Dieses Glas ist bereits voll! Wähle ein leeres oder passendes Glas.';
+          } else {
+            el.sortFeedback.textContent = `Nur ${SORT_KIND_LABELS[movingKind]} oder ein leeres Glas passt hierzu.`;
+          }
+          el.sortFeedback.classList.remove('is-success');
+          sortState.selectedTube = null;
+          renderSortBoard();
+          return;
+        }
+
+        sortState.history.push(tubes.map((t) => t.slice()));
+        sourceTube.pop();
+        clickedTube.push(movingKind);
+        sortState.selectedTube = null;
+        sortState.moves += 1;
+
+        const sortedCount = countSortedTubes(tubes, capacity);
+        const nonEmptyCount = tubes.filter((t) => t.length > 0).length;
+        if (sortedCount === SORT_KINDS.length && nonEmptyCount === SORT_KINDS.length) {
+          sortState.won = true;
+          music.playVictoryFanfare();
+          el.sortFeedback.textContent = 'Alle drei Klanggläser sind perfekt sortiert!';
+          el.sortFeedback.classList.add('is-success');
+          renderSortBoard();
+          sortAutoOpenTimer = window.setTimeout(() => {
+            finishSortGame();
+          }, 1150);
+          return;
+        }
+
+        music.playLightsToggle(sortedCount + 1, SORT_KINDS.length + 1);
+        el.sortFeedback.textContent = `${SORT_KIND_LABELS[movingKind]} in Glas ${index + 1} gelegt (${sortedCount} von ${SORT_KINDS.length} fertig).`;
+        el.sortFeedback.classList.remove('is-success');
+        renderSortBoard();
+      }
+
+      function undoSortMove() {
+        if (!sortState || sortState.won || sortState.history.length === 0) return;
+        sortState.tubes = sortState.history.pop();
+        sortState.selectedTube = null;
+        sortState.moves = Math.max(0, sortState.moves - 1);
+        music.playMemoryFlip();
+        el.sortFeedback.textContent = 'Letzten Zug rückgängig gemacht.';
+        el.sortFeedback.classList.remove('is-success');
+        renderSortBoard();
+      }
+
+      function restartSortRound() {
+        if (!sortState || sortState.won) return;
+        sortState.tubes = createPlayableSortTubes(sortState.capacity, sortState.totalTubes);
+        sortState.selectedTube = null;
+        sortState.moves = 0;
+        sortState.history = [];
+        el.sortFeedback.textContent = 'Alle Weihnachtskugeln frisch gemischt — viel Freude beim Sortieren!';
+        el.sortFeedback.classList.remove('is-success');
+        renderSortBoard();
+      }
+
+      function openSortModal(door, focusCamera) {
+        if (!door.sort) return;
+        clearSortTimers();
+        const capacity = door.sort.tubeCapacity || 3;
+        const totalTubes = door.sort.totalTubes || 5;
+        sortState = {
+          door,
+          focusCamera,
+          capacity,
+          totalTubes,
+          tubes: createPlayableSortTubes(capacity, totalTubes),
+          selectedTube: null,
+          moves: 0,
+          history: [],
+          won: false,
+        };
+        el.sortEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.sortTitle.textContent = door.sort.title;
+        el.sortIntro.textContent = door.sort.intro;
+        el.sortFeedback.textContent = 'Klicke ein Glas an, um die oberste Kugel anzuheben, und lege sie in ein passendes Glas.';
+        el.sortFeedback.classList.remove('is-success');
+        el.sortModal.classList.remove('hidden');
+        renderSortBoard();
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -13898,6 +14457,12 @@
           ) {
             closeSledModal();
           }
+          if (
+            sortState &&
+            !checkDoorUnlock(sortState.door.day, activeDate, false).unlocked
+          ) {
+            closeSortModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -14044,6 +14609,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openSledModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.sort) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openSortModal(content, focusCamera);
           return;
         }
 
@@ -14222,6 +14794,11 @@
         }
       });
 
+      el.sortCloseBtn.addEventListener('click', closeSortModal);
+      el.sortUndoBtn.addEventListener('click', undoSortMove);
+      el.sortRestartBtn.addEventListener('click', restartSortRound);
+      el.sortContinueBtn.addEventListener('click', finishSortGame);
+
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
           if (!riddleState) return;
@@ -14248,6 +14825,8 @@
           finishLightsGame();
         } else if (gameKey === 'sled') {
           finishSledGame();
+        } else if (gameKey === 'sort') {
+          finishSortGame();
         }
       }
 
@@ -14360,6 +14939,7 @@
         closeMatch3Modal();
         closeLightsModal();
         closeSledModal();
+        closeSortModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -14388,6 +14968,7 @@
         closeMatch3Modal();
         closeLightsModal();
         closeSledModal();
+        closeSortModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
