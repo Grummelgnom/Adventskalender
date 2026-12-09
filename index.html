@@ -2925,6 +2925,45 @@
           padding: 0.3rem 0.15rem;
         }
       }
+
+      /* Türchen 18: Plätzchen-Turm in der Weihnachtsbäckerei */
+      .modal-card--cookiestack {
+        width: min(640px, 95vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .cookiestack-controls {
+        display: flex;
+        justify-content: center;
+        margin-top: 0.6rem;
+      }
+
+      .cookiestack-drop-btn {
+        width: min(100%, 340px);
+        min-height: 46px;
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+
+      @media (max-width: 520px) {
+        .modal-card--cookiestack {
+          padding: 0.95rem 0.95rem 0.85rem;
+        }
+
+        .cookiestack-canvas {
+          min-height: 0;
+        }
+
+        .cookiestack-controls {
+          margin-top: 0.45rem;
+        }
+
+        .cookiestack-drop-btn {
+          min-height: 44px;
+          font-size: 0.9rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -4357,6 +4396,102 @@
         </div>
       </div>
 
+      <!-- Türchen 18: Plätzchen-Turm stapeln (Weihnachtsbäckerei) -->
+      <div
+        id="cookiestack-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cookiestack-modal-title"
+        data-testid="cookiestack-modal"
+        data-game-state="idle"
+        data-stack="0"
+        data-target-stack="8"
+        data-lives="3"
+      >
+        <div class="modal-card modal-card--archery modal-card--cookiestack">
+          <div class="modal-header">
+            <div>
+              <p id="cookiestack-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="cookiestack-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="cookiestack-close-btn"
+              type="button"
+              aria-label="Backstuben-Spiel schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="cookiestack-intro" class="modal-body-text"></p>
+
+          <div class="archery-hud">
+            <div class="archery-stats tabular-nums">
+              <span>
+                Plätzchen: <strong id="cookiestack-score-label" class="archery-stat-highlight">0</strong> / <span id="cookiestack-target-label">8</span>
+              </span>
+              <span aria-hidden="true" class="archery-stat-sep">·</span>
+              <span>Herzen: <strong id="cookiestack-lives-label">3 / 3</strong></span>
+            </div>
+          </div>
+
+          <div class="archery-arena-wrap">
+            <canvas
+              id="cookiestack-canvas"
+              data-testid="cookiestack-canvas"
+              class="archery-canvas cookiestack-canvas"
+              width="760"
+              height="420"
+            ></canvas>
+
+            <div id="cookiestack-start-overlay" class="archery-overlay">
+              <h3 class="archery-overlay-title">Plätzchen-Turm in der Backstube</h3>
+              <p class="archery-overlay-desc">
+                Staple 8 knusprige Weihnachtsplätzchen aufeinander! Lege jedes schwebende Plätzchen genau im richtigen Moment auf dem Turm ab.
+              </p>
+              <div class="archery-overlay-actions">
+                <button id="cookiestack-start-btn" type="button" class="primary-btn">
+                  Backen starten
+                </button>
+              </div>
+            </div>
+
+            <div id="cookiestack-end-overlay" class="archery-overlay hidden">
+              <h3 id="cookiestack-end-title" class="archery-overlay-title"></h3>
+              <p id="cookiestack-end-desc" class="archery-overlay-desc"></p>
+              <div class="archery-overlay-actions">
+                <button id="cookiestack-retry-btn" type="button" class="puzzle-shuffle-btn">
+                  Nochmal stapeln
+                </button>
+                <button id="cookiestack-continue-btn" type="button" class="primary-btn hidden">
+                  Überraschung öffnen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cookiestack-controls">
+            <button id="cookiestack-drop-btn" type="button" class="primary-btn cookiestack-drop-btn" disabled>
+              Plätzchen ablegen
+            </button>
+          </div>
+
+          <p class="archery-footer-hint">
+            Klicke in die Backstube, tippe auf „Plätzchen ablegen“ oder drücke die Leertaste.
+          </p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="cookiestack">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -5038,9 +5173,22 @@
           day: 18,
           title: 'Pfefferminzzauber',
           message:
-            'Platzhalter-Überraschung für Tag 18: Eine klassische Zuckerstange wartet auf dich.',
+            'In der warmen Weihnachtsbäckerei duftet es nach Zimt, Zuckerstangen und frisch gestapelten Plätzchen.',
           surpriseType: 'candycane',
           theme: 'spruce',
+          cookiestack: {
+            title: 'Plätzchen-Turm in der Backstube',
+            intro:
+              'Staple 8 Weihnachtsplätzchen auf dem großen Kuchenteller! Lege jedes schwebende Plätzchen passgenau über dem Turm ab.',
+            targetCount: 8,
+            maxLives: 3,
+          },
+          reward: {
+            title: 'Backstuben-Video für Türchen 18',
+            greeting:
+              'Was für ein herrlicher Plätzchen-Turm, liebe Andrea! Zausel, Elmo, Krümelmonster und das kleine graue Häschen grüßen dich aus der Weihnachtsbäckerei und wünschen dir einen wunderschönen 18. Dezember!',
+            videoUrl: 'assets/aistudio/18-12-2026_f96ee5c1.mp4',
+          },
         },
         19: {
           day: 19,
@@ -10075,6 +10223,8 @@
       let rhythmAutoOpenTimer = null;
       let sudokuState = null;
       let sudokuAutoOpenTimer = null;
+      let cookiestackState = null;
+      let cookiestackAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -10336,6 +10486,23 @@
         sudokuContinueBtn: document.getElementById('sudoku-continue-btn'),
         sudokuCloseBtn: document.getElementById('sudoku-close-btn'),
         sudokuSymBtns: Array.from(document.querySelectorAll('[data-sudoku-sym]')),
+        cookiestackModal: document.getElementById('cookiestack-modal'),
+        cookiestackEyebrow: document.getElementById('cookiestack-eyebrow'),
+        cookiestackTitle: document.getElementById('cookiestack-modal-title'),
+        cookiestackIntro: document.getElementById('cookiestack-intro'),
+        cookiestackScoreLabel: document.getElementById('cookiestack-score-label'),
+        cookiestackTargetLabel: document.getElementById('cookiestack-target-label'),
+        cookiestackLivesLabel: document.getElementById('cookiestack-lives-label'),
+        cookiestackCanvas: document.getElementById('cookiestack-canvas'),
+        cookiestackStartOverlay: document.getElementById('cookiestack-start-overlay'),
+        cookiestackStartBtn: document.getElementById('cookiestack-start-btn'),
+        cookiestackEndOverlay: document.getElementById('cookiestack-end-overlay'),
+        cookiestackEndTitle: document.getElementById('cookiestack-end-title'),
+        cookiestackEndDesc: document.getElementById('cookiestack-end-desc'),
+        cookiestackRetryBtn: document.getElementById('cookiestack-retry-btn'),
+        cookiestackContinueBtn: document.getElementById('cookiestack-continue-btn'),
+        cookiestackDropBtn: document.getElementById('cookiestack-drop-btn'),
+        cookiestackCloseBtn: document.getElementById('cookiestack-close-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -16606,6 +16773,440 @@
         renderSudokuBoard();
       }
 
+      // Türchen 18: Plätzchen-Turm in der Backstube (Cookie Tower Stacker)
+      const COOKIE_RECIPES = [
+        { fill: '#d9914b', icing: '#fef3c7', sprinkle: '#ef4444', edge: '#92400e' },
+        { fill: '#854d27', icing: '#bae6fd', sprinkle: '#f43f5e', edge: '#451a03' },
+        { fill: '#eab364', icing: '#bbf7d0', sprinkle: '#f59e0b', edge: '#a16207' },
+        { fill: '#a1623b', icing: '#fecdd3', sprinkle: '#ffffff', edge: '#5c2d16' },
+        { fill: '#f0b86e', icing: '#fde68a', sprinkle: '#10b981', edge: '#b45309' },
+        { fill: '#7c3f23', icing: '#e9d5ff', sprinkle: '#fbbf24', edge: '#431407' },
+        { fill: '#e09b52', icing: '#ffffff', sprinkle: '#ef4444', edge: '#9a3412' },
+        { fill: '#c27b3c', icing: '#fef08a', sprinkle: '#ec4899', edge: '#78350f' },
+      ];
+
+      function clearCookiestackTimers() {
+        if (cookiestackAutoOpenTimer !== null) {
+          window.clearTimeout(cookiestackAutoOpenTimer);
+          cookiestackAutoOpenTimer = null;
+        }
+        if (cookiestackState && cookiestackState.rafId) {
+          window.cancelAnimationFrame(cookiestackState.rafId);
+          cookiestackState.rafId = 0;
+        }
+      }
+
+      function closeCookiestackModal() {
+        clearCookiestackTimers();
+        cookiestackState = null;
+        el.cookiestackModal.dataset.gameState = 'idle';
+        el.cookiestackDropBtn.disabled = true;
+        el.cookiestackModal.classList.add('hidden');
+      }
+
+      function finishCookiestackGame() {
+        if (!cookiestackState) return;
+        const { door, focusCamera } = cookiestackState;
+        closeCookiestackModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function updateCookiestackHud() {
+        if (!cookiestackState) return;
+        el.cookiestackScoreLabel.textContent = String(cookiestackState.placed.length);
+        el.cookiestackTargetLabel.textContent = String(cookiestackState.targetCount);
+        el.cookiestackLivesLabel.textContent = `${cookiestackState.lives} / ${cookiestackState.maxLives}`;
+        el.cookiestackModal.dataset.gameState = cookiestackState.status;
+        el.cookiestackModal.dataset.stack = String(cookiestackState.placed.length);
+        el.cookiestackModal.dataset.targetStack = String(cookiestackState.targetCount);
+        el.cookiestackModal.dataset.lives = String(cookiestackState.lives);
+        el.cookiestackDropBtn.disabled = cookiestackState.status !== 'playing';
+      }
+
+      function spawnNextActiveCookie() {
+        if (!cookiestackState) return;
+        const idx = cookiestackState.placed.length;
+        const top = idx > 0 ? cookiestackState.placed[idx - 1] : { x: 380, w: 148 };
+        const width = Math.max(54, top.w);
+        const speed = 215 + idx * 18;
+        const fromLeft = idx % 2 === 0;
+        cookiestackState.active = {
+          x: fromLeft ? 150 : 610,
+          w: width,
+          vx: fromLeft ? speed : -speed,
+          recipe: COOKIE_RECIPES[idx % COOKIE_RECIPES.length],
+        };
+      }
+
+      function spawnCookieParticles(x, y, color, count) {
+        if (!cookiestackState) return;
+        for (let i = 0; i < count; i++) {
+          const ang = -Math.PI * 0.1 - Math.random() * Math.PI * 0.8;
+          const spd = 45 + Math.random() * 130;
+          cookiestackState.particles.push({
+            x: x + (Math.random() - 0.5) * 32,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 20,
+            r: 2.2 + Math.random() * 2.8,
+            color,
+            life: 0.6 + Math.random() * 0.35,
+          });
+        }
+      }
+
+      function drawSingleCookie(ctx, x, y, w, h, recipe) {
+        const left = x - w * 0.5;
+        const r = 9;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(left, y, w, h, r);
+        ctx.fillStyle = recipe.fill;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = recipe.edge;
+        ctx.stroke();
+
+        // Zuckerguss-Oberkante
+        ctx.beginPath();
+        ctx.roundRect(left + 3, y + 2, Math.max(8, w - 6), 8, 5);
+        ctx.fillStyle = recipe.icing;
+        ctx.fill();
+
+        // Bunte Streusel
+        const dotStep = Math.max(14, w / 5);
+        ctx.fillStyle = recipe.sprinkle;
+        for (let sx = left + 12; sx < left + w - 8; sx += dotStep) {
+          ctx.beginPath();
+          ctx.arc(sx, y + 6, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawCookiestackScene() {
+        const canvas = el.cookiestackCanvas;
+        const ctx = canvas.getContext('2d');
+        if (!ctx || !cookiestackState) return;
+        const t = cookiestackState.elapsed;
+
+        // Warme Weihnachtsbäckerei-Wand
+        const wallGrad = ctx.createLinearGradient(0, 0, 0, 420);
+        wallGrad.addColorStop(0, '#2a151b');
+        wallGrad.addColorStop(0.55, '#47221d');
+        wallGrad.addColorStop(1, '#261411');
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(0, 0, 760, 420);
+
+        // Verschneites Fenster links
+        ctx.fillStyle = '#0f2547';
+        ctx.fillRect(36, 42, 118, 128);
+        ctx.strokeStyle = '#d6a468';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(36, 42, 118, 128);
+        ctx.beginPath();
+        ctx.moveTo(95, 42);
+        ctx.lineTo(95, 170);
+        ctx.moveTo(36, 106);
+        ctx.lineTo(154, 106);
+        ctx.stroke();
+
+        // Warmer Backofen-Bogen rechts im Hintergrund
+        ctx.fillStyle = '#331c18';
+        ctx.beginPath();
+        ctx.roundRect(576, 56, 142, 290, [70, 70, 8, 8]);
+        ctx.fill();
+        const ovenGlow = ctx.createRadialGradient(647, 155, 8, 647, 155, 58);
+        ovenGlow.addColorStop(0, 'rgba(253, 224, 71, 0.92)');
+        ovenGlow.addColorStop(0.55, 'rgba(234, 88, 12, 0.72)');
+        ovenGlow.addColorStop(1, 'rgba(124, 45, 18, 0.15)');
+        ctx.fillStyle = ovenGlow;
+        ctx.beginPath();
+        ctx.arc(647, 155, 48, Math.PI, 0);
+        ctx.lineTo(695, 184);
+        ctx.lineTo(599, 184);
+        ctx.closePath();
+        ctx.fill();
+
+        // Lichterkette oben
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.35)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, 26);
+        for (let x = 0; x <= 760; x += 95) {
+          ctx.quadraticCurveTo(x + 47, 46, x + 95, 24);
+        }
+        ctx.stroke();
+        for (let i = 0; i < 11; i++) {
+          const lx = 38 + i * 68;
+          const ly = 32 + Math.sin(i * 1.1) * 7;
+          const pulse = 0.65 + 0.35 * Math.sin(t * 3.1 + i);
+          ctx.fillStyle = `rgba(253, 224, 71, ${pulse})`;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Holztisch & Kuchenteller (mit sanftem vertikalen Kamera-Versatz)
+        const camY = cookiestackState.camY;
+        const tableY = 352 + camY;
+
+        ctx.fillStyle = '#6b3e26';
+        ctx.fillRect(0, tableY, 760, 420 - tableY + 120);
+        ctx.fillStyle = '#8b5435';
+        ctx.fillRect(0, tableY, 760, 10);
+
+        // Festlicher Porzellan-Teller in der Mitte
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.ellipse(380, tableY + 2, 98, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Gestapelte Plätzchen
+        const cookieH = 24;
+        for (let i = 0; i < cookiestackState.placed.length; i++) {
+          const item = cookiestackState.placed[i];
+          const cy = tableY - 4 - (i + 1) * cookieH;
+          drawSingleCookie(ctx, item.x, cy, item.w, cookieH, item.recipe);
+        }
+
+        // Aktives schwebendes Plätzchen
+        if (cookiestackState.status === 'playing' && cookiestackState.active) {
+          const nextIdx = cookiestackState.placed.length;
+          const targetTopY = tableY - 4 - (nextIdx + 1) * cookieH;
+          const hoverY = Math.min(targetTopY - 48, 105);
+          const act = cookiestackState.active;
+
+          // Zarte Ausrichtungslinie
+          ctx.save();
+          ctx.setLineDash([4, 6]);
+          ctx.strokeStyle = 'rgba(254, 240, 138, 0.25)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(act.x, hoverY + cookieH);
+          ctx.lineTo(act.x, targetTopY);
+          ctx.stroke();
+          ctx.restore();
+
+          drawSingleCookie(ctx, act.x, hoverY, act.w, cookieH, act.recipe);
+        }
+
+        // Mehl- & Zuckerstreusel-Partikel
+        for (const p of cookiestackState.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4));
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Schwebende Rückmeldungen
+        for (const pop of cookiestackState.popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, pop.life * 1.3));
+          ctx.font = '700 20px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+      }
+
+      function endCookiestackRound(won) {
+        if (!cookiestackState || cookiestackState.status !== 'playing') return;
+        cookiestackState.status = won ? 'won' : 'lost';
+        if (cookiestackState.rafId) {
+          window.cancelAnimationFrame(cookiestackState.rafId);
+          cookiestackState.rafId = 0;
+        }
+        el.cookiestackEndOverlay.classList.remove('hidden');
+        if (won) {
+          music.playVictoryFanfare();
+          el.cookiestackEndTitle.textContent = 'Plätzchen-Turm fertig!';
+          el.cookiestackEndDesc.textContent = `Alle ${cookiestackState.targetCount} Plätzchen stehen knusprig gestapelt — dein Backstuben-Video öffnet sich…`;
+          el.cookiestackContinueBtn.classList.remove('hidden');
+          cookiestackAutoOpenTimer = window.setTimeout(() => {
+            finishCookiestackGame();
+          }, 1250);
+        } else {
+          music.playLockedFeedback();
+          el.cookiestackEndTitle.textContent = 'Upsi, Plätzchen gepurzelt!';
+          el.cookiestackEndDesc.textContent = `Du hast schon ${cookiestackState.placed.length} von ${cookiestackState.targetCount} Plätzchen gestapelt — gleich nochmal!`;
+          el.cookiestackContinueBtn.classList.add('hidden');
+        }
+        updateCookiestackHud();
+        drawCookiestackScene();
+      }
+
+      function dropActiveCookie() {
+        if (!cookiestackState || cookiestackState.status !== 'playing' || !cookiestackState.active) return;
+        const act = cookiestackState.active;
+        const placed = cookiestackState.placed;
+        const prev = placed.length > 0 ? placed[placed.length - 1] : { x: 380, w: 170 };
+        const cookieH = 24;
+        const landingY = 352 + cookiestackState.camY - 4 - (placed.length + 1) * cookieH;
+
+        const delta = act.x - prev.x;
+        const actLeft = act.x - act.w * 0.5;
+        const actRight = act.x + act.w * 0.5;
+        const prevLeft = prev.x - prev.w * 0.5;
+        const prevRight = prev.x + prev.w * 0.5;
+        const overlapLeft = Math.max(actLeft, prevLeft);
+        const overlapRight = Math.min(actRight, prevRight);
+        const overlapW = overlapRight - overlapLeft;
+
+        // Großzügiger Fang: fast mittig -> perfektes Einrasten; Teilüberlappung >= 26px -> sauber gestapelt
+        if (Math.abs(delta) <= 18) {
+          placed.push({ x: prev.x, w: act.w, recipe: act.recipe });
+          music.playHarmonyTone(523.25 + placed.length * 42);
+          spawnCookieParticles(prev.x, landingY, '#fef08a', 14);
+          cookiestackState.popups.push({
+            x: prev.x,
+            y: landingY - 12,
+            text: 'Perfekt!',
+            color: '#fde047',
+            life: 0.9,
+          });
+        } else if (overlapW >= 26) {
+          const newX = (overlapLeft + overlapRight) * 0.5;
+          const clampedW = Math.max(54, overlapW);
+          placed.push({ x: newX, w: clampedW, recipe: act.recipe });
+          music.playHarmonyTone(440 + placed.length * 36);
+          spawnCookieParticles(newX, landingY, '#ffffff', 10);
+          cookiestackState.popups.push({
+            x: newX,
+            y: landingY - 12,
+            text: 'Lecker!',
+            color: '#6ee7b7',
+            life: 0.8,
+          });
+        } else {
+          cookiestackState.lives = Math.max(0, cookiestackState.lives - 1);
+          music.playLockedFeedback();
+          spawnCookieParticles(act.x, landingY, '#f8fafc', 16);
+          cookiestackState.popups.push({
+            x: act.x,
+            y: Math.max(70, landingY - 14),
+            text: 'Daneben!',
+            color: '#fda4af',
+            life: 0.9,
+          });
+          if (cookiestackState.lives <= 0) {
+            cookiestackState.active = null;
+            updateCookiestackHud();
+            endCookiestackRound(false);
+            return;
+          }
+          spawnNextActiveCookie();
+          updateCookiestackHud();
+          return;
+        }
+
+        if (placed.length >= cookiestackState.targetCount) {
+          cookiestackState.active = null;
+          updateCookiestackHud();
+          endCookiestackRound(true);
+          return;
+        }
+
+        spawnNextActiveCookie();
+        updateCookiestackHud();
+      }
+
+      function stepCookiestackLoop(now) {
+        if (!cookiestackState || cookiestackState.status !== 'playing') return;
+        const dt = Math.min(0.05, Math.max(0.001, (now - cookiestackState.lastTime) / 1000));
+        cookiestackState.lastTime = now;
+        cookiestackState.elapsed += dt;
+
+        // Sanfter vertikaler Kamera-Versatz, wenn der Turm höher wird
+        const desiredCamY = Math.max(0, (cookiestackState.placed.length - 3) * 20);
+        cookiestackState.camY += (desiredCamY - cookiestackState.camY) * Math.min(1, dt * 6);
+
+        if (cookiestackState.active) {
+          const act = cookiestackState.active;
+          act.x += act.vx * dt;
+          const minX = 140;
+          const maxX = 620;
+          if (act.x <= minX) {
+            act.x = minX;
+            act.vx = Math.abs(act.vx);
+          } else if (act.x >= maxX) {
+            act.x = maxX;
+            act.vx = -Math.abs(act.vx);
+          }
+        }
+
+        cookiestackState.particles = cookiestackState.particles.filter((p) => {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 260 * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        cookiestackState.popups = cookiestackState.popups.filter((p) => {
+          p.y -= 32 * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        drawCookiestackScene();
+        cookiestackState.rafId = window.requestAnimationFrame(stepCookiestackLoop);
+      }
+
+      function startCookiestackRound() {
+        if (!cookiestackState) return;
+        clearCookiestackTimers();
+        cookiestackState.placed = [];
+        cookiestackState.lives = cookiestackState.maxLives;
+        cookiestackState.camY = 0;
+        cookiestackState.particles = [];
+        cookiestackState.popups = [];
+        cookiestackState.status = 'playing';
+        cookiestackState.lastTime = performance.now();
+        el.cookiestackStartOverlay.classList.add('hidden');
+        el.cookiestackEndOverlay.classList.add('hidden');
+        spawnNextActiveCookie();
+        updateCookiestackHud();
+        drawCookiestackScene();
+        cookiestackState.rafId = window.requestAnimationFrame(stepCookiestackLoop);
+      }
+
+      function openCookiestackModal(door, focusCamera) {
+        if (!door.cookiestack) return;
+        clearCookiestackTimers();
+        cookiestackState = {
+          door,
+          focusCamera,
+          targetCount: door.cookiestack.targetCount || 8,
+          maxLives: door.cookiestack.maxLives || 3,
+          lives: door.cookiestack.maxLives || 3,
+          placed: [],
+          active: null,
+          camY: 0,
+          particles: [],
+          popups: [],
+          elapsed: 0,
+          lastTime: performance.now(),
+          status: 'idle',
+          rafId: 0,
+        };
+        el.cookiestackEyebrow.textContent = `Türchen ${door.day} · Minispiel`;
+        el.cookiestackTitle.textContent = door.cookiestack.title;
+        el.cookiestackIntro.textContent = door.cookiestack.intro;
+        el.cookiestackStartOverlay.classList.remove('hidden');
+        el.cookiestackEndOverlay.classList.add('hidden');
+        updateCookiestackHud();
+        drawCookiestackScene();
+        el.cookiestackModal.classList.remove('hidden');
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -16879,6 +17480,12 @@
           ) {
             closeSudokuModal();
           }
+          if (
+            cookiestackState &&
+            !checkDoorUnlock(cookiestackState.door.day, activeDate, false).unlocked
+          ) {
+            closeCookiestackModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -17060,6 +17667,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openSudokuModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.cookiestack) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openCookiestackModal(content, focusCamera);
           return;
         }
 
@@ -17342,6 +17956,17 @@
         });
       }
 
+      el.cookiestackCloseBtn.addEventListener('click', closeCookiestackModal);
+      el.cookiestackStartBtn.addEventListener('click', startCookiestackRound);
+      el.cookiestackRetryBtn.addEventListener('click', startCookiestackRound);
+      el.cookiestackContinueBtn.addEventListener('click', finishCookiestackGame);
+      el.cookiestackDropBtn.addEventListener('click', dropActiveCookie);
+      el.cookiestackCanvas.addEventListener('pointerdown', (e) => {
+        if (!cookiestackState || cookiestackState.status !== 'playing') return;
+        e.preventDefault();
+        dropActiveCookie();
+      });
+
       function skipMiniGame(gameKey) {
         if (gameKey === 'riddle') {
           if (!riddleState) return;
@@ -17378,6 +18003,8 @@
           finishRhythmGame();
         } else if (gameKey === 'sudoku') {
           finishSudokuGame();
+        } else if (gameKey === 'cookiestack') {
+          finishCookiestackGame();
         }
       }
 
@@ -17495,6 +18122,7 @@
         closeWordsearchModal();
         closeRhythmModal();
         closeSudokuModal();
+        closeCookiestackModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -17528,6 +18156,7 @@
         closeWordsearchModal();
         closeRhythmModal();
         closeSudokuModal();
+        closeCookiestackModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
@@ -17559,6 +18188,12 @@
           } else if (e.key === 'Backspace' || e.key === 'Delete') {
             e.preventDefault();
             handleSudokuSymbolSelect(0);
+          }
+        }
+        if (cookiestackState && cookiestackState.status === 'playing' && !e.repeat) {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            dropActiveCookie();
           }
         }
         if (icerinkState && !icerinkState.won) {
