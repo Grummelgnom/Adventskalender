@@ -23,3 +23,61 @@
 .font-display {
   font-family: var(--font-display);
 }
+
+@keyframes lamettaShimmer {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(1.6deg);
+  }
+}
+
+.lametta-strand {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: lamettaShimmer 3.6s ease-in-out infinite;
+}
+
+.lametta-strand--alt {
+  animation-duration: 4.3s;
+  animation-delay: -1.4s;
+}
+
+@keyframes titleCharCycle {
+  0%,
+  100% {
+    color: #ffe38e;
+  }
+  20% {
+    color: #ff8e8e;
+  }
+  40% {
+    color: #f8fafc;
+  }
+  60% {
+    color: #8cf0bc;
+  }
+  80% {
+    color: #f9c25b;
+  }
+}
+
+.title-char {
+  display: inline-block;
+  animation: titleCharCycle 7.5s ease-in-out infinite;
+  text-shadow:
+    0 2px 12px rgba(4, 9, 20, 0.92),
+    0 0 16px rgba(244, 199, 103, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lametta-strand,
+  .title-char {
+    animation: none;
+  }
+}
+

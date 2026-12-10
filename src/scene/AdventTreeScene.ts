@@ -1,7 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { getDoorContent } from '../calendar/adventData';
+import { GREETING_FONT_DATA } from './greetingFont';
 import { buildSurpriseMesh } from './surprises';
 import {
   createContactShadowTexture,
@@ -93,7 +96,7 @@ export class AdventTreeScene {
 
   private frameId = 0;
   private disposed = false;
-  private clock = new THREE.Clock();
+  private timer = new THREE.Timer();
   private cameraAnimActive = false;
 
   private pointerDownPos = { x: 0, y: 0 };
@@ -123,7 +126,7 @@ export class AdventTreeScene {
     );
     this.renderer.setSize(width, height);
     this.renderer.shadowMap.enabled = !this.isSoftwareGl;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
     this.renderer.domElement.style.display = 'block';
     this.renderer.domElement.style.width = '100%';
@@ -174,7 +177,8 @@ export class AdventTreeScene {
       this.renderer.compile(this.scene, this.camera);
     }
 
-    this.clock.start();
+    this.timer.connect(document);
+    this.timer.reset();
     this.startLoop();
   }
 
@@ -436,6 +440,130 @@ export class AdventTreeScene {
       post.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
       this.scene.add(post);
     }
+
+    // 3D-Weihnachtsgrußtafel im Vordergrund vor dem Baum ("Frohe Adventszeit mein Knutschkügelchen")
+    const greetingFont = new FontLoader().parse(GREETING_FONT_DATA);
+    const plaqueGroup = new THREE.Group();
+    const plaqueBoardMat = new THREE.MeshStandardMaterial({
+      color: 0x3b1d12,
+      roughness: 0.62,
+      metalness: 0.08,
+    });
+    const plaqueGoldMat = new THREE.MeshStandardMaterial({
+      color: 0xffdf7a,
+      emissive: 0xd98a1e,
+      emissiveIntensity: 0.48,
+      roughness: 0.18,
+      metalness: 0.9,
+    });
+    const plaqueFrameMat = new THREE.MeshStandardMaterial({
+      color: 0xe6be69,
+      roughness: 0.25,
+      metalness: 0.88,
+    });
+    const plaqueBerryMat = new THREE.MeshStandardMaterial({
+      color: 0xb81d2f,
+      roughness: 0.35,
+    });
+    const plaquePineMat = new THREE.MeshStandardMaterial({
+      color: 0x165232,
+      roughness: 0.78,
+    });
+    this.disposables.push(
+      plaqueBoardMat,
+      plaqueGoldMat,
+      plaqueFrameMat,
+      plaqueBerryMat,
+      plaquePineMat,
+    );
+
+    const postGeo = new THREE.CylinderGeometry(0.036, 0.048, 0.87, 10);
+    const finialGeo = new THREE.SphereGeometry(0.054, 12, 10);
+    this.disposables.push(postGeo, finialGeo);
+    for (const px of [-0.9, 0.9]) {
+      const support = new THREE.Mesh(postGeo, plaqueBoardMat);
+      support.position.set(px, 0.435, -0.05);
+      support.castShadow = true;
+      const finial = new THREE.Mesh(finialGeo, plaqueFrameMat);
+      finial.position.set(px, 0.89, -0.05);
+      plaqueGroup.add(support, finial);
+    }
+
+    const panelTilt = new THREE.Group();
+    panelTilt.position.set(0, 0.82, 0.02);
+    panelTilt.rotation.x = -0.26;
+
+    const boardGeo = new THREE.BoxGeometry(2.16, 0.5, 0.055);
+    const boardMesh = new THREE.Mesh(boardGeo, plaqueBoardMat);
+    boardMesh.castShadow = true;
+    boardMesh.receiveShadow = true;
+    panelTilt.add(boardMesh);
+    this.disposables.push(boardGeo);
+
+    const hBarGeo = new THREE.BoxGeometry(2.22, 0.04, 0.072);
+    const vBarGeo = new THREE.BoxGeometry(0.04, 0.54, 0.072);
+    const snowCapGeo = new THREE.BoxGeometry(2.2, 0.038, 0.085);
+    this.disposables.push(hBarGeo, vBarGeo, snowCapGeo);
+
+    const topBar = new THREE.Mesh(hBarGeo, plaqueFrameMat);
+    topBar.position.y = 0.25;
+    const botBar = new THREE.Mesh(hBarGeo, plaqueFrameMat);
+    botBar.position.y = -0.25;
+    const leftBar = new THREE.Mesh(vBarGeo, plaqueFrameMat);
+    leftBar.position.x = -1.09;
+    const rightBar = new THREE.Mesh(vBarGeo, plaqueFrameMat);
+    rightBar.position.x = 1.09;
+    const topSnow = new THREE.Mesh(snowCapGeo, bgSnowMat);
+    topSnow.position.y = 0.285;
+    panelTilt.add(topBar, botBar, leftBar, rightBar, topSnow);
+
+    const sprigGeo = new THREE.TorusGeometry(0.055, 0.018, 6, 10);
+    const berryGeo = new THREE.SphereGeometry(0.022, 8, 8);
+    this.disposables.push(sprigGeo, berryGeo);
+    for (const sx of [-1.04, 1.04]) {
+      const sprig = new THREE.Mesh(sprigGeo, plaquePineMat);
+      sprig.position.set(sx, 0.235, 0.042);
+      const berry = new THREE.Mesh(berryGeo, plaqueBerryMat);
+      berry.position.set(sx, 0.235, 0.062);
+      panelTilt.add(sprig, berry);
+    }
+
+    const line1Geo = new TextGeometry('Frohe Adventszeit', {
+      font: greetingFont,
+      size: 0.122,
+      depth: 0.036,
+      curveSegments: 5,
+      bevelEnabled: true,
+      bevelThickness: 0.006,
+      bevelSize: 0.0045,
+      bevelSegments: 2,
+    });
+    line1Geo.center();
+    const line1Mesh = new THREE.Mesh(line1Geo, plaqueGoldMat);
+    line1Mesh.position.set(0, 0.095, 0.042);
+    line1Mesh.castShadow = true;
+
+    const line2Geo = new TextGeometry('mein Knutschkügelchen', {
+      font: greetingFont,
+      size: 0.106,
+      depth: 0.036,
+      curveSegments: 5,
+      bevelEnabled: true,
+      bevelThickness: 0.006,
+      bevelSize: 0.0045,
+      bevelSegments: 2,
+    });
+    line2Geo.center();
+    const line2Mesh = new THREE.Mesh(line2Geo, plaqueGoldMat);
+    line2Mesh.position.set(0, -0.095, 0.042);
+    line2Mesh.castShadow = true;
+
+    panelTilt.add(line1Mesh, line2Mesh);
+    this.disposables.push(line1Geo, line2Geo);
+
+    plaqueGroup.add(panelTilt);
+    plaqueGroup.position.set(0, 0, 2.28);
+    this.scene.add(plaqueGroup);
   }
 
   private buildAdventTree(): void {
@@ -1219,10 +1347,11 @@ export class AdventTreeScene {
       }
     };
 
-    const tick = () => {
+    const tick = (timestamp?: number) => {
       if (this.disposed) return;
-      const dt = Math.min(0.1, this.clock.getDelta());
-      const elapsed = this.clock.elapsedTime;
+      this.timer.update(timestamp);
+      const dt = Math.min(0.1, this.timer.getDelta());
+      const elapsed = this.timer.getElapsed();
 
       this.updateScene(dt, elapsed);
       this.controls.update();
@@ -1345,6 +1474,7 @@ export class AdventTreeScene {
     this.disposed = true;
     cancelAnimationFrame(this.frameId);
     clearTimeout(this.frameId);
+    this.timer.dispose();
     this.controls.dispose();
     for (const d of this.disposables) {
       d.dispose();

@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rumpelqueens 3D Adventskalender - vom Zausel aus Heidelberg</title>
+    <title>Rumpelqueens Adventskalender 2026</title>
     <meta
       name="description"
-      content="Rumpelqueens interaktiver 3D-Adventskalender vom Zausel aus Heidelberg mit drehbarem Weihnachtsbaum, 24 animierten Türchen, Schneefall und Weihnachtsmusik."
+      content="Rumpelqueens interaktiver 3D-Adventskalender 2026 mit drehbarem Weihnachtsbaum, 24 animierten Türchen, Schneefall und Weihnachtsmusik."
     />
     <meta
       property="og:title"
-      content="Rumpelqueens 3D Adventskalender - vom Zausel aus Heidelberg"
+      content="Rumpelqueens Adventskalender 2026"
     />
     <meta
       property="og:description"
@@ -27,8 +27,8 @@
     <script type="importmap">
       {
         "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
         }
       }
     </script>
@@ -97,7 +97,7 @@
         height: 100%;
       }
 
-      /* Kopfzeile */
+      /* Kopfzeile — zentriert über der Szene mit weihnachtlichem Schmuck */
       .app-header {
         position: absolute;
         top: 0;
@@ -105,37 +105,150 @@
         right: 0;
         z-index: 10;
         display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 1rem 1.25rem;
+        justify-content: center;
+        padding: 0.45rem 0.9rem 0;
         pointer-events: none;
       }
 
       .header-brand {
         pointer-events: auto;
-        max-width: min(740px, 84vw);
-        text-shadow: 0 2px 10px rgba(4, 9, 20, 0.85), 0 1px 3px rgba(4, 9, 20, 0.95);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: min(820px, 94vw);
+        text-shadow:
+          0 2px 12px rgba(4, 9, 20, 0.92),
+          0 1px 4px rgba(4, 9, 20, 0.98);
+      }
+
+      .header-garland {
+        width: min(460px, 86vw);
+        height: 20px;
+        margin-bottom: -2px;
+        overflow: visible;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 6px rgba(4, 9, 20, 0.75));
+      }
+
+      @keyframes lamettaShimmer {
+        0%,
+        100% {
+          opacity: 0.62;
+          transform: rotate(-1.6deg);
+        }
+        50% {
+          opacity: 1;
+          transform: rotate(1.6deg);
+        }
+      }
+
+      .lametta-strand {
+        transform-box: fill-box;
+        transform-origin: top center;
+        animation: lamettaShimmer 3.6s ease-in-out infinite;
+      }
+
+      .lametta-strand--alt {
+        animation-duration: 4.3s;
+        animation-delay: -1.4s;
+      }
+
+      @keyframes titleCharCycle {
+        0%,
+        100% {
+          color: #ffe38e;
+        }
+        20% {
+          color: #ff8e8e;
+        }
+        40% {
+          color: #f8fafc;
+        }
+        60% {
+          color: #8cf0bc;
+        }
+        80% {
+          color: #f9c25b;
+        }
       }
 
       .app-title {
         margin: 0;
         font-family: var(--font-display);
-        font-size: 1.25rem;
-        font-weight: 600;
-        line-height: 1.2;
-        letter-spacing: -0.015em;
-        color: var(--text-main);
+        font-size: clamp(1.25rem, 4.4vw, 1.48rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: 0.01em;
+        color: #ffe38e;
+        text-wrap: balance;
+      }
+
+      .title-word {
+        display: inline-block;
+        white-space: nowrap;
+      }
+
+      .title-char {
+        display: inline-block;
+        animation: titleCharCycle 7.5s ease-in-out infinite;
+        animation-delay: calc(var(--char-i, 0) * -0.24s);
+        text-shadow:
+          0 2px 12px rgba(4, 9, 20, 0.92),
+          0 0 16px rgba(244, 199, 103, 0.16);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lametta-strand,
+        .title-char {
+          animation: none;
+        }
+        .title-char:nth-child(3n + 1) {
+          color: #ffe38e;
+        }
+        .title-char:nth-child(3n + 2) {
+          color: #ff9494;
+        }
+        .title-char:nth-child(3n) {
+          color: #96f0c1;
+        }
       }
 
       .app-meta {
-        margin-top: 0.2rem;
+        margin-top: 0.28rem;
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
-        gap: 0.45rem;
-        font-size: 0.75rem;
-        color: var(--text-soft);
+        gap: 0.42rem;
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: #d7e3f7;
+      }
+
+      .meta-date {
+        color: #f6cf78;
+        font-weight: 600;
+      }
+
+      .meta-count {
+        color: #9beec3;
+        font-weight: 600;
+      }
+
+      .meta-hint {
+        color: #d4e2f8;
+      }
+
+      .meta-sep {
+        color: rgba(244, 199, 103, 0.72);
+        font-size: 0.72rem;
+      }
+
+      @media (max-width: 440px) {
+        .meta-sep--second {
+          display: none;
+        }
       }
 
       .admin-badge {
@@ -172,6 +285,9 @@
       }
 
       .header-badges {
+        position: absolute;
+        top: 5.2rem;
+        right: 0.75rem;
         display: flex;
         flex-direction: column;
         align-items: flex-end;
@@ -220,7 +336,7 @@
       .door-notice {
         pointer-events: none;
         position: absolute;
-        top: 5rem;
+        top: 6.1rem;
         left: 50%;
         z-index: 20;
         transform: translateX(-50%);
@@ -851,10 +967,18 @@
 
       @media (min-width: 640px) {
         .app-header {
-          padding: 1.25rem 1.75rem;
+          padding: 0.65rem 1.75rem 0;
+        }
+        .header-garland {
+          width: min(560px, 76vw);
+          height: 24px;
+        }
+        .header-badges {
+          top: 1.05rem;
+          right: 1.5rem;
         }
         .app-title {
-          font-size: 1.65rem;
+          font-size: 1.72rem;
         }
         .app-meta {
           font-size: 0.875rem;
@@ -880,7 +1004,7 @@
 
       @media (min-width: 1024px) {
         .app-title {
-          font-size: 1.875rem;
+          font-size: 2rem;
         }
       }
 
@@ -3769,18 +3893,92 @@
         aria-label="Interaktiver 3D-Weihnachtsbaum mit 24 Türchen"
       ></div>
 
-      <!-- Dezente Kopfzeile oben links — 100% freie Mitte für den Baum -->
+      <!-- Festlich geschmückte Kopfzeile mittig über der Szene -->
       <header class="app-header">
         <div class="header-brand">
+          <svg
+            class="header-garland"
+            viewBox="0 0 640 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="tinsel-gold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e5b84b" />
+                <stop offset="25%" stop-color="#fff0b3" />
+                <stop offset="50%" stop-color="#f4c767" />
+                <stop offset="75%" stop-color="#ffe7a3" />
+                <stop offset="100%" stop-color="#e5b84b" />
+              </linearGradient>
+              <linearGradient id="lametta-silver" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff6d6" stop-opacity="0.95" />
+                <stop offset="55%" stop-color="#e2e8f0" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#f4c767" stop-opacity="0.15" />
+              </linearGradient>
+            </defs>
+            <!-- Tannengirlande -->
+            <path
+              d="M 14 23 Q 320 0 626 23"
+              stroke="#195937"
+              stroke-width="5.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 14 23 Q 320 0 626 23"
+              stroke="#2a7a4f"
+              stroke-width="2.4"
+              stroke-dasharray="4 7"
+              stroke-linecap="round"
+            />
+            <!-- Schimmerndes Lametta-Band -->
+            <path
+              d="M 20 24 Q 320 2 620 24"
+              stroke="url(#tinsel-gold)"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <!-- Herabhängende Lametta-Fäden links -->
+            <g stroke="url(#lametta-silver)" stroke-width="1.45" stroke-linecap="round">
+              <line class="lametta-strand" x1="18" y1="23" x2="15" y2="40" />
+              <line class="lametta-strand lametta-strand--alt" x1="28" y1="22" x2="26" y2="37" />
+              <line class="lametta-strand" x1="38" y1="21" x2="39" y2="39" />
+              <line class="lametta-strand lametta-strand--alt" x1="50" y1="20" x2="48" y2="34" />
+              <line class="lametta-strand" x1="62" y1="19" x2="63" y2="35" />
+              <line class="lametta-strand lametta-strand--alt" x1="78" y1="17" x2="77" y2="31" />
+              <line class="lametta-strand" x1="98" y1="16" x2="96" y2="27" />
+              <line class="lametta-strand lametta-strand--alt" x1="126" y1="14" x2="127" y2="24" />
+              <line class="lametta-strand" x1="162" y1="13" x2="161" y2="21" />
+            </g>
+            <!-- Herabhängende Lametta-Fäden rechts -->
+            <g stroke="url(#lametta-silver)" stroke-width="1.45" stroke-linecap="round">
+              <line class="lametta-strand lametta-strand--alt" x1="478" y1="13" x2="479" y2="21" />
+              <line class="lametta-strand" x1="514" y1="14" x2="513" y2="24" />
+              <line class="lametta-strand lametta-strand--alt" x1="542" y1="16" x2="544" y2="27" />
+              <line class="lametta-strand" x1="562" y1="17" x2="563" y2="31" />
+              <line class="lametta-strand lametta-strand--alt" x1="578" y1="19" x2="577" y2="35" />
+              <line class="lametta-strand" x1="590" y1="20" x2="592" y2="34" />
+              <line class="lametta-strand lametta-strand--alt" x1="602" y1="21" x2="601" y2="39" />
+              <line class="lametta-strand" x1="612" y1="22" x2="614" y2="37" />
+              <line class="lametta-strand lametta-strand--alt" x1="622" y1="23" x2="625" y2="40" />
+            </g>
+            <!-- Kleine Weihnachtskugeln & Stern -->
+            <circle cx="48" cy="22" r="3.4" fill="#e64856" />
+            <circle cx="114" cy="17" r="3.1" fill="#fbd369" />
+            <circle cx="204" cy="14" r="3.2" fill="#e64856" />
+            <path d="M 320 4 L 322.1 9.4 L 327.6 11.5 L 322.1 13.6 L 320 19 L 317.9 13.6 L 312.4 11.5 L 317.9 9.4 Z" fill="#ffe794" />
+            <circle cx="436" cy="14" r="3.2" fill="#e64856" />
+            <circle cx="526" cy="17" r="3.1" fill="#fbd369" />
+            <circle cx="592" cy="22" r="3.4" fill="#e64856" />
+          </svg>
           <h1 class="app-title">
-            Rumpelqueens 3D Adventskalender - vom Zausel aus Heidelberg
+            <span class="title-word"><span class="title-char" style="--char-i: 0">R</span><span class="title-char" style="--char-i: 1">u</span><span class="title-char" style="--char-i: 2">m</span><span class="title-char" style="--char-i: 3">p</span><span class="title-char" style="--char-i: 4">e</span><span class="title-char" style="--char-i: 5">l</span><span class="title-char" style="--char-i: 6">q</span><span class="title-char" style="--char-i: 7">u</span><span class="title-char" style="--char-i: 8">e</span><span class="title-char" style="--char-i: 9">e</span><span class="title-char" style="--char-i: 10">n</span><span class="title-char" style="--char-i: 11">s</span></span> <span class="title-word"><span class="title-char" style="--char-i: 12">A</span><span class="title-char" style="--char-i: 13">d</span><span class="title-char" style="--char-i: 14">v</span><span class="title-char" style="--char-i: 15">e</span><span class="title-char" style="--char-i: 16">n</span><span class="title-char" style="--char-i: 17">t</span><span class="title-char" style="--char-i: 18">s</span><span class="title-char" style="--char-i: 19">k</span><span class="title-char" style="--char-i: 20">a</span><span class="title-char" style="--char-i: 21">l</span><span class="title-char" style="--char-i: 22">e</span><span class="title-char" style="--char-i: 23">n</span><span class="title-char" style="--char-i: 24">d</span><span class="title-char" style="--char-i: 25">e</span><span class="title-char" style="--char-i: 26">r</span></span> <span class="title-word"><span class="title-char" style="--char-i: 27">2</span><span class="title-char" style="--char-i: 28">0</span><span class="title-char" style="--char-i: 29">2</span><span class="title-char" style="--char-i: 30">6</span></span>
           </h1>
           <div class="app-meta">
-            <span id="date-label"></span>
-            <span aria-hidden="true">·</span>
-            <span id="open-count-label" class="tabular-nums">0 von 24 geöffnet</span>
-            <span aria-hidden="true">·</span>
-            <span>Drehen &amp; Zoomen mit der Maus</span>
+            <span id="date-label" class="meta-date"></span>
+            <span aria-hidden="true" class="meta-sep">✦</span>
+            <span id="open-count-label" class="tabular-nums meta-count">0 von 24 geöffnet</span>
+            <span aria-hidden="true" class="meta-sep meta-sep--second">✦</span>
+            <span class="meta-hint">Drehen &amp; Zoomen mit der Maus</span>
             <span
               id="admin-badge"
               data-testid="admin-badge"
@@ -6014,6 +6212,8 @@
       import * as THREE from 'three';
       import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
       import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+      import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+      import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
       /* =========================================================================
        * 1. KONFIGURATION & MODULARE INHALTE FÜR ALLE 24 TÜRCHEN
@@ -9428,7 +9628,7 @@
 
           this.frameId = 0;
           this.disposed = false;
-          this.clock = new THREE.Clock();
+          this.timer = new THREE.Timer();
           this.cameraAnimActive = false;
           this.followedCritterId = null;
           this.followTransitionActive = false;
@@ -9458,7 +9658,7 @@
           );
           this.renderer.setSize(width, height);
           this.renderer.shadowMap.enabled = !this.isSoftwareGl;
-          this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
           this.renderer.domElement.style.display = 'block';
           this.renderer.domElement.style.width = '100%';
@@ -9509,7 +9709,8 @@
             this.renderer.compile(this.scene, this.camera);
           }
 
-          this.clock.start();
+          this.timer.connect(document);
+          this.timer.reset();
           this.startLoop();
         }
 
@@ -9941,6 +10142,117 @@
           signGroup.position.set(4.8, getSnowGroundHeight(4.8, 4.6), 4.6);
           signGroup.rotation.y = -0.55;
           this.scene.add(signGroup);
+
+          // 3D-Weihnachtsgrußtafel vorne vor dem Baum ("Frohe Adventszeit mein Knutschkügelchen")
+          const GREETING_FONT_DATA = {"familyName":"DejaVu Serif Bold Subset","resolution":2048,"ascender":1923,"descender":-480,"underlinePosition":-120,"underlineThickness":100,"boundingBox":{"xMin":-1712,"yMin":-797,"xMax":3797,"yMax":2345},"original_font_information":{},"glyphs":{" ":{"ha":713,"o":""},"?":{"ha":1200,"o":"m 342 162 q 398 296 342 240 q 532 352 454 352 q 667 296 611 352 q 723 162 723 240 q 667 27 723 83 q 532 -29 611 -29 q 398 27 454 -29 q 342 162 342 83 m 133 1452 q 369 1503 257 1486 q 586 1520 481 1520 q 973 1410 838 1520 q 1108 1094 1108 1299 q 978 776 1108 892 q 602 641 847 659 l 602 436 l 463 436 l 463 735 q 668 870 603 778 q 733 1116 733 962 q 672 1334 733 1260 q 492 1407 611 1407 q 322 1341 382 1407 q 254 1145 263 1275 l 133 1145 l 133 1452"},"A":{"ha":1589,"o":"m -16 0 l -16 121 l 106 121 l 668 1493 l 907 1493 l 1470 121 l 1612 121 l 1612 0 l 913 0 l 913 121 l 1059 121 l 936 426 l 375 426 l 250 121 l 428 121 l 428 0 l -16 0 m 424 547 l 887 547 l 657 1118 l 424 547"},"F":{"ha":1454,"o":"m 96 0 l 96 121 l 287 121 l 287 1372 l 96 1372 l 96 1493 l 1427 1493 l 1427 1141 l 1290 1141 l 1290 1356 l 674 1356 l 674 877 l 1053 877 l 1053 1067 l 1190 1067 l 1190 551 l 1053 551 l 1053 741 l 674 741 l 674 121 l 909 121 l 909 0 l 96 0"},"K":{"ha":1780,"o":"m 96 0 l 96 121 l 287 121 l 287 1372 l 96 1372 l 96 1493 l 864 1493 l 864 1372 l 672 1372 l 672 827 l 1305 1372 l 1145 1372 l 1145 1493 l 1702 1493 l 1702 1372 l 1503 1372 l 967 911 l 1696 121 l 1843 121 l 1843 0 l 1337 0 l 672 725 l 672 121 l 864 121 l 864 0 l 96 0"},"c":{"ha":1247,"o":"m 1155 332 q 1000 60 1117 150 q 680 -29 882 -29 q 240 118 396 -29 q 84 532 84 265 q 238 944 84 796 q 666 1092 392 1092 q 890 1071 777 1092 q 1120 1008 1003 1050 l 1120 713 l 1008 713 q 929 914 992 848 q 752 979 866 979 q 542 879 604 979 q 479 532 479 779 q 540 188 479 291 q 739 84 601 84 q 910 148 846 84 q 989 332 975 212 l 1155 332"},"d":{"ha":1432,"o":"m 879 479 l 879 584 q 831 853 879 770 q 678 936 783 936 q 524 848 568 936 q 479 532 479 761 q 524 215 479 303 q 678 127 569 127 q 831 210 783 127 q 879 479 879 293 m 1233 121 l 1384 121 l 1384 0 l 879 0 l 879 135 q 758 12 834 52 q 569 -29 681 -29 q 214 121 343 -29 q 84 532 84 271 q 214 943 84 794 q 569 1092 343 1092 q 758 1052 681 1092 q 879 928 834 1011 l 879 1436 l 727 1436 l 727 1556 l 1233 1556 l 1233 121"},"e":{"ha":1303,"o":"m 821 600 q 782 894 821 810 q 649 979 743 979 q 518 896 558 979 q 479 618 479 813 l 479 600 l 821 600 m 1210 481 l 479 481 l 479 473 q 541 176 479 267 q 741 84 603 84 q 927 145 856 84 q 1018 322 998 206 l 1184 322 q 1013 56 1141 141 q 655 -29 885 -29 q 232 116 379 -29 q 84 532 84 262 q 235 944 84 796 q 655 1092 386 1092 q 1060 936 919 1092 q 1210 481 1201 781"},"g":{"ha":1432,"o":"m 1233 942 l 1233 14 q 1074 -332 1233 -210 q 623 -455 914 -455 q 408 -438 517 -455 q 184 -389 299 -422 l 184 -135 l 297 -135 q 382 -291 312 -240 q 580 -342 451 -342 q 812 -264 744 -342 q 879 14 879 -185 l 879 135 q 758 12 834 52 q 569 -29 681 -29 q 214 121 343 -29 q 84 532 84 271 q 214 943 84 794 q 569 1092 343 1092 q 758 1052 681 1092 q 879 928 834 1011 l 879 1063 l 1384 1063 l 1384 942 l 1233 942 m 879 584 q 831 853 879 770 q 678 936 783 936 q 524 848 568 936 q 479 532 479 761 q 524 215 479 303 q 678 127 569 127 q 831 210 783 127 q 879 479 879 293 l 879 584"},"h":{"ha":1489,"o":"m 70 0 l 70 121 l 221 121 l 221 1436 l 63 1436 l 63 1556 l 575 1556 l 575 913 q 721 1050 639 1008 q 928 1092 803 1092 q 1198 986 1107 1092 q 1290 676 1290 881 l 1290 121 l 1442 121 l 1442 0 l 807 0 l 807 121 l 936 121 l 936 686 q 902 874 936 821 q 782 926 867 926 q 625 848 675 926 q 575 598 575 769 l 575 121 l 705 121 l 705 0 l 70 0"},"i":{"ha":778,"o":"m 188 1364 q 244 1500 188 1445 q 381 1556 300 1556 q 516 1500 460 1556 q 571 1364 571 1445 q 516 1230 571 1285 q 381 1174 460 1174 q 244 1229 300 1174 q 188 1364 188 1284 m 575 121 l 727 121 l 727 0 l 70 0 l 70 121 l 221 121 l 221 942 l 70 942 l 70 1063 l 575 1063 l 575 121"},"k":{"ha":1419,"o":"m 709 0 l 70 0 l 70 121 l 221 121 l 221 1436 l 70 1436 l 70 1556 l 575 1556 l 575 557 l 1004 942 l 877 942 l 877 1063 l 1362 1063 l 1362 942 l 1165 942 l 891 696 l 1339 121 l 1454 121 l 1454 0 l 844 0 l 844 121 l 969 121 l 674 500 l 575 412 l 575 121 l 709 121 l 709 0"},"l":{"ha":778,"o":"m 575 121 l 727 121 l 727 0 l 70 0 l 70 121 l 221 121 l 221 1436 l 70 1436 l 70 1556 l 575 1556 l 575 121"},"m":{"ha":2167,"o":"m 1243 889 q 1403 1044 1317 995 q 1604 1092 1489 1092 q 1878 988 1787 1092 q 1968 676 1968 885 l 1968 121 l 2120 121 l 2120 0 l 1487 0 l 1487 121 l 1614 121 l 1614 623 q 1584 874 1614 822 q 1470 926 1553 926 q 1324 854 1376 926 q 1272 647 1272 781 l 1272 121 l 1399 121 l 1399 0 l 791 0 l 791 121 l 918 121 l 918 623 q 887 874 918 822 q 774 926 856 926 q 627 854 679 926 q 575 647 575 781 l 575 121 l 702 121 l 702 0 l 70 0 l 70 121 l 221 121 l 221 942 l 70 942 l 70 1063 l 575 1063 l 575 913 q 717 1049 637 1006 q 907 1092 797 1092 q 1118 1042 1037 1092 q 1243 889 1199 993"},"n":{"ha":1489,"o":"m 70 0 l 70 121 l 221 121 l 221 942 l 70 942 l 70 1063 l 575 1063 l 575 913 q 721 1050 639 1008 q 928 1092 803 1092 q 1198 986 1107 1092 q 1290 676 1290 881 l 1290 121 l 1442 121 l 1442 0 l 807 0 l 807 121 l 936 121 l 936 686 q 902 874 936 821 q 782 926 867 926 q 625 848 675 926 q 575 598 575 769 l 575 121 l 705 121 l 705 0 l 70 0"},"o":{"ha":1366,"o":"m 684 84 q 842 180 796 84 q 887 532 887 276 q 842 884 887 788 q 684 979 797 979 q 525 882 571 979 q 479 532 479 786 q 525 181 479 278 q 684 84 571 84 m 684 -29 q 244 120 403 -29 q 84 532 84 270 q 244 944 84 795 q 684 1092 403 1092 q 1125 944 966 1092 q 1284 532 1284 795 q 1124 120 1284 270 q 684 -29 965 -29"},"r":{"ha":1079,"o":"m 1100 1075 l 1100 758 l 987 758 q 941 884 981 843 q 825 926 901 926 q 642 824 709 926 q 575 541 575 722 l 575 121 l 768 121 l 768 0 l 70 0 l 70 121 l 221 121 l 221 942 l 59 942 l 59 1063 l 575 1063 l 575 874 q 712 1038 627 985 q 922 1092 798 1092 q 998 1088 953 1092 q 1100 1075 1042 1083"},"s":{"ha":1153,"o":"m 96 31 l 96 328 l 209 328 q 298 146 223 209 q 502 84 373 84 q 668 122 610 84 q 725 229 725 159 q 688 328 725 293 q 547 389 652 363 l 401 426 q 162 544 236 467 q 88 750 88 620 q 208 1008 88 923 q 578 1092 328 1092 q 778 1076 672 1092 q 1014 1028 885 1061 l 1014 760 l 901 760 q 824 924 892 869 q 627 979 755 979 q 464 944 519 979 q 408 844 408 910 q 440 759 408 790 q 555 707 472 728 l 700 670 q 989 539 909 617 q 1069 322 1069 461 q 940 56 1069 142 q 541 -29 812 -29 q 331 -14 442 -29 q 96 31 220 1"},"t":{"ha":946,"o":"m 203 942 l 49 942 l 49 1063 l 203 1063 l 203 1393 l 557 1393 l 557 1063 l 852 1063 l 852 942 l 557 942 l 557 291 q 579 118 557 152 q 659 84 601 84 q 754 127 723 84 q 787 260 785 170 l 936 260 q 848 36 927 100 q 578 -29 770 -29 q 281 40 359 -29 q 203 291 203 108 l 203 942"},"u":{"ha":1489,"o":"m 1268 1063 l 1268 121 l 1419 121 l 1419 0 l 913 0 l 913 150 q 768 13 850 55 q 561 -29 686 -29 q 290 76 382 -29 q 199 387 199 182 l 199 942 l 47 942 l 47 1063 l 553 1063 l 553 442 q 586 190 553 244 q 707 137 619 137 q 864 216 814 137 q 913 467 913 295 l 913 942 l 784 942 l 784 1063 l 1268 1063"},"v":{"ha":1190,"o":"m 457 0 l 80 942 l -37 942 l -37 1063 l 573 1063 l 573 942 l 444 942 l 713 270 l 981 942 l 842 942 l 842 1063 l 1241 1063 l 1241 942 l 1118 942 l 741 0 l 457 0"},"z":{"ha":1163,"o":"m 72 0 l 72 121 l 682 946 l 223 946 l 223 764 l 104 764 l 104 1063 l 1094 1063 l 1094 944 l 483 119 l 975 119 l 975 311 l 1094 311 l 1094 0 l 72 0"},"ü":{"ha":1489,"o":"m 1268 1063 l 1268 121 l 1419 121 l 1419 0 l 913 0 l 913 150 q 768 13 850 55 q 561 -29 686 -29 q 290 76 382 -29 q 199 387 199 182 l 199 942 l 47 942 l 47 1063 l 553 1063 l 553 442 q 586 190 553 244 q 707 137 619 137 q 864 216 814 137 q 913 467 913 295 l 913 942 l 784 942 l 784 1063 l 1268 1063 m 336 1468 q 380 1571 336 1528 q 484 1614 424 1614 q 586 1571 544 1614 q 629 1468 629 1528 q 586 1364 629 1408 q 484 1321 543 1321 q 380 1365 424 1321 q 336 1468 336 1409 m 783 1468 q 826 1571 783 1528 q 930 1614 870 1614 q 1034 1571 990 1614 q 1078 1468 1078 1528 q 1034 1365 1078 1409 q 930 1321 990 1321 q 826 1365 870 1321 q 783 1468 783 1409"}}};
+          const greetingFont = new FontLoader().parse(GREETING_FONT_DATA);
+          const plaqueGroup = new THREE.Group();
+          const plaqueBoardMat = new THREE.MeshStandardMaterial({
+            color: 0x3b1d12,
+            roughness: 0.62,
+            metalness: 0.08,
+          });
+          const plaqueGoldMat = new THREE.MeshStandardMaterial({
+            color: 0xffdf7a,
+            emissive: 0xd98a1e,
+            emissiveIntensity: 0.48,
+            roughness: 0.18,
+            metalness: 0.9,
+          });
+          const plaqueFrameMat = new THREE.MeshStandardMaterial({
+            color: 0xe6be69,
+            roughness: 0.25,
+            metalness: 0.88,
+          });
+          this.disposables.push(plaqueBoardMat, plaqueGoldMat, plaqueFrameMat);
+
+          const postGeo = new THREE.CylinderGeometry(0.036, 0.048, 0.87, 10);
+          const finialGeo = new THREE.SphereGeometry(0.054, 12, 10);
+          this.disposables.push(postGeo, finialGeo);
+          for (const px of [-0.9, 0.9]) {
+            const support = new THREE.Mesh(postGeo, plaqueBoardMat);
+            support.position.set(px, 0.435, -0.05);
+            support.castShadow = true;
+            const finial = new THREE.Mesh(finialGeo, plaqueFrameMat);
+            finial.position.set(px, 0.89, -0.05);
+            plaqueGroup.add(support, finial);
+          }
+
+          const panelTilt = new THREE.Group();
+          panelTilt.position.set(0, 0.82, 0.02);
+          panelTilt.rotation.x = -0.26;
+
+          const boardGeo = new THREE.BoxGeometry(2.16, 0.5, 0.055);
+          const boardMesh = new THREE.Mesh(boardGeo, plaqueBoardMat);
+          boardMesh.castShadow = true;
+          boardMesh.receiveShadow = true;
+          panelTilt.add(boardMesh);
+          this.disposables.push(boardGeo);
+
+          const hBarGeo = new THREE.BoxGeometry(2.22, 0.04, 0.072);
+          const vBarGeo = new THREE.BoxGeometry(0.04, 0.54, 0.072);
+          const snowCapGeo = new THREE.BoxGeometry(2.2, 0.038, 0.085);
+          this.disposables.push(hBarGeo, vBarGeo, snowCapGeo);
+
+          const topBar = new THREE.Mesh(hBarGeo, plaqueFrameMat);
+          topBar.position.y = 0.25;
+          const botBar = new THREE.Mesh(hBarGeo, plaqueFrameMat);
+          botBar.position.y = -0.25;
+          const leftBar = new THREE.Mesh(vBarGeo, plaqueFrameMat);
+          leftBar.position.x = -1.09;
+          const rightBar = new THREE.Mesh(vBarGeo, plaqueFrameMat);
+          rightBar.position.x = 1.09;
+          const topSnow = new THREE.Mesh(snowCapGeo, bgSnowMat);
+          topSnow.position.y = 0.285;
+          panelTilt.add(topBar, botBar, leftBar, rightBar, topSnow);
+
+          const sprigGeo = new THREE.TorusGeometry(0.055, 0.018, 6, 10);
+          const berryGeo = new THREE.SphereGeometry(0.022, 8, 8);
+          this.disposables.push(sprigGeo, berryGeo);
+          for (const sx of [-1.04, 1.04]) {
+            const sprig = new THREE.Mesh(sprigGeo, wreathPineMat);
+            sprig.position.set(sx, 0.235, 0.042);
+            const berry = new THREE.Mesh(berryGeo, festiveRedMat);
+            berry.position.set(sx, 0.235, 0.062);
+            panelTilt.add(sprig, berry);
+          }
+
+          const line1Geo = new TextGeometry('Frohe Adventszeit', {
+            font: greetingFont,
+            size: 0.122,
+            depth: 0.036,
+            curveSegments: 5,
+            bevelEnabled: true,
+            bevelThickness: 0.006,
+            bevelSize: 0.0045,
+            bevelSegments: 2,
+          });
+          line1Geo.center();
+          const line1Mesh = new THREE.Mesh(line1Geo, plaqueGoldMat);
+          line1Mesh.position.set(0, 0.095, 0.042);
+          line1Mesh.castShadow = true;
+
+          const line2Geo = new TextGeometry('mein Knutschkügelchen', {
+            font: greetingFont,
+            size: 0.106,
+            depth: 0.036,
+            curveSegments: 5,
+            bevelEnabled: true,
+            bevelThickness: 0.006,
+            bevelSize: 0.0045,
+            bevelSegments: 2,
+          });
+          line2Geo.center();
+          const line2Mesh = new THREE.Mesh(line2Geo, plaqueGoldMat);
+          line2Mesh.position.set(0, -0.095, 0.042);
+          line2Mesh.castShadow = true;
+
+          panelTilt.add(line1Mesh, line2Mesh);
+          this.disposables.push(line1Geo, line2Geo);
+
+          plaqueGroup.add(panelTilt);
+          plaqueGroup.position.set(0, getSnowGroundHeight(0, 2.28), 2.28);
+          this.scene.add(plaqueGroup);
         }
 
         buildAdventTree() {
@@ -10679,6 +10991,7 @@
         static getCritterObstacles() {
           return [
             { x: 0, z: 0, r: 2.38 },
+            { x: 0, z: 2.75, r: 1.25 },
             { x: -5.7, z: -3.9, r: 1.05 },
             { x: 5.85, z: -3.55, r: 1.25 },
             { x: 4.8, z: 4.6, r: 0.72 },
@@ -10697,8 +11010,8 @@
             { x: -4.45, z: -3.05, lookX: -5.7, lookZ: -3.9 }, // Schneemann besuchen
             { x: 4.5, z: -2.65, lookX: 5.85, lookZ: -3.55 }, // Schlitten bewundern
             { x: 3.9, z: 3.85, lookX: 4.8, lookZ: 4.6 }, // Wegschild lesen
-            { x: -1.55, z: 2.85, lookX: 0, lookZ: 0 }, // Geschenke vorne links
-            { x: 1.55, z: 2.85, lookX: 0, lookZ: 0 }, // Geschenke vorne rechts
+            { x: -2.15, z: 2.7, lookX: 0, lookZ: 1.4 }, // Neben der Grußtafel links
+            { x: 2.15, z: 2.7, lookX: 0, lookZ: 1.4 }, // Neben der Grußtafel rechts
             { x: -3.8, z: 2.95, lookX: -5.4, lookZ: 3.9 }, // Zuckerstange links
             { x: 3.75, z: -4.45, lookX: Math.cos(Math.PI * 1.88) * 6.3, lookZ: Math.sin(Math.PI * 1.88) * 6.3 }, // Nord-Ost-Laterne
             { x: -3.65, z: 3.65, lookX: Math.cos(Math.PI * 0.75) * 6.3, lookZ: Math.sin(Math.PI * 0.75) * 6.3 }, // Süd-West-Laterne
@@ -10763,8 +11076,8 @@
           const contactTex = createContactShadowTexture();
           this.disposables.push(contactTex);
 
-          // Startwinkel so gewählt, dass die ersten beiden Tierchen direkt vorne links & rechts erscheinen
-          const frontAngles = [-0.62, 0.62];
+          // Startwinkel so gewählt, dass die ersten beiden Tierchen links & rechts der Grußtafel erscheinen
+          const frontAngles = [-0.88, 0.88];
 
           const placed = [];
 
@@ -10784,7 +11097,8 @@
                 const tooClose = placed.some(
                   (p) => Math.hypot(startX - p.x, startZ - p.z) < 1.05,
                 );
-                if (!tooClose) break;
+                const blocksPlaque = Math.hypot(startX, startZ - 2.75) < 1.55;
+                if (!tooClose && !blocksPlaque) break;
                 spawnAngle += 0.42;
                 spawnR = 2.65 + ((spawnR - 2.65 + 0.55) % 2.25);
                 startX = Math.sin(spawnAngle) * spawnR;
@@ -10793,7 +11107,7 @@
             }
             placed.push({ x: startX, z: startZ });
 
-            const orbitDir = i % 2 === 0 ? 1 : -1;
+            const orbitDir = i === 0 ? -1 : i === 1 ? 1 : (i % 2 === 0 ? 1 : -1);
             const nextAngle = spawnAngle + orbitDir * 0.85;
             const nextR = 2.85 + ((i + 1) % 3) * 0.62;
             const targetX = Math.sin(nextAngle) * nextR;
@@ -11110,10 +11424,11 @@
             }
           };
 
-          const tick = () => {
+          const tick = (timestamp) => {
             if (this.disposed) return;
-            const dt = Math.min(0.1, this.clock.getDelta());
-            const elapsed = this.clock.elapsedTime;
+            this.timer.update(timestamp);
+            const dt = Math.min(0.1, this.timer.getDelta());
+            const elapsed = this.timer.getElapsed();
 
             this.updateScene(dt, elapsed);
             this.controls.update();

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
@@ -338,20 +338,98 @@ export default function App() {
         aria-label="Interaktiver 3D-Weihnachtsbaum mit 24 Türchen"
       />
 
-      {/* Dezente Kopfzeile oben links — 100% freie Mitte für den Baum */}
-      <header className="pointer-events-none absolute top-0 left-0 right-0 z-10 flex items-start justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5">
-        <div className="pointer-events-auto max-w-[min(740px,84vw)]">
-          <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight leading-tight text-[#fdf6e7]">
-            Rumpelqueens 3D Adventskalender - vom Zausel aus Heidelberg
+      {/* Festlich geschmückte Kopfzeile mittig über der Szene */}
+      <header className="pointer-events-none absolute top-0 left-0 right-0 z-10 flex justify-center px-3.5 pt-2 sm:px-7 sm:pt-2.5">
+        <div className="pointer-events-auto flex max-w-[min(820px,94vw)] flex-col items-center text-center">
+          <svg
+            className="mb-[-2px] h-5 w-[min(460px,86vw)] overflow-visible pointer-events-none sm:h-6 sm:w-[min(560px,76vw)] drop-shadow-[0_2px_6px_rgba(4,9,20,0.75)]"
+            viewBox="0 0 640 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="tinsel-gold-app" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#e5b84b" />
+                <stop offset="25%" stopColor="#fff0b3" />
+                <stop offset="50%" stopColor="#f4c767" />
+                <stop offset="75%" stopColor="#ffe7a3" />
+                <stop offset="100%" stopColor="#e5b84b" />
+              </linearGradient>
+              <linearGradient id="lametta-silver-app" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#fff6d6" stopOpacity="0.95" />
+                <stop offset="55%" stopColor="#e2e8f0" stopOpacity="0.82" />
+                <stop offset="100%" stopColor="#f4c767" stopOpacity="0.15" />
+              </linearGradient>
+            </defs>
+            <path d="M 14 23 Q 320 0 626 23" stroke="#195937" strokeWidth="5.2" strokeLinecap="round" />
+            <path d="M 14 23 Q 320 0 626 23" stroke="#2a7a4f" strokeWidth="2.4" strokeDasharray="4 7" strokeLinecap="round" />
+            <path d="M 20 24 Q 320 2 620 24" stroke="url(#tinsel-gold-app)" strokeWidth="1.6" strokeLinecap="round" />
+            <g stroke="url(#lametta-silver-app)" strokeWidth="1.45" strokeLinecap="round">
+              <line className="lametta-strand" x1="18" y1="23" x2="15" y2="40" />
+              <line className="lametta-strand lametta-strand--alt" x1="28" y1="22" x2="26" y2="37" />
+              <line className="lametta-strand" x1="38" y1="21" x2="39" y2="39" />
+              <line className="lametta-strand lametta-strand--alt" x1="50" y1="20" x2="48" y2="34" />
+              <line className="lametta-strand" x1="62" y1="19" x2="63" y2="35" />
+              <line className="lametta-strand lametta-strand--alt" x1="78" y1="17" x2="77" y2="31" />
+              <line className="lametta-strand" x1="98" y1="16" x2="96" y2="27" />
+              <line className="lametta-strand lametta-strand--alt" x1="126" y1="14" x2="127" y2="24" />
+              <line className="lametta-strand" x1="162" y1="13" x2="161" y2="21" />
+              <line className="lametta-strand lametta-strand--alt" x1="478" y1="13" x2="479" y2="21" />
+              <line className="lametta-strand" x1="514" y1="14" x2="513" y2="24" />
+              <line className="lametta-strand lametta-strand--alt" x1="542" y1="16" x2="544" y2="27" />
+              <line className="lametta-strand" x1="562" y1="17" x2="563" y2="31" />
+              <line className="lametta-strand lametta-strand--alt" x1="578" y1="19" x2="577" y2="35" />
+              <line className="lametta-strand" x1="590" y1="20" x2="592" y2="34" />
+              <line className="lametta-strand lametta-strand--alt" x1="602" y1="21" x2="601" y2="39" />
+              <line className="lametta-strand" x1="612" y1="22" x2="614" y2="37" />
+              <line className="lametta-strand lametta-strand--alt" x1="622" y1="23" x2="625" y2="40" />
+            </g>
+            <circle cx="48" cy="22" r="3.4" fill="#e64856" />
+            <circle cx="114" cy="17" r="3.1" fill="#fbd369" />
+            <circle cx="204" cy="14" r="3.2" fill="#e64856" />
+            <path d="M 320 4 L 322.1 9.4 L 327.6 11.5 L 322.1 13.6 L 320 19 L 317.9 13.6 L 312.4 11.5 L 317.9 9.4 Z" fill="#ffe794" />
+            <circle cx="436" cy="14" r="3.2" fill="#e64856" />
+            <circle cx="526" cy="17" r="3.1" fill="#fbd369" />
+            <circle cx="592" cy="22" r="3.4" fill="#e64856" />
+          </svg>
+
+          <h1 className="font-display text-balance text-xl sm:text-[1.72rem] lg:text-[2rem] font-bold tracking-[0.01em] leading-[1.15] text-[#ffe38e]">
+            {['Rumpelqueens', 'Adventskalender', '2026'].map((word, wIdx, arr) => {
+              const offset = arr
+                .slice(0, wIdx)
+                .reduce((sum, w) => sum + w.length, 0);
+              return (
+                <Fragment key={word}>
+                  <span className="inline-block whitespace-nowrap">
+                    {word.split('').map((ch, cIdx) => (
+                      <span
+                        key={`${wIdx}-${cIdx}`}
+                        className="title-char"
+                        style={{ animationDelay: `${(offset + cIdx) * -0.24}s` }}
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                  {wIdx < arr.length - 1 ? ' ' : ''}
+                </Fragment>
+              );
+            })}
           </h1>
-          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#cbd7ec]">
-            <span>{formatGermanDate(activeDate)}</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-medium text-[#d7e3f7]">
+            <span className="font-semibold text-[#f6cf78]">
+              {formatGermanDate(activeDate)}
+            </span>
+            <span aria-hidden="true" className="text-[0.72rem] text-[#f4c767]/75">
+              ✦
+            </span>
+            <span className="tabular-nums font-semibold text-[#9beec3]">
               {openDoors.size} von 24 geöffnet
             </span>
-            <span aria-hidden="true">·</span>
-            <span>Drehen &amp; Zoomen mit der Maus</span>
+            <span aria-hidden="true" className="hidden sm:inline text-[0.72rem] text-[#f4c767]/75">
+              ✦
+            </span>
+            <span className="text-[#d4e2f8]">Drehen &amp; Zoomen mit der Maus</span>
           </div>
         </div>
 
@@ -359,7 +437,7 @@ export default function App() {
         {hoveredStatus && (
           <div
             role="status"
-            className="pointer-events-none rounded-lg border border-[#e7c172]/30 bg-[#0b1529]/90 px-3.5 py-2 text-xs text-[#fdf6e7]"
+            className="pointer-events-none absolute top-20 right-3 sm:top-4 sm:right-6 rounded-lg border border-[#e7c172]/30 bg-[#0b1529]/90 px-3.5 py-2 text-xs text-[#fdf6e7]"
           >
             <span className="font-semibold text-[#f4c767]">
               Türchen {hoveredStatus.day}
@@ -383,7 +461,7 @@ export default function App() {
         <div
           role="alert"
           data-testid="door-notice"
-          className="pointer-events-none absolute top-20 left-1/2 z-20 -translate-x-1/2 rounded-lg border border-[#e7c172]/45 bg-[#111e38]/95 px-4 py-2.5 text-center text-sm font-medium text-[#fdf6e7] shadow-lg"
+          className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 rounded-lg border border-[#e7c172]/45 bg-[#111e38]/95 px-4 py-2.5 text-center text-sm font-medium text-[#fdf6e7] shadow-lg"
         >
           {notice.text}
         </div>
