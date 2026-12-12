@@ -3874,6 +3874,226 @@
         background-color: rgba(74, 24, 34, 0.78);
         color: #fecaca;
       }
+
+      /* Türchen 24: Großes Heiligabend-Finale */
+      .modal-card--finale {
+        width: min(880px, 96vw);
+        max-height: calc(100vh - 1.5rem);
+        overflow-y: auto;
+        border: 1.5px solid rgba(250, 204, 21, 0.72);
+        background:
+          radial-gradient(circle at 50% -8%, rgba(250, 204, 21, 0.16), transparent 52%),
+          radial-gradient(circle at 85% 15%, rgba(190, 24, 93, 0.14), transparent 44%),
+          linear-gradient(165deg, rgba(14, 22, 46, 0.98) 0%, rgba(9, 15, 32, 0.99) 100%);
+        box-shadow:
+          0 28px 75px rgba(2, 6, 23, 0.85),
+          0 0 42px rgba(250, 204, 21, 0.2);
+      }
+
+      .finale-journey-bar {
+        margin-top: 0.65rem;
+        padding: 0.55rem 0.75rem 0.65rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(250, 204, 21, 0.34);
+        background: rgba(15, 25, 50, 0.78);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .finale-chapters-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.45rem;
+      }
+
+      .finale-chapter-step {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.32rem 0.45rem;
+        border-radius: 0.48rem;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: rgba(15, 23, 42, 0.68);
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #94a3b8;
+        text-align: center;
+        transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .finale-chapter-step.is-active {
+        border-color: rgba(250, 204, 21, 0.82);
+        background: rgba(180, 83, 9, 0.32);
+        color: #fef08a;
+        box-shadow: 0 0 14px rgba(250, 204, 21, 0.22);
+      }
+
+      .finale-chapter-step.is-done {
+        border-color: rgba(74, 222, 128, 0.55);
+        background: rgba(20, 83, 45, 0.38);
+        color: #dcfce7;
+      }
+
+      .finale-progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(250, 204, 21, 0.25);
+        overflow: hidden;
+      }
+
+      .finale-progress-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #dc2626 0%, #f59e0b 52%, #fef08a 100%);
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
+        transition: width 0.14s linear;
+      }
+
+      .finale-hud {
+        margin-top: 0.55rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.9rem;
+        padding: 0.46rem 0.75rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: rgba(12, 20, 42, 0.72);
+        font-size: 0.84rem;
+        color: #dbeafe;
+      }
+
+      .finale-hud-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem 0.75rem;
+      }
+
+      .finale-hearts {
+        letter-spacing: 0.08em;
+        font-size: 0.96rem;
+      }
+
+      .finale-combo-badge {
+        font-weight: 700;
+        color: #fde047;
+      }
+
+      .finale-arena-wrap {
+        position: relative;
+        margin-top: 0.65rem;
+        border-radius: 0.8rem;
+        border: 1.5px solid rgba(250, 204, 21, 0.62);
+        background-color: #040818;
+        box-shadow: 0 14px 36px rgba(2, 6, 23, 0.72);
+        overflow: hidden;
+      }
+
+      .finale-canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 900 / 500;
+        cursor: crosshair;
+        touch-action: none;
+      }
+
+      .finale-legend-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.55rem;
+        width: min(680px, 100%);
+      }
+
+      .finale-legend-card {
+        padding: 0.5rem 0.55rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(250, 204, 21, 0.28);
+        background: rgba(15, 23, 42, 0.78);
+        font-size: 0.76rem;
+        line-height: 1.38;
+        color: #e2e8f0;
+      }
+
+      .finale-legend-card strong {
+        display: block;
+        color: #fde68a;
+        margin-bottom: 0.16rem;
+      }
+
+      .finale-controls-row {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        margin-top: 0.55rem;
+      }
+
+      .finale-ctrl-btn {
+        min-height: 44px;
+        padding: 0.45rem 0.9rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(250, 204, 21, 0.45);
+        background: rgba(30, 41, 59, 0.9);
+        color: #fef3c7;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .finale-ctrl-btn--fire {
+        flex: 1 1 auto;
+        background: linear-gradient(135deg, rgba(185, 28, 28, 0.92), rgba(217, 119, 6, 0.92));
+        border-color: rgba(253, 224, 71, 0.78);
+        color: #ffffff;
+      }
+
+      @media (max-width: 639px) {
+        .modal-card--finale {
+          padding: 0.82rem 0.8rem 0.75rem;
+        }
+
+        .finale-chapters-row {
+          gap: 0.28rem;
+        }
+
+        .finale-chapter-step {
+          font-size: 0.65rem;
+          padding: 0.26rem 0.22rem;
+          gap: 0.2rem;
+        }
+
+        .finale-hud {
+          font-size: 0.74rem;
+          padding: 0.38rem 0.55rem;
+        }
+
+        .finale-canvas {
+          min-height: 250px;
+        }
+
+        .finale-arena-wrap .archery-overlay {
+          justify-content: center;
+          gap: 0.55rem;
+          padding: 0.75rem 0.85rem;
+        }
+
+        .finale-legend-grid {
+          display: none;
+        }
+
+        .finale-controls-row {
+          display: flex;
+        }
+      }
     </style>
   </head>
   <body>
@@ -5962,6 +6182,142 @@
         </div>
       </div>
 
+      <!-- Großes Heiligabend-Finale Minispiel-Fenster (Türchen 24) -->
+      <div
+        id="finale-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="finale-modal-title"
+        data-testid="finale-modal"
+        data-game-state="idle"
+        data-chapter="1"
+        data-progress="0"
+        data-score="0"
+      >
+        <div class="modal-card modal-card--finale">
+          <div class="modal-header">
+            <div>
+              <p id="finale-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="finale-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="finale-close-btn"
+              type="button"
+              aria-label="Heiligabend-Finale schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="finale-intro" class="modal-body-text"></p>
+
+          <div class="finale-journey-bar" aria-label="Kapitelfortschritt">
+            <div class="finale-chapters-row">
+              <div id="finale-ch-1" class="finale-chapter-step is-active">
+                <span aria-hidden="true">🐇</span>
+                <span>1. Winterwald</span>
+              </div>
+              <div id="finale-ch-2" class="finale-chapter-step">
+                <span aria-hidden="true">🐉</span>
+                <span>2. Drachenflug</span>
+              </div>
+              <div id="finale-ch-3" class="finale-chapter-step">
+                <span aria-hidden="true">🎄</span>
+                <span>3. Weihnachtsmarkt</span>
+              </div>
+            </div>
+            <div class="finale-progress-track">
+              <div id="finale-progress-fill" class="finale-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="finale-hud">
+            <div class="finale-hud-group tabular-nums">
+              <span>Wärme: <strong id="finale-hearts-label" class="finale-hearts">❤️❤️❤️❤️❤️</strong></span>
+              <span aria-hidden="true" class="archery-stat-sep">·</span>
+              <span>Festglanz: <strong id="finale-score-label" class="archery-stat-highlight">0</strong> ⭐</span>
+              <span id="finale-combo-label" class="finale-combo-badge hidden"></span>
+            </div>
+            <div class="finale-hud-group tabular-nums">
+              <span id="finale-stage-label">Kapitel 1: Ritt zu Andrea</span>
+              <span aria-hidden="true" class="archery-stat-sep">·</span>
+              <span>Reise: <strong id="finale-progress-label">0%</strong></span>
+            </div>
+          </div>
+
+          <div class="finale-arena-wrap">
+            <canvas
+              id="finale-canvas"
+              data-testid="finale-canvas"
+              class="finale-canvas"
+              width="900"
+              height="500"
+            ></canvas>
+
+            <div id="finale-start-overlay" class="archery-overlay">
+              <h3 class="archery-overlay-title">Heiligabend-Reise zum großen Finale</h3>
+              <p class="archery-overlay-desc">
+                Begleite Zausel und das flauschige Häschen durch den verschneiten Wald bis zu Andreas leuchtender Hütte, fliege gemeinsam auf dem Weihnachtsdrachen über das funkelnde Tal und zünde das große Heiligabend-Feuerwerk!
+              </p>
+              <div class="finale-legend-grid">
+                <div class="finale-legend-card">
+                  <strong>1. Winterwald 🐇</strong>
+                  Sammle Sterne &amp; hüpfe über Baumstümpfe bis zur Hütte.
+                </div>
+                <div class="finale-legend-card">
+                  <strong>2. Drachenflug 🐉</strong>
+                  Steuere den Drachen &amp; zünde Laternen mit Sternenfeuer (Klick / Leertaste).
+                </div>
+                <div class="finale-legend-card">
+                  <strong>3. Weihnachtsmarkt 🎄</strong>
+                  Kröne den Christbaum &amp; feiere das große Finale!
+                </div>
+              </div>
+              <div class="archery-overlay-actions">
+                <button id="finale-start-btn" type="button" class="primary-btn">
+                  Heiligabend-Reise starten
+                </button>
+              </div>
+            </div>
+
+            <div id="finale-end-overlay" class="archery-overlay hidden">
+              <h3 id="finale-end-title" class="archery-overlay-title"></h3>
+              <p id="finale-end-desc" class="archery-overlay-desc"></p>
+              <div class="archery-overlay-actions">
+                <button id="finale-retry-btn" type="button" class="puzzle-shuffle-btn">
+                  Nochmal reiten &amp; fliegen
+                </button>
+                <button id="finale-continue-btn" type="button" class="primary-btn hidden">
+                  Großes Finale öffnen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="finale-controls-row" aria-label="Touch-Steuerung">
+            <button id="finale-up-btn" type="button" class="finale-ctrl-btn">▲ Hoch</button>
+            <button id="finale-fire-btn" type="button" class="finale-ctrl-btn finale-ctrl-btn--fire">
+              ✦ Sprung / Sternenfeuer
+            </button>
+            <button id="finale-down-btn" type="button" class="finale-ctrl-btn">▼ Runter</button>
+          </div>
+
+          <p class="archery-footer-hint">
+            Maus oder Finger auf dem Spielfeld bewegen (oder ↑ / ↓ / W / S) · Klick oder Leertaste für Sprung &amp; goldenes Drachenfeuer · Heiße Kakao-Tassen ☕ heilen +1 Herz.
+          </p>
+          <div class="skip-game-row">
+            <button type="button" class="skip-game-btn" data-skip-game="finale">
+              Ich will nicht mehr
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Belohnungs-Fenster nach gelöstem Rätsel (mit HTML5-Audio-Player & Weihnachtsgruß) -->
       <div
         id="reward-modal"
@@ -6004,7 +6360,7 @@
           </div>
           <div id="reward-video-box" class="audio-box hidden">
             <p id="reward-video-label" class="audio-label"></p>
-            <video id="reward-video" controls playsinline preload="auto">
+            <video id="reward-video" controls playsinline preload="metadata">
               Dein Browser unterstützt den HTML5-Video-Player nicht.
             </video>
             <p id="reward-video-error" class="audio-error hidden">
@@ -6792,11 +7148,22 @@
         },
         24: {
           day: 24,
-          title: 'Heiligabend',
+          title: 'Heiligabend — Das große Finale',
           message:
-            'Frohe Weihnachten! Alle Lichter erstrahlen – ein festliches Geschenk zum Heiligen Abend.',
+            'Frohe Weihnachten! Begib dich mit Zausel, dem flauschigen Häschen und dem Weihnachtsdrachen auf die magische Reise bis zum großen Heiligabend-Finale!',
           surpriseType: 'gift',
           theme: 'gold',
+          finale: {
+            title: 'Die Heiligabend-Reise zum großen Finale',
+            intro:
+              'Reise durch den Winterwald zu Andreas Hütte, fliege mit dem Weihnachtsdrachen über das leuchtende Tal und entzünde auf dem Weihnachtsmarkt das große Heiligabend-Feuerwerk!',
+          },
+          reward: {
+            title: 'Großes Heiligabend-Finale · Türchen 24',
+            greeting:
+              'Frohe Weihnachten, liebe Andrea! Nach dem Ritt durch den Winterwald, dem Flug auf dem Weihnachtsdrachen über das funkelnde Dorf und einer heißen Tasse Kakao auf dem Weihnachtsmarkt gehört dieses große Finale ganz dir!',
+            videoUrl: 'assets/aistudio/24-12-2026_09474eef.mp4',
+          },
         },
       };
 
@@ -11910,6 +12277,8 @@
       let waldbuehneAutoOpenTimer = null;
       let treecodeState = null;
       let treecodeAutoOpenTimer = null;
+      let finaleState = null;
+      let finaleAutoOpenTimer = null;
       let rewardDoor = null;
       let noticeTimerId = null;
       let adminMode = false;
@@ -12273,6 +12642,31 @@
         treecodeRestartBtn: document.getElementById('treecode-restart-btn'),
         treecodeContinueBtn: document.getElementById('treecode-continue-btn'),
         treecodeCloseBtn: document.getElementById('treecode-close-btn'),
+        finaleModal: document.getElementById('finale-modal'),
+        finaleEyebrow: document.getElementById('finale-eyebrow'),
+        finaleTitle: document.getElementById('finale-modal-title'),
+        finaleIntro: document.getElementById('finale-intro'),
+        finaleCh1: document.getElementById('finale-ch-1'),
+        finaleCh2: document.getElementById('finale-ch-2'),
+        finaleCh3: document.getElementById('finale-ch-3'),
+        finaleProgressFill: document.getElementById('finale-progress-fill'),
+        finaleHeartsLabel: document.getElementById('finale-hearts-label'),
+        finaleScoreLabel: document.getElementById('finale-score-label'),
+        finaleComboLabel: document.getElementById('finale-combo-label'),
+        finaleStageLabel: document.getElementById('finale-stage-label'),
+        finaleProgressLabel: document.getElementById('finale-progress-label'),
+        finaleCanvas: document.getElementById('finale-canvas'),
+        finaleStartOverlay: document.getElementById('finale-start-overlay'),
+        finaleStartBtn: document.getElementById('finale-start-btn'),
+        finaleEndOverlay: document.getElementById('finale-end-overlay'),
+        finaleEndTitle: document.getElementById('finale-end-title'),
+        finaleEndDesc: document.getElementById('finale-end-desc'),
+        finaleRetryBtn: document.getElementById('finale-retry-btn'),
+        finaleContinueBtn: document.getElementById('finale-continue-btn'),
+        finaleCloseBtn: document.getElementById('finale-close-btn'),
+        finaleUpBtn: document.getElementById('finale-up-btn'),
+        finaleFireBtn: document.getElementById('finale-fire-btn'),
+        finaleDownBtn: document.getElementById('finale-down-btn'),
         rewardModal: document.getElementById('reward-modal'),
         rewardEyebrow: document.getElementById('reward-eyebrow'),
         rewardTitle: document.getElementById('reward-modal-title'),
@@ -20826,6 +21220,1401 @@
         el.treecodeModal.classList.remove('hidden');
       }
 
+      // Türchen 24: Die Heiligabend-Reise zum großen Finale
+      const FINALE_W = 900;
+      const FINALE_H = 500;
+      const FINALE_MAX_HEARTS = 5;
+      const FINALE_FIREWORK_COLORS = ['#fde047', '#fb7185', '#38bdf8', '#4ade80', '#f59e0b', '#e879f9'];
+
+      function clearFinaleTimers() {
+        if (finaleAutoOpenTimer !== null) {
+          window.clearTimeout(finaleAutoOpenTimer);
+          finaleAutoOpenTimer = null;
+        }
+        if (finaleState && finaleState.rafId) {
+          window.cancelAnimationFrame(finaleState.rafId);
+          finaleState.rafId = 0;
+        }
+      }
+
+      function closeFinaleModal() {
+        clearFinaleTimers();
+        finaleState = null;
+        if (el.finaleModal) {
+          el.finaleModal.dataset.gameState = 'idle';
+          el.finaleModal.classList.add('hidden');
+        }
+      }
+
+      function finishFinaleGame() {
+        if (!finaleState) return;
+        const { door, focusCamera } = finaleState;
+        closeFinaleModal();
+        openDoorNow(door.day, focusCamera, door.day);
+      }
+
+      function getFinaleChapter(progress) {
+        if (progress < 28) return 1;
+        if (progress < 84) return 2;
+        return 3;
+      }
+
+      function updateFinaleHud() {
+        if (!finaleState) return;
+        const { progress, score, hearts, combo, chapter, status } = finaleState;
+        const pct = Math.min(100, Math.max(0, Math.round(progress)));
+        el.finaleProgressFill.style.width = `${pct}%`;
+        el.finaleProgressLabel.textContent = `${pct}%`;
+        el.finaleScoreLabel.textContent = String(score);
+        el.finaleHeartsLabel.textContent = '❤️'.repeat(Math.max(0, hearts)) + '🤍'.repeat(Math.max(0, FINALE_MAX_HEARTS - hearts));
+        if (combo >= 2 && status === 'playing') {
+          el.finaleComboLabel.textContent = `×${combo} Lichterglanz!`;
+          el.finaleComboLabel.classList.remove('hidden');
+        } else {
+          el.finaleComboLabel.classList.add('hidden');
+        }
+        const stageNames = {
+          1: 'Kapitel 1: Winterwald-Ritt zu Andrea',
+          2: 'Kapitel 2: Drachenflug über das Lichter-Tal',
+          3: 'Kapitel 3: Weihnachtsmarkt & Feuerwerk',
+        };
+        el.finaleStageLabel.textContent = stageNames[chapter] || stageNames[1];
+
+        const steps = [el.finaleCh1, el.finaleCh2, el.finaleCh3];
+        steps.forEach((stepEl, idx) => {
+          const chNum = idx + 1;
+          stepEl.classList.toggle('is-active', status === 'playing' && chNum === chapter);
+          stepEl.classList.toggle('is-done', status === 'won' || chNum < chapter);
+        });
+
+        el.finaleModal.dataset.gameState = status;
+        el.finaleModal.dataset.chapter = String(chapter);
+        el.finaleModal.dataset.progress = String(pct);
+        el.finaleModal.dataset.score = String(score);
+      }
+
+      function spawnFinaleSparks(x, y, color, count, speedScale = 1) {
+        if (!finaleState) return;
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const spd = (55 + Math.random() * 170) * speedScale;
+          finaleState.sparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 2.0 + Math.random() * 3.1,
+            color: color || FINALE_FIREWORK_COLORS[i % FINALE_FIREWORK_COLORS.length],
+            life: 0.68 + Math.random() * 0.5,
+          });
+        }
+      }
+
+      function spawnFinaleFirework(x, y, scale = 1) {
+        if (!finaleState) return;
+        const primary = FINALE_FIREWORK_COLORS[Math.floor(Math.random() * FINALE_FIREWORK_COLORS.length)];
+        const secondary = FINALE_FIREWORK_COLORS[Math.floor(Math.random() * FINALE_FIREWORK_COLORS.length)];
+        spawnFinaleSparks(x, y, primary, Math.round(24 * scale), 1.15 * scale);
+        spawnFinaleSparks(x, y, secondary, Math.round(14 * scale), 0.72 * scale);
+      }
+
+      function showFinaleBanner(text, color = '#fde68a', duration = 2.0) {
+        if (!finaleState) return;
+        finaleState.banner = { text, color, life: duration, maxLife: duration };
+      }
+
+      function spawnFinaleEntity() {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        const ch = finaleState.chapter;
+        if (ch === 1) {
+          const r = Math.random();
+          if (r < 0.25 && finaleState.progress < 21) {
+            finaleState.entities.push({
+              kind: 'stump',
+              x: FINALE_W + 46,
+              y: 400,
+              vx: -290,
+              r: 25,
+              phase: Math.random() * Math.PI * 2,
+            });
+          } else if (r < 0.34 && finaleState.hearts < FINALE_MAX_HEARTS) {
+            finaleState.entities.push({
+              kind: 'cocoa',
+              x: FINALE_W + 40,
+              y: 230 + Math.random() * 140,
+              vx: -255,
+              r: 20,
+              phase: Math.random() * Math.PI * 2,
+            });
+          } else {
+            const isLantern = r > 0.72;
+            finaleState.entities.push({
+              kind: isLantern ? 'lantern' : 'star',
+              x: FINALE_W + 40,
+              y: 165 + Math.random() * 215,
+              vx: -265,
+              r: isLantern ? 22 : 19,
+              phase: Math.random() * Math.PI * 2,
+            });
+          }
+        } else if (ch === 2) {
+          const r = Math.random();
+          if (r < 0.26) {
+            finaleState.entities.push({
+              kind: 'ice_cloud',
+              x: FINALE_W + 52,
+              y: 95 + Math.random() * 290,
+              vx: -270 - Math.random() * 60,
+              r: 27,
+              phase: Math.random() * Math.PI * 2,
+            });
+          } else if (r < 0.36 && finaleState.hearts < FINALE_MAX_HEARTS) {
+            finaleState.entities.push({
+              kind: 'cocoa',
+              x: FINALE_W + 42,
+              y: 110 + Math.random() * 260,
+              vx: -245,
+              r: 20,
+              phase: Math.random() * Math.PI * 2,
+            });
+          } else if (r < 0.66) {
+            finaleState.entities.push({
+              kind: 'sky_lantern',
+              x: FINALE_W + 42,
+              y: 85 + Math.random() * 270,
+              vx: -225,
+              r: 24,
+              phase: Math.random() * Math.PI * 2,
+            });
+          } else {
+            finaleState.entities.push({
+              kind: Math.random() < 0.45 ? 'gift' : 'star',
+              x: FINALE_W + 42,
+              y: 95 + Math.random() * 280,
+              vx: -255,
+              r: 21,
+              phase: Math.random() * Math.PI * 2,
+            });
+          }
+        } else if (ch === 3) {
+          finaleState.entities.push({
+            kind: 'finale_rocket',
+            x: 150 + Math.random() * 610,
+            y: 410,
+            vx: (Math.random() - 0.5) * 40,
+            vy: -(150 + Math.random() * 65),
+            apexY: 88 + Math.random() * 145,
+            r: 26,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      function triggerFinaleAction(targetX, targetY) {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        const px = finaleState.playerX;
+        const py = finaleState.playerY;
+
+        if (finaleState.chapter === 1) {
+          // Häschen-Sprung + goldenes Sternenlicht voraus
+          finaleState.jumpBoost = 0.34;
+          finaleState.targetY = Math.max(135, py - 95);
+          finaleState.bolts.push({
+            x: px + 42,
+            y: py - 6,
+            vx: 580,
+            vy: typeof targetY === 'number' ? Math.max(-160, Math.min(160, (targetY - py) * 1.1)) : -18,
+            r: 9,
+            life: 1.25,
+          });
+          spawnFinaleSparks(px + 20, py + 12, '#fef08a', 9, 0.7);
+          music.playHarmonyTone(587.33);
+        } else if (finaleState.chapter === 2) {
+          // Goldener Drachen-Sternenstrahl!
+          const aimX = typeof targetX === 'number' ? targetX : px + 360;
+          const aimY = typeof targetY === 'number' ? targetY : py;
+          const dx = Math.max(120, aimX - (px + 48));
+          const dy = aimY - py;
+          const dist = Math.hypot(dx, dy) || 1;
+          const spd = 650;
+          finaleState.bolts.push({
+            x: px + 52,
+            y: py - 4,
+            vx: (dx / dist) * spd,
+            vy: (dy / dist) * spd,
+            r: 12,
+            life: 1.4,
+          });
+          spawnFinaleSparks(px + 54, py - 4, '#facc15', 10, 0.75);
+          music.playHarmonyTone(659.25);
+        } else if (finaleState.chapter === 3) {
+          // Großes Weihnachtsmarkt-Feuerwerk zünden!
+          const fx = typeof targetX === 'number' ? Math.max(90, Math.min(810, targetX)) : 210 + Math.random() * 480;
+          const fy = typeof targetY === 'number' ? Math.max(60, Math.min(285, targetY)) : 95 + Math.random() * 145;
+
+          // Prüfe, ob eine schwebende Finale-Rakete getroffen wurde
+          let hitRocket = false;
+          for (let i = finaleState.entities.length - 1; i >= 0; i--) {
+            const ent = finaleState.entities[i];
+            if (ent.kind === 'finale_rocket' && Math.hypot(fx - ent.x, fy - ent.y) <= ent.r + 48) {
+              finaleState.entities.splice(i, 1);
+              spawnFinaleFirework(ent.x, ent.y, 1.35);
+              hitRocket = true;
+              break;
+            }
+          }
+
+          spawnFinaleFirework(fx, fy, hitRocket ? 1.35 : 1.15);
+          const gain = hitRocket ? 4.8 : 3.6;
+          finaleState.progress = Math.min(100, finaleState.progress + gain);
+          finaleState.score += hitRocket ? 60 : 40;
+          finaleState.treeLightsLit = Math.min(12, finaleState.treeLightsLit + 1);
+          const tones = [523.25, 587.33, 659.25, 783.99, 880.0];
+          music.playHarmonyTone(tones[finaleState.treeLightsLit % tones.length]);
+          finaleState.popups.push({
+            x: fx,
+            y: fy - 14,
+            text: hitRocket ? '★ Fest-Salve! +60' : '✦ Feuerwerk! +40',
+            color: '#fef08a',
+            life: 0.9,
+          });
+          if (finaleState.progress >= 100) {
+            endFinaleRound(true);
+          }
+        }
+      }
+
+      function drawFinaleCharacterZausel(ctx, x, y, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        // Mantel / Oberkörper
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.roundRect(-10, -14, 20, 20, 6);
+        ctx.fill();
+        // Roter Schal
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(-10, -15, 20, 5);
+        // Kopf
+        ctx.fillStyle = '#f3cbb0';
+        ctx.beginPath();
+        ctx.arc(0, -23, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        // Mütze (beige/cream wie im Video)
+        ctx.fillStyle = '#d6c2a1';
+        ctx.beginPath();
+        ctx.arc(0, -26, 9, Math.PI, 0);
+        ctx.fill();
+        ctx.fillRect(4, -27, 8, 3);
+        // Brille
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(-2.5, -24, 2.3, 0, Math.PI * 2);
+        ctx.arc(3.5, -24, 2.3, 0, Math.PI * 2);
+        ctx.stroke();
+        // Langer Bart
+        ctx.fillStyle = '#78482a';
+        ctx.beginPath();
+        ctx.moveTo(-7, -20);
+        ctx.lineTo(7, -20);
+        ctx.lineTo(3, -5);
+        ctx.lineTo(0, -2);
+        ctx.lineTo(-3, -5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawFinaleCharacterAndrea(ctx, x, y, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        // Schwarzer Hoodie mit kleinem Kürbis-Akzent
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.roundRect(-10, -14, 20, 20, 6);
+        ctx.fill();
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.arc(0, -6, 3.3, 0, Math.PI * 2);
+        ctx.fill();
+        // Lila Haare (hinten)
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath();
+        ctx.arc(-1, -23, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+        // Gesicht
+        ctx.fillStyle = '#f7d6c4';
+        ctx.beginPath();
+        ctx.arc(1.5, -23, 7.8, 0, Math.PI * 2);
+        ctx.fill();
+        // Pony lila
+        ctx.fillStyle = '#c084fc';
+        ctx.beginPath();
+        ctx.arc(0, -27, 8.2, Math.PI, 0);
+        ctx.fill();
+        // Lächeln
+        ctx.strokeStyle = '#991b1b';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(2.5, -21, 3, 0.15, Math.PI - 0.25);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFinaleBunny(ctx, x, y, t, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        const earBob = Math.sin(t * 10) * 0.12;
+        // Flauschiger Schwanz
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.arc(-34, 4, 10, 0, Math.PI * 2);
+        ctx.fill();
+        // Körper (dunkelgraues flauschiges Häschen)
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.ellipse(0, 6, 34, 21, -0.05, 0, Math.PI * 2);
+        ctx.fill();
+        // Beine / Pfoten
+        const stride = Math.sin(t * 13) * 7;
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(-18 - stride * 0.6, 23, 11, 6, 0, 0, Math.PI * 2);
+        ctx.ellipse(20 + stride * 0.6, 23, 10, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Kopf
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.arc(27, -6, 15, 0, Math.PI * 2);
+        ctx.fill();
+        // Ohren
+        ctx.save();
+        ctx.translate(22, -16);
+        ctx.rotate(-0.35 + earBob);
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 5.5, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fda4af';
+        ctx.beginPath();
+        ctx.ellipse(0, -13, 2.6, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.translate(30, -16);
+        ctx.rotate(-0.08 - earBob);
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 5.5, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        // Auge & Nase
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(33, -9, 3.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(34, -9, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.arc(41, -4, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawFinaleDragon(ctx, x, y, t, shieldFlash) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (shieldFlash) {
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 24;
+        }
+        const wingBeat = Math.sin(t * 8.5);
+        const wingY = -28 + wingBeat * 30;
+
+        // Hinterer Flügel (mit Goldsaum)
+        ctx.fillStyle = '#991b1b';
+        ctx.beginPath();
+        ctx.moveTo(-4, -8);
+        ctx.quadraticCurveTo(-34, -52 + wingY * 0.65, -52, -46 + wingY);
+        ctx.quadraticCurveTo(-18, -32 + wingY * 0.7, 16, -42 + wingY * 0.85);
+        ctx.quadraticCurveTo(22, -18, 12, -6);
+        ctx.closePath();
+        ctx.fill();
+
+        // Geschwungener Schwanz + Pfeilspitze + goldene Rückenzacken
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 14;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-28, 6);
+        const tailTipY = 2 + Math.cos(t * 6.8) * 10;
+        ctx.quadraticCurveTo(-62, 18 + Math.sin(t * 6.8) * 9, -92, tailTipY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.moveTo(-90, tailTipY);
+        ctx.lineTo(-104, tailTipY - 9);
+        ctx.lineTo(-98, tailTipY);
+        ctx.lineTo(-104, tailTipY + 9);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let s = 0; s < 5; s++) {
+          const sx = -26 + s * 13;
+          const sy = -12 + Math.abs(s - 2) * 1.2;
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.moveTo(sx - 4, sy + 2);
+          ctx.lineTo(sx, sy - 9);
+          ctx.lineTo(sx + 5, sy + 2);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Drachenkörper (tiefrot mit warmem Goldbauch)
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.ellipse(2, 6, 46, 20, -0.05, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.ellipse(5, 16, 35, 8.5, -0.04, 0, Math.PI);
+        ctx.fill();
+
+        // Drachenhals, Kopf & ausdrucksstarke Schnauze
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.moveTo(30, -2);
+        ctx.quadraticCurveTo(46, -28, 64, -22);
+        ctx.lineTo(80, -14);
+        ctx.quadraticCurveTo(82, -4, 65, -2);
+        ctx.quadraticCurveTo(56, 8, 44, 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Goldene Hörner & Weihnachtsmütze-Akzent
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.moveTo(52, -23);
+        ctx.lineTo(40, -40);
+        ctx.lineTo(59, -25);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(60, -22);
+        ctx.lineTo(53, -36);
+        ctx.lineTo(65, -22);
+        ctx.closePath();
+        ctx.fill();
+
+        // Warmer Sternenfunken-Hauch an der Schnauze
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.72)';
+        ctx.beginPath();
+        ctx.arc(82, -10, 4 + Math.sin(t * 14) * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Leuchtendes Drachenauge
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(62, -16, 3.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(63, -16, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Vorderer Flügel (groß geschwungen mit Goldrippen)
+        ctx.fillStyle = '#ef4444';
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(-8, 0);
+        ctx.quadraticCurveTo(-40, -56 + wingY, -16, -64 + wingY);
+        ctx.quadraticCurveTo(10, -52 + wingY * 0.9, 20, -34 + wingY * 0.6);
+        ctx.quadraticCurveTo(14, -14, 8, 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Goldene Flügelrippen
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-2, -2);
+        ctx.lineTo(-16, -54 + wingY);
+        ctx.moveTo(2, -1);
+        ctx.lineTo(12, -32 + wingY * 0.6);
+        ctx.stroke();
+
+        // Reiter: Zausel & Andrea
+        drawFinaleCharacterZausel(ctx, 13, -11, 0.86);
+        drawFinaleCharacterAndrea(ctx, -9, -10, 0.86);
+        ctx.restore();
+      }
+
+      function drawFinaleScene() {
+        const canvas = el.finaleCanvas;
+        const ctx = canvas.getContext('2d');
+        if (!ctx || !finaleState) return;
+        const t = finaleState.elapsed;
+        const ch = finaleState.chapter;
+        const prog = finaleState.progress;
+
+        // 1. Nachthimmel mit Polarlicht (Aurora Borealis)
+        const sky = ctx.createLinearGradient(0, 0, 0, FINALE_H);
+        sky.addColorStop(0, '#030716');
+        sky.addColorStop(0.55, ch === 3 ? '#131d47' : '#0a1838');
+        sky.addColorStop(1, ch === 2 ? '#1a2f59' : '#13264a');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, FINALE_W, FINALE_H);
+
+        // Aurora-Schleier
+        ctx.save();
+        for (let band = 0; band < 2; band++) {
+          const auroraGrad = ctx.createLinearGradient(0, 35 + band * 26, 0, 185);
+          auroraGrad.addColorStop(0, band === 0 ? 'rgba(52, 211, 153, 0.19)' : 'rgba(56, 189, 248, 0.16)');
+          auroraGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+          ctx.fillStyle = auroraGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, 140);
+          for (let sx = 0; sx <= FINALE_W; sx += 45) {
+            const wy = 75 + band * 28 + Math.sin(sx * 0.008 + t * (0.9 + band * 0.4)) * 22;
+            ctx.lineTo(sx, wy);
+          }
+          ctx.lineTo(FINALE_W, 200);
+          ctx.lineTo(0, 200);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Funkelnde Sterne
+        for (const st of finaleState.stars) {
+          const a = 0.4 + 0.55 * Math.sin(t * 2.4 + st.phase);
+          ctx.fillStyle = `rgba(255, 250, 224, ${a})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Strahlender Vollmond
+        ctx.save();
+        const moonGrad = ctx.createRadialGradient(785, 82, 10, 785, 82, 74);
+        moonGrad.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
+        moonGrad.addColorStop(0.45, 'rgba(253, 224, 71, 0.25)');
+        moonGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        ctx.fillStyle = moonGrad;
+        ctx.beginPath();
+        ctx.arc(785, 82, 74, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath();
+        ctx.arc(785, 82, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Kapitel-spezifische Parallax-Welt
+        if (ch === 1) {
+          // Verschneite Tannen in zwei Tiefenebenen
+          const backScroll = (t * 75) % 210;
+          for (let i = -1; i < 6; i++) {
+            const tx = i * 210 - backScroll + 65;
+            const h = 138 + ((i + 3) % 2) * 28;
+            ctx.fillStyle = '#091a28';
+            ctx.beginPath();
+            ctx.moveTo(tx, 424 - h);
+            ctx.lineTo(tx - 54, 424);
+            ctx.lineTo(tx + 54, 424);
+            ctx.closePath();
+            ctx.fill();
+          }
+          const scroll = (t * 140) % 180;
+          for (let i = -1; i < 7; i++) {
+            const tx = i * 180 - scroll;
+            const h = 115 + ((i + 5) % 3) * 26;
+            ctx.fillStyle = '#0f2736';
+            ctx.beginPath();
+            ctx.moveTo(tx, 424 - h);
+            ctx.lineTo(tx - 46, 424);
+            ctx.lineTo(tx + 46, 424);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#e2e8f0';
+            ctx.beginPath();
+            ctx.moveTo(tx, 424 - h);
+            ctx.lineTo(tx - 18, 424 - h + 34);
+            ctx.lineTo(tx + 18, 424 - h + 34);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Schneeboden
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(0, 420, FINALE_W, 80);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(0, 418, FINALE_W, 8);
+
+          // Andreas Blockhütte nähert sich ab 19%
+          if (prog >= 19) {
+            const cabinProg = Math.min(1, (prog - 19) / 8);
+            const cx = FINALE_W + 90 - cabinProg * 280;
+            ctx.save();
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(cx - 70, 310, 140, 110);
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.moveTo(cx - 88, 314);
+            ctx.lineTo(cx, 250);
+            ctx.lineTo(cx + 88, 314);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.shadowColor = '#f59e0b';
+            ctx.shadowBlur = 18;
+            ctx.fillRect(cx - 48, 338, 34, 34);
+            ctx.fillRect(cx + 14, 338, 34, 34);
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(cx - 14, 366, 28, 54);
+            drawFinaleCharacterAndrea(ctx, cx - 86, 408, 1.05);
+            ctx.fillStyle = 'rgba(255, 251, 235, 0.96)';
+            ctx.beginPath();
+            ctx.roundRect(cx - 172, 266, 178, 32, 12);
+            ctx.fill();
+            ctx.font = '700 13px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.fillStyle = '#1e293b';
+            ctx.textAlign = 'center';
+            ctx.fillText('Schön, dass du da bist!', cx - 83, 286);
+            ctx.restore();
+          }
+        } else if (ch === 2) {
+          // Parallax Bergkette + leuchtendes Weihnachtsdorf + Schloss unten
+          const bergScroll = (t * 48) % 300;
+          ctx.fillStyle = '#0f1f42';
+          for (let i = -1; i < 5; i++) {
+            const bx = i * 300 - bergScroll;
+            ctx.beginPath();
+            ctx.moveTo(bx, 455);
+            ctx.lineTo(bx + 150, 310);
+            ctx.lineTo(bx + 300, 455);
+            ctx.closePath();
+            ctx.fill();
+            // Schneegipfel
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.25)';
+            ctx.beginPath();
+            ctx.moveTo(bx + 150, 310);
+            ctx.lineTo(bx + 114, 346);
+            ctx.lineTo(bx + 186, 346);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#0f1f42';
+          }
+
+          // Schloss & Dorf-Lichter unten
+          const townScroll = (t * 115) % 240;
+          for (let i = -1; i < 6; i++) {
+            const hx = i * 240 - townScroll;
+            if ((i + 10) % 3 === 0) {
+              // Märchenhaftes Weihnachtsschloss auf dem Hügel
+              ctx.fillStyle = '#1e293b';
+              ctx.fillRect(hx + 20, 378, 86, 82);
+              ctx.fillRect(hx + 48, 344, 30, 36);
+              ctx.fillStyle = '#991b1b';
+              ctx.beginPath();
+              ctx.moveTo(hx + 16, 378);
+              ctx.lineTo(hx + 34, 348);
+              ctx.lineTo(hx + 52, 378);
+              ctx.moveTo(hx + 45, 344);
+              ctx.lineTo(hx + 63, 310);
+              ctx.lineTo(hx + 81, 344);
+              ctx.moveTo(hx + 74, 378);
+              ctx.lineTo(hx + 92, 348);
+              ctx.lineTo(hx + 110, 378);
+              ctx.fill();
+              ctx.save();
+              ctx.shadowColor = '#fde047';
+              ctx.shadowBlur = 14;
+              ctx.fillStyle = '#fde047';
+              ctx.fillRect(hx + 30, 396, 12, 16);
+              ctx.fillRect(hx + 57, 360, 12, 16);
+              ctx.fillRect(hx + 82, 396, 12, 16);
+              ctx.restore();
+            } else {
+              // Verschneite Dorfhäuser mit warmem Fensterglanz
+              ctx.fillStyle = '#1e293b';
+              ctx.fillRect(hx + 45, 412, 62, 48);
+              ctx.fillStyle = '#f8fafc';
+              ctx.beginPath();
+              ctx.moveTo(hx + 36, 414);
+              ctx.lineTo(hx + 76, 384);
+              ctx.lineTo(hx + 116, 414);
+              ctx.closePath();
+              ctx.fill();
+              ctx.save();
+              ctx.shadowColor = '#facc15';
+              ctx.shadowBlur = 10;
+              ctx.fillStyle = '#facc15';
+              ctx.fillRect(hx + 56, 426, 14, 14);
+              ctx.fillRect(hx + 82, 426, 14, 14);
+              ctx.restore();
+            }
+          }
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(0, 456, FINALE_W, 44);
+        } else {
+          // Kapitel 3: Festlicher Heiligabend-Weihnachtsmarkt!
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(0, 418, FINALE_W, 82);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(0, 415, FINALE_W, 9);
+
+          // Festliche Lichtergirlanden quer über den Markt
+          ctx.save();
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(40, 285);
+          ctx.quadraticCurveTo(240, 320, 450, 220);
+          ctx.quadraticCurveTo(660, 320, 860, 285);
+          ctx.stroke();
+          for (let i = 0; i <= 14; i++) {
+            const lx = 55 + i * 56;
+            const ly = i < 7 ? 290 + Math.sin(i * 0.45) * 18 : 290 + Math.sin((14 - i) * 0.45) * 18;
+            ctx.fillStyle = FINALE_FIREWORK_COLORS[(i + Math.floor(t * 2)) % FINALE_FIREWORK_COLORS.length];
+            ctx.beginPath();
+            ctx.arc(lx, ly, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // Marktstände links & rechts mit Schneedach & Lichterketten
+          const stalls = [64, 216, 608, 752];
+          for (const sx of stalls) {
+            ctx.fillStyle = '#7c2d12';
+            ctx.fillRect(sx, 338, 92, 80);
+            ctx.fillStyle = '#b91c1c';
+            ctx.beginPath();
+            ctx.moveTo(sx - 10, 340);
+            ctx.lineTo(sx + 46, 304);
+            ctx.lineTo(sx + 102, 340);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.moveTo(sx - 12, 338);
+            ctx.lineTo(sx + 46, 302);
+            ctx.lineTo(sx + 104, 338);
+            ctx.lineTo(sx + 92, 340);
+            ctx.lineTo(sx + 46, 310);
+            ctx.lineTo(sx, 340);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(sx + 12, 355, 68, 34);
+            for (let l = 0; l < 5; l++) {
+              ctx.fillStyle = l % 2 === 0 ? '#fde047' : '#fb7185';
+              ctx.beginPath();
+              ctx.arc(sx + 10 + l * 18, 342, 3.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Großer Weihnachtsbaum in der Mitte mit Lichtaura
+          const treeCx = 450;
+          const treeAura = ctx.createRadialGradient(treeCx, 290, 20, treeCx, 290, 170);
+          treeAura.addColorStop(0, 'rgba(250, 204, 21, 0.22)');
+          treeAura.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          ctx.fillStyle = treeAura;
+          ctx.beginPath();
+          ctx.arc(treeCx, 290, 170, 0, Math.PI * 2);
+          ctx.fill();
+
+          const layers = [
+            { y: 196, w: 50, h: 76 },
+            { y: 244, w: 74, h: 84 },
+            { y: 298, w: 98, h: 96 },
+          ];
+          ctx.fillStyle = '#451a03';
+          ctx.fillRect(treeCx - 16, 388, 32, 32);
+          for (const ly of layers) {
+            ctx.fillStyle = '#14532d';
+            ctx.beginPath();
+            ctx.moveTo(treeCx, ly.y);
+            ctx.lineTo(treeCx - ly.w, ly.y + ly.h);
+            ctx.lineTo(treeCx + ly.w, ly.y + ly.h);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Leuchtende Baumkugeln & Lichter entsprechend treeLightsLit
+          const ornamentCoords = [
+            [450, 232], [428, 270], [472, 270], [410, 310],
+            [450, 314], [490, 310], [392, 354], [428, 358],
+            [470, 358], [508, 354], [448, 380], [474, 382],
+          ];
+          for (let i = 0; i < ornamentCoords.length; i++) {
+            const [ox, oy] = ornamentCoords[i];
+            const lit = i < finaleState.treeLightsLit || finaleState.status === 'won';
+            ctx.save();
+            ctx.fillStyle = lit ? FINALE_FIREWORK_COLORS[i % FINALE_FIREWORK_COLORS.length] : '#475569';
+            if (lit) {
+              ctx.shadowColor = ctx.fillStyle;
+              ctx.shadowBlur = 16;
+            }
+            ctx.beginPath();
+            ctx.arc(ox, oy, lit ? 7.5 : 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Goldener Baumstern oben mit Lichtstrahlen!
+          const starLit = prog >= 94 || finaleState.status === 'won';
+          ctx.save();
+          ctx.translate(treeCx, 184);
+          if (starLit) {
+            const rayGrad = ctx.createRadialGradient(0, 0, 6, 0, 0, 68);
+            rayGrad.addColorStop(0, 'rgba(254, 240, 138, 0.72)');
+            rayGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.fillStyle = rayGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, 68, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = starLit ? '#fde047' : '#94a3b8';
+          if (starLit) {
+            ctx.shadowColor = '#facc15';
+            ctx.shadowBlur = 26;
+          }
+          ctx.font = '700 38px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('★', 0, 0);
+          ctx.restore();
+
+          // Zausel, Andrea & das Häschen mit heißem Kakao vor dem Baum!
+          drawFinaleBunny(ctx, 356, 398, t * 0.35, 0.72);
+          drawFinaleCharacterZausel(ctx, 418, 405, 1.15);
+          drawFinaleCharacterAndrea(ctx, 484, 405, 1.15);
+          // Kakao-Tassen mit Zimtstangen & Dampf
+          ctx.fillStyle = '#b91c1c';
+          ctx.fillRect(434, 393, 12, 11);
+          ctx.fillRect(456, 393, 12, 11);
+          ctx.strokeStyle = '#92400e';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(443, 393);
+          ctx.lineTo(447, 386);
+          ctx.moveTo(465, 393);
+          ctx.lineTo(469, 386);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(248, 250, 252, 0.78)';
+          ctx.lineWidth = 1.6;
+          for (let s = 0; s < 2; s++) {
+            const sx = 440 + s * 22;
+            ctx.beginPath();
+            ctx.moveTo(sx, 390);
+            ctx.quadraticCurveTo(sx - 4, 381, sx + 2, 374 - ((t * 14) % 8));
+            ctx.stroke();
+          }
+          ctx.font = '700 15px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.fillStyle = '#fef08a';
+          ctx.textAlign = 'center';
+          ctx.fillText('✨ Klicke in den Himmel für das große Heiligabend-Feuerwerk! ✨', FINALE_W / 2, 468);
+        }
+
+        // 3. Fallende Schneeflocken
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.72)';
+        for (const sf of finaleState.snowflakes) {
+          ctx.beginPath();
+          ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 4. Sammelobjekte & Hindernisse
+        for (const ent of finaleState.entities) {
+          ctx.save();
+          const bob = Math.sin(t * 5 + ent.phase) * 4;
+          if (ent.kind === 'star') {
+            ctx.shadowColor = '#fde047';
+            ctx.shadowBlur = 16;
+            ctx.font = '700 30px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fde047';
+            ctx.fillText('⭐', ent.x, ent.y + bob);
+          } else if (ent.kind === 'gift') {
+            ctx.shadowColor = '#fb7185';
+            ctx.shadowBlur = 14;
+            ctx.font = '700 30px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🎁', ent.x, ent.y + bob);
+          } else if (ent.kind === 'cocoa') {
+            ctx.shadowColor = '#f59e0b';
+            ctx.shadowBlur = 15;
+            ctx.font = '700 29px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('☕', ent.x, ent.y + bob);
+          } else if (ent.kind === 'lantern' || ent.kind === 'sky_lantern') {
+            ctx.shadowColor = '#fb923c';
+            ctx.shadowBlur = 20;
+            ctx.fillStyle = 'rgba(251, 146, 60, 0.3)';
+            ctx.beginPath();
+            ctx.arc(ent.x, ent.y + bob, ent.r + 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fb923c';
+            ctx.beginPath();
+            ctx.roundRect(ent.x - 13, ent.y + bob - 16, 26, 32, 7);
+            ctx.fill();
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(ent.x, ent.y + bob, 8, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (ent.kind === 'stump') {
+            // Verschneiter Baumstumpf
+            ctx.fillStyle = '#5c3317';
+            ctx.beginPath();
+            ctx.roundRect(ent.x - 20, ent.y - 12, 40, 32, 6);
+            ctx.fill();
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.ellipse(ent.x, ent.y - 12, 22, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (ent.kind === 'ice_cloud') {
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.88)';
+            ctx.beginPath();
+            ctx.arc(ent.x - 12, ent.y + 4, 15, 0, Math.PI * 2);
+            ctx.arc(ent.x + 12, ent.y + 4, 15, 0, Math.PI * 2);
+            ctx.arc(ent.x, ent.y - 8, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = '15px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#e0f2fe';
+            ctx.fillText('❄️', ent.x, ent.y);
+          } else if (ent.kind === 'finale_rocket') {
+            const pulse = 1 + 0.1 * Math.sin(t * 7 + ent.phase);
+            ctx.shadowColor = '#fde047';
+            ctx.shadowBlur = 22;
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
+            ctx.beginPath();
+            ctx.arc(ent.x, ent.y, ent.r * 1.45 * pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(ent.x, ent.y, ent.r * pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+            ctx.font = '700 22px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('🎆', ent.x, ent.y);
+          }
+          ctx.restore();
+        }
+
+        // 5. Sternenfunken-Projektile
+        for (const b of finaleState.bolts) {
+          ctx.save();
+          ctx.shadowColor = '#fde047';
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 6. Spielerfigur (Kapitel 1 = Zausel auf Häschen, Kapitel 2 = Zausel & Andrea auf Weihnachtsdrache)
+        const shieldFlash = finaleState.invuln > 0 && Math.floor(t * 14) % 2 === 0;
+        if (ch === 1) {
+          ctx.save();
+          if (shieldFlash) ctx.globalAlpha = 0.6;
+          drawFinaleBunny(ctx, finaleState.playerX, finaleState.playerY + 12, t, 1.05);
+          drawFinaleCharacterZausel(ctx, finaleState.playerX - 4, finaleState.playerY - 4, 1.0);
+          ctx.restore();
+        } else if (ch === 2) {
+          ctx.save();
+          if (shieldFlash) ctx.globalAlpha = 0.65;
+          drawFinaleDragon(ctx, finaleState.playerX, finaleState.playerY, t, finaleState.invuln > 0);
+          ctx.restore();
+        }
+
+        // 7. Feuerwerk-Funken & schwebende Popups
+        for (const sp of finaleState.sparks) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, sp.life * 1.3));
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (const pop of finaleState.popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, pop.life * 1.3));
+          ctx.font = '700 19px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, pop.x, pop.y);
+          ctx.restore();
+        }
+
+        // 8. Kapitel-Ankündigungsbanner
+        if (finaleState.banner && finaleState.banner.life > 0) {
+          const alpha = Math.min(1, finaleState.banner.life * 1.6);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = 'rgba(9, 15, 32, 0.82)';
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.78)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(FINALE_W / 2 - 230, 32, 460, 44, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '700 19px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = finaleState.banner.color;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(finaleState.banner.text, FINALE_W / 2, 54);
+          ctx.restore();
+        }
+      }
+
+      function endFinaleRound(won) {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        finaleState.status = won ? 'won' : 'lost';
+        if (finaleState.rafId) {
+          window.cancelAnimationFrame(finaleState.rafId);
+          finaleState.rafId = 0;
+        }
+        if (won) {
+          finaleState.progress = 100;
+          finaleState.treeLightsLit = 12;
+          spawnFinaleFirework(200, 125, 1.5);
+          spawnFinaleFirework(450, 95, 1.7);
+          spawnFinaleFirework(700, 130, 1.5);
+          music.playVictoryFanfare();
+          el.finaleEndTitle.textContent = 'Frohe Weihnachten, liebe Andrea!';
+          el.finaleEndDesc.textContent = `Alle drei Kapitel vollendet mit ${finaleState.score} Festglanz-Punkten — dein großes Heiligabend-Finale öffnet sich!`;
+          el.finaleContinueBtn.classList.remove('hidden');
+          el.finaleRetryBtn.classList.add('hidden');
+          finaleAutoOpenTimer = window.setTimeout(() => {
+            finishFinaleGame();
+          }, 1650);
+        } else {
+          music.playLockedFeedback();
+          el.finaleEndTitle.textContent = 'Kurz aufwärmen!';
+          el.finaleEndDesc.textContent = `Eiswölkchen haben euch kurz abgebremst (${Math.round(finaleState.progress)}% geschafft). Gleich nochmal — Kakao gibt frische Wärme!`;
+          el.finaleContinueBtn.classList.add('hidden');
+          el.finaleRetryBtn.classList.remove('hidden');
+        }
+        el.finaleEndOverlay.classList.remove('hidden');
+        updateFinaleHud();
+        drawFinaleScene();
+      }
+
+      function stepFinaleLoop(now) {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        const dt = Math.min(0.05, Math.max(0.001, (now - finaleState.lastTime) / 1000));
+        finaleState.lastTime = now;
+        finaleState.elapsed += dt;
+        if (finaleState.invuln > 0) finaleState.invuln = Math.max(0, finaleState.invuln - dt);
+        if (finaleState.jumpBoost > 0) finaleState.jumpBoost = Math.max(0, finaleState.jumpBoost - dt);
+        if (finaleState.banner) {
+          finaleState.banner.life -= dt;
+          if (finaleState.banner.life <= 0) finaleState.banner = null;
+        }
+
+        // Schneeflocken aktualisieren
+        for (const sf of finaleState.snowflakes) {
+          sf.x -= sf.vx * dt;
+          sf.y += sf.vy * dt;
+          if (sf.y > FINALE_H) {
+            sf.y = -6;
+            sf.x = Math.random() * FINALE_W;
+          }
+          if (sf.x < -8) sf.x = FINALE_W + 6;
+        }
+
+        // Kapitel-Fortschritt & Übergänge
+        const prevCh = finaleState.chapter;
+        if (finaleState.chapter === 1) {
+          finaleState.progress = Math.min(100, finaleState.progress + dt * 2.1);
+        } else if (finaleState.chapter === 2) {
+          finaleState.progress = Math.min(100, finaleState.progress + dt * 2.0);
+        } else if (finaleState.chapter === 3) {
+          finaleState.progress = Math.min(100, finaleState.progress + dt * 1.15);
+        }
+        finaleState.chapter = getFinaleChapter(finaleState.progress);
+
+        if (finaleState.chapter !== prevCh) {
+          if (finaleState.chapter === 2) {
+            finaleState.entities = [];
+            finaleState.bolts = [];
+            spawnFinaleFirework(340, 210, 1.3);
+            music.playDoorOpenChime();
+            showFinaleBanner('Kapitel 2: Auf dem Weihnachtsdrachen über das Tal!', '#fde047', 2.4);
+          } else if (finaleState.chapter === 3) {
+            finaleState.entities = [];
+            finaleState.bolts = [];
+            spawnFinaleFirework(450, 140, 1.4);
+            music.playDoorOpenChime();
+            showFinaleBanner('Kapitel 3: Weihnachtsmarkt — Entzünde das Feuerwerk!', '#fef08a', 2.6);
+          }
+        }
+
+        // Spielerbewegung (Tastatur + Maus/Touch + Hop-Boost)
+        if (finaleState.moveUp) {
+          finaleState.targetY = Math.max(84, finaleState.targetY - 340 * dt);
+        }
+        if (finaleState.moveDown) {
+          finaleState.targetY = Math.min(404, finaleState.targetY + 340 * dt);
+        }
+        const minY = finaleState.chapter === 1 ? 128 : 82;
+        const maxY = finaleState.chapter === 1 ? 396 : 390;
+        finaleState.targetY = Math.max(minY, Math.min(maxY, finaleState.targetY));
+        finaleState.playerY += (finaleState.targetY - finaleState.playerY) * Math.min(1, dt * 10);
+        if (finaleState.chapter === 2 && Math.random() < 0.45) {
+          finaleState.sparks.push({
+            x: finaleState.playerX - 54,
+            y: finaleState.playerY + (Math.random() - 0.5) * 14,
+            vx: -95 - Math.random() * 45,
+            vy: (Math.random() - 0.5) * 28,
+            r: 2.0 + Math.random() * 2.2,
+            color: Math.random() < 0.6 ? '#fde047' : '#fb7185',
+            life: 0.42,
+          });
+        }
+
+        // Objekte spawnen
+        finaleState.spawnTimer -= dt;
+        if (finaleState.spawnTimer <= 0) {
+          spawnFinaleEntity();
+          finaleState.spawnTimer = finaleState.chapter === 3 ? 0.72 : 0.62;
+        }
+
+        // Projektile (Sternenfunken) bewegen & Treffer prüfen
+        const nextBolts = [];
+        for (const b of finaleState.bolts) {
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.life -= dt;
+          if (b.life <= 0 || b.x > FINALE_W + 30 || b.y < -30 || b.y > FINALE_H + 30) continue;
+
+          let hitTarget = false;
+          for (let i = finaleState.entities.length - 1; i >= 0; i--) {
+            const ent = finaleState.entities[i];
+            if (Math.hypot(b.x - ent.x, b.y - ent.y) <= b.r + ent.r + 12) {
+              if (ent.kind === 'stump' || ent.kind === 'ice_cloud' || ent.kind === 'lantern' || ent.kind === 'sky_lantern') {
+                finaleState.entities.splice(i, 1);
+                const isLantern = ent.kind === 'lantern' || ent.kind === 'sky_lantern';
+                if (isLantern) {
+                  spawnFinaleFirework(ent.x, ent.y, 1.05);
+                  finaleState.combo += 1;
+                  const pts = 30 + Math.min(30, finaleState.combo * 3);
+                  finaleState.score += pts;
+                  finaleState.progress = Math.min(100, finaleState.progress + 2.4);
+                  music.playHarmonyTone(783.99);
+                  finaleState.popups.push({ x: ent.x, y: ent.y - 12, text: `+${pts} ✨`, color: '#fde047', life: 0.8 });
+                } else {
+                  spawnFinaleSparks(ent.x, ent.y, '#bae6fd', 14, 0.9);
+                  finaleState.score += 15;
+                  finaleState.popups.push({ x: ent.x, y: ent.y - 10, text: '+15 ❄️', color: '#bae6fd', life: 0.65 });
+                  music.playHarmonyTone(523.25);
+                }
+                hitTarget = true;
+                break;
+              }
+            }
+          }
+          if (!hitTarget) nextBolts.push(b);
+        }
+        finaleState.bolts = nextBolts;
+
+        // Sammelobjekte & Hindernisse bewegen
+        const nextEntities = [];
+        for (const ent of finaleState.entities) {
+          if (ent.kind === 'finale_rocket') {
+            if (ent.y > ent.apexY) {
+              ent.x += ent.vx * dt;
+              ent.y += ent.vy * dt;
+              ent.vy *= 0.992;
+              nextEntities.push(ent);
+            } else {
+              ent.phase += dt * 2.5;
+              if (ent.y > 40 && Math.random() > 0.015) nextEntities.push(ent);
+            }
+            continue;
+          }
+
+          ent.x += ent.vx * dt;
+          if (ent.x < -60) continue;
+
+          const playerHitRadius = finaleState.chapter === 2 ? 42 : 34;
+          const dist = Math.hypot(ent.x - finaleState.playerX, ent.y - finaleState.playerY);
+          if (dist <= ent.r + playerHitRadius) {
+            if (ent.kind === 'stump' || ent.kind === 'ice_cloud') {
+              if (finaleState.invuln <= 0) {
+                finaleState.hearts = Math.max(0, finaleState.hearts - 1);
+                finaleState.combo = 0;
+                finaleState.invuln = 1.25;
+                spawnFinaleSparks(finaleState.playerX, finaleState.playerY, '#93c5fd', 14, 0.9);
+                music.playLockedFeedback();
+                finaleState.popups.push({ x: finaleState.playerX, y: finaleState.playerY - 24, text: 'Brrr! -1 ❤️', color: '#fecaca', life: 0.85 });
+                if (finaleState.hearts <= 0) {
+                  endFinaleRound(false);
+                  return;
+                }
+              }
+            } else if (ent.kind === 'cocoa') {
+              finaleState.hearts = Math.min(FINALE_MAX_HEARTS, finaleState.hearts + 1);
+              finaleState.score += 30;
+              finaleState.progress = Math.min(100, finaleState.progress + 1.5);
+              spawnFinaleSparks(ent.x, ent.y, '#fbbf24', 16, 0.85);
+              music.playHarmonyTone(880.0);
+              finaleState.popups.push({ x: ent.x, y: ent.y - 12, text: 'Heißer Kakao +1 ❤️', color: '#fde68a', life: 0.9 });
+            } else {
+              finaleState.combo += 1;
+              const basePts = ent.kind === 'lantern' || ent.kind === 'sky_lantern' ? 30 : ent.kind === 'gift' ? 25 : 20;
+              const pts = basePts + Math.min(25, finaleState.combo * 2);
+              finaleState.score += pts;
+              finaleState.progress = Math.min(100, finaleState.progress + 1.9);
+              spawnFinaleSparks(ent.x, ent.y, '#fde047', 14, 0.8);
+              music.playHarmonyTone(ent.kind === 'gift' ? 659.25 : 587.33);
+              finaleState.popups.push({ x: ent.x, y: ent.y - 12, text: `+${pts} ⭐`, color: '#fef08a', life: 0.78 });
+            }
+            continue;
+          }
+
+          nextEntities.push(ent);
+        }
+        finaleState.entities = nextEntities;
+
+        finaleState.sparks = finaleState.sparks.filter((sp) => {
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vy += 110 * dt;
+          sp.life -= dt;
+          return sp.life > 0;
+        });
+
+        finaleState.popups = finaleState.popups.filter((p) => {
+          p.y -= 30 * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        if (finaleState.progress >= 100) {
+          endFinaleRound(true);
+          return;
+        }
+
+        updateFinaleHud();
+        drawFinaleScene();
+        finaleState.rafId = window.requestAnimationFrame(stepFinaleLoop);
+      }
+
+      function startFinaleRound() {
+        if (!finaleState) return;
+        clearFinaleTimers();
+        finaleState.progress = 0;
+        finaleState.chapter = 1;
+        finaleState.score = 0;
+        finaleState.combo = 0;
+        finaleState.hearts = FINALE_MAX_HEARTS;
+        finaleState.invuln = 0;
+        finaleState.jumpBoost = 0;
+        finaleState.treeLightsLit = 0;
+        finaleState.playerX = 148;
+        finaleState.playerY = 340;
+        finaleState.targetY = 340;
+        finaleState.moveUp = false;
+        finaleState.moveDown = false;
+        finaleState.entities = [];
+        finaleState.bolts = [];
+        finaleState.sparks = [];
+        finaleState.popups = [];
+        finaleState.spawnTimer = 0.25;
+        finaleState.status = 'playing';
+        finaleState.lastTime = performance.now();
+        el.finaleStartOverlay.classList.add('hidden');
+        el.finaleEndOverlay.classList.add('hidden');
+        showFinaleBanner('Kapitel 1: Durch den Winterwald zu Andreas Hütte!', '#fef08a', 2.2);
+        spawnFinaleEntity();
+        updateFinaleHud();
+        drawFinaleScene();
+        finaleState.rafId = window.requestAnimationFrame(stepFinaleLoop);
+      }
+
+      function openFinaleModal(door, focusCamera) {
+        if (!door.finale) return;
+        clearFinaleTimers();
+        const stars = Array.from({ length: 58 }, () => ({
+          x: Math.random() * FINALE_W,
+          y: 12 + Math.random() * 255,
+          r: 0.9 + Math.random() * 1.6,
+          phase: Math.random() * Math.PI * 2,
+        }));
+        const snowflakes = Array.from({ length: 42 }, () => ({
+          x: Math.random() * FINALE_W,
+          y: Math.random() * FINALE_H,
+          vx: 16 + Math.random() * 26,
+          vy: 28 + Math.random() * 34,
+          r: 1.4 + Math.random() * 2.2,
+        }));
+        finaleState = {
+          door,
+          focusCamera,
+          status: 'idle',
+          chapter: 1,
+          progress: 0,
+          score: 0,
+          combo: 0,
+          hearts: FINALE_MAX_HEARTS,
+          invuln: 0,
+          jumpBoost: 0,
+          treeLightsLit: 0,
+          playerX: 148,
+          playerY: 340,
+          targetY: 340,
+          moveUp: false,
+          moveDown: false,
+          elapsed: 0,
+          lastTime: performance.now(),
+          spawnTimer: 0.25,
+          entities: [],
+          bolts: [],
+          sparks: [],
+          popups: [],
+          banner: null,
+          stars,
+          snowflakes,
+          rafId: 0,
+        };
+        el.finaleEyebrow.textContent = `Türchen ${door.day} · Großes Heiligabend-Finale`;
+        el.finaleTitle.textContent = door.finale.title;
+        el.finaleIntro.textContent = door.finale.intro;
+        el.finaleStartOverlay.classList.remove('hidden');
+        el.finaleEndOverlay.classList.add('hidden');
+        updateFinaleHud();
+        drawFinaleScene();
+        el.finaleModal.classList.remove('hidden');
+      }
+
       function syncRewardTracksPauseState() {
         const trackAudios = el.rewardTracksList
           ? Array.from(el.rewardTracksList.querySelectorAll('audio'))
@@ -21135,6 +22924,12 @@
           ) {
             closeTreecodeModal();
           }
+          if (
+            finaleState &&
+            !checkDoorUnlock(finaleState.door.day, activeDate, false).unlocked
+          ) {
+            closeFinaleModal();
+          }
           treeScene.syncOpenDoors(openDoors);
           saveAdventProgress({
             openDoors: Array.from(openDoors),
@@ -21358,6 +23153,13 @@
           showMelodyMenu = false;
           renderAllUI();
           openTreecodeModal(content, focusCamera);
+          return;
+        }
+        if (!isCurrentlyOpen && content.finale) {
+          showDoorGrid = false;
+          showMelodyMenu = false;
+          renderAllUI();
+          openFinaleModal(content, focusCamera);
           return;
         }
 
@@ -21933,8 +23735,49 @@
           finishWaldbuehneGame();
         } else if (gameKey === 'treecode') {
           finishTreecodeGame();
+        } else if (gameKey === 'finale') {
+          finishFinaleGame();
         }
       }
+
+      el.finaleCloseBtn.addEventListener('click', closeFinaleModal);
+      el.finaleStartBtn.addEventListener('click', startFinaleRound);
+      el.finaleRetryBtn.addEventListener('click', startFinaleRound);
+      el.finaleContinueBtn.addEventListener('click', finishFinaleGame);
+      el.finaleUpBtn.addEventListener('click', () => {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        finaleState.targetY = Math.max(82, finaleState.targetY - 65);
+      });
+      el.finaleDownBtn.addEventListener('click', () => {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        finaleState.targetY = Math.min(396, finaleState.targetY + 65);
+      });
+      el.finaleFireBtn.addEventListener('click', () => {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        triggerFinaleAction();
+      });
+
+      const mapFinalePointer = (e) => {
+        const rect = el.finaleCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * el.finaleCanvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * el.finaleCanvas.height,
+        };
+      };
+
+      el.finaleCanvas.addEventListener('pointermove', (e) => {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        const pt = mapFinalePointer(e);
+        finaleState.targetY = pt.y;
+      });
+
+      el.finaleCanvas.addEventListener('pointerdown', (e) => {
+        if (!finaleState || finaleState.status !== 'playing') return;
+        e.preventDefault();
+        const pt = mapFinalePointer(e);
+        finaleState.targetY = pt.y;
+        triggerFinaleAction(pt.x, pt.y);
+      });
 
       for (const skipBtn of document.querySelectorAll('[data-skip-game]')) {
         skipBtn.addEventListener('click', () => {
@@ -22056,6 +23899,7 @@
         closeSolsticeModal();
         closeWaldbuehneModal();
         closeTreecodeModal();
+        closeFinaleModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         saveAdventProgress({
@@ -22095,6 +23939,7 @@
         closeSolsticeModal();
         closeWaldbuehneModal();
         closeTreecodeModal();
+        closeFinaleModal();
         closeRewardModal();
         treeScene.syncOpenDoors(openDoors);
         clearAdventProgress();
@@ -22192,6 +24037,19 @@
             snowcatchState.moveRight = true;
           }
         }
+        if (finaleState && finaleState.status === 'playing') {
+          const lower = e.key.toLowerCase();
+          if (e.key === 'ArrowUp' || lower === 'w') {
+            e.preventDefault();
+            finaleState.moveUp = true;
+          } else if (e.key === 'ArrowDown' || lower === 's') {
+            e.preventDefault();
+            finaleState.moveDown = true;
+          } else if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+            e.preventDefault();
+            triggerFinaleAction();
+          }
+        }
         if (
           e.key.toLowerCase() === 'h' &&
           !(e.target instanceof HTMLInputElement) &&
@@ -22203,11 +24061,20 @@
       });
 
       window.addEventListener('keyup', (e) => {
-        if (!snowcatchState) return;
-        if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
-          snowcatchState.moveLeft = false;
-        } else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
-          snowcatchState.moveRight = false;
+        if (snowcatchState) {
+          if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
+            snowcatchState.moveLeft = false;
+          } else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
+            snowcatchState.moveRight = false;
+          }
+        }
+        if (finaleState) {
+          const lower = e.key.toLowerCase();
+          if (e.key === 'ArrowUp' || lower === 'w') {
+            finaleState.moveUp = false;
+          } else if (e.key === 'ArrowDown' || lower === 's') {
+            finaleState.moveDown = false;
+          }
         }
       });
 

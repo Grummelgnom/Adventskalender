@@ -34,7 +34,13 @@ export interface DoorRiddle {
 export interface DoorReward {
   title: string;
   greeting: string;
-  audioUrl: string;
+  audioUrl?: string;
+  videoUrl?: string;
+}
+
+export interface DoorFinaleConfig {
+  title: string;
+  intro: string;
 }
 
 export interface DoorContent {
@@ -44,6 +50,7 @@ export interface DoorContent {
   surpriseType: SurpriseType;
   theme: DoorTheme;
   riddle?: DoorRiddle;
+  finale?: DoorFinaleConfig;
   reward?: DoorReward;
 }
 
@@ -233,10 +240,22 @@ export const doorsContent: Record<number, DoorContent> = {
   },
   24: {
     day: 24,
-    title: 'Heiligabend',
-    message: 'Frohe Weihnachten! Alle Lichter erstrahlen – ein festliches Geschenk zum Heiligen Abend.',
+    title: 'Heiligabend — Das große Finale',
+    message:
+      'Frohe Weihnachten! Begib dich mit Zausel, dem flauschigen Häschen und dem Weihnachtsdrachen auf die magische Reise bis zum großen Heiligabend-Finale!',
     surpriseType: 'gift',
     theme: 'gold',
+    finale: {
+      title: 'Die Heiligabend-Reise zum großen Finale',
+      intro:
+        'Steuere mit Maus, Finger oder Pfeiltasten durch den Winterwald zu Andreas Hütte, fliege auf dem Weihnachtsdrachen über das Lichter-Tal und entzünde das große Heiligabend-Feuerwerk!',
+    },
+    reward: {
+      title: 'Großes Heiligabend-Finale · Türchen 24',
+      greeting:
+        'Frohe Weihnachten, liebe Andrea! Nach dem Ritt durch den Winterwald, dem Flug auf dem Weihnachtsdrachen über das leuchtende Dorf und einer heißen Tasse Kakao auf dem Weihnachtsmarkt gehört dieses große Finale ganz dir!',
+      videoUrl: 'assets/aistudio/24-12-2026_09474eef.mp4',
+    },
   },
 };
 
