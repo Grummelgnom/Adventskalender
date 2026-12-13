@@ -642,7 +642,7 @@
 
       .audio-box video {
         width: 100%;
-        max-height: min(46vh, 320px);
+        max-height: min(40vh, 290px);
         border-radius: 0.45rem;
         background-color: #000000;
         display: block;
@@ -7162,6 +7162,9 @@
             title: 'Großes Heiligabend-Finale · Türchen 24',
             greeting:
               'Frohe Weihnachten, liebe Andrea! Nach dem Ritt durch den Winterwald, dem Flug auf dem Weihnachtsdrachen über das funkelnde Dorf und einer heißen Tasse Kakao auf dem Weihnachtsmarkt gehört dieses große Finale ganz dir!',
+            audioLabel: 'Weihnachtsgeschichte für Tag 24 — Zausel, Gockelchen & der Weihnachtsdrache',
+            audioUrl: 'assets/aistudio/24-12-2026-a_1bc7885d.mp3',
+            videoLabel: 'Video-Überraschung für Tag 24',
             videoUrl: 'assets/aistudio/24-12-2026_09474eef.mp4',
           },
         },
@@ -9989,6 +9992,10 @@
           this.hoveredCritter = null;
           this.fairyColors = [];
           this.fairyLightCount = 0;
+          this.cabinLightsInstanced = null;
+          this.cabinLightColors = [];
+          this.cabinLightCount = 0;
+          this.snowmanRig = null;
           this.smokePuffs = [];
           this.magicSparkles = null;
           this.magicSparkleSeeds = null;
@@ -10173,7 +10180,7 @@
           this.scene.add(shadowPlane);
           this.disposables.push(shadowTex, shadowMat, shadowGeo);
 
-          // Entfernte Winter-Tannen im Nebel (außerhalb des maxDistance-Kameraradius)
+          // Entfernte Winter-Tannen im Nebel (außerhalb des maxDistance-Kameraradius) — festlich mit Weihnachtskugeln geschmückt
           const bgPineMat = new THREE.MeshStandardMaterial({
             color: 0x102821,
             roughness: 0.9,
@@ -10183,12 +10190,72 @@
             color: 0xcbdcf3,
             roughness: 0.82,
           });
-          this.disposables.push(bgPineMat, bgSnowMat);
+          const bgBaubleGeo = new THREE.SphereGeometry(0.105, 12, 10);
+          const bgBaubleCapGeo = new THREE.CylinderGeometry(0.024, 0.028, 0.032, 6);
+          const bgBaubleCapMat = new THREE.MeshStandardMaterial({
+            color: 0xf0c969,
+            roughness: 0.25,
+            metalness: 0.88,
+          });
+          const bgBaubleMats = [
+            new THREE.MeshStandardMaterial({
+              color: 0xd9263b,
+              emissive: 0x5c0c18,
+              emissiveIntensity: 0.42,
+              roughness: 0.16,
+              metalness: 0.78,
+            }),
+            new THREE.MeshStandardMaterial({
+              color: 0xf4c75c,
+              emissive: 0x6b470c,
+              emissiveIntensity: 0.4,
+              roughness: 0.14,
+              metalness: 0.88,
+            }),
+            new THREE.MeshStandardMaterial({
+              color: 0x3b82f6,
+              emissive: 0x102a5c,
+              emissiveIntensity: 0.42,
+              roughness: 0.18,
+              metalness: 0.78,
+            }),
+            new THREE.MeshStandardMaterial({
+              color: 0xe2ecff,
+              emissive: 0x334766,
+              emissiveIntensity: 0.36,
+              roughness: 0.18,
+              metalness: 0.84,
+            }),
+            new THREE.MeshStandardMaterial({
+              color: 0x1fa36b,
+              emissive: 0x093d26,
+              emissiveIntensity: 0.42,
+              roughness: 0.18,
+              metalness: 0.76,
+            }),
+          ];
+          this.disposables.push(
+            bgPineMat,
+            bgSnowMat,
+            bgBaubleGeo,
+            bgBaubleCapGeo,
+            bgBaubleCapMat,
+            ...bgBaubleMats,
+          );
+
+          const bgBaubleRings = [
+            { yFrac: 0.56, tier: 1, count: 4, offset: 0.25 },
+            { yFrac: 1.18, tier: 1, count: 3, offset: 0.85 },
+            { yFrac: 1.88, tier: 2, count: 3, offset: 0.52 },
+          ];
+          let bgOrbIndex = 0;
 
           const treeCount = 14;
           for (let i = 0; i < treeCount; i++) {
             const angle = (i / treeCount) * Math.PI * 2 + 0.18;
             const dist = 14.2 + (i % 3) * 2.2;
+            const tx = Math.cos(angle) * dist;
+            const tz = Math.sin(angle) * dist;
             const bgTree = new THREE.Group();
             const s = 0.8 + (i % 4) * 0.22;
 
@@ -10198,9 +10265,36 @@
             c2.position.y = 2.05 * s;
             const cap = new THREE.Mesh(new THREE.ConeGeometry(0.45 * s, 0.75 * s, 9), bgSnowMat);
             cap.position.y = 2.8 * s;
+            this.disposables.push(c1.geometry, c2.geometry, cap.geometry);
 
             bgTree.add(c1, c2, cap);
-            bgTree.position.set(Math.cos(angle) * dist, -0.05, Math.sin(angle) * dist);
+
+            for (const ring of bgBaubleRings) {
+              const yLocal = ring.yFrac * s;
+              const radius =
+                ring.tier === 1
+                  ? 0.95 * s * (1 - ring.yFrac / 2.0) + 0.06 * s
+                  : 0.72 * s * (1 - (ring.yFrac - 1.2) / 1.7) + 0.06 * s;
+              for (let k = 0; k < ring.count; k++) {
+                const a = (k / ring.count) * Math.PI * 2 + ring.offset + i * 0.45;
+                const orbMat = bgBaubleMats[bgOrbIndex % bgBaubleMats.length];
+                const orb = new THREE.Mesh(bgBaubleGeo, orbMat);
+                const orbCap = new THREE.Mesh(bgBaubleCapGeo, bgBaubleCapMat);
+                const orbScale = 0.88 + ((bgOrbIndex % 3) * 0.12);
+                orb.scale.setScalar(orbScale * s);
+                orbCap.scale.setScalar(orbScale * s);
+                orb.position.set(Math.cos(a) * radius, yLocal, Math.sin(a) * radius);
+                orbCap.position.set(
+                  Math.cos(a) * radius,
+                  yLocal + 0.102 * orbScale * s,
+                  Math.sin(a) * radius,
+                );
+                bgTree.add(orb, orbCap);
+                bgOrbIndex++;
+              }
+            }
+
+            bgTree.position.set(tx, getSnowGroundHeight(tx, tz) - 0.06, tz);
             this.scene.add(bgTree);
           }
 
@@ -10216,17 +10310,28 @@
           const cabinWindowMat = new THREE.MeshBasicMaterial({
             color: 0xffd275,
           });
+          const cabinFrameMat = new THREE.MeshStandardMaterial({
+            color: 0x26170f,
+            roughness: 0.85,
+          });
           const cabinDoorMat = new THREE.MeshStandardMaterial({
             color: 0x6e241c,
             roughness: 0.72,
           });
-          this.disposables.push(cabinWallMat, cabinRoofMat, cabinWindowMat, cabinDoorMat);
+          this.disposables.push(
+            cabinWallMat,
+            cabinRoofMat,
+            cabinWindowMat,
+            cabinFrameMat,
+            cabinDoorMat,
+          );
 
           const cabinCoords = [
             { x: -8.6, z: -10.8, rotY: 0.55, scale: 1.0 },
             { x: 10.2, z: -10.8, rotY: -0.68, scale: 0.95 },
           ];
           for (const c of cabinCoords) {
+            const cabinY = Math.max(0.02, getSnowGroundHeight(c.x, c.z) - 0.03);
             const cabin = new THREE.Group();
             const body = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.15, 1.35), cabinWallMat);
             body.position.y = 0.575;
@@ -10235,14 +10340,50 @@
             roof.rotation.y = Math.PI / 4;
             const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.55, 0.22), cabinWallMat);
             chimney.position.set(0.4, 1.75, -0.2);
-            const winL = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.32), cabinWindowMat);
-            winL.position.set(-0.42, 0.65, 0.685);
+
+            const winFrameGeo = new THREE.BoxGeometry(0.36, 0.38, 0.03);
+            const winGlassGeo = new THREE.PlaneGeometry(0.28, 0.3);
+            const winLFrame = new THREE.Mesh(winFrameGeo, cabinFrameMat);
+            winLFrame.position.set(-0.44, 0.66, 0.678);
+            const winL = new THREE.Mesh(winGlassGeo, cabinWindowMat);
+            winL.position.set(-0.44, 0.66, 0.696);
+            const winRFrame = winLFrame.clone();
+            winRFrame.position.x = 0.44;
             const winR = winL.clone();
-            winR.position.x = 0.42;
-            const door = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.54), cabinDoorMat);
-            door.position.set(0, 0.27, 0.685);
-            cabin.add(body, roof, chimney, winL, winR, door);
-            cabin.position.set(c.x, 0.02, c.z);
+            winR.position.x = 0.44;
+
+            // Seitenfenster für gemütlichen Rundum-Schein
+            const winSideLFrame = new THREE.Mesh(winFrameGeo, cabinFrameMat);
+            winSideLFrame.rotation.y = -Math.PI / 2;
+            winSideLFrame.position.set(-0.855, 0.66, 0);
+            const winSideL = new THREE.Mesh(winGlassGeo, cabinWindowMat);
+            winSideL.rotation.y = -Math.PI / 2;
+            winSideL.position.set(-0.872, 0.66, 0);
+
+            const winSideRFrame = new THREE.Mesh(winFrameGeo, cabinFrameMat);
+            winSideRFrame.rotation.y = Math.PI / 2;
+            winSideRFrame.position.set(0.855, 0.66, 0);
+            const winSideR = new THREE.Mesh(winGlassGeo, cabinWindowMat);
+            winSideR.rotation.y = Math.PI / 2;
+            winSideR.position.set(0.872, 0.66, 0);
+
+            const door = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.56), cabinDoorMat);
+            door.position.set(0, 0.28, 0.685);
+            cabin.add(
+              body,
+              roof,
+              chimney,
+              winLFrame,
+              winL,
+              winRFrame,
+              winR,
+              winSideLFrame,
+              winSideL,
+              winSideRFrame,
+              winSideR,
+              door,
+            );
+            cabin.position.set(c.x, cabinY, c.z);
             cabin.rotation.y = c.rotY;
             cabin.scale.setScalar(c.scale);
             this.scene.add(cabin);
@@ -10334,15 +10475,27 @@
           this.scene.add(moonMesh, moonHalo);
           this.disposables.push(moonMat, moonMesh.geometry, moonHaloMat);
 
-          // Festliche Kränze, Dach-Lichterketten & Schornstein-Rauch für beide Hütten
+          // Festliche Kränze, Tannengirlanden, bunte Dach-Lichterketten, Mini-Bäumchen & Schornstein-Rauch für beide Hütten
           const wreathPineMat = new THREE.MeshStandardMaterial({ color: 0x165232, roughness: 0.78 });
-          const festiveRedMat = new THREE.MeshStandardMaterial({ color: 0xb81d2f, roughness: 0.42 });
+          const festiveRedMat = new THREE.MeshStandardMaterial({
+            color: 0xb81d2f,
+            emissive: 0x420810,
+            emissiveIntensity: 0.25,
+            roughness: 0.36,
+          });
           const goldTrimMat = new THREE.MeshStandardMaterial({
             color: 0xf4c767,
             emissive: 0xd4962a,
-            emissiveIntensity: 0.7,
+            emissiveIntensity: 0.78,
             roughness: 0.25,
             metalness: 0.85,
+          });
+          const iceTrimMat = new THREE.MeshStandardMaterial({
+            color: 0xdbeafe,
+            emissive: 0x3b82f6,
+            emissiveIntensity: 0.22,
+            roughness: 0.22,
+            metalness: 0.4,
           });
           const smokeMat = new THREE.MeshBasicMaterial({
             color: 0xe6effc,
@@ -10350,28 +10503,150 @@
             opacity: 0.36,
             depthWrite: false,
           });
-          this.disposables.push(wreathPineMat, festiveRedMat, goldTrimMat, smokeMat);
+          const cabinBulbGeo = new THREE.SphereGeometry(0.036, 8, 8);
+          const cabinBulbMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+          this.disposables.push(
+            wreathPineMat,
+            festiveRedMat,
+            goldTrimMat,
+            iceTrimMat,
+            smokeMat,
+            cabinBulbGeo,
+            cabinBulbMat,
+          );
+
+          const cabinBulbPalette = [
+            new THREE.Color(0xffd269),
+            new THREE.Color(0xff4757),
+            new THREE.Color(0x2ed573),
+            new THREE.Color(0x70a1ff),
+          ];
+          const cabinBulbTransforms = [];
+          const _cabinMat4 = new THREE.Matrix4();
+          const _cabinPos = new THREE.Vector3();
+          const _cabinGroupQuat = new THREE.Quaternion();
+          const _cabinEuler = new THREE.Euler();
+          const _cabinScale = new THREE.Vector3();
+          const _cabinYAxis = new THREE.Vector3(0, 1, 0);
+          const _cabinOffset = new THREE.Vector3();
 
           for (const c of cabinCoords) {
+            const cabinY = Math.max(0.02, getSnowGroundHeight(c.x, c.z) - 0.03);
             const decoGroup = new THREE.Group();
-            const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.032, 6, 12), wreathPineMat);
-            wreath.position.set(0, 0.34, 0.695);
-            const bow = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), festiveRedMat);
-            bow.position.set(0, 0.45, 0.71);
-            const eaveBar = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.045, 0.045), goldTrimMat);
-            eaveBar.position.set(0, 1.15, 0.72);
-            decoGroup.add(wreath, bow, eaveBar);
-            decoGroup.position.set(c.x, 0.02, c.z);
+
+            // Großer Tür-Adventskranz mit Schleife & Beeren
+            const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 14), wreathPineMat);
+            wreath.position.set(0, 0.36, 0.7);
+            const bow = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), festiveRedMat);
+            bow.position.set(0, 0.48, 0.72);
+            decoGroup.add(wreath, bow);
+            for (let b = 0; b < 5; b++) {
+              const ba = (b / 5) * Math.PI * 2 + 0.3;
+              const berry = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 6), b % 2 === 0 ? festiveRedMat : goldTrimMat);
+              berry.position.set(Math.cos(ba) * 0.12, 0.36 + Math.sin(ba) * 0.12, 0.73);
+              decoGroup.add(berry);
+            }
+
+            // Kleine Fensterkränze mit Schleifen über beiden Frontfenstern
+            for (const wx of [-0.44, 0.44]) {
+              const wWreath = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.024, 6, 12), wreathPineMat);
+              wWreath.position.set(wx, 0.94, 0.7);
+              const wBow = new THREE.Mesh(new THREE.SphereGeometry(0.026, 6, 6), festiveRedMat);
+              wBow.position.set(wx, 1.015, 0.715);
+              decoGroup.add(wWreath, wBow);
+            }
+
+            // Üppige Tannengirlanden mit roten Kugeln entlang der Vorder- und Seiten-Traufen
+            const frontGarland = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.78, 8), wreathPineMat);
+            frontGarland.rotation.z = Math.PI / 2;
+            frontGarland.position.set(0, 1.15, 0.71);
+            const backGarland = frontGarland.clone();
+            backGarland.position.z = -0.71;
+            const leftGarland = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 1.44, 8), wreathPineMat);
+            leftGarland.rotation.x = Math.PI / 2;
+            leftGarland.position.set(-0.88, 1.15, 0);
+            const rightGarland = leftGarland.clone();
+            rightGarland.position.x = 0.88;
+            decoGroup.add(frontGarland, backGarland, leftGarland, rightGarland);
+
+            for (const gx of [-0.66, -0.22, 0.22, 0.66]) {
+              const gOrb = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), Math.abs(gx) < 0.3 ? goldTrimMat : festiveRedMat);
+              gOrb.position.set(gx, 1.11, 0.74);
+              decoGroup.add(gOrb);
+            }
+            for (const gz of [-0.45, 0, 0.45]) {
+              const sOrbL = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 8), gz === 0 ? goldTrimMat : festiveRedMat);
+              sOrbL.position.set(-0.91, 1.11, gz);
+              const sOrbR = sOrbL.clone();
+              sOrbR.position.x = 0.91;
+              decoGroup.add(sOrbL, sOrbR);
+            }
+
+            // Funkelnder goldener Dachspitzen-Stern
+            const roofStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), goldTrimMat);
+            roofStar.position.set(0, 2.13, 0);
+            decoGroup.add(roofStar);
+
+            // Zwei kleine geschmückte Topf-Tannen & Weihnachtsgeschenke vor dem Eingang
+            for (const side of [-1, 1]) {
+              const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.06, 0.12, 8), festiveRedMat);
+              pot.position.set(side * 0.66, 0.06, 0.86);
+              const miniCone1 = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.28, 8), wreathPineMat);
+              miniCone1.position.set(side * 0.66, 0.24, 0.86);
+              const miniCone2 = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.22, 8), wreathPineMat);
+              miniCone2.position.set(side * 0.66, 0.39, 0.86);
+              const miniTopStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.042, 0), goldTrimMat);
+              miniTopStar.position.set(side * 0.66, 0.52, 0.86);
+              decoGroup.add(pot, miniCone1, miniCone2, miniTopStar);
+            }
+            const porchGift1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.18), festiveRedMat);
+            porchGift1.position.set(-0.34, 0.07, 0.83);
+            const porchRibbon1 = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.145, 0.04), goldTrimMat);
+            porchRibbon1.position.copy(porchGift1.position);
+            const porchGift2 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.12, 0.15), iceTrimMat);
+            porchGift2.position.set(0.36, 0.06, 0.82);
+            decoGroup.add(porchGift1, porchRibbon1, porchGift2);
+
+            decoGroup.position.set(c.x, cabinY, c.z);
             decoGroup.rotation.y = c.rotY;
             decoGroup.scale.setScalar(c.scale);
             this.scene.add(decoGroup);
+
+            // Bunte Lichterketten entlang aller 4 Dachtraufen sammeln
+            _cabinEuler.set(0, c.rotY, 0);
+            _cabinGroupQuat.setFromEuler(_cabinEuler);
+            _cabinScale.setScalar(c.scale);
+            _cabinOffset.set(c.x, cabinY, c.z);
+
+            const addEaveBulbs = (x0, z0, x1, z1, count, sag) => {
+              for (let bi = 0; bi < count; bi++) {
+                const t = count === 1 ? 0.5 : bi / (count - 1);
+                const lx = THREE.MathUtils.lerp(x0, x1, t);
+                const lz = THREE.MathUtils.lerp(z0, z1, t);
+                const ly = 1.13 - Math.sin(t * Math.PI) * sag;
+                _cabinPos
+                  .set(lx, ly, lz)
+                  .multiplyScalar(c.scale)
+                  .applyAxisAngle(_cabinYAxis, c.rotY)
+                  .add(_cabinOffset);
+                _cabinMat4.compose(_cabinPos, _cabinGroupQuat, _cabinScale);
+                cabinBulbTransforms.push({
+                  matrix: _cabinMat4.clone(),
+                  color: cabinBulbPalette[cabinBulbTransforms.length % cabinBulbPalette.length],
+                });
+              }
+            };
+            addEaveBulbs(-0.84, 0.74, 0.84, 0.74, 9, 0.07);
+            addEaveBulbs(-0.84, -0.74, 0.84, -0.74, 7, 0.06);
+            addEaveBulbs(-0.91, -0.66, -0.91, 0.66, 7, 0.06);
+            addEaveBulbs(0.91, -0.66, 0.91, 0.66, 7, 0.06);
 
             for (let p = 0; p < 3; p++) {
               const puff = new THREE.Mesh(new THREE.SphereGeometry(0.12 + p * 0.04, 8, 8), smokeMat);
               const worldChimney = new THREE.Vector3(0.4, 2.15, -0.2)
                 .multiplyScalar(c.scale)
                 .applyAxisAngle(new THREE.Vector3(0, 1, 0), c.rotY)
-                .add(new THREE.Vector3(c.x, 0.02, c.z));
+                .add(new THREE.Vector3(c.x, cabinY, c.z));
               puff.position.copy(worldChimney);
               this.scene.add(puff);
               this.smokePuffs.push({
@@ -10384,49 +10659,118 @@
             }
           }
 
-          // Großer Schneemann links im Hintergrund (außerhalb des Tierchen-Rings)
+          if (cabinBulbTransforms.length > 0) {
+            this.cabinLightCount = cabinBulbTransforms.length;
+            this.cabinLightsInstanced = new THREE.InstancedMesh(
+              cabinBulbGeo,
+              cabinBulbMat,
+              this.cabinLightCount,
+            );
+            for (let i = 0; i < this.cabinLightCount; i++) {
+              this.cabinLightsInstanced.setMatrixAt(i, cabinBulbTransforms[i].matrix);
+              this.cabinLightsInstanced.setColorAt(i, cabinBulbTransforms[i].color);
+              this.cabinLightColors.push(cabinBulbTransforms[i].color.clone());
+            }
+            this.cabinLightsInstanced.instanceMatrix.needsUpdate = true;
+            if (this.cabinLightsInstanced.instanceColor) {
+              this.cabinLightsInstanced.instanceColor.needsUpdate = true;
+            }
+            this.cabinLightsInstanced.computeBoundingSphere();
+            this.scene.add(this.cabinLightsInstanced);
+          }
+
+          // Großer animierter Schneemann links im Hintergrund (außerhalb des Tierchen-Rings)
           const snowmanMat = new THREE.MeshStandardMaterial({ color: 0xf4f8ff, roughness: 0.78 });
           const coalMat = new THREE.MeshStandardMaterial({ color: 0x161d2b, roughness: 0.5 });
           const carrotMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.45 });
           const stickMat = new THREE.MeshStandardMaterial({ color: 0x5d391e, roughness: 0.85 });
           this.disposables.push(snowmanMat, coalMat, carrotMat, stickMat);
 
+          const snowmanBaseY = getSnowGroundHeight(-5.7, -3.9) + 0.02;
           const bigSnowman = new THREE.Group();
           const sBot = new THREE.Mesh(new THREE.SphereGeometry(0.44, 14, 12), snowmanMat);
           sBot.position.y = 0.4;
+
+          const snowmanUpper = new THREE.Group();
+          snowmanUpper.position.set(0, 0.72, 0);
+
           const sMid = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), snowmanMat);
-          sMid.position.y = 0.96;
-          const sHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), snowmanMat);
-          sHead.position.y = 1.4;
+          sMid.position.y = 0.24;
           const sScarf = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 8, 16), festiveRedMat);
           sScarf.rotation.x = Math.PI / 2;
-          sScarf.position.y = 1.22;
-          const sNose = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.18, 8), carrotMat);
-          sNose.rotation.x = Math.PI / 2;
-          sNose.position.set(0, 1.4, 0.25);
-          const sHatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.03, 14), coalMat);
-          sHatBrim.position.y = 1.59;
-          const sHatTop = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.26, 14), coalMat);
-          sHatTop.position.y = 1.72;
-          const sHatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.172, 0.05, 14), festiveRedMat);
-          sHatBand.position.y = 1.63;
-          [-1, 1].forEach((side) => {
-            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), coalMat);
-            eye.position.set(side * 0.075, 1.45, 0.2);
-            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.46, 6), stickMat);
-            arm.position.set(side * 0.42, 1.02, 0);
-            arm.rotation.z = -side * 1.1;
-            bigSnowman.add(eye, arm);
-          });
-          [0.88, 1.02, 1.14].forEach((by) => {
+          sScarf.position.y = 0.5;
+
+          const scarfTailPivot = new THREE.Group();
+          scarfTailPivot.position.set(0.16, 0.49, 0.16);
+          const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.03), festiveRedMat);
+          scarfTail.position.set(0.03, -0.11, 0.02);
+          scarfTail.rotation.z = 0.22;
+          scarfTailPivot.add(scarfTail);
+
+          [0.16, 0.3, 0.42].forEach((by) => {
             const btn = new THREE.Mesh(new THREE.SphereGeometry(0.026, 6, 6), coalMat);
             btn.position.set(0, by, 0.31);
-            bigSnowman.add(btn);
+            snowmanUpper.add(btn);
           });
-          bigSnowman.add(sBot, sMid, sHead, sScarf, sNose, sHatBrim, sHatTop, sHatBand);
-          bigSnowman.position.set(-5.7, 0.0, -3.9);
+
+          const armPivots = {};
+          [-1, 1].forEach((side) => {
+            const armPivot = new THREE.Group();
+            armPivot.position.set(side * 0.24, 0.33, 0);
+            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.46, 6), stickMat);
+            arm.rotation.z = -side * 1.05;
+            arm.position.set(side * 0.2, 0.09, 0);
+            const twig = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.015, 0.14, 5), stickMat);
+            twig.rotation.z = -side * 0.45;
+            twig.position.set(side * 0.35, 0.21, 0);
+            armPivot.add(arm, twig);
+            snowmanUpper.add(armPivot);
+            armPivots[side < 0 ? 'left' : 'right'] = armPivot;
+          });
+
+          const snowmanHead = new THREE.Group();
+          snowmanHead.position.set(0, 0.68, 0);
+          const sHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), snowmanMat);
+          const sNose = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.18, 8), carrotMat);
+          sNose.rotation.x = Math.PI / 2;
+          sNose.position.set(0, 0, 0.25);
+          [-1, 1].forEach((side) => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), coalMat);
+            eye.position.set(side * 0.075, 0.05, 0.2);
+            snowmanHead.add(eye);
+          });
+          [-0.07, -0.035, 0, 0.035, 0.07].forEach((sx, idx) => {
+            const dot = new THREE.Mesh(new THREE.SphereGeometry(0.013, 5, 5), coalMat);
+            const curveY = -0.085 + Math.abs(idx - 2) * 0.011;
+            dot.position.set(sx, curveY, 0.205);
+            snowmanHead.add(dot);
+          });
+
+          const snowmanHat = new THREE.Group();
+          snowmanHat.position.set(0, 0.19, 0);
+          const sHatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.03, 14), coalMat);
+          const sHatTop = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.26, 14), coalMat);
+          sHatTop.position.y = 0.13;
+          const sHatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.172, 0.05, 14), festiveRedMat);
+          sHatBand.position.y = 0.04;
+          snowmanHat.add(sHatBrim, sHatTop, sHatBand);
+
+          snowmanHead.add(sHead, sNose, snowmanHat);
+          snowmanUpper.add(sMid, sScarf, scarfTailPivot, snowmanHead);
+          bigSnowman.add(sBot, snowmanUpper);
+          bigSnowman.position.set(-5.7, snowmanBaseY, -3.9);
           bigSnowman.rotation.y = 0.75;
           this.scene.add(bigSnowman);
+          this.snowmanRig = {
+            root: bigSnowman,
+            baseY: snowmanBaseY,
+            upperBody: snowmanUpper,
+            head: snowmanHead,
+            hat: snowmanHat,
+            scarfTail: scarfTailPivot,
+            leftArm: armPivots.left,
+            rightArm: armPivots.right,
+          };
 
           // Weihnachtsschlitten mit Geschenken rechts im Hintergrund
           const sleighGroup = new THREE.Group();
@@ -11938,7 +12282,44 @@
           }
           this.snowPoints.geometry.attributes.position.needsUpdate = true;
 
-          // Schornstein-Rauch & goldene Glitzerpartikel animieren
+          // Schornstein-Rauch, Hütten-Lichterketten, Schneemann & goldene Glitzerpartikel animieren
+          if (this.cabinLightsInstanced && this.cabinLightsInstanced.instanceColor) {
+            for (let i = 0; i < this.cabinLightCount; i++) {
+              const twinkle = 0.58 + 0.42 * Math.sin(elapsed * 3.1 + i * 0.85);
+              _color.setRGB(
+                this.cabinLightColors[i].r * twinkle,
+                this.cabinLightColors[i].g * twinkle,
+                this.cabinLightColors[i].b * twinkle,
+              );
+              this.cabinLightsInstanced.setColorAt(i, _color);
+            }
+            this.cabinLightsInstanced.instanceColor.needsUpdate = true;
+          }
+
+          if (this.snowmanRig) {
+            const sm = this.snowmanRig;
+            const sway = Math.sin(elapsed * 1.35);
+            const bob = Math.abs(Math.sin(elapsed * 1.35));
+            sm.root.scale.y = 1 + bob * 0.025;
+            sm.upperBody.position.y = 0.72 + bob * 0.022;
+            sm.upperBody.rotation.z = sway * 0.055;
+            sm.upperBody.rotation.y = Math.sin(elapsed * 0.72) * 0.1;
+
+            sm.head.rotation.y = Math.sin(elapsed * 0.92 + 0.4) * 0.22;
+            sm.head.rotation.z = Math.sin(elapsed * 1.35 + 0.6) * 0.08;
+            sm.head.rotation.x = Math.sin(elapsed * 1.75) * 0.05;
+
+            sm.hat.position.y = 0.19 + Math.max(0, Math.sin(elapsed * 2.7)) * 0.018;
+            sm.hat.rotation.z = Math.sin(elapsed * 1.35 - 0.5) * 0.05;
+
+            sm.scarfTail.rotation.z = Math.sin(elapsed * 3.2) * 0.14;
+            sm.scarfTail.rotation.x = Math.cos(elapsed * 2.4) * 0.07;
+
+            sm.rightArm.rotation.z = 0.24 + Math.sin(elapsed * 3.4) * 0.34;
+            sm.rightArm.rotation.x = Math.sin(elapsed * 1.9) * 0.1;
+            sm.leftArm.rotation.z = -0.08 + Math.sin(elapsed * 1.5 + 1.1) * 0.14;
+          }
+
           for (const sp of this.smokePuffs) {
             const t = (elapsed * 0.24 + sp.phase) % 1;
             sp.mesh.position.set(
@@ -22667,15 +23048,17 @@
         delete el.rewardVideo.dataset.fallbackTried;
 
         if (door.reward.videoUrl) {
-          el.rewardAudioBox.classList.add('hidden');
-          el.rewardAudio.removeAttribute('src');
           el.rewardVideoBox.classList.remove('hidden');
-          el.rewardVideoLabel.textContent = `Video-Überraschung für Tag ${door.day}`;
+          el.rewardVideoLabel.textContent =
+            door.reward.videoLabel || `Video-Überraschung für Tag ${door.day}`;
           el.rewardVideo.src = door.reward.videoUrl;
           el.rewardVideo.load();
-        } else if (Array.isArray(door.reward.audioTracks) && door.reward.audioTracks.length > 0) {
+        } else {
           el.rewardVideoBox.classList.add('hidden');
           el.rewardVideo.removeAttribute('src');
+        }
+
+        if (Array.isArray(door.reward.audioTracks) && door.reward.audioTracks.length > 0) {
           el.rewardAudioBox.classList.add('hidden');
           el.rewardAudio.removeAttribute('src');
           el.rewardTracksBox.classList.remove('hidden');
@@ -22699,6 +23082,8 @@
             errorText.textContent = 'Die Audiodatei konnte aktuell nicht geladen werden.';
 
             audio.addEventListener('play', () => {
+              if (!el.rewardAudio.paused) el.rewardAudio.pause();
+              if (!el.rewardVideo.paused) el.rewardVideo.pause();
               const allAudios = Array.from(el.rewardTracksList.querySelectorAll('audio'));
               for (const other of allAudios) {
                 if (other !== audio && !other.paused) {
@@ -22730,15 +23115,14 @@
             el.rewardTracksList.appendChild(item);
           });
         } else if (door.reward.audioUrl) {
-          el.rewardVideoBox.classList.add('hidden');
-          el.rewardVideo.removeAttribute('src');
           el.rewardAudioBox.classList.remove('hidden');
-          el.rewardAudioLabel.textContent = `Weihnachtslied für Tag ${door.day}`;
+          el.rewardAudioLabel.textContent =
+            door.reward.audioLabel || `Weihnachtslied für Tag ${door.day}`;
           el.rewardAudio.src = door.reward.audioUrl;
           el.rewardAudio.load();
         } else {
           el.rewardAudioBox.classList.add('hidden');
-          el.rewardVideoBox.classList.add('hidden');
+          el.rewardAudio.removeAttribute('src');
         }
 
         el.rewardModal.classList.remove('hidden');
@@ -23793,9 +24177,17 @@
       el.rewardCloseBtn.addEventListener('click', closeRewardModal);
       el.rewardDoneBtn.addEventListener('click', closeRewardModal);
 
-      el.rewardAudio.addEventListener('play', () => music.setTemporarilyPaused(true));
-      el.rewardAudio.addEventListener('pause', () => music.setTemporarilyPaused(false));
-      el.rewardAudio.addEventListener('ended', () => music.setTemporarilyPaused(false));
+      el.rewardAudio.addEventListener('play', () => {
+        if (!el.rewardVideo.paused) el.rewardVideo.pause();
+        if (el.rewardTracksList) {
+          for (const other of el.rewardTracksList.querySelectorAll('audio')) {
+            if (!other.paused) other.pause();
+          }
+        }
+        syncRewardTracksPauseState();
+      });
+      el.rewardAudio.addEventListener('pause', syncRewardTracksPauseState);
+      el.rewardAudio.addEventListener('ended', syncRewardTracksPauseState);
       el.rewardAudio.addEventListener('error', () => {
         const currentSrc = el.rewardAudio.getAttribute('src') || '';
         if (!currentSrc) return;
@@ -23808,9 +24200,17 @@
         el.rewardAudioError.classList.remove('hidden');
       });
 
-      el.rewardVideo.addEventListener('play', () => music.setTemporarilyPaused(true));
-      el.rewardVideo.addEventListener('pause', () => music.setTemporarilyPaused(false));
-      el.rewardVideo.addEventListener('ended', () => music.setTemporarilyPaused(false));
+      el.rewardVideo.addEventListener('play', () => {
+        if (!el.rewardAudio.paused) el.rewardAudio.pause();
+        if (el.rewardTracksList) {
+          for (const other of el.rewardTracksList.querySelectorAll('audio')) {
+            if (!other.paused) other.pause();
+          }
+        }
+        syncRewardTracksPauseState();
+      });
+      el.rewardVideo.addEventListener('pause', syncRewardTracksPauseState);
+      el.rewardVideo.addEventListener('ended', syncRewardTracksPauseState);
       el.rewardVideo.addEventListener('error', () => {
         const currentSrc = el.rewardVideo.getAttribute('src') || '';
         if (!currentSrc) return;
