@@ -8476,6 +8476,57 @@
         return texture;
       }
 
+      function createSnowTrackTexture() {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return new THREE.CanvasTexture(canvas);
+
+        ctx.clearRect(0, 0, size, size);
+
+        const drawPad = (cx, cy, rx, ry) => {
+          // Helle frostige Schneekante rund um den Abdruck (damit er selbst im Schlagschatten leuchtet)
+          const rimGrad = ctx.createRadialGradient(cx, cy, Math.max(rx, ry) * 0.55, cx, cy, Math.max(rx, ry) * 1.45);
+          rimGrad.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+          rimGrad.addColorStop(0.55, 'rgba(232, 242, 255, 0.35)');
+          rimGrad.addColorStop(1, 'rgba(232, 242, 255, 0)');
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry));
+          ctx.fillStyle = rimGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(rx, ry) * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Tiefer eisblauer Schneeabdruck in der Mitte
+          const coreGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, Math.max(rx, ry));
+          coreGrad.addColorStop(0, 'rgba(22, 52, 98, 0.98)');
+          coreGrad.addColorStop(0.68, 'rgba(38, 76, 134, 0.92)');
+          coreGrad.addColorStop(1, 'rgba(60, 102, 162, 0)');
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry));
+          ctx.fillStyle = coreGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(rx, ry), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+
+        // Hauptballen + 3 Zehenabdrücke vorne (+Z ist unten in UV-ausgerichteter Spur)
+        drawPad(64, 76, 26, 30);
+        drawPad(40, 34, 10, 14);
+        drawPad(64, 26, 11, 15);
+        drawPad(88, 34, 10, 14);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        return texture;
+      }
+
       function createWoodBumpTexture(maxAnisotropy) {
         const size = 128;
         const canvas = document.createElement('canvas');
@@ -9154,6 +9205,21 @@
         },
       ];
 
+      const SNOWBALL_HIT_QUOTES = [
+        'Hey!! Mein Schal war gerade frisch entknotet!!',
+        'Frechheit! Das gibt sofort doppelte Schneeball-Rache!',
+        'Plumps! Wer hat hier bitteschön ohne Vorwarnung gezielt?!',
+        'Autsch, eiskalt in den Nacken! Warte nur, bis ich wieder stehe!',
+        'Skandal im Winterwald! So geht man doch nicht mit Winterfell um!',
+        'Brrr!! Direkt auf die Nase — das merke ich mir!',
+        'Unverschämtheit! Zur Entschädigung verlange ich heißen Kakao!',
+        'Huch! Da liege ich im Tiefschnee — wer war der Schneeball-Schurke?!',
+        'Ey!! Das war ein glatter Hinterhalt im Schnee!',
+        'Empörend! Ich bin hier Deko-Personal und keine Zielscheibe!',
+        'Uff! Volltreffer! Mein Stolz liegt jetzt auch im Schnee!',
+        'Na warte!! Gleich fliegt meine eisige Retourkutsche!',
+      ];
+
       function wrapCanvasLines(ctx, text, maxWidth) {
         const words = text.split(' ');
         const lines = [];
@@ -9261,17 +9327,18 @@
         root.add(bodyGroup);
 
         const disposables = [];
-        const animParts = { legs: [], wings: [], tail: null, head: null };
+        const animParts = { legs: [], wings: [], hands: [], tail: null, head: null };
+        let canThrowSnowball = false;
 
         // Boden-Kontaktschatten unter jedem Tierchen
         const shadowMat = new THREE.MeshBasicMaterial({
           map: contactShadowTex,
           transparent: true,
-          opacity: 0.42,
+          opacity: 0.32,
           depthWrite: false,
         });
         const shadowPlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(0.75, 0.75),
+          new THREE.PlaneGeometry(0.64, 0.64),
           shadowMat,
         );
         shadowPlane.rotation.x = -Math.PI / 2;
@@ -9330,6 +9397,7 @@
 
         switch (spec.type) {
           case 'penguin': {
+            canThrowSnowball = true;
             const coatMat = new THREE.MeshStandardMaterial({ color: 0x1a2639, roughness: 0.58 });
             const bellyMat = new THREE.MeshStandardMaterial({ color: 0xf7faff, roughness: 0.76 });
             const beakMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.34 });
@@ -9487,6 +9555,7 @@
           }
 
           case 'bunny': {
+            canThrowSnowball = true;
             const furMat = new THREE.MeshStandardMaterial({ color: 0xf4f7fc, roughness: 0.84 });
             const pinkMat = new THREE.MeshStandardMaterial({ color: 0xf9a8b8, roughness: 0.62 });
             disposables.push(furMat, pinkMat);
@@ -9530,6 +9599,7 @@
               frontPaw.scale.set(0.85, 1.0, 1.15);
               frontPaw.position.set(side * 0.085, 0.25, 0.14);
               bodyGroup.add(frontPaw);
+              animParts.hands.push({ mesh: frontPaw, side, baseY: 0.25, baseZ: 0.14 });
 
               const paw = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.054, 10, 8), furMat));
               paw.scale.set(0.85, 0.58, 1.38);
@@ -9677,6 +9747,7 @@
           }
 
           case 'owl': {
+            canThrowSnowball = true;
             const owlMat = new THREE.MeshStandardMaterial({ color: 0xeaf1fb, roughness: 0.82 });
             const wingMat = new THREE.MeshStandardMaterial({ color: 0x9eb2cf, roughness: 0.76 });
             const discMat = new THREE.MeshStandardMaterial({ color: 0xfafcff, roughness: 0.78 });
@@ -9739,6 +9810,7 @@
           }
 
           case 'squirrel': {
+            canThrowSnowball = true;
             const sqMat = new THREE.MeshStandardMaterial({ color: 0xb35220, roughness: 0.75 });
             const nutMat = new THREE.MeshStandardMaterial({ color: 0xd49b4b, roughness: 0.45 });
             const nutCapMat = new THREE.MeshStandardMaterial({ color: 0x5c361a, roughness: 0.7 });
@@ -9795,6 +9867,7 @@
               const hand = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), sqMat));
               hand.position.set(side * 0.052, 0.24, 0.155);
               bodyGroup.add(hand);
+              animParts.hands.push({ mesh: hand, side, baseY: 0.24, baseZ: 0.155 });
 
               const foot = trackMesh(new THREE.Mesh(new THREE.SphereGeometry(0.046, 8, 8), sqMat));
               foot.scale.set(0.8, 0.6, 1.4);
@@ -9932,6 +10005,7 @@
           bubbleSprite,
           bubbleMat,
           animParts,
+          canThrowSnowball,
           disposables,
         };
       }
@@ -9945,6 +10019,15 @@
       const _targetLookAt = new THREE.Vector3();
       const _dummy = new THREE.Object3D();
       const _critterCamDir = new THREE.Vector3();
+      const _trackMat4 = new THREE.Matrix4();
+      const _trackPos = new THREE.Vector3();
+      const _trackQuat = new THREE.Quaternion();
+      const _trackEuler = new THREE.Euler();
+      const _trackScale = new THREE.Vector3();
+      const _snowballMat4 = new THREE.Matrix4();
+      const _snowballPos = new THREE.Vector3();
+      const _snowballScale = new THREE.Vector3();
+      const _zeroQuat = new THREE.Quaternion();
 
       // Feste harmonische Spiral-Verteilung der Zahlen 1–24 (1, 6, 15, 24 vorne sichtbar)
       const SPIRAL_DAY_ORDER = [
@@ -9996,6 +10079,18 @@
           this.cabinLightColors = [];
           this.cabinLightCount = 0;
           this.snowmanRig = null;
+          this.snowmanHitTimer = 0;
+          this.snowTracksInstanced = null;
+          this.snowTracks = [];
+          this.snowTrackCursor = 0;
+          this.maxSnowTracks = 300;
+          this.snowballsInstanced = null;
+          this.activeSnowballs = [];
+          this.maxSnowballs = 8;
+          this.snowPuffsInstanced = null;
+          this.activeSnowPuffs = [];
+          this.maxSnowPuffs = 56;
+          this.nextGlobalSnowballTimer = 0.75;
           this.smokePuffs = [];
           this.magicSparkles = null;
           this.magicSparkleSeeds = null;
@@ -10076,6 +10171,7 @@
           this.buildEnvironment();
           this.buildAdventTree();
           this.buildSnowfall();
+          this.initSnowTracksAndSnowballs();
           this.buildCritters(this.critterCount);
           this.bindEvents();
 
@@ -11699,6 +11795,236 @@
           this.disposables.push(geo, snowTex, mat);
         }
 
+        initSnowTracksAndSnowballs() {
+          // 1. Deutliche vergängliche Tierchen-Spuren im Schnee (über Boden- & Kontaktschatten)
+          const trackTex = createSnowTrackTexture();
+          const trackGeo = new THREE.PlaneGeometry(0.24, 0.32);
+          trackGeo.rotateX(-Math.PI / 2);
+          const trackMat = new THREE.MeshBasicMaterial({
+            map: trackTex,
+            transparent: true,
+            opacity: 0.96,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -4,
+            polygonOffsetUnits: -4,
+          });
+          this.snowTracksInstanced = new THREE.InstancedMesh(
+            trackGeo,
+            trackMat,
+            this.maxSnowTracks,
+          );
+          this.snowTracksInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+          this.snowTracksInstanced.frustumCulled = false;
+          this.snowTracksInstanced.renderOrder = 3;
+
+          _trackScale.set(0, 0, 0);
+          _trackPos.set(0, -10, 0);
+          _trackMat4.compose(_trackPos, _zeroQuat, _trackScale);
+          for (let i = 0; i < this.maxSnowTracks; i++) {
+            this.snowTracksInstanced.setMatrixAt(i, _trackMat4);
+            this.snowTracks.push({
+              active: false,
+              x: 0,
+              y: 0,
+              z: 0,
+              heading: 0,
+              baseScale: 1,
+              age: 0,
+              maxAge: 11,
+            });
+          }
+          this.snowTracksInstanced.instanceMatrix.needsUpdate = true;
+          this.scene.add(this.snowTracksInstanced);
+          this.disposables.push(trackTex, trackGeo, trackMat);
+
+          // 2. Fliegende Schneebälle (InstancedMesh-Pool)
+          const sbGeo = new THREE.SphereGeometry(0.072, 10, 8);
+          const sbMat = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            emissive: 0x5c7eb8,
+            emissiveIntensity: 0.34,
+            roughness: 0.58,
+          });
+          this.snowballsInstanced = new THREE.InstancedMesh(
+            sbGeo,
+            sbMat,
+            this.maxSnowballs,
+          );
+          this.snowballsInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+          this.snowballsInstanced.frustumCulled = false;
+          for (let i = 0; i < this.maxSnowballs; i++) {
+            this.snowballsInstanced.setMatrixAt(i, _trackMat4);
+            this.activeSnowballs.push({
+              active: false,
+              delay: 0,
+              t: 0,
+              duration: 0.65,
+              arcHeight: 0.85,
+              sx: 0,
+              sy: 0,
+              sz: 0,
+              tx: 0,
+              ty: 0,
+              tz: 0,
+              targetType: 'snowman',
+              targetCritterId: null,
+            });
+          }
+          this.snowballsInstanced.instanceMatrix.needsUpdate = true;
+          this.scene.add(this.snowballsInstanced);
+          this.disposables.push(sbGeo, sbMat);
+
+          // 3. Kleine Schneespritzer beim Auftreffen eines Schneeballs
+          const puffGeo = new THREE.SphereGeometry(0.038, 6, 6);
+          const puffMat = new THREE.MeshBasicMaterial({
+            color: 0xf8fbff,
+            transparent: true,
+            opacity: 0.92,
+            depthWrite: false,
+          });
+          this.snowPuffsInstanced = new THREE.InstancedMesh(
+            puffGeo,
+            puffMat,
+            this.maxSnowPuffs,
+          );
+          this.snowPuffsInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+          this.snowPuffsInstanced.frustumCulled = false;
+          for (let i = 0; i < this.maxSnowPuffs; i++) {
+            this.snowPuffsInstanced.setMatrixAt(i, _trackMat4);
+            this.activeSnowPuffs.push({
+              active: false,
+              x: 0,
+              y: 0,
+              z: 0,
+              vx: 0,
+              vy: 0,
+              vz: 0,
+              age: 0,
+              maxAge: 0.5,
+            });
+          }
+          this.snowPuffsInstanced.instanceMatrix.needsUpdate = true;
+          this.scene.add(this.snowPuffsInstanced);
+          this.disposables.push(puffGeo, puffMat);
+        }
+
+        spawnSnowTrack(x, z, heading, sizeScale) {
+          if (!this.snowTracksInstanced || this.snowTracks.length === 0) return;
+          const slot = this.snowTracks[this.snowTrackCursor];
+          this.snowTrackCursor = (this.snowTrackCursor + 1) % this.maxSnowTracks;
+          slot.active = true;
+          slot.x = x;
+          slot.y = getSnowGroundHeight(x, z) + 0.036;
+          slot.z = z;
+          slot.heading = heading;
+          slot.baseScale = sizeScale;
+          slot.age = 0;
+          slot.maxAge = 10.5 + Math.random() * 2.0;
+        }
+
+        spawnSnowPuff(x, y, z, count = 8) {
+          let spawned = 0;
+          for (let i = 0; i < this.activeSnowPuffs.length && spawned < count; i++) {
+            const p = this.activeSnowPuffs[i];
+            if (p.active) continue;
+            const ang = (spawned / count) * Math.PI * 2 + Math.random() * 0.5;
+            const spd = 0.72 + Math.random() * 0.95;
+            p.active = true;
+            p.x = x;
+            p.y = y;
+            p.z = z;
+            p.vx = Math.cos(ang) * spd;
+            p.vy = 1.05 + Math.random() * 0.95;
+            p.vz = Math.sin(ang) * spd;
+            p.age = 0;
+            p.maxAge = 0.45 + Math.random() * 0.22;
+            spawned++;
+          }
+        }
+
+        tryLaunchSnowball(thrower) {
+          if (!thrower.canThrowSnowball || thrower.fallTimer > 0) return false;
+          const slot = this.activeSnowballs.find((sb) => !sb.active);
+          if (!slot) return false;
+
+          const clearOfTrunk = (x0, z0, x1, z1) => {
+            const mx = (x0 + x1) * 0.5;
+            const mz = (z0 + z1) * 0.5;
+            return Math.hypot(mx, mz) >= 1.9;
+          };
+
+          const critterTargets = [];
+          for (const other of this.critters) {
+            if (other.id === thrower.id || other.fallTimer > 0) continue;
+            const d = Math.hypot(other.x - thrower.x, other.z - thrower.z);
+            if (d >= 1.35 && d <= 7.0 && clearOfTrunk(thrower.x, thrower.z, other.x, other.z)) {
+              critterTargets.push(other);
+            }
+          }
+
+          let snowmanTarget = null;
+          if (this.snowmanRig) {
+            const smX = -5.7;
+            const smZ = -3.9;
+            const smDist = Math.hypot(smX - thrower.x, smZ - thrower.z);
+            if (smDist >= 1.4 && smDist <= 7.8 && clearOfTrunk(thrower.x, thrower.z, smX, smZ)) {
+              snowmanTarget = {
+                x: smX,
+                y: this.snowmanRig.baseY + 1.05,
+                z: smZ,
+                dist: smDist,
+              };
+            }
+          }
+
+          let targetType = null;
+          let targetCritter = null;
+          let tx = 0;
+          let ty = 0;
+          let tz = 0;
+          let dist = 0;
+
+          if (snowmanTarget && (critterTargets.length === 0 || Math.random() < 0.24)) {
+            targetType = 'snowman';
+            tx = snowmanTarget.x;
+            ty = snowmanTarget.y;
+            tz = snowmanTarget.z;
+            dist = snowmanTarget.dist;
+          } else if (critterTargets.length > 0) {
+            targetCritter = critterTargets[Math.floor(Math.random() * critterTargets.length)];
+            targetType = 'critter';
+            tx = targetCritter.x;
+            tz = targetCritter.z;
+            ty = getSnowGroundHeight(tx, tz) + 0.28 * targetCritter.spec.scale;
+            dist = Math.hypot(tx - thrower.x, tz - thrower.z);
+          } else {
+            return false;
+          }
+
+          const throwHeading = Math.atan2(tx - thrower.x, tz - thrower.z);
+          thrower.lookAtAngle = throwHeading;
+          thrower.angle = throwHeading;
+          thrower.pauseTimer = Math.max(thrower.pauseTimer, 0.72);
+          thrower.throwAnimTimer = 0.52;
+
+          const startGround = getSnowGroundHeight(thrower.x, thrower.z);
+          slot.active = true;
+          slot.delay = 0.14;
+          slot.t = 0;
+          slot.duration = THREE.MathUtils.clamp(dist / 5.4, 0.45, 0.9);
+          slot.arcHeight = 0.55 + dist * 0.13;
+          slot.sx = thrower.x + Math.sin(throwHeading) * 0.2;
+          slot.sy = startGround + 0.34 * thrower.spec.scale;
+          slot.sz = thrower.z + Math.cos(throwHeading) * 0.2;
+          slot.tx = tx;
+          slot.ty = ty;
+          slot.tz = tz;
+          slot.targetType = targetType;
+          slot.targetCritterId = targetCritter ? targetCritter.id : null;
+          return true;
+        }
+
         static getCritterObstacles() {
           return [
             { x: 0, z: 0, r: 2.38 },
@@ -11857,12 +12183,63 @@
               pauseTimer: i === 0 ? 0.4 : 0,
               travelTimer: 0,
               reactTimer: 0,
+              fallTimer: 0,
+              fallDir: i % 2 === 0 ? 1 : -1,
+              throwAnimTimer: 0,
+              throwCooldown: 1.0 + Math.random() * 3.8,
+              stepDistAccum: 0,
+              stepSide: 1,
+              lastTrackX: startX,
+              lastTrackZ: startZ,
               bubbleTimer: 0,
               bubblePop: 0,
               bubbleTex: null,
               quoteIdx: 0,
+              hitQuoteIdx: i * 3,
             });
           }
+        }
+
+        hideAllCritterBubbles(exceptCritterId = null) {
+          for (let i = 0; i < this.critters.length; i++) {
+            const c = this.critters[i];
+            if (exceptCritterId !== null && c.id === exceptCritterId) continue;
+            c.bubbleTimer = 0;
+            c.bubblePop = 0;
+            c.bubbleSprite.visible = false;
+            c.bubbleMat.opacity = 0;
+          }
+        }
+
+        triggerCritterSnowballHit(critter) {
+          if (!critter || critter.fallTimer > 0) return;
+          critter.fallTimer = 2.4;
+          critter.fallDir = Math.random() < 0.5 ? 1 : -1;
+          critter.pauseTimer = Math.max(critter.pauseTimer, 2.45);
+          critter.reactTimer = 0;
+
+          const hasActiveBubble = this.critters.some(
+            (c) => c.bubbleTimer > 0 && c.bubbleSprite.visible,
+          );
+          if (hasActiveBubble) return;
+
+          const quote = SNOWBALL_HIT_QUOTES[critter.hitQuoteIdx % SNOWBALL_HIT_QUOTES.length];
+          critter.hitQuoteIdx += 1;
+
+          if (critter.bubbleTex) {
+            critter.bubbleTex.dispose();
+          }
+          critter.bubbleTex = createSpeechBubbleTexture(
+            critter.spec.name,
+            quote,
+            critter.maxAniso,
+          );
+          critter.bubbleMat.map = critter.bubbleTex;
+          critter.bubbleMat.opacity = 1;
+          critter.bubbleMat.needsUpdate = true;
+          critter.bubbleSprite.visible = true;
+          critter.bubbleTimer = 10.0;
+          critter.bubblePop = 0.05;
         }
 
         triggerCritterSpeak(critterId) {
@@ -11872,6 +12249,8 @@
           const quotes = critter.spec.quotes;
           const quote = quotes[critter.quoteIdx % quotes.length];
           critter.quoteIdx += 1;
+
+          this.hideAllCritterBubbles(critter.id);
 
           if (critter.bubbleTex) {
             critter.bubbleTex.dispose();
@@ -12300,24 +12679,35 @@
             const sm = this.snowmanRig;
             const sway = Math.sin(elapsed * 1.35);
             const bob = Math.abs(Math.sin(elapsed * 1.35));
+            let hitWobble = 0;
+            let hitHeadShake = 0;
+            let hitHatBounce = 0;
+            if (this.snowmanHitTimer > 0) {
+              this.snowmanHitTimer = Math.max(0, this.snowmanHitTimer - dt);
+              const hitAmt = this.snowmanHitTimer / 0.85;
+              hitWobble = Math.sin(elapsed * 18.0) * 0.095 * hitAmt;
+              hitHeadShake = Math.sin(elapsed * 22.0) * 0.24 * hitAmt;
+              hitHatBounce = Math.sin(hitAmt * Math.PI) * 0.07;
+            }
             sm.root.scale.y = 1 + bob * 0.025;
             sm.upperBody.position.y = 0.72 + bob * 0.022;
-            sm.upperBody.rotation.z = sway * 0.055;
+            sm.upperBody.rotation.z = sway * 0.055 + hitWobble;
             sm.upperBody.rotation.y = Math.sin(elapsed * 0.72) * 0.1;
 
-            sm.head.rotation.y = Math.sin(elapsed * 0.92 + 0.4) * 0.22;
-            sm.head.rotation.z = Math.sin(elapsed * 1.35 + 0.6) * 0.08;
+            sm.head.rotation.y = Math.sin(elapsed * 0.92 + 0.4) * 0.22 + hitHeadShake;
+            sm.head.rotation.z = Math.sin(elapsed * 1.35 + 0.6) * 0.08 + hitWobble * 0.8;
             sm.head.rotation.x = Math.sin(elapsed * 1.75) * 0.05;
 
-            sm.hat.position.y = 0.19 + Math.max(0, Math.sin(elapsed * 2.7)) * 0.018;
-            sm.hat.rotation.z = Math.sin(elapsed * 1.35 - 0.5) * 0.05;
+            sm.hat.position.y =
+              0.19 + Math.max(0, Math.sin(elapsed * 2.7)) * 0.018 + hitHatBounce;
+            sm.hat.rotation.z = Math.sin(elapsed * 1.35 - 0.5) * 0.05 - hitWobble * 1.1;
 
-            sm.scarfTail.rotation.z = Math.sin(elapsed * 3.2) * 0.14;
+            sm.scarfTail.rotation.z = Math.sin(elapsed * 3.2) * 0.14 + hitWobble * 1.2;
             sm.scarfTail.rotation.x = Math.cos(elapsed * 2.4) * 0.07;
 
-            sm.rightArm.rotation.z = 0.24 + Math.sin(elapsed * 3.4) * 0.34;
+            sm.rightArm.rotation.z = 0.24 + Math.sin(elapsed * 3.4) * 0.34 + hitWobble * 1.5;
             sm.rightArm.rotation.x = Math.sin(elapsed * 1.9) * 0.1;
-            sm.leftArm.rotation.z = -0.08 + Math.sin(elapsed * 1.5 + 1.1) * 0.14;
+            sm.leftArm.rotation.z = -0.08 + Math.sin(elapsed * 1.5 + 1.1) * 0.14 - hitWobble * 1.5;
           }
 
           for (const sp of this.smokePuffs) {
@@ -12459,35 +12849,120 @@
               reactBounce = Math.sin((c.reactTimer / 0.75) * Math.PI * 2) * 0.09;
             }
 
+            let fallTip = 0;
+            let fallFlail = 0;
+            const isFalling = c.fallTimer > 0;
+            if (isFalling) {
+              c.fallTimer = Math.max(0, c.fallTimer - dt);
+              const fallAge = 2.4 - c.fallTimer;
+              if (fallAge < 0.24) {
+                const u = fallAge / 0.24;
+                fallTip = 1 - (1 - u) * (1 - u);
+              } else if (fallAge < 1.85) {
+                fallTip = 1;
+              } else {
+                const u = Math.min(1, (fallAge - 1.85) / 0.55);
+                fallTip = 1 - u * u;
+              }
+              fallFlail = Math.sin(elapsed * 20.0);
+            }
+
             const baseGround = getSnowGroundHeight(c.x, c.z);
             c.root.position.set(c.x, baseGround, c.z);
-            c.bodyGroup.position.y = Math.max(0, hopOffset + reactBounce);
+            c.bodyGroup.position.y = isFalling
+              ? fallTip * 0.14
+              : Math.max(0, hopOffset + reactBounce);
             c.bodyGroup.rotation.y = c.angle;
-            c.bodyGroup.rotation.z = isMoving
-              ? Math.sin(c.walkPhase) * (c.spec.type === 'penguin' ? 0.11 : 0.035)
-              : 0;
+            c.bodyGroup.rotation.z = isFalling
+              ? c.fallDir * fallTip * (Math.PI * 0.46)
+              : isMoving
+                ? Math.sin(c.walkPhase) * (c.spec.type === 'penguin' ? 0.11 : 0.035)
+                : 0;
 
-            // Beinchen, Flügel & Schwänzchen animieren
+            // Vergängliche Spuren im Schnee hinterlassen
+            const stepMoved = Math.hypot(c.x - c.lastTrackX, c.z - c.lastTrackZ);
+            c.lastTrackX = c.x;
+            c.lastTrackZ = c.z;
+            if (isMoving && !isFalling && stepMoved > 0.0005) {
+              c.stepDistAccum += stepMoved;
+              const isHopper = c.spec.type === 'bunny' || c.spec.type === 'squirrel';
+              const stepInterval = isHopper ? 0.34 : 0.27;
+              if (c.stepDistAccum >= stepInterval) {
+                c.stepDistAccum = 0;
+                c.stepSide *= -1;
+                const trackSize =
+                  c.spec.scale *
+                  (c.spec.type === 'polarbear' || c.spec.type === 'reindeer' ? 1.18 : 0.94);
+                const perpX = Math.cos(c.angle);
+                const perpZ = -Math.sin(c.angle);
+                if (isHopper) {
+                  const spread = 0.072 * c.spec.scale;
+                  this.spawnSnowTrack(c.x - perpX * spread, c.z - perpZ * spread, c.angle, trackSize * 0.9);
+                  this.spawnSnowTrack(c.x + perpX * spread, c.z + perpZ * spread, c.angle, trackSize * 0.9);
+                } else {
+                  const offset = 0.078 * c.spec.scale * c.stepSide;
+                  this.spawnSnowTrack(c.x + perpX * offset, c.z + perpZ * offset, c.angle, trackSize);
+                }
+              }
+            }
+
+            // Ab und zu Schneeball-Wurf-Cooldown herunterzählen & animieren (nur Hände/Flügel)
+            if (c.canThrowSnowball && c.throwCooldown > 0) {
+              c.throwCooldown = Math.max(0, c.throwCooldown - dt);
+            }
+            let throwSwing = 0;
+            if (c.throwAnimTimer > 0 && !isFalling) {
+              c.throwAnimTimer = Math.max(0, c.throwAnimTimer - dt);
+              const tp = 1 - c.throwAnimTimer / 0.52;
+              throwSwing = Math.sin(tp * Math.PI * 1.35);
+              c.bodyGroup.rotation.x = Math.sin(tp * Math.PI) * 0.16;
+            } else if (isFalling) {
+              c.bodyGroup.rotation.x = fallTip * -0.22;
+            } else {
+              c.bodyGroup.rotation.x = 0;
+            }
+
+            // Beinchen, Flügel, Hände & Schwänzchen animieren
             for (const leg of c.animParts.legs) {
               leg.mesh.position.z =
                 leg.baseZ +
-                (isMoving ? Math.sin(c.walkPhase) * 0.045 * leg.side : 0);
+                (isFalling
+                  ? fallFlail * 0.06 * leg.side
+                  : isMoving
+                    ? Math.sin(c.walkPhase) * 0.045 * leg.side
+                    : 0);
             }
             for (const wing of c.animParts.wings) {
+              const isThrowWing = throwSwing !== 0 && wing.side === 1;
               wing.mesh.rotation.z =
                 wing.baseRotZ +
-                Math.sin(c.walkPhase * (c.reactTimer > 0 ? 2.2 : 1.0)) *
-                  (isMoving || c.reactTimer > 0 ? 0.22 : 0.06) *
-                  wing.side;
+                (isFalling
+                  ? fallFlail * 0.48 * wing.side
+                  : Math.sin(c.walkPhase * (c.reactTimer > 0 ? 2.2 : 1.0)) *
+                      (isMoving || c.reactTimer > 0 ? 0.22 : 0.06) *
+                      wing.side +
+                    (isThrowWing ? throwSwing * 0.85 : 0));
+              wing.mesh.rotation.x = isThrowWing ? -throwSwing * 0.55 : 0;
+            }
+            for (const hand of c.animParts.hands) {
+              const isThrowHand = throwSwing !== 0 && hand.side === 1;
+              hand.mesh.position.y =
+                hand.baseY +
+                (isFalling ? Math.abs(fallFlail) * 0.06 : isThrowHand ? Math.max(0, throwSwing) * 0.12 : 0);
+              hand.mesh.position.z = hand.baseZ + (isThrowHand ? throwSwing * 0.11 : 0);
             }
             if (c.animParts.tail) {
               c.animParts.tail.rotation.y = Math.sin(elapsed * 4.5 + i) * 0.25;
             }
             if (c.animParts.head) {
-              c.animParts.head.rotation.z = Math.sin(elapsed * 2.1 + i * 0.7) * 0.055;
-              c.animParts.head.rotation.y = isMoving
-                ? 0
-                : Math.sin(elapsed * 1.45 + i * 1.3) * 0.24;
+              c.animParts.head.rotation.z = isFalling
+                ? fallFlail * 0.14
+                : Math.sin(elapsed * 2.1 + i * 0.7) * 0.055;
+              c.animParts.head.rotation.y = isFalling
+                ? fallFlail * 0.2
+                : isMoving
+                  ? 0
+                  : Math.sin(elapsed * 1.45 + i * 1.3) * 0.24;
             }
 
             if (c.followRing) {
@@ -12508,10 +12983,158 @@
               c.bubblePop = Math.min(1, c.bubblePop + dt * 6.5);
               const s = 0.75 + 0.25 * Math.sin(c.bubblePop * Math.PI * 0.5);
               c.bubbleSprite.scale.set(1.95 * s, 0.98 * s, 1);
-              c.bubbleMat.opacity = c.bubbleTimer < 0.7 ? c.bubbleTimer / 0.7 : 1;
+              c.bubbleMat.opacity = c.bubbleTimer < 0.45 ? c.bubbleTimer / 0.45 : 1;
               if (c.bubbleTimer <= 0) {
                 c.bubbleSprite.visible = false;
               }
+            }
+          }
+
+          // Muntere Schneeballschlacht: Kreaturen mit Händen oder Flügeln werfen regelmäßig
+          if (this.critters.length > 0) {
+            this.nextGlobalSnowballTimer -= dt;
+            if (this.nextGlobalSnowballTimer <= 0) {
+              const candidates = this.critters.filter(
+                (cr) =>
+                  cr.canThrowSnowball &&
+                  cr.throwCooldown <= 0 &&
+                  cr.fallTimer <= 0 &&
+                  cr.bubbleTimer <= 0 &&
+                  cr.reactTimer <= 0 &&
+                  cr.throwAnimTimer <= 0,
+              );
+              if (candidates.length > 0) {
+                const thrower = candidates[Math.floor(Math.random() * candidates.length)];
+                if (this.tryLaunchSnowball(thrower)) {
+                  thrower.throwCooldown = 2.4 + Math.random() * 3.4;
+                  this.nextGlobalSnowballTimer = 0.55 + Math.random() * 0.95;
+                } else {
+                  this.nextGlobalSnowballTimer = 0.45;
+                }
+              } else {
+                this.nextGlobalSnowballTimer = 0.45;
+              }
+            }
+          }
+
+          // Fliegende Schneebälle aktualisieren
+          if (this.snowballsInstanced) {
+            let sbDirty = false;
+            for (let i = 0; i < this.activeSnowballs.length; i++) {
+              const sb = this.activeSnowballs[i];
+              if (!sb.active) continue;
+              sbDirty = true;
+              if (sb.delay > 0) {
+                sb.delay = Math.max(0, sb.delay - dt);
+                _snowballScale.set(0, 0, 0);
+                _snowballPos.set(0, -10, 0);
+                _snowballMat4.compose(_snowballPos, _zeroQuat, _snowballScale);
+                this.snowballsInstanced.setMatrixAt(i, _snowballMat4);
+                continue;
+              }
+              if (sb.targetType === 'critter' && sb.targetCritterId !== null) {
+                const tc = this.critters.find((cr) => cr.id === sb.targetCritterId);
+                if (tc) {
+                  sb.tx = tc.x;
+                  sb.tz = tc.z;
+                  sb.ty = getSnowGroundHeight(tc.x, tc.z) + 0.28 * tc.spec.scale;
+                }
+              }
+              sb.t += dt / sb.duration;
+              if (sb.t >= 1) {
+                sb.active = false;
+                _snowballScale.set(0, 0, 0);
+                _snowballPos.set(0, -10, 0);
+                _snowballMat4.compose(_snowballPos, _zeroQuat, _snowballScale);
+                this.snowballsInstanced.setMatrixAt(i, _snowballMat4);
+                this.spawnSnowPuff(sb.tx, sb.ty, sb.tz, 8);
+                if (sb.targetType === 'snowman') {
+                  this.snowmanHitTimer = 0.85;
+                } else if (sb.targetCritterId !== null) {
+                  const hitCritter = this.critters.find((cr) => cr.id === sb.targetCritterId);
+                  if (hitCritter) {
+                    this.triggerCritterSnowballHit(hitCritter);
+                  }
+                }
+              } else {
+                const t = sb.t;
+                const px = THREE.MathUtils.lerp(sb.sx, sb.tx, t);
+                const pz = THREE.MathUtils.lerp(sb.sz, sb.tz, t);
+                const py = THREE.MathUtils.lerp(sb.sy, sb.ty, t) + 4 * sb.arcHeight * t * (1 - t);
+                _snowballPos.set(px, py, pz);
+                _snowballScale.setScalar(1);
+                _snowballMat4.compose(_snowballPos, _zeroQuat, _snowballScale);
+                this.snowballsInstanced.setMatrixAt(i, _snowballMat4);
+              }
+            }
+            if (sbDirty) {
+              this.snowballsInstanced.instanceMatrix.needsUpdate = true;
+            }
+          }
+
+          // Auftreff-Schneespritzer animieren
+          if (this.snowPuffsInstanced) {
+            let puffDirty = false;
+            for (let i = 0; i < this.activeSnowPuffs.length; i++) {
+              const p = this.activeSnowPuffs[i];
+              if (!p.active) continue;
+              puffDirty = true;
+              p.age += dt;
+              if (p.age >= p.maxAge) {
+                p.active = false;
+                _snowballScale.set(0, 0, 0);
+                _snowballPos.set(0, -10, 0);
+                _snowballMat4.compose(_snowballPos, _zeroQuat, _snowballScale);
+                this.snowPuffsInstanced.setMatrixAt(i, _snowballMat4);
+              } else {
+                p.vy -= 4.2 * dt;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.z += p.vz * dt;
+                const s = Math.max(0.05, 1 - p.age / p.maxAge);
+                _snowballPos.set(p.x, p.y, p.z);
+                _snowballScale.setScalar(s);
+                _snowballMat4.compose(_snowballPos, _zeroQuat, _snowballScale);
+                this.snowPuffsInstanced.setMatrixAt(i, _snowballMat4);
+              }
+            }
+            if (puffDirty) {
+              this.snowPuffsInstanced.instanceMatrix.needsUpdate = true;
+            }
+          }
+
+          // Spuren im Schnee sanft verblassen & wieder verschwinden lassen
+          if (this.snowTracksInstanced) {
+            let tracksDirty = false;
+            for (let i = 0; i < this.snowTracks.length; i++) {
+              const tr = this.snowTracks[i];
+              if (!tr.active) continue;
+              tracksDirty = true;
+              tr.age += dt;
+              if (tr.age >= tr.maxAge) {
+                tr.active = false;
+                _trackScale.set(0, 0, 0);
+                _trackPos.set(0, -10, 0);
+                _trackMat4.compose(_trackPos, _zeroQuat, _trackScale);
+                this.snowTracksInstanced.setMatrixAt(i, _trackMat4);
+              } else {
+                const holdRatio = 0.62;
+                const lifeNorm = tr.age / tr.maxAge;
+                const fade =
+                  lifeNorm < holdRatio
+                    ? 1
+                    : Math.max(0.001, 1 - (lifeNorm - holdRatio) / (1 - holdRatio));
+                const s = tr.baseScale * fade;
+                _trackPos.set(tr.x, tr.y, tr.z);
+                _trackEuler.set(0, tr.heading, 0);
+                _trackQuat.setFromEuler(_trackEuler);
+                _trackScale.set(s, 1, s);
+                _trackMat4.compose(_trackPos, _trackQuat, _trackScale);
+                this.snowTracksInstanced.setMatrixAt(i, _trackMat4);
+              }
+            }
+            if (tracksDirty) {
+              this.snowTracksInstanced.instanceMatrix.needsUpdate = true;
             }
           }
 
