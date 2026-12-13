@@ -7161,9 +7161,17 @@
           reward: {
             title: 'Großes Heiligabend-Finale · Türchen 24',
             greeting:
-              'Frohe Weihnachten, liebe Andrea! Nach dem Ritt durch den Winterwald, dem Flug auf dem Weihnachtsdrachen über das funkelnde Dorf und einer heißen Tasse Kakao auf dem Weihnachtsmarkt gehört dieses große Finale ganz dir!',
-            audioLabel: 'Weihnachtsgeschichte für Tag 24 — Zausel, Gockelchen & der Weihnachtsdrache',
-            audioUrl: 'assets/aistudio/24-12-2026-a_1bc7885d.mp3',
+              'Frohe Weihnachten, liebe Andrea! Nach dem Ritt durch den Winterwald, dem Flug auf dem Weihnachtsdrachen über das funkelnde Dorf und einer heißen Tasse Kakao auf dem Weihnachtsmarkt wartet hier das große Finale mit Weihnachtsgeschichte, Heiligabend-Lied und Video ganz auf dich!',
+            audioTracks: [
+              {
+                label: 'Weihnachtsgeschichte · Zausel, Gockelchen & der Weihnachtsdrache',
+                url: 'assets/aistudio/24-12-2026-a_1bc7885d.mp3',
+              },
+              {
+                label: 'Heiligabend-Lied · Die große Reise zum Weihnachtsfest',
+                url: 'assets/aistudio/24-12-2026-b_67bb3b85.mp3',
+              },
+            ],
             videoLabel: 'Video-Überraschung für Tag 24',
             videoUrl: 'assets/aistudio/24-12-2026_09474eef.mp4',
           },
@@ -8487,25 +8495,32 @@
         ctx.clearRect(0, 0, size, size);
 
         const drawPad = (cx, cy, rx, ry) => {
-          // Helle frostige Schneekante rund um den Abdruck (damit er selbst im Schlagschatten leuchtet)
-          const rimGrad = ctx.createRadialGradient(cx, cy, Math.max(rx, ry) * 0.55, cx, cy, Math.max(rx, ry) * 1.45);
-          rimGrad.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
-          rimGrad.addColorStop(0.55, 'rgba(232, 242, 255, 0.35)');
-          rimGrad.addColorStop(1, 'rgba(232, 242, 255, 0)');
+          // Weicher dunkelgrauer Schattenrand im Schnee
+          const rimGrad = ctx.createRadialGradient(
+            cx,
+            cy,
+            Math.max(rx, ry) * 0.45,
+            cx,
+            cy,
+            Math.max(rx, ry) * 1.28,
+          );
+          rimGrad.addColorStop(0, 'rgba(66, 74, 86, 0.88)');
+          rimGrad.addColorStop(0.6, 'rgba(84, 92, 106, 0.42)');
+          rimGrad.addColorStop(1, 'rgba(84, 92, 106, 0)');
           ctx.save();
           ctx.translate(cx, cy);
           ctx.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry));
           ctx.fillStyle = rimGrad;
           ctx.beginPath();
-          ctx.arc(0, 0, Math.max(rx, ry) * 1.45, 0, Math.PI * 2);
+          ctx.arc(0, 0, Math.max(rx, ry) * 1.28, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
-          // Tiefer eisblauer Schneeabdruck in der Mitte
+          // Kräftiger dunkelgrauer Kern des Pfotenabdrucks
           const coreGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, Math.max(rx, ry));
-          coreGrad.addColorStop(0, 'rgba(22, 52, 98, 0.98)');
-          coreGrad.addColorStop(0.68, 'rgba(38, 76, 134, 0.92)');
-          coreGrad.addColorStop(1, 'rgba(60, 102, 162, 0)');
+          coreGrad.addColorStop(0, 'rgba(34, 39, 46, 0.98)');
+          coreGrad.addColorStop(0.72, 'rgba(48, 55, 65, 0.95)');
+          coreGrad.addColorStop(1, 'rgba(66, 74, 86, 0)');
           ctx.save();
           ctx.translate(cx, cy);
           ctx.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry));
@@ -8516,11 +8531,11 @@
           ctx.restore();
         };
 
-        // Hauptballen + 3 Zehenabdrücke vorne (+Z ist unten in UV-ausgerichteter Spur)
-        drawPad(64, 76, 26, 30);
-        drawPad(40, 34, 10, 14);
-        drawPad(64, 26, 11, 15);
-        drawPad(88, 34, 10, 14);
+        // Hauptballen + 3 Zehenabdrücke vorne
+        drawPad(64, 78, 28, 32);
+        drawPad(38, 32, 11, 15);
+        drawPad(64, 24, 12, 16);
+        drawPad(90, 32, 11, 15);
 
         const texture = new THREE.CanvasTexture(canvas);
         texture.colorSpace = THREE.SRGBColorSpace;
@@ -8880,9 +8895,12 @@
 
       function getSnowGroundHeight(x, z) {
         const r = Math.hypot(x, z);
-        return r > 2.6
-          ? Math.sin(r * 0.45) * 0.18 + Math.cos(x * 0.35 + z * 0.25) * 0.14
-          : 0;
+        if (r <= 2.6) return 0;
+        const blend = Math.min(1, (r - 2.6) / 1.6);
+        return (
+          (Math.sin(r * 0.45) * 0.18 + Math.cos(x * 0.35 + z * 0.25) * 0.14) *
+          blend
+        );
       }
 
       function getCritterCountForDate(referenceDate) {
@@ -10238,15 +10256,58 @@
           this.scene.add(new THREE.Points(skyStarGeo, skyStarMat));
           this.disposables.push(skyStarGeo, skyStarMat);
 
-          // Verschneite Lichtung
-          const groundGeo = new THREE.CircleGeometry(28, 48, 0, Math.PI * 2);
-          groundGeo.rotateX(-Math.PI / 2);
-          const posAttr = groundGeo.attributes.position;
-          for (let i = 0; i < posAttr.count; i++) {
-            const x = posAttr.getX(i);
-            const z = posAttr.getZ(i);
-            posAttr.setY(i, getSnowGroundHeight(x, z));
+          // Verschneite Lichtung (radial unterteilt, damit die Schneeverwehungen exakt getSnowGroundHeight entsprechen)
+          const groundRadius = 28;
+          const radialSegs = 40;
+          const angularSegs = 64;
+          const groundVertCount = 1 + radialSegs * angularSegs;
+          const groundPositions = new Float32Array(groundVertCount * 3);
+          const groundUvs = new Float32Array(groundVertCount * 2);
+          const groundIndices = [];
+
+          groundPositions[0] = 0;
+          groundPositions[1] = getSnowGroundHeight(0, 0);
+          groundPositions[2] = 0;
+          groundUvs[0] = 0.5;
+          groundUvs[1] = 0.5;
+
+          let gv = 1;
+          for (let ir = 1; ir <= radialSegs; ir++) {
+            const rr = (ir / radialSegs) * groundRadius;
+            for (let ia = 0; ia < angularSegs; ia++) {
+              const theta = (ia / angularSegs) * Math.PI * 2;
+              const gx = Math.cos(theta) * rr;
+              const gz = Math.sin(theta) * rr;
+              groundPositions[gv * 3] = gx;
+              groundPositions[gv * 3 + 1] = getSnowGroundHeight(gx, gz);
+              groundPositions[gv * 3 + 2] = gz;
+              groundUvs[gv * 2] = 0.5 + gx / (2 * groundRadius);
+              groundUvs[gv * 2 + 1] = 0.5 - gz / (2 * groundRadius);
+              gv++;
+            }
           }
+
+          for (let ia = 0; ia < angularSegs; ia++) {
+            const iaNext = (ia + 1) % angularSegs;
+            groundIndices.push(0, 1 + iaNext, 1 + ia);
+          }
+          for (let ir = 1; ir < radialSegs; ir++) {
+            const ring0 = 1 + (ir - 1) * angularSegs;
+            const ring1 = 1 + ir * angularSegs;
+            for (let ia = 0; ia < angularSegs; ia++) {
+              const iaNext = (ia + 1) % angularSegs;
+              const a = ring0 + ia;
+              const b = ring0 + iaNext;
+              const c = ring1 + ia;
+              const d = ring1 + iaNext;
+              groundIndices.push(a, b, c, b, d, c);
+            }
+          }
+
+          const groundGeo = new THREE.BufferGeometry();
+          groundGeo.setAttribute('position', new THREE.BufferAttribute(groundPositions, 3));
+          groundGeo.setAttribute('uv', new THREE.BufferAttribute(groundUvs, 2));
+          groundGeo.setIndex(groundIndices);
           groundGeo.computeVertexNormals();
 
           const snowGroundTex = createSnowGroundTexture(maxAniso);
@@ -11798,12 +11859,12 @@
         initSnowTracksAndSnowballs() {
           // 1. Deutliche vergängliche Tierchen-Spuren im Schnee (über Boden- & Kontaktschatten)
           const trackTex = createSnowTrackTexture();
-          const trackGeo = new THREE.PlaneGeometry(0.24, 0.32);
+          const trackGeo = new THREE.PlaneGeometry(0.28, 0.36);
           trackGeo.rotateX(-Math.PI / 2);
           const trackMat = new THREE.MeshBasicMaterial({
             map: trackTex,
             transparent: true,
-            opacity: 0.96,
+            opacity: 0.92,
             depthWrite: false,
             polygonOffset: true,
             polygonOffsetFactor: -4,
@@ -11816,7 +11877,7 @@
           );
           this.snowTracksInstanced.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
           this.snowTracksInstanced.frustumCulled = false;
-          this.snowTracksInstanced.renderOrder = 3;
+          this.snowTracksInstanced.renderOrder = 4;
 
           _trackScale.set(0, 0, 0);
           _trackPos.set(0, -10, 0);
@@ -11915,7 +11976,7 @@
           this.snowTrackCursor = (this.snowTrackCursor + 1) % this.maxSnowTracks;
           slot.active = true;
           slot.x = x;
-          slot.y = getSnowGroundHeight(x, z) + 0.036;
+          slot.y = getSnowGroundHeight(x, z) + 0.042;
           slot.z = z;
           slot.heading = heading;
           slot.baseScale = sizeScale;

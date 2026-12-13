@@ -31,11 +31,17 @@ export interface DoorRiddle {
   wrongHint: string;
 }
 
+export interface DoorAudioTrack {
+  label: string;
+  url: string;
+}
+
 export interface DoorReward {
   title: string;
   greeting: string;
   audioLabel?: string;
   audioUrl?: string;
+  audioTracks?: DoorAudioTrack[];
   videoLabel?: string;
   videoUrl?: string;
 }
@@ -255,9 +261,17 @@ export const doorsContent: Record<number, DoorContent> = {
     reward: {
       title: 'Großes Heiligabend-Finale · Türchen 24',
       greeting:
-        'Frohe Weihnachten, liebe Andrea! Nach dem Ritt durch den Winterwald, dem Flug auf dem Weihnachtsdrachen über das leuchtende Dorf und einer heißen Tasse Kakao auf dem Weihnachtsmarkt gehört dieses große Finale ganz dir!',
-      audioLabel: 'Weihnachtsgeschichte für Tag 24 — Zausel, Gockelchen & der Weihnachtsdrache',
-      audioUrl: 'assets/aistudio/24-12-2026-a_1bc7885d.mp3',
+        'Frohe Weihnachten, liebe Andrea! Nach dem Ritt durch den Winterwald, dem Flug auf dem Weihnachtsdrachen über das funkelnde Dorf und einer heißen Tasse Kakao auf dem Weihnachtsmarkt wartet hier das große Finale mit Weihnachtsgeschichte, Heiligabend-Lied und Video ganz auf dich!',
+      audioTracks: [
+        {
+          label: 'Weihnachtsgeschichte · Zausel, Gockelchen & der Weihnachtsdrache',
+          url: 'assets/aistudio/24-12-2026-a_1bc7885d.mp3',
+        },
+        {
+          label: 'Heiligabend-Lied · Die große Reise zum Weihnachtsfest',
+          url: 'assets/aistudio/24-12-2026-b_67bb3b85.mp3',
+        },
+      ],
       videoLabel: 'Video-Überraschung für Tag 24',
       videoUrl: 'assets/aistudio/24-12-2026_09474eef.mp4',
     },
