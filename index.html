@@ -806,7 +806,11 @@
       }
 
       .door-grid-item {
-        height: 2.5rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.95rem;
         border-radius: 0.4rem;
         border: 1px solid rgba(255, 255, 255, 0.2);
         background-color: #152544;
@@ -816,6 +820,22 @@
         color: var(--text-main);
         cursor: pointer;
         transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .door-grid-rune {
+        width: 1.35rem;
+        height: 1.55rem;
+        display: block;
+      }
+
+      .door-grid-num {
+        position: absolute;
+        top: 0.18rem;
+        right: 0.28rem;
+        font-size: 0.6rem;
+        line-height: 1;
+        opacity: 0.65;
+        font-variant-numeric: tabular-nums;
       }
 
       .door-grid-item:hover {
@@ -836,6 +856,106 @@
 
       .door-grid-item.is-locked:hover {
         border-color: rgba(255, 255, 255, 0.25);
+      }
+
+      .door-grid-hint {
+        margin: -0.25rem 0 0.65rem;
+        font-size: 0.74rem;
+        color: var(--text-soft);
+      }
+
+      .modal-card--rune {
+        width: min(480px, 94vw);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+      }
+
+      .rune-info-hero {
+        margin-top: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(231, 193, 114, 0.32);
+        background: linear-gradient(135deg, rgba(66, 40, 20, 0.55), rgba(16, 29, 55, 0.92));
+        padding: 0.85rem 1rem;
+      }
+
+      .rune-crest {
+        flex-shrink: 0;
+        width: 4.5rem;
+        height: 5.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(244, 199, 103, 0.55);
+        background: linear-gradient(180deg, #5a381d, #36200f);
+        box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.2), 0 6px 14px rgba(0, 0, 0, 0.45);
+        color: #fff3d1;
+      }
+
+      .rune-crest svg {
+        width: 3rem;
+        height: 3.4rem;
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+      }
+
+      .rune-info-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+      }
+
+      .rune-info-meaning {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #ffe3a3;
+      }
+
+      .rune-info-tags {
+        margin: 0;
+        font-size: 0.78rem;
+        color: #c9d7ee;
+      }
+
+      .rune-info-impulse {
+        margin: 0.85rem 0 0;
+        border-radius: 0.55rem;
+        border-left: 3px solid var(--gold);
+        background-color: rgba(244, 199, 103, 0.1);
+        padding: 0.6rem 0.85rem;
+        font-size: 0.84rem;
+        line-height: 1.5;
+        color: #f6e7c3;
+      }
+
+      .controls-list {
+        margin: 0.9rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .controls-row {
+        border-radius: 0.55rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: #101f3a;
+        padding: 0.6rem 0.8rem;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        color: var(--text-soft);
+      }
+
+      .controls-row strong {
+        display: block;
+        margin-bottom: 0.12rem;
+        color: #ffe3a3;
+        font-size: 0.86rem;
       }
 
       .dock-toggle-row {
@@ -4198,7 +4318,7 @@
             <span aria-hidden="true" class="meta-sep">✦</span>
             <span id="open-count-label" class="tabular-nums meta-count">0 von 24 geöffnet</span>
             <span aria-hidden="true" class="meta-sep meta-sep--second">✦</span>
-            <span class="meta-hint">Drehen &amp; Zoomen mit der Maus</span>
+            <span class="meta-hint">Drehen &amp; Zoomen · Linksklick: Türchen · Rechtsklick: Runen-Info</span>
             <span
               id="admin-badge"
               data-testid="admin-badge"
@@ -4232,6 +4352,107 @@
         data-testid="door-notice"
         class="door-notice hidden"
       ></div>
+
+      <!-- Runen-Infofeld bei Rechtsklick auf ein Türchen -->
+      <div
+        id="rune-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="rune-modal-title"
+        data-testid="rune-modal"
+      >
+        <div class="modal-card modal-card--rune">
+          <div class="modal-header">
+            <div>
+              <p id="rune-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="rune-modal-title" class="modal-title"></h2>
+            </div>
+            <button
+              id="rune-close-btn"
+              type="button"
+              aria-label="Runen-Info schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="rune-info-hero">
+            <div id="rune-crest" class="rune-crest" aria-hidden="true"></div>
+            <div class="rune-info-meta">
+              <p id="rune-meaning" class="rune-info-meaning"></p>
+              <p id="rune-tags" class="rune-info-tags"></p>
+            </div>
+          </div>
+          <p id="rune-description" class="modal-body-text"></p>
+          <p id="rune-impulse" class="rune-info-impulse"></p>
+          <div class="modal-actions">
+            <button id="rune-done-btn" type="button" class="primary-btn">
+              Schließen
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bedienung & Steuerung (inkl. Rechtsklick-Hinweis auf die Runen) -->
+      <div
+        id="controls-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="controls-modal-title"
+        data-testid="controls-modal"
+      >
+        <div class="modal-card modal-card--rune">
+          <div class="modal-header">
+            <div>
+              <p class="modal-eyebrow">Hilfe &amp; Hinweise</p>
+              <h2 id="controls-modal-title" class="modal-title">Bedienung &amp; Steuerung</h2>
+            </div>
+            <button
+              id="controls-close-btn"
+              type="button"
+              aria-label="Bedienung schließen"
+              class="icon-close-btn"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <ul class="controls-list">
+            <li class="controls-row">
+              <strong>3D-Baum drehen &amp; zoomen</strong>
+              Linke Maustaste (oder Finger) gedrückt halten zum Drehen, Mausrad zum Zoomen. „Ansicht“ bringt die Kamera zurück.
+            </li>
+            <li class="controls-row">
+              <strong>Türchen öffnen &amp; schließen (Linksklick)</strong>
+              Ein Linksklick auf eine Rune am Baum oder auf ein Feld in „Türchen 1–24“ öffnet bzw. schließt das Türchen für den jeweiligen Tag.
+            </li>
+            <li class="controls-row">
+              <strong>Runen-Infofeld anzeigen (Rechtsklick)</strong>
+              Ein <strong>Rechtsklick</strong> auf ein beliebiges Türchen am Baum oder in der Türchen-Übersicht öffnet das Infofeld mit Bedeutung und Hintergrund der Rune — auch bei noch verschlossenen Türchen.
+            </li>
+            <li class="controls-row">
+              <strong>Wintertiere beobachten</strong>
+              Maus über ein laufendes Tierchen halten oder anklicken, um ihm zu folgen und einen kleinen Spruch zu hören. Mit „Zum Baum“ oder Esc kehrst du zurück.
+            </li>
+            <li class="controls-row">
+              <strong>Steuerleiste ein- &amp; ausblenden</strong>
+              Mit der Taste H oder „Steuerung ausblenden“ lässt sich die untere Leiste jederzeit minimieren.
+            </li>
+          </ul>
+          <div class="modal-actions">
+            <button id="controls-done-btn" type="button" class="primary-btn">
+              Verstanden
+            </button>
+          </div>
+        </div>
+      </div>
 
       <!-- Modales Rätsel-Fenster vor dem Öffnen (z.B. Türchen 1) -->
       <div
@@ -6423,6 +6644,7 @@
               </svg>
             </button>
           </div>
+          <p class="door-grid-hint">Linksklick: Türchen öffnen · Rechtsklick: Runen-Info</p>
           <div id="door-grid" class="door-grid"></div>
         </section>
 
@@ -6551,6 +6773,15 @@
               <path d="M3 3v5h5" />
             </svg>
             <span>Ansicht</span>
+          </button>
+
+          <button id="controls-help-btn" type="button" class="dock-btn">
+            <svg class="icon icon--gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" />
+            </svg>
+            <span>Bedienung</span>
           </button>
 
           <button
@@ -8216,6 +8447,363 @@
         },
       };
 
+      const RUNE_MAP = {
+        1: {
+          name: 'FEHU',
+          phonetic: 'F',
+          meaning: 'Wohlstand, Fülle & Neubeginn',
+          keywords: '1. Rune · Freys Aett',
+          description:
+            'Fehu (wörtlich „Vieh“ oder bewegliches Gut) eröffnet das Ältere Futhark als Symbol für lebendige Fülle, geteilten Wohlstand und schöpferische Energie, die weitergegeben wird.',
+          impulse:
+            'Winter-Impuls: Freude und Wärme vermehren sich, wenn man sie miteinander teilt.',
+          strokes: [
+            [[0.36, 0.88], [0.36, 0.12]],
+            [[0.36, 0.32], [0.66, 0.12]],
+            [[0.36, 0.55], [0.68, 0.30]],
+          ],
+        },
+        2: {
+          name: 'URUZ',
+          phonetic: 'U',
+          meaning: 'Urkraft, Gesundheit & Mut',
+          keywords: '2. Rune · Freys Aett',
+          description:
+            'Uruz steht für den wilden Auerochsen und damit für ungezähmte Lebenskraft, innere Stärke, Ausdauer und den Mut, einen eigenen Weg auch durch tiefen Schnee zu gehen.',
+          impulse:
+            'Winter-Impuls: Vertraue auf deine ruhige, geerdete Stärke.',
+          strokes: [[[0.32, 0.88], [0.32, 0.16], [0.68, 0.34], [0.68, 0.88]]],
+        },
+        3: {
+          name: 'THURISAZ',
+          phonetic: 'TH',
+          meaning: 'Schutz, Schwelle & Klarheit',
+          keywords: '3. Rune · Freys Aett',
+          description:
+            'Thurisaz symbolisiert den schützenden Dorn und Mjölnirs Kraft. Sie hilft, Grenzen zu wahren, Unnötiges abzuwehren und einen wichtigen Schritt bewusst vorzubereiten.',
+          impulse:
+            'Winter-Impuls: Manchmal entsteht echter Frieden genau dort, wo man klar Nein sagt.',
+          strokes: [
+            [[0.36, 0.88], [0.36, 0.12]],
+            [[0.36, 0.32], [0.68, 0.48], [0.36, 0.66]],
+          ],
+        },
+        4: {
+          name: 'ANSUZ',
+          phonetic: 'A',
+          meaning: 'Wort, Weisheit & Inspiration',
+          keywords: '4. Rune · Freys Aett',
+          description:
+            'Ansuz ist die Rune des Odins-Atems, der guten Worte, Geschichten und Lieder. Sie steht für geistige Klarheit, glückliche Eingebungen und offene Gespräche.',
+          impulse:
+            'Winter-Impuls: Ein herzliches Wort zur rechten Zeit leuchtet wie eine Laterne.',
+          strokes: [
+            [[0.36, 0.88], [0.36, 0.12]],
+            [[0.36, 0.14], [0.66, 0.36]],
+            [[0.36, 0.38], [0.66, 0.58]],
+          ],
+        },
+        5: {
+          name: 'RAIDHO',
+          phonetic: 'R',
+          meaning: 'Reise, Rhythmus & rechter Weg',
+          keywords: '5. Rune · Freys Aett',
+          description:
+            'Raidho bedeutet „Fahrt“ oder „Ritt“ und verkörpert harmonische Bewegung, Lebensreisen und das Vertrauen darauf, Schritt für Schritt am richtigen Ziel anzukommen.',
+          impulse:
+            'Winter-Impuls: Nicht nur das Ziel zählt – auch der Weg durch den Winterwald hat seinen Zauber.',
+          strokes: [
+            [[0.34, 0.88], [0.34, 0.12]],
+            [[0.34, 0.14], [0.68, 0.34], [0.34, 0.54], [0.68, 0.88]],
+          ],
+        },
+        6: {
+          name: 'KENAZ',
+          phonetic: 'K',
+          meaning: 'Fackel, Licht & Kreativität',
+          keywords: '6. Rune · Freys Aett',
+          description:
+            'Kenaz ist die leuchtende Fackel in der Dunkelheit. Sie steht für warmes Herdfeuer, Erkenntnis, Handwerkskunst und die kreative Flamme, die Ideen zum Strahlen bringt.',
+          impulse:
+            'Winter-Impuls: Selbst ein kleines Licht macht die längste Winternacht hell.',
+          strokes: [[[0.66, 0.18], [0.32, 0.50], [0.66, 0.82]]],
+        },
+        7: {
+          name: 'GEBO',
+          phonetic: 'G',
+          meaning: 'Geschenk, Verbundenheit & Balance',
+          keywords: '7. Rune · Freys Aett',
+          description:
+            'Gebo verkörpert das Geschenk und das ausgeglichene Geben und Nehmen. Die gekreuzten Linien zeigen zwei Pfade, die sich in Freundschaft, Liebe und Großzügigkeit begegnen.',
+          impulse:
+            'Winter-Impuls: Das schönste Geschenk ist echte Aufmerksamkeit füreinander.',
+          strokes: [
+            [[0.28, 0.16], [0.72, 0.84]],
+            [[0.72, 0.16], [0.28, 0.84]],
+          ],
+        },
+        8: {
+          name: 'WUNJO',
+          phonetic: 'W',
+          meaning: 'Freude, Harmonie & Glück',
+          keywords: '8. Rune · Freys Aett',
+          description:
+            'Wunjo schließt das erste Aett mit reiner Herzensfreude, Einklang und Zufriedenheit ab. Sie erinnert daran, schöne Momente bewusst zu feiern.',
+          impulse:
+            'Winter-Impuls: Genieße das Lachen, die Musik und den Glanz dieses Augenblicks.',
+          strokes: [
+            [[0.36, 0.88], [0.36, 0.12]],
+            [[0.36, 0.14], [0.68, 0.34], [0.36, 0.56]],
+          ],
+        },
+        9: {
+          name: 'HAGALAZ',
+          phonetic: 'H',
+          meaning: 'Hagel, Wandel & Reinigung',
+          keywords: '9. Rune · Heimdalls Aett',
+          description:
+            'Hagalaz erinnert an kristallklaren Hagel, der Altes wegfegt und Platz für Neues schafft. Unverhoffte Veränderungen tragen oft den Samen eines frischen Anfangs in sich.',
+          impulse:
+            'Winter-Impuls: Nach jedem Wintersturm glitzert die Welt besonders rein.',
+          strokes: [
+            [[0.50, 0.12], [0.50, 0.88]],
+            [[0.28, 0.28], [0.72, 0.72]],
+            [[0.72, 0.28], [0.28, 0.72]],
+          ],
+        },
+        10: {
+          name: 'NAUDIZ',
+          phonetic: 'N',
+          meaning: 'Notwendigkeit, Geduld & inneres Feuer',
+          keywords: '10. Rune · Heimdalls Aett',
+          description:
+            'Naudiz steht für Durchhaltevermögen und das Feuer, das durch Reibung entzündet wird. Sie lehrt Geduld in stillen Phasen und zeigt, welche Kraft in Entschlossenheit steckt.',
+          impulse:
+            'Winter-Impuls: Gerade aus geduldigem Warten wächst oft die größte Zuversicht.',
+          strokes: [
+            [[0.50, 0.12], [0.50, 0.88]],
+            [[0.32, 0.36], [0.68, 0.66]],
+          ],
+        },
+        11: {
+          name: 'ISA',
+          phonetic: 'I',
+          meaning: 'Eis, Stille & Innehalten',
+          keywords: '11. Rune · Heimdalls Aett',
+          description:
+            'Isa verkörpert das klare Eis und die winterliche Ruhe. Sie lädt ein, für einen Moment stillzustehen, tief durchzuatmen und im Inneren Klarheit zu gewinnen.',
+          impulse:
+            'Winter-Impuls: In der Stille unter dem Eis ruht bereits der kommende Frühling.',
+          strokes: [[[0.50, 0.12], [0.50, 0.88]]],
+        },
+        12: {
+          name: 'JERA',
+          phonetic: 'J',
+          meaning: 'Jahr, Ernte & Kreislauf der Zeit',
+          keywords: '12. Rune · Heimdalls Aett',
+          description:
+            'Jera symbolisiert den natürlichen Kreislauf der Jahreszeiten und die wohlverdiente Ernte nach geduldiger Mühe. Alles Gute braucht seine eigene Zeit zum Reifen.',
+          impulse:
+            'Winter-Impuls: Schau dankbar auf alles, was dieses Jahr für dich gewachsen ist.',
+          strokes: [
+            [[0.58, 0.16], [0.30, 0.42], [0.54, 0.64]],
+            [[0.46, 0.36], [0.70, 0.58], [0.42, 0.84]],
+          ],
+        },
+        13: {
+          name: 'EIHWAZ',
+          phonetic: 'EI / Ä',
+          meaning: 'Eibe, Beständigkeit & Verbindung',
+          keywords: '13. Rune · Heimdalls Aett',
+          description:
+            'Eihwaz steht für den immergrünen Eibenbaum und den Weltenbaum Yggdrasil. Sie verbindet Tiefe und Höhe, schenkt Ausdauer und begleitet sicher durch Übergangszeiten.',
+          impulse:
+            'Winter-Impuls: Tief verwurzelt bleibst du auch im kältesten Winter standhaft.',
+          strokes: [[[0.68, 0.32], [0.50, 0.14], [0.50, 0.86], [0.32, 0.68]]],
+        },
+        14: {
+          name: 'PERTHRO',
+          phonetic: 'P',
+          meaning: 'Geheimnis, Schicksal & Überraschung',
+          keywords: '14. Rune · Heimdalls Aett',
+          description:
+            'Perthro symbolisiert den Würfelbecher des Schicksals und das freudige Geheimnis hinter verschlossenen Türen. Sie steht für Neugier, Spielgeist und glückliche Fügungen.',
+          impulse:
+            'Winter-Impuls: Lass dich vom Zauber unerwarteter kleiner Wunder überraschen!',
+          strokes: [
+            [[0.34, 0.14], [0.34, 0.86]],
+            [[0.34, 0.14], [0.52, 0.34], [0.70, 0.16]],
+            [[0.34, 0.86], [0.52, 0.66], [0.70, 0.84]],
+          ],
+        },
+        15: {
+          name: 'ELHAZ',
+          phonetic: 'Z / R',
+          meaning: 'Schutz, Wacht & Einklang',
+          keywords: '15. Rune · Heimdalls Aett',
+          description:
+            'Elhaz (die Elch- oder Schwanenrune) bildet mit ihren erhobenen Zweigen ein kraftvolles Schutzzeichen. Sie steht für Wachsamkeit, Geborgenheit und ein gutes Gespür.',
+          impulse:
+            'Winter-Impuls: Fühl dich behütet wie unter einem sicheren Tannendach.',
+          strokes: [
+            [[0.50, 0.14], [0.50, 0.88]],
+            [[0.50, 0.44], [0.30, 0.20]],
+            [[0.50, 0.44], [0.70, 0.20]],
+          ],
+        },
+        16: {
+          name: 'SOWILO',
+          phonetic: 'S',
+          meaning: 'Sonne, Lebenskraft & Zuversicht',
+          keywords: '16. Rune · Heimdalls Aett',
+          description:
+            'Sowilo ist die strahlende Wintersonne, die selbst über verschneiten Gipfeln Hoffnung schenkt. Sie steht für Lebensfreude, Wärme, Erfolg und innere Klarheit.',
+          impulse:
+            'Winter-Impuls: Trag dein eigenes kleines Sonnenlicht im Herzen.',
+          strokes: [[[0.66, 0.16], [0.32, 0.50], [0.68, 0.48], [0.34, 0.84]]],
+        },
+        17: {
+          name: 'TIWAZ',
+          phonetic: 'T',
+          meaning: 'Aufrichtigkeit, Mut & Zielstrebigkeit',
+          keywords: '17. Rune · Tyrs Aett',
+          description:
+            'Tiwaz trägt die Form eines nach oben gerichteten Speers und ist dem Himmelsgott Tyr geweiht. Sie steht für Fairness, Verlässlichkeit und mutiges Einstehen für das Richtige.',
+          impulse:
+            'Winter-Impuls: Richte den Blick wie ein klarer Stern nach vorn.',
+          strokes: [
+            [[0.50, 0.14], [0.50, 0.88]],
+            [[0.30, 0.38], [0.50, 0.14], [0.70, 0.38]],
+          ],
+        },
+        18: {
+          name: 'BERKANAN',
+          phonetic: 'B',
+          meaning: 'Birke, Wachstum & Geborgenheit',
+          keywords: '18. Rune · Tyrs Aett',
+          description:
+            'Berkanan ist die Rune der zarten Birke, des Neuanfangs und der fürsorglichen Wärme. Sie nährt neue Pläne behutsam und schenkt ein Gefühl von Zuhausesein.',
+          impulse:
+            'Winter-Impuls: Begegnungen mit Herz lassen das Leben leise aufblühen.',
+          strokes: [
+            [[0.34, 0.12], [0.34, 0.88]],
+            [[0.34, 0.14], [0.68, 0.32], [0.34, 0.50], [0.68, 0.68], [0.34, 0.86]],
+          ],
+        },
+        19: {
+          name: 'EHWAZ',
+          phonetic: 'E',
+          meaning: 'Gefährte, Vertrauen & Vorankommen',
+          keywords: '19. Rune · Tyrs Aett',
+          description:
+            'Ehwaz symbolisiert das edle Pferd und eine treue Partnerschaft. Zwei Hälften arbeiten Hand in Hand, sodass man gemeinsam weiter kommt als allein.',
+          impulse:
+            'Winter-Impuls: Mit guten Gefährten an der Seite wird jeder Weg leichter.',
+          strokes: [[[0.30, 0.88], [0.30, 0.14], [0.50, 0.42], [0.70, 0.14], [0.70, 0.88]]],
+        },
+        20: {
+          name: 'MANNAZ',
+          phonetic: 'M',
+          meaning: 'Menschlichkeit, Gemeinschaft & Geist',
+          keywords: '20. Rune · Tyrs Aett',
+          description:
+            'Mannaz steht für das Menschsein, Freundschaft und das Miteinander in der Gemeinschaft. Sie verbindet Verstand, Mitgefühl und gegenseitige Unterstützung.',
+          impulse:
+            'Winter-Impuls: Wir alle tragen ein Stück desselben Lichts in uns.',
+          strokes: [
+            [[0.30, 0.88], [0.30, 0.16]],
+            [[0.70, 0.88], [0.70, 0.16]],
+            [[0.30, 0.16], [0.70, 0.50]],
+            [[0.70, 0.16], [0.30, 0.50]],
+          ],
+        },
+        21: {
+          name: 'LAGUZ',
+          phonetic: 'L',
+          meaning: 'Wasser, Fluss & Intuition',
+          keywords: '21. Rune · Tyrs Aett',
+          description:
+            'Laguz ist die Rune des fließenden Wassers, der Träume und des Bauchgefühls. Gerade zur Wintersonnenwende erinnert sie daran, sanft im eigenen Fluss zu bleiben.',
+          impulse:
+            'Winter-Impuls: Manchmal weiß das Herz den Weg längst vor dem Kopf.',
+          strokes: [[[0.40, 0.88], [0.40, 0.14], [0.68, 0.40]]],
+        },
+        22: {
+          name: 'INGWAZ',
+          phonetic: 'NG',
+          meaning: 'Samenkorn, Ruhe & Vollendung',
+          keywords: '22. Rune · Tyrs Aett',
+          description:
+            'Ingwaz zeigt ein geschütztes Samenkorn voller stiller Lebenskraft. Sie steht für innere Reife, einen runden Abschluss und die Vorfreude auf alles Kommende.',
+          impulse:
+            'Winter-Impuls: Alles Wichtige ruht bereits wohlbehütet und bereit für morgen.',
+          strokes: [[[0.50, 0.16], [0.74, 0.50], [0.50, 0.84], [0.26, 0.50], [0.50, 0.16]]],
+        },
+        23: {
+          name: 'DAGAZ',
+          phonetic: 'D',
+          meaning: 'Tagesanbruch, Licht & Verwandlung',
+          keywords: '23. Rune · Tyrs Aett',
+          description:
+            'Dagaz markiert die Schwelle zwischen Nacht und leuchtendem Tag. Am Abend vor Heiligabend kündigt sie den großen Lichterglanz und neue Hoffnung an.',
+          impulse:
+            'Winter-Impuls: Das erste Morgenlicht verwandelt jede Dunkelheit in Gold.',
+          strokes: [
+            [[0.28, 0.16], [0.28, 0.84], [0.72, 0.16], [0.72, 0.84], [0.28, 0.16]],
+          ],
+        },
+        24: {
+          name: 'OTHALA',
+          phonetic: 'O',
+          meaning: 'Heimat, Familie & kostbares Erbe',
+          keywords: '24. Rune · Tyrs Aett',
+          description:
+            'Othala beschließt das Futhark am Heiligabend als Rune des Zuhauses, der Familie und der tiefen Geborgenheit. Sie bewahrt Traditionen, Erinnerungen und all das, was wirklich zählt.',
+          impulse:
+            'Heiligabend-Impuls: Frohe Weihnachten! Zuhause ist dort, wo Liebe und Wärme wohnen.',
+          strokes: [
+            [[0.30, 0.86], [0.70, 0.38], [0.50, 0.14], [0.30, 0.38], [0.70, 0.86]],
+          ],
+        },
+      };
+
+      function strokeRunePaths(ctx, strokes, boxX, boxY, boxW, boxH, ox = 0, oy = 0) {
+        for (const poly of strokes) {
+          ctx.beginPath();
+          for (let i = 0; i < poly.length; i++) {
+            const px = boxX + poly[i][0] * boxW + ox;
+            const py = boxY + poly[i][1] * boxH + oy;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+      }
+
+      function createRuneSvg(day) {
+        const rune = RUNE_MAP[day];
+        if (!rune) return document.createTextNode(String(day));
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 100 100');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('class', 'door-grid-rune');
+        for (const poly of rune.strokes) {
+          const path = document.createElementNS(ns, 'path');
+          const d = poly
+            .map(([nx, ny], idx) => `${idx === 0 ? 'M' : 'L'}${(nx * 100).toFixed(1)},${(ny * 100).toFixed(1)}`)
+            .join(' ');
+          path.setAttribute('d', d);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', 'currentColor');
+          path.setAttribute('stroke-width', '8');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('stroke-linejoin', 'round');
+          svg.appendChild(path);
+        }
+        return svg;
+      }
+
       function createDoorTexture(day, theme, maxAnisotropy) {
         const size = 256;
         const canvas = document.createElement('canvas');
@@ -8223,6 +8811,7 @@
         canvas.height = size;
         const ctx = canvas.getContext('2d');
         const palette = THEME_PALETTE[theme] || THEME_PALETTE.crimson;
+        const rune = RUNE_MAP[day];
 
         const grad = ctx.createLinearGradient(0, 0, size, size);
         grad.addColorStop(0, palette.accent);
@@ -8230,13 +8819,13 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, size, size);
 
-        // Feine vertikale Holzmaserung
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
-        ctx.lineWidth = 2;
-        for (let x = 10; x < size; x += 12) {
+        // Warme Holzmaserung wie auf den geschnitzten Runenplättchen
+        for (let x = 6; x < size; x += 9) {
+          ctx.strokeStyle = x % 18 === 0 ? 'rgba(255, 232, 190, 0.06)' : 'rgba(18, 9, 4, 0.14)';
+          ctx.lineWidth = x % 18 === 0 ? 1.5 : 2;
           ctx.beginPath();
           ctx.moveTo(x, 0);
-          ctx.lineTo(x + (x % 24 === 0 ? 2 : -2), size);
+          ctx.lineTo(x + (x % 27 === 0 ? 3 : -2), size);
           ctx.stroke();
         }
 
@@ -8249,7 +8838,20 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(26, 26, size - 52, size - 52);
 
-        // Kleine Eckpunkte & zarte Zierlinien
+        // Geschnitzte Holztafel in der Tür-Mitte (angelehnt an das Runen-Vorbild)
+        const tileX = 50;
+        const tileY = 38;
+        const tileW = size - 100;
+        const tileH = 152;
+        ctx.fillStyle = 'rgba(20, 11, 5, 0.34)';
+        ctx.beginPath();
+        ctx.roundRect(tileX, tileY, tileW, tileH, 12);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(247, 223, 164, 0.42)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Kleine Eckpunkte
         const corners = [
           [34, 34],
           [size - 34, 34],
@@ -8263,24 +8865,46 @@
           ctx.fill();
         }
 
-        ctx.strokeStyle = 'rgba(247, 223, 164, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(48, 36);
-        ctx.lineTo(size - 48, 36);
-        ctx.moveTo(48, size - 36);
-        ctx.lineTo(size - 48, size - 36);
-        ctx.stroke();
+        if (rune) {
+          const boxX = 64;
+          const boxY = 46;
+          const boxW = size - 128;
+          const boxH = 134;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
 
-        // Dezenter Schatten & klare Ziffer
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = '700 108px "Cormorant Garamond", Georgia, serif';
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
-        ctx.fillText(String(day), size / 2 + 2, size / 2 + 5);
+          // Tiefe Holzschnitz-Kerbe unter der Rune
+          ctx.strokeStyle = 'rgba(12, 6, 2, 0.78)';
+          ctx.lineWidth = 17;
+          strokeRunePaths(ctx, rune.strokes, boxX, boxY, boxW, boxH, 2.5, 3.5);
 
-        ctx.fillStyle = palette.text;
-        ctx.fillText(String(day), size / 2, size / 2 + 2);
+          // Warme gold-elfenbeinfarbene Runen-Intarsie
+          ctx.strokeStyle = palette.text;
+          ctx.lineWidth = 10.5;
+          strokeRunePaths(ctx, rune.strokes, boxX, boxY, boxW, boxH, 0, 0);
+
+          // Feines Glanzlicht auf der geschnitzten Kante
+          ctx.strokeStyle = 'rgba(255, 250, 226, 0.52)';
+          ctx.lineWidth = 3;
+          strokeRunePaths(ctx, rune.strokes, boxX, boxY, boxW, boxH, -0.8, -0.8);
+
+          // Eingeprägter Runenname darunter wie im Runenkasten
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 18px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = 'rgba(12, 6, 2, 0.72)';
+          ctx.fillText(rune.name, size / 2 + 1, 207);
+          ctx.fillStyle = palette.border;
+          ctx.fillText(rune.name, size / 2, 206);
+        } else {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 108px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+          ctx.fillText(String(day), size / 2 + 2, size / 2 + 5);
+          ctx.fillStyle = palette.text;
+          ctx.fillText(String(day), size / 2, size / 2 + 2);
+        }
 
         const texture = new THREE.CanvasTexture(canvas);
         texture.colorSpace = THREE.SRGBColorSpace;
@@ -12379,6 +13003,7 @@
 
           const onPointerUp = (e) => {
             this.isPointerDragging = false;
+            if (e.button !== 0) return;
             const dist = Math.hypot(
               e.clientX - this.pointerDownPos.x,
               e.clientY - this.pointerDownPos.y,
@@ -12400,6 +13025,16 @@
             } else if (target.type === 'door') {
               this.stopFollowCritter();
               this.callbacks.onDoorClick(target.day);
+            }
+          };
+
+          const onContextMenu = (e) => {
+            const target = this.pickTargetAt(e.clientX, e.clientY);
+            if (target && target.type === 'door') {
+              e.preventDefault();
+              if (this.callbacks.onDoorRightClick) {
+                this.callbacks.onDoorRightClick(target.day);
+              }
             }
           };
 
@@ -12427,6 +13062,7 @@
 
           canvas.addEventListener('pointerdown', onPointerDown);
           canvas.addEventListener('pointerup', onPointerUp);
+          canvas.addEventListener('contextmenu', onContextMenu);
           canvas.addEventListener('pointermove', onPointerMove);
           canvas.addEventListener('pointerleave', onPointerLeave);
           window.addEventListener('resize', onResize);
@@ -12435,6 +13071,7 @@
             dispose: () => {
               canvas.removeEventListener('pointerdown', onPointerDown);
               canvas.removeEventListener('pointerup', onPointerUp);
+              canvas.removeEventListener('contextmenu', onContextMenu);
               canvas.removeEventListener('pointermove', onPointerMove);
               canvas.removeEventListener('pointerleave', onPointerLeave);
               window.removeEventListener('resize', onResize);
@@ -13774,7 +14411,21 @@
         melodySelectLabel: document.getElementById('melody-select-label'),
         gridToggleBtn: document.getElementById('grid-toggle-btn'),
         resetCamBtn: document.getElementById('reset-cam-btn'),
+        controlsHelpBtn: document.getElementById('controls-help-btn'),
         closeAllBtn: document.getElementById('close-all-btn'),
+        runeModal: document.getElementById('rune-modal'),
+        runeEyebrow: document.getElementById('rune-eyebrow'),
+        runeModalTitle: document.getElementById('rune-modal-title'),
+        runeCrest: document.getElementById('rune-crest'),
+        runeMeaning: document.getElementById('rune-meaning'),
+        runeTags: document.getElementById('rune-tags'),
+        runeDescription: document.getElementById('rune-description'),
+        runeImpulse: document.getElementById('rune-impulse'),
+        runeCloseBtn: document.getElementById('rune-close-btn'),
+        runeDoneBtn: document.getElementById('rune-done-btn'),
+        controlsModal: document.getElementById('controls-modal'),
+        controlsCloseBtn: document.getElementById('controls-close-btn'),
+        controlsDoneBtn: document.getElementById('controls-done-btn'),
       };
 
       const music = new ChristmasMusicPlayer();
@@ -13783,6 +14434,7 @@
       const treeScene = new AdventTreeScene(el.canvas, {
         critterCount,
         onDoorClick: (day) => handleDoorInteract(day, false),
+        onDoorRightClick: (day) => openRuneInfoModal(day),
         onStarClick: () => handleStarClick(),
         onCritterClick: (spec, quote) => {
           starClickCount = 0;
@@ -13861,13 +14513,48 @@
         }
         const status = checkDoorUnlock(hoveredDay, activeDate, adminMode);
         const isOpen = openDoors.has(hoveredDay);
-        el.hoverBadgeDay.textContent = `Türchen ${hoveredDay}`;
+        const rune = RUNE_MAP[hoveredDay];
+        el.hoverBadgeDay.textContent = rune
+          ? `Türchen ${hoveredDay} · ${rune.name}`
+          : `Türchen ${hoveredDay}`;
         el.hoverBadgeState.textContent = !status.unlocked
-          ? `Gesperrt bis ${hoveredDay}. Dez`
+          ? `Gesperrt bis ${hoveredDay}. Dez · Rechtsklick: Runen-Info`
           : isOpen
-            ? 'Klicken zum Schließen'
-            : 'Klicken zum Öffnen';
+            ? 'Linksklick: Schließen · Rechtsklick: Runen-Info'
+            : 'Linksklick: Öffnen · Rechtsklick: Runen-Info';
         el.hoverBadge.classList.remove('hidden');
+      }
+
+      function openRuneInfoModal(day) {
+        const rune = RUNE_MAP[day];
+        if (!rune || !el.runeModal) return;
+        el.runeEyebrow.textContent = `Türchen ${day} · ${rune.keywords} · Lautwert „${rune.phonetic}“`;
+        el.runeModalTitle.textContent = `Rune ${rune.name}`;
+        el.runeCrest.innerHTML = '';
+        el.runeCrest.appendChild(createRuneSvg(day));
+        el.runeMeaning.textContent = rune.meaning;
+        el.runeTags.textContent = `Zugeordnet zu Türchen ${day} (${day}. Dezember)`;
+        el.runeDescription.textContent = rune.description;
+        el.runeImpulse.textContent = rune.impulse;
+        el.runeModal.classList.remove('hidden');
+      }
+
+      function closeRuneInfoModal() {
+        if (el.runeModal) {
+          el.runeModal.classList.add('hidden');
+        }
+      }
+
+      function openControlsModal() {
+        if (el.controlsModal) {
+          el.controlsModal.classList.remove('hidden');
+        }
+      }
+
+      function closeControlsModal() {
+        if (el.controlsModal) {
+          el.controlsModal.classList.add('hidden');
+        }
       }
 
       function renderDoorGrid() {
@@ -13879,17 +14566,29 @@
         for (let day = 1; day <= 24; day++) {
           const unlocked = checkDoorUnlock(day, activeDate, adminMode).unlocked;
           const isOpen = openDoors.has(day);
+          const rune = RUNE_MAP[day];
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.textContent = String(day);
+          btn.appendChild(createRuneSvg(day));
+          const numBadge = document.createElement('span');
+          numBadge.className = 'door-grid-num';
+          numBadge.textContent = String(day);
+          btn.appendChild(numBadge);
+          btn.title = rune
+            ? `Türchen ${day} · ${rune.name} (Rechtsklick für Runen-Info)`
+            : `Türchen ${day}`;
           btn.className = `door-grid-item tabular-nums ${
             isOpen ? 'is-open' : unlocked ? '' : 'is-locked'
           }`.trim();
           btn.setAttribute(
             'aria-label',
-            `Türchen ${day} ${unlocked ? (isOpen ? 'schließen' : 'öffnen') : 'gesperrt'}`,
+            `Türchen ${day}${rune ? ` (${rune.name})` : ''} ${unlocked ? (isOpen ? 'schließen' : 'öffnen') : 'gesperrt'}, Rechtsklick für Runen-Info`,
           );
           btn.addEventListener('click', () => handleDoorInteract(day, true));
+          btn.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            openRuneInfoModal(day);
+          });
           el.doorGrid.appendChild(btn);
         }
       }
@@ -24958,9 +25657,38 @@
         treeScene.resetCamera();
       });
 
+      if (el.controlsHelpBtn) {
+        el.controlsHelpBtn.addEventListener('click', openControlsModal);
+      }
+      if (el.controlsCloseBtn) {
+        el.controlsCloseBtn.addEventListener('click', closeControlsModal);
+      }
+      if (el.controlsDoneBtn) {
+        el.controlsDoneBtn.addEventListener('click', closeControlsModal);
+      }
+      if (el.controlsModal) {
+        el.controlsModal.addEventListener('click', (e) => {
+          if (e.target === el.controlsModal) closeControlsModal();
+        });
+      }
+
+      if (el.runeCloseBtn) {
+        el.runeCloseBtn.addEventListener('click', closeRuneInfoModal);
+      }
+      if (el.runeDoneBtn) {
+        el.runeDoneBtn.addEventListener('click', closeRuneInfoModal);
+      }
+      if (el.runeModal) {
+        el.runeModal.addEventListener('click', (e) => {
+          if (e.target === el.runeModal) closeRuneInfoModal();
+        });
+      }
+
       el.closeAllBtn.addEventListener('click', () => {
         openDoors = new Set();
         activeDoor = null;
+        closeRuneInfoModal();
+        closeControlsModal();
         closeRiddleModal();
         closePuzzleModal();
         closeArcheryModal();
@@ -25001,6 +25729,8 @@
         activeDoor = null;
         showDoorGrid = false;
         showMelodyMenu = false;
+        closeRuneInfoModal();
+        closeControlsModal();
         closeRiddleModal();
         closePuzzleModal();
         closeArcheryModal();
@@ -25032,8 +25762,18 @@
       });
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && followedCritter) {
-          treeScene.resetCamera();
+        if (e.key === 'Escape') {
+          if (el.runeModal && !el.runeModal.classList.contains('hidden')) {
+            closeRuneInfoModal();
+            return;
+          }
+          if (el.controlsModal && !el.controlsModal.classList.contains('hidden')) {
+            closeControlsModal();
+            return;
+          }
+          if (followedCritter) {
+            treeScene.resetCamera();
+          }
         }
         if (rhythmState && rhythmState.status === 'playing' && !e.repeat) {
           const lower = e.key.toLowerCase();
