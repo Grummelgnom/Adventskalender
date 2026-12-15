@@ -1342,7 +1342,7 @@
 
       .melody-popover {
         pointer-events: auto;
-        width: min(390px, 94vw);
+        width: min(410px, 94vw);
         border-radius: 0.75rem;
         border: 1px solid var(--border-subtle);
         background-color: rgba(11, 21, 41, 0.96);
@@ -1354,6 +1354,23 @@
         display: flex;
         flex-direction: column;
         gap: 0.4rem;
+        max-height: min(68vh, 480px);
+        overflow-y: auto;
+        padding-right: 0.15rem;
+      }
+
+      .melody-group-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--gold);
+        opacity: 0.88;
+        padding: 0.42rem 0.2rem 0.1rem;
+      }
+
+      .melody-group-label:first-child {
+        padding-top: 0;
       }
 
       .melody-item {
@@ -6648,19 +6665,19 @@
           <div id="door-grid" class="door-grid"></div>
         </section>
 
-        <!-- Auswahl-Popover für die 4 Hintergrund-Melodien -->
+        <!-- Auswahl-Popover für Hintergrund-Lieder & optionale Melodien -->
         <section
           id="melody-popover"
-          aria-label="Hintergrund-Melodie wählen"
+          aria-label="Hintergrundmusik wählen"
           data-testid="melody-popover"
           class="melody-popover hidden"
         >
           <div class="door-grid-header">
-            <h2 class="door-grid-title">Weihnachtsmelodie wählen</h2>
+            <h2 class="door-grid-title">Hintergrundmusik wählen</h2>
             <button
               id="melody-popover-close-btn"
               type="button"
-              aria-label="Melodie-Auswahl schließen"
+              aria-label="Musik-Auswahl schließen"
               class="icon-close-btn"
             >
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -6675,7 +6692,7 @@
             type="button"
             class="melody-shuffle-btn"
           >
-            Zufällige Melodie abspielen
+            Zufälliges Loop-Lied abspielen
           </button>
         </section>
 
@@ -6746,7 +6763,7 @@
                 <circle cx="6" cy="18" r="3" />
                 <circle cx="18" cy="16" r="3" />
               </svg>
-              <span id="melody-select-label">O Tannenbaum</span>
+              <span id="melody-select-label">Hintergrundmusik</span>
               <svg class="icon--sm icon--slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m18 15-6-6-6 6" />
               </svg>
@@ -7838,36 +7855,64 @@
 
       const CHRISTMAS_MELODIES = [
         {
+          id: 'xmas_sound_01',
+          label: 'Jingle Bells (Lied 1)',
+          style: 'Loop-Lied · Swing & Gesang',
+          url: 'assets/aistudio/xmas.01.Sound_01_be526e5b.mp3',
+          isAutoLoop: true,
+        },
+        {
+          id: 'xmas_sound_02',
+          label: 'Silent Night (Lied 2)',
+          style: 'Loop-Lied · Harfe & Gesang',
+          url: 'assets/aistudio/xmas.02.Sound_02_09817c00.mp3',
+          isAutoLoop: true,
+        },
+        {
+          id: 'xmas_sound_03',
+          label: 'O Tannenbaum (Lied 3)',
+          style: 'Loop-Lied · Gitarre & Akkordeon',
+          url: 'assets/aistudio/xmas.03.Sound_03_1c8df270.mp3',
+          isAutoLoop: true,
+        },
+        {
           id: 'tannenbaum',
-          label: 'O Tannenbaum',
-          style: 'Klassische Spieluhr',
+          label: 'O Tannenbaum (Spieluhr)',
+          style: 'Nur manuell · Spieluhr',
           beatDuration: 0.54,
           notes: MELODY_O_TANNENBAUM,
+          isAutoLoop: false,
         },
         {
           id: 'kling',
-          label: 'Kling, Glöckchen',
-          style: 'Beschwingt & hell',
+          label: 'Kling, Glöckchen (Spieluhr)',
+          style: 'Nur manuell · Beschwingt',
           beatDuration: 0.43,
           notes: MELODY_KLING_GLOECKCHEN,
+          isAutoLoop: false,
         },
         {
           id: 'stille_nacht',
-          label: 'Stille Nacht',
-          style: 'Sanfter Winterwalzer',
+          label: 'Stille Nacht (Spieluhr)',
+          style: 'Nur manuell · Winterwalzer',
           beatDuration: 0.62,
           notes: MELODY_STILLE_NACHT,
+          isAutoLoop: false,
         },
         {
           id: 'jingle_bells',
-          label: 'Jingle Bells',
-          style: 'Fröhlich & festlich',
+          label: 'Jingle Bells (Spieluhr)',
+          style: 'Nur manuell · Festlich',
           beatDuration: 0.36,
           notes: MELODY_JINGLE_BELLS,
+          isAutoLoop: false,
         },
       ];
 
-      const LAST_MELODY_STORAGE_KEY = 'rumpelqueens-advent-last-melody-v1';
+      const LOOP_CHRISTMAS_MELODIES = CHRISTMAS_MELODIES.filter((m) => m.isAutoLoop);
+      const MANUAL_CHRISTMAS_MELODIES = CHRISTMAS_MELODIES.filter((m) => !m.isAutoLoop);
+      const LOOP_ROTATION_INTERVAL_MS = 5 * 60 * 1000;
+      const LAST_MELODY_STORAGE_KEY = 'rumpelqueens-advent-last-loop-track-v2';
 
       function pickRandomInitialMelodyId() {
         let lastId = null;
@@ -7876,8 +7921,8 @@
         } catch {
           lastId = null;
         }
-        const candidates = CHRISTMAS_MELODIES.filter((m) => m.id !== lastId);
-        const pool = candidates.length > 0 ? candidates : CHRISTMAS_MELODIES;
+        const candidates = LOOP_CHRISTMAS_MELODIES.filter((m) => m.id !== lastId);
+        const pool = candidates.length > 0 ? candidates : LOOP_CHRISTMAS_MELODIES;
         const chosen = pool[Math.floor(Math.random() * pool.length)];
         try {
           window.localStorage?.setItem(LAST_MELODY_STORAGE_KEY, chosen.id);
@@ -7888,28 +7933,69 @@
       }
 
       class ChristmasMusicPlayer {
-        constructor(initialMelodyId = null) {
+        constructor(options = null) {
+          const initialMelodyId =
+            typeof options === 'string' ? options : options?.initialMelodyId || null;
           this.ctx = null;
           this.masterGain = null;
           this.sfxGain = null;
           this.gameToneGain = null;
           this.delayNode = null;
+          this.audioEl = null;
+          this.currentAudioBaseUrl = '';
+          this.bgAudioVolume = 0.38;
+          this.needsAudioUnlock = false;
           this.muted = false;
           this.tempPaused = false;
           this.running = false;
           this.timerId = null;
+          this.rotationTimerId = null;
           this.stepIndex = 0;
           this.nextNoteTime = 0;
           this.baseGain = 0.32;
           this.unlockHandler = null;
+          this.onMelodyChange =
+            typeof options === 'object' && options?.onMelodyChange
+              ? options.onMelodyChange
+              : null;
           this.melodyId = initialMelodyId || pickRandomInitialMelodyId();
+        }
+
+        setOnMelodyChange(callback) {
+          this.onMelodyChange = typeof callback === 'function' ? callback : null;
         }
 
         getMelodyMeta() {
           return (
             CHRISTMAS_MELODIES.find((m) => m.id === this.melodyId) ||
+            LOOP_CHRISTMAS_MELODIES[0] ||
             CHRISTMAS_MELODIES[0]
           );
+        }
+
+        initAudioElement() {
+          if (this.audioEl) return this.audioEl;
+          const audio = new Audio();
+          audio.loop = true;
+          audio.preload = 'auto';
+          audio.volume = this.bgAudioVolume;
+          audio.addEventListener('error', () => {
+            const meta = this.getMelodyMeta();
+            if (
+              meta?.url &&
+              meta.url.startsWith('assets/') &&
+              !audio.dataset.fallbackTried
+            ) {
+              audio.dataset.fallbackTried = '1';
+              audio.src = `public/${meta.url}`;
+              audio.load();
+              if (this.running && !this.muted && !this.tempPaused) {
+                this.tryPlayBackgroundAudio();
+              }
+            }
+          });
+          this.audioEl = audio;
+          return audio;
         }
 
         setMelody(melodyId) {
@@ -7920,28 +8006,55 @@
           if (this.ctx) {
             this.nextNoteTime = this.ctx.currentTime + 0.06;
           }
-          try {
-            window.localStorage?.setItem(LAST_MELODY_STORAGE_KEY, found.id);
-          } catch {
-            // Ignorieren
+          if (found.isAutoLoop) {
+            try {
+              window.localStorage?.setItem(LAST_MELODY_STORAGE_KEY, found.id);
+            } catch {
+              // Ignorieren
+            }
+          }
+          this.syncPlayback();
+          this.resetLoopRotationTimer();
+          if (this.onMelodyChange) {
+            this.onMelodyChange(found);
           }
           return found;
         }
 
         pickRandomOtherMelody() {
-          const candidates = CHRISTMAS_MELODIES.filter(
+          const candidates = LOOP_CHRISTMAS_MELODIES.filter(
             (m) => m.id !== this.melodyId,
           );
-          const pool = candidates.length > 0 ? candidates : CHRISTMAS_MELODIES;
+          const pool =
+            candidates.length > 0 ? candidates : LOOP_CHRISTMAS_MELODIES;
           const next = pool[Math.floor(Math.random() * pool.length)];
           return this.setMelody(next.id);
+        }
+
+        resetLoopRotationTimer() {
+          if (this.rotationTimerId !== null) {
+            window.clearTimeout(this.rotationTimerId);
+            this.rotationTimerId = null;
+          }
+          const meta = this.getMelodyMeta();
+          if (!this.running || !meta.isAutoLoop) return;
+          this.rotationTimerId = window.setTimeout(() => {
+            this.rotationTimerId = null;
+            if (!this.running) return;
+            const current = this.getMelodyMeta();
+            if (!current.isAutoLoop) return;
+            this.pickRandomOtherMelody();
+          }, LOOP_ROTATION_INTERVAL_MS);
         }
 
         start() {
           if (this.running) return;
           this.running = true;
           this.initAudioContext();
+          this.initAudioElement();
           this.tryResumeAndSchedule();
+          this.syncPlayback();
+          this.resetLoopRotationTimer();
           this.attachFirstInteractionUnlock();
         }
 
@@ -7952,7 +8065,9 @@
 
           const ctx = new AudioCtx();
           const master = ctx.createGain();
-          master.gain.value = this.muted || this.tempPaused ? 0 : this.baseGain;
+          const meta = this.getMelodyMeta();
+          const synthBgActive = !this.muted && !this.tempPaused && !meta.url;
+          master.gain.value = synthBgActive ? this.baseGain : 0;
 
           // Eigener Sound-Bus für Minispiele & Feedback (wird durch tempPaused NICHT stummgeschaltet!)
           const sfx = ctx.createGain();
@@ -7964,7 +8079,7 @@
           gameTone.gain.value = 0.42;
           gameTone.connect(ctx.destination);
 
-          // Sanftes Spieluhr-Echo für räumliche Wärme der Hintergrundmelodie
+          // Sanftes Spieluhr-Echo für räumliche Wärme der optionalen Spieluhr-Melodien
           const delay = ctx.createDelay(1.0);
           delay.delayTime.value = 0.28;
           const feedback = ctx.createGain();
@@ -7987,6 +8102,36 @@
           this.delayNode = delay;
         }
 
+        tryPlayBackgroundAudio() {
+          const meta = this.getMelodyMeta();
+          if (!meta.url || !this.running || this.muted || this.tempPaused) return;
+          const audio = this.initAudioElement();
+          audio.loop = true;
+          audio.volume = this.bgAudioVolume;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+              .then(() => {
+                this.needsAudioUnlock = false;
+                this.maybeDetachUnlock();
+              })
+              .catch(() => {
+                this.needsAudioUnlock = true;
+                this.attachFirstInteractionUnlock();
+              });
+          } else {
+            this.needsAudioUnlock = false;
+          }
+        }
+
+        maybeDetachUnlock() {
+          const ctxReady = !this.ctx || this.ctx.state === 'running';
+          const audioReady = !this.needsAudioUnlock;
+          if (ctxReady && audioReady) {
+            this.detachFirstInteractionUnlock();
+          }
+        }
+
         attachFirstInteractionUnlock() {
           if (this.unlockHandler) return;
           const unlock = () => {
@@ -7998,11 +8143,15 @@
                   if (this.running && this.timerId === null) {
                     this.scheduleLoop();
                   }
-                  this.detachFirstInteractionUnlock();
+                  this.maybeDetachUnlock();
                 }
               });
-            } else if (this.ctx && this.ctx.state === 'running') {
-              this.detachFirstInteractionUnlock();
+            }
+            const meta = this.getMelodyMeta();
+            if (meta.url && this.running && !this.muted && !this.tempPaused) {
+              this.tryPlayBackgroundAudio();
+            } else {
+              this.maybeDetachUnlock();
             }
           };
           this.unlockHandler = unlock;
@@ -8037,7 +8186,14 @@
           const melodyMeta = this.getMelodyMeta();
           const notes = melodyMeta.notes;
 
-          if (this.ctx.state === 'running') {
+          if (
+            this.ctx.state === 'running' &&
+            !melodyMeta.url &&
+            notes &&
+            notes.length > 0 &&
+            !this.muted &&
+            !this.tempPaused
+          ) {
             while (this.nextNoteTime < this.ctx.currentTime + 0.25) {
               const step = notes[this.stepIndex % notes.length];
               this.playStep(step, this.nextNoteTime, melodyMeta.beatDuration);
@@ -8388,31 +8544,62 @@
           osc.stop(now + 0.11);
         }
 
+        syncPlayback() {
+          const meta = this.getMelodyMeta();
+          const bgActive = this.running && !this.muted && !this.tempPaused;
+
+          if (meta.url) {
+            const audio = this.initAudioElement();
+            if (this.currentAudioBaseUrl !== meta.url) {
+              this.currentAudioBaseUrl = meta.url;
+              delete audio.dataset.fallbackTried;
+              audio.src = meta.url;
+              audio.loop = true;
+              audio.currentTime = 0;
+            }
+            audio.volume = this.bgAudioVolume;
+            if (bgActive) {
+              this.tryPlayBackgroundAudio();
+            } else {
+              audio.pause();
+            }
+          } else {
+            this.currentAudioBaseUrl = '';
+            if (this.audioEl) {
+              this.audioEl.pause();
+            }
+            this.needsAudioUnlock = false;
+          }
+
+          this.syncGain();
+        }
+
         syncGain() {
           if (!this.ctx) return;
+          const meta = this.getMelodyMeta();
           const now = this.ctx.currentTime;
-          const bgActive = !this.muted && !this.tempPaused;
+          const synthBgActive = !this.muted && !this.tempPaused && !meta.url;
           if (this.masterGain) {
             this.masterGain.gain.cancelScheduledValues(now);
-            this.masterGain.gain.setTargetAtTime(bgActive ? this.baseGain : 0, now, 0.05);
+            this.masterGain.gain.setTargetAtTime(synthBgActive ? this.baseGain : 0, now, 0.05);
           }
           if (this.sfxGain) {
             this.sfxGain.gain.cancelScheduledValues(now);
             this.sfxGain.gain.setTargetAtTime(this.muted ? 0 : this.baseGain, now, 0.03);
           }
-          if (bgActive && this.ctx.state === 'suspended') {
+          if (synthBgActive && this.ctx.state === 'suspended') {
             void this.ctx.resume();
           }
         }
 
         setMuted(muted) {
           this.muted = muted;
-          this.syncGain();
+          this.syncPlayback();
         }
 
         setTemporarilyPaused(paused) {
           this.tempPaused = paused;
-          this.syncGain();
+          this.syncPlayback();
         }
       }
 
@@ -14602,23 +14789,34 @@
         if (!showMelodyMenu || dockCollapsed) return;
 
         el.melodyList.innerHTML = '';
-        for (const m of CHRISTMAS_MELODIES) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.dataset.melodyOption = m.id;
-          const isActive = m.id === currentMeta.id;
-          btn.className = `melody-item ${isActive ? 'is-active' : ''}`.trim();
-          btn.innerHTML = `<span>${m.label}</span><span class="melody-item-meta">${isActive ? 'Aktiv' : m.style}</span>`;
-          btn.addEventListener('click', () => {
-            music.setMelody(m.id);
-            if (muted) {
-              muted = false;
-              music.setMuted(false);
-            }
-            renderAllUI();
-          });
-          el.melodyList.appendChild(btn);
-        }
+
+        const appendGroup = (title, items) => {
+          const groupLabel = document.createElement('div');
+          groupLabel.className = 'melody-group-label';
+          groupLabel.textContent = title;
+          el.melodyList.appendChild(groupLabel);
+
+          for (const m of items) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.melodyOption = m.id;
+            const isActive = m.id === currentMeta.id;
+            btn.className = `melody-item ${isActive ? 'is-active' : ''}`.trim();
+            btn.innerHTML = `<span>${m.label}</span><span class="melody-item-meta">${isActive ? 'Aktiv' : m.style}</span>`;
+            btn.addEventListener('click', () => {
+              music.setMelody(m.id);
+              if (muted) {
+                muted = false;
+                music.setMuted(false);
+              }
+              renderAllUI();
+            });
+            el.melodyList.appendChild(btn);
+          }
+        };
+
+        appendGroup('Loop-Lieder (Auto-Wechsel alle 5 Min.)', LOOP_CHRISTMAS_MELODIES);
+        appendGroup('Weitere Melodien (nur manuell)', MANUAL_CHRISTMAS_MELODIES);
       }
 
       function renderSurpriseCard() {
@@ -25900,6 +26098,11 @@
             finaleState.moveDown = false;
           }
         }
+      });
+
+      // Automatischer 5-Minuten-Wechsel aktualisiert sofort Dock-Anzeige & Menü
+      music.setOnMelodyChange(() => {
+        renderMelodyMenu();
       });
 
       // Erst-Render
