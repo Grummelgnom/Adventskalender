@@ -332,6 +332,67 @@
         background-color: rgba(244, 199, 103, 0.28);
       }
 
+      .fp-badge {
+        pointer-events: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.45rem 0.6rem;
+        max-width: min(560px, 92vw);
+        border-radius: 0.6rem;
+        border: 1px solid rgba(136, 224, 184, 0.52);
+        background-color: rgba(10, 23, 40, 0.94);
+        padding: 0.45rem 0.72rem;
+        font-size: 0.76rem;
+        color: var(--text-main);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      }
+
+      .fp-badge-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-weight: 600;
+        color: #9bf0c6;
+      }
+
+      .fp-badge-hint {
+        color: #c7d5ec;
+        font-size: 0.72rem;
+      }
+
+      .fp-pad {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.22rem;
+      }
+
+      .fp-pad-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.55rem;
+        height: 1.45rem;
+        border-radius: 0.32rem;
+        border: 1px solid rgba(155, 240, 198, 0.35);
+        background-color: rgba(155, 240, 198, 0.12);
+        color: #dffcf0;
+        font-family: inherit;
+        font-size: 0.7rem;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        touch-action: none;
+        transition: background-color 0.12s ease, border-color 0.12s ease;
+      }
+
+      .fp-pad-btn:hover,
+      .fp-pad-btn:active {
+        border-color: #9bf0c6;
+        background-color: rgba(155, 240, 198, 0.26);
+      }
+
       /* Hinweisbanner ("Noch ein bisschen Geduld!") */
       .door-notice {
         pointer-events: none;
@@ -1054,6 +1115,12 @@
 
       .dock-btn--soft:hover {
         color: #ffffff;
+      }
+
+      .dock-btn--active {
+        border-color: rgba(155, 240, 198, 0.78);
+        background-color: rgba(22, 58, 52, 0.92);
+        color: #d9ffec;
       }
 
       button:focus-visible {
@@ -4346,8 +4413,29 @@
           </div>
         </div>
 
-        <!-- Dezenter Hover-Hinweis & Tierchen-Verfolgen-Leiste oben rechts -->
+        <!-- Dezenter Hover-Hinweis, Tier-Perspektive & Tierchen-Verfolgen-Leiste oben rechts -->
         <div class="header-badges">
+          <div id="fp-badge" data-testid="fp-badge" class="fp-badge hidden">
+            <span class="fp-badge-title">
+              <svg class="icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="4" r="2" />
+                <circle cx="18" cy="8" r="2" />
+                <circle cx="20" cy="16" r="2" />
+                <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />
+              </svg>
+              Tier-Perspektive
+            </span>
+            <span class="fp-badge-hint">WASD / Pfeile: Laufen · Ziehen: Umschauen · Leertaste: Hüpfen</span>
+            <div class="fp-pad" aria-label="Lauf-Tasten">
+              <button type="button" class="fp-pad-btn" data-fp-dir="left" aria-label="Nach links laufen">◀</button>
+              <button type="button" class="fp-pad-btn" data-fp-dir="forward" aria-label="Vorwärts laufen">▲</button>
+              <button type="button" class="fp-pad-btn" data-fp-dir="backward" aria-label="Rückwärts laufen">▼</button>
+              <button type="button" class="fp-pad-btn" data-fp-dir="right" aria-label="Nach rechts laufen">▶</button>
+            </div>
+            <button id="fp-exit-btn" type="button" data-testid="fp-exit-btn" class="follow-exit-btn">
+              Standardansicht (Esc)
+            </button>
+          </div>
           <div id="follow-badge" data-testid="follow-badge" class="follow-badge hidden">
             <span>Folge: <span id="follow-critter-name" class="follow-badge-name"></span></span>
             <button id="follow-exit-btn" type="button" class="follow-exit-btn">
@@ -4457,6 +4545,10 @@
             <li class="controls-row">
               <strong>Wintertiere beobachten</strong>
               Maus über ein laufendes Tierchen halten oder anklicken, um ihm zu folgen und einen kleinen Spruch zu hören. Mit „Zum Baum“ oder Esc kehrst du zurück.
+            </li>
+            <li class="controls-row">
+              <strong>Tier-Perspektive (Durch die Winterwelt laufen)</strong>
+              Über das Pfoten-Symbol „Tier-Sicht“ unten erkundest du die gesamte Landschaft in Tiergröße. Mit <strong>WASD</strong> / <strong>Pfeiltasten</strong> laufen, mit gedrückter Maus umsehen, mit <strong>Leertaste</strong> hüpfen — und über <strong>Standardansicht</strong>, <strong>Esc</strong> oder „Ansicht“ jederzeit zurückkehren.
             </li>
             <li class="controls-row">
               <strong>Steuerleiste ein- &amp; ausblenden</strong>
@@ -6790,6 +6882,23 @@
               <path d="M3 3v5h5" />
             </svg>
             <span>Ansicht</span>
+          </button>
+
+          <button
+            id="fp-mode-btn"
+            type="button"
+            aria-pressed="false"
+            data-testid="fp-mode-btn"
+            title="In Tiergröße durch die Winterlandschaft laufen"
+            class="dock-btn"
+          >
+            <svg class="icon icon--gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="4" r="2" />
+              <circle cx="18" cy="8" r="2" />
+              <circle cx="20" cy="16" r="2" />
+              <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" />
+            </svg>
+            <span>Tier-Sicht</span>
           </button>
 
           <button id="controls-help-btn" type="button" class="dock-btn">
@@ -10950,6 +11059,7 @@
       const _shootBaseAxis = new THREE.Vector3(1, 0, 0);
       const _shootPos = new THREE.Vector3();
       const _shootQuat = new THREE.Quaternion();
+      const _fpEuler = new THREE.Euler(0, 0, 0, 'YXZ');
 
       // Feste harmonische Spiral-Verteilung der Zahlen 1–24 (1, 6, 15, 24 vorne sichtbar)
       const SPIRAL_DAY_ORDER = [
@@ -11032,6 +11142,38 @@
           this.isPointerDragging = false;
           this.lastHoverRaycast = 0;
           this.disposables = [];
+          this.walkObstacles = [
+            { x: 0, z: 0, r: 1.92 },
+            { x: 0, z: 2.28, r: 0.42 },
+            { x: -8.6, z: -10.8, r: 1.45 },
+            { x: 10.2, z: -10.8, r: 1.4 },
+            { x: -5.7, z: -3.9, r: 0.72 },
+            { x: 5.85, z: -3.55, r: 0.95 },
+            { x: 4.8, z: 4.6, r: 0.35 },
+          ];
+          this.firstPerson = {
+            active: false,
+            x: 0,
+            z: 6.2,
+            eyeHeight: 0.46,
+            yaw: 0,
+            pitch: 0.09,
+            vx: 0,
+            vz: 0,
+            jumpY: 0,
+            jumpVel: 0,
+            walkPhase: 0,
+            fov: 42,
+            lastDragX: 0,
+            lastDragY: 0,
+            keys: {
+              forward: false,
+              backward: false,
+              left: false,
+              right: false,
+              sprint: false,
+            },
+          };
 
           this.defaultCamPos = new THREE.Vector3(0, 3.5, 10.6);
           this.defaultTarget = new THREE.Vector3(0, 2.45, 0);
@@ -11470,6 +11612,7 @@
 
             bgTree.position.set(tx, getSnowGroundHeight(tx, tz) - 0.14, tz);
             this.scene.add(bgTree);
+            this.walkObstacles.push({ x: tx, z: tz, r: 0.92 * s });
           }
 
           // Gemütliche kleine Winter-Fachwerkhütten am Waldrand mit warmem Fensterlicht
@@ -13571,6 +13714,77 @@
           return critter.spec;
         }
 
+        enterFirstPerson() {
+          if (this.firstPerson.active) return;
+          this.stopFollowCritter();
+          this.cameraAnimActive = false;
+          this.controls.enabled = false;
+          this.firstPerson.active = true;
+          this.firstPerson.x = 0;
+          this.firstPerson.z = 6.2;
+          this.firstPerson.yaw = 0;
+          this.firstPerson.pitch = 0.09;
+          this.firstPerson.vx = 0;
+          this.firstPerson.vz = 0;
+          this.firstPerson.jumpY = 0;
+          this.firstPerson.jumpVel = 0;
+          this.firstPerson.walkPhase = 0;
+          this.clearFirstPersonInputs();
+          if (this.callbacks.onFirstPersonChange) {
+            this.callbacks.onFirstPersonChange(true);
+          }
+        }
+
+        exitFirstPerson(resetToDefault = true) {
+          if (!this.firstPerson.active) return;
+          const fp = this.firstPerson;
+          this.controls.target.set(
+            fp.x - Math.sin(fp.yaw) * 2.5,
+            Math.max(0.2, this.camera.position.y + Math.sin(fp.pitch) * 2.5),
+            fp.z - Math.cos(fp.yaw) * 2.5,
+          );
+          this.firstPerson.active = false;
+          this.clearFirstPersonInputs();
+          this.controls.enabled = true;
+          if (this.callbacks.onFirstPersonChange) {
+            this.callbacks.onFirstPersonChange(false);
+          }
+          if (resetToDefault) {
+            _targetCamPos.copy(this.defaultCamPos);
+            _targetLookAt.copy(this.defaultTarget);
+            this.cameraAnimActive = true;
+          }
+        }
+
+        toggleFirstPerson() {
+          if (this.firstPerson.active) {
+            this.exitFirstPerson(true);
+          } else {
+            this.enterFirstPerson();
+          }
+        }
+
+        clearFirstPersonInputs() {
+          const k = this.firstPerson.keys;
+          k.forward = false;
+          k.backward = false;
+          k.left = false;
+          k.right = false;
+          k.sprint = false;
+        }
+
+        setFirstPersonInput(action, active) {
+          if (action === 'jump') {
+            if (active && this.firstPerson.active && this.firstPerson.jumpY <= 0.002) {
+              this.firstPerson.jumpVel = 3.2;
+            }
+            return;
+          }
+          if (action in this.firstPerson.keys) {
+            this.firstPerson.keys[action] = Boolean(active);
+          }
+        }
+
         stopFollowCritter() {
           if (this.followedCritterId === null) return;
           this.followedCritterId = null;
@@ -13587,6 +13801,8 @@
           const onPointerDown = (e) => {
             this.pointerDownPos = { x: e.clientX, y: e.clientY };
             this.lastPointerClient = { x: e.clientX, y: e.clientY };
+            this.firstPerson.lastDragX = e.clientX;
+            this.firstPerson.lastDragY = e.clientY;
             this.isPointerDragging = true;
           };
 
@@ -13607,7 +13823,9 @@
               }
             } else if (target.type === 'critter') {
               const spoken = this.triggerCritterSpeak(target.id);
-              this.followCritter(target.id);
+              if (!this.firstPerson.active) {
+                this.followCritter(target.id);
+              }
               if (spoken && this.callbacks.onCritterClick) {
                 this.callbacks.onCritterClick(spoken.critter.spec, spoken.quote);
               }
@@ -13629,6 +13847,18 @@
 
           const onPointerMove = (e) => {
             this.lastPointerClient = { x: e.clientX, y: e.clientY };
+            if (this.firstPerson.active && this.isPointerDragging) {
+              const dx = e.clientX - this.firstPerson.lastDragX;
+              const dy = e.clientY - this.firstPerson.lastDragY;
+              this.firstPerson.lastDragX = e.clientX;
+              this.firstPerson.lastDragY = e.clientY;
+              this.firstPerson.yaw -= dx * 0.0046;
+              this.firstPerson.pitch = THREE.MathUtils.clamp(
+                this.firstPerson.pitch - dy * 0.0038,
+                -0.58,
+                0.98,
+              );
+            }
             const now = performance.now();
             if (now - this.lastHoverRaycast < 45) return;
             this.lastHoverRaycast = now;
@@ -13753,6 +13983,7 @@
         }
 
         focusDoor(day) {
+          this.exitFirstPerson(false);
           this.stopFollowCritter();
           const rig = this.doors.get(day);
           if (!rig) return;
@@ -13765,6 +13996,7 @@
         }
 
         resetCamera() {
+          this.exitFirstPerson(false);
           this.stopFollowCritter();
           _targetCamPos.copy(this.defaultCamPos);
           _targetLookAt.copy(this.defaultTarget);
@@ -13808,7 +14040,9 @@
             const elapsed = this.timer.getElapsed();
 
             this.updateScene(dt, elapsed);
-            this.controls.update();
+            if (!this.firstPerson.active) {
+              this.controls.update();
+            }
             this.renderer.render(this.scene, this.camera);
 
             if (this.isSoftwareGl) {
@@ -13822,7 +14056,90 @@
         }
 
         updateScene(dt, elapsed) {
-          if (this.cameraAnimActive) {
+          const targetFov = this.firstPerson.active ? 54 : 42;
+          if (Math.abs(this.firstPerson.fov - targetFov) > 0.05) {
+            this.firstPerson.fov = THREE.MathUtils.damp(this.firstPerson.fov, targetFov, 7.5, dt);
+            this.camera.fov = this.firstPerson.fov;
+            this.camera.updateProjectionMatrix();
+          }
+
+          if (this.firstPerson.active) {
+            const fp = this.firstPerson;
+            const moveFwd = (fp.keys.forward ? 1 : 0) - (fp.keys.backward ? 1 : 0);
+            const moveSide = (fp.keys.right ? 1 : 0) - (fp.keys.left ? 1 : 0);
+            const sinYaw = Math.sin(fp.yaw);
+            const cosYaw = Math.cos(fp.yaw);
+            // Blickrichtung in Three.js (-Z nach vorne bei yaw=0)
+            const fwdX = -sinYaw;
+            const fwdZ = -cosYaw;
+            const rightX = cosYaw;
+            const rightZ = -sinYaw;
+
+            let wishX = fwdX * moveFwd + rightX * moveSide;
+            let wishZ = fwdZ * moveFwd + rightZ * moveSide;
+            const wishLen = Math.hypot(wishX, wishZ);
+            if (wishLen > 0.001) {
+              wishX /= wishLen;
+              wishZ /= wishLen;
+            }
+            const speed = fp.keys.sprint ? 5.1 : 3.35;
+            const smooth = 1 - Math.exp(-12 * dt);
+            fp.vx += (wishX * speed - fp.vx) * smooth;
+            fp.vz += (wishZ * speed - fp.vz) * smooth;
+            fp.x += fp.vx * dt;
+            fp.z += fp.vz * dt;
+
+            // Kollision mit Baum, Hütten, Schneemann, Schlitten & Hintergrund-Tannen
+            const playerRadius = 0.28;
+            for (let i = 0; i < this.walkObstacles.length; i++) {
+              const ob = this.walkObstacles[i];
+              const dx = fp.x - ob.x;
+              const dz = fp.z - ob.z;
+              const minDist = ob.r + playerRadius;
+              const dSq = dx * dx + dz * dz;
+              if (dSq < minDist * minDist) {
+                const d = Math.max(0.001, Math.sqrt(dSq));
+                fp.x = ob.x + (dx / d) * minDist;
+                fp.z = ob.z + (dz / d) * minDist;
+              }
+            }
+
+            // Äußere Hügel-Grenze der Winterlandschaft
+            const maxWorldRadius = 35.5;
+            const distOrigin = Math.hypot(fp.x, fp.z);
+            if (distOrigin > maxWorldRadius) {
+              fp.x = (fp.x / distOrigin) * maxWorldRadius;
+              fp.z = (fp.z / distOrigin) * maxWorldRadius;
+            }
+
+            // Kleiner Tierchen-Hüpfer
+            if (fp.jumpY > 0 || fp.jumpVel > 0) {
+              fp.jumpY += fp.jumpVel * dt;
+              fp.jumpVel -= 10.5 * dt;
+              if (fp.jumpY <= 0) {
+                fp.jumpY = 0;
+                fp.jumpVel = 0;
+              }
+            }
+
+            const horizSpeed = Math.hypot(fp.vx, fp.vz);
+            if (horizSpeed > 0.15 && fp.jumpY <= 0.002) {
+              fp.walkPhase += dt * (4.2 + horizSpeed * 2.2);
+            }
+            const bobY =
+              horizSpeed > 0.15 && fp.jumpY <= 0.002
+                ? Math.sin(fp.walkPhase) * 0.022 * Math.min(1, horizSpeed / 3.0)
+                : 0;
+            const bobRoll =
+              horizSpeed > 0.15 && fp.jumpY <= 0.002
+                ? Math.cos(fp.walkPhase * 0.5) * 0.009 * Math.min(1, horizSpeed / 3.0)
+                : 0;
+
+            const groundY = getSnowGroundHeight(fp.x, fp.z);
+            this.camera.position.set(fp.x, groundY + fp.eyeHeight + fp.jumpY + bobY, fp.z);
+            _fpEuler.set(fp.pitch, fp.yaw, bobRoll, 'YXZ');
+            this.camera.quaternion.setFromEuler(_fpEuler);
+          } else if (this.cameraAnimActive) {
             const alpha = 1 - Math.exp(-5.5 * dt);
             this.camera.position.lerp(_targetCamPos, alpha);
             this.controls.target.lerp(_targetLookAt, alpha);
@@ -14602,6 +14919,7 @@
       let hoveredDay = null;
       let hoveredCritter = null;
       let followedCritter = null;
+      let firstPersonMode = false;
       let muted = false;
       let dockCollapsed = false;
       let showDoorGrid = false;
@@ -15084,6 +15402,9 @@
         melodySelectLabel: document.getElementById('melody-select-label'),
         gridToggleBtn: document.getElementById('grid-toggle-btn'),
         resetCamBtn: document.getElementById('reset-cam-btn'),
+        fpModeBtn: document.getElementById('fp-mode-btn'),
+        fpBadge: document.getElementById('fp-badge'),
+        fpExitBtn: document.getElementById('fp-exit-btn'),
         controlsHelpBtn: document.getElementById('controls-help-btn'),
         closeAllBtn: document.getElementById('close-all-btn'),
         runeModal: document.getElementById('rune-modal'),
@@ -15124,12 +15445,24 @@
           renderFollowBadge();
           renderHoverBadge();
         },
+        onFirstPersonChange: (active) => {
+          firstPersonMode = Boolean(active);
+          renderFirstPersonBadge();
+          renderDockControls();
+          renderHoverBadge();
+        },
       });
       treeScene.syncOpenDoors(openDoors, true);
 
+      function renderFirstPersonBadge() {
+        if (!el.fpBadge) return;
+        el.fpBadge.classList.toggle('hidden', !firstPersonMode);
+        el.root.dataset.firstPerson = firstPersonMode ? 'true' : 'false';
+      }
+
       function renderFollowBadge() {
         if (!el.followBadge) return;
-        if (followedCritter) {
+        if (followedCritter && !firstPersonMode) {
           el.followCritterName.textContent = followedCritter.name;
           el.followBadge.classList.remove('hidden');
           el.root.dataset.followingCritter = String(followedCritter.day);
@@ -15173,8 +15506,9 @@
       function renderHoverBadge() {
         if (hoveredCritter) {
           el.hoverBadgeDay.textContent = hoveredCritter.name;
-          el.hoverBadgeState.textContent =
-            followedCritter && followedCritter.day === hoveredCritter.day
+          el.hoverBadgeState.textContent = firstPersonMode
+            ? 'Klick für Spruch'
+            : followedCritter && followedCritter.day === hoveredCritter.day
               ? 'Läuft mit · Klick für Spruch'
               : 'Maus halten oder klicken zum Folgen';
           el.hoverBadge.classList.remove('hidden');
@@ -15331,6 +15665,11 @@
         el.muteIconOn.classList.toggle('hidden', muted);
         el.muteIconOff.classList.toggle('hidden', !muted);
         el.muteLabel.textContent = muted ? 'Melodie: Aus' : 'Melodie: An';
+
+        if (el.fpModeBtn) {
+          el.fpModeBtn.setAttribute('aria-pressed', String(firstPersonMode));
+          el.fpModeBtn.classList.toggle('dock-btn--active', firstPersonMode);
+        }
 
         el.closeAllBtn.classList.toggle('hidden', openDoors.size === 0);
       }
@@ -25197,6 +25536,8 @@
 
       function renderAllUI() {
         renderHeader();
+        renderFirstPersonBadge();
+        renderFollowBadge();
         renderHoverBadge();
         renderDoorGrid();
         renderMelodyMenu();
@@ -26341,6 +26682,31 @@
         treeScene.resetCamera();
       });
 
+      if (el.fpModeBtn) {
+        el.fpModeBtn.addEventListener('click', () => {
+          treeScene.toggleFirstPerson();
+        });
+      }
+
+      if (el.fpExitBtn) {
+        el.fpExitBtn.addEventListener('click', () => {
+          treeScene.exitFirstPerson(true);
+        });
+      }
+
+      for (const padBtn of document.querySelectorAll('[data-fp-dir]')) {
+        const dir = padBtn.dataset.fpDir;
+        if (!dir) continue;
+        padBtn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          treeScene.setFirstPersonInput(dir, true);
+        });
+        const release = () => treeScene.setFirstPersonInput(dir, false);
+        padBtn.addEventListener('pointerup', release);
+        padBtn.addEventListener('pointercancel', release);
+        padBtn.addEventListener('pointerleave', release);
+      }
+
       if (el.controlsHelpBtn) {
         el.controlsHelpBtn.addEventListener('click', openControlsModal);
       }
@@ -26445,6 +26811,14 @@
         renderAllUI();
       });
 
+      function isAnyModalOpen() {
+        return Boolean(document.querySelector('.modal-backdrop:not(.hidden)'));
+      }
+
+      window.addEventListener('blur', () => {
+        treeScene.clearFirstPersonInputs();
+      });
+
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (el.runeModal && !el.runeModal.classList.contains('hidden')) {
@@ -26455,8 +26829,38 @@
             closeControlsModal();
             return;
           }
+          if (firstPersonMode) {
+            treeScene.exitFirstPerson(true);
+            return;
+          }
           if (followedCritter) {
             treeScene.resetCamera();
+          }
+        }
+        if (
+          firstPersonMode &&
+          !isAnyModalOpen() &&
+          !(e.target instanceof HTMLInputElement) &&
+          !(e.target instanceof HTMLSelectElement)
+        ) {
+          const lower = e.key.toLowerCase();
+          if (e.key === 'ArrowUp' || lower === 'w') {
+            e.preventDefault();
+            treeScene.setFirstPersonInput('forward', true);
+          } else if (e.key === 'ArrowDown' || lower === 's') {
+            e.preventDefault();
+            treeScene.setFirstPersonInput('backward', true);
+          } else if (e.key === 'ArrowLeft' || lower === 'a') {
+            e.preventDefault();
+            treeScene.setFirstPersonInput('left', true);
+          } else if (e.key === 'ArrowRight' || lower === 'd') {
+            e.preventDefault();
+            treeScene.setFirstPersonInput('right', true);
+          } else if (e.key === ' ') {
+            e.preventDefault();
+            treeScene.setFirstPersonInput('jump', true);
+          } else if (e.key === 'Shift') {
+            treeScene.setFirstPersonInput('sprint', true);
           }
         }
         if (rhythmState && rhythmState.status === 'playing' && !e.repeat) {
@@ -26569,6 +26973,18 @@
       });
 
       window.addEventListener('keyup', (e) => {
+        const lower = e.key.toLowerCase();
+        if (e.key === 'ArrowUp' || lower === 'w') {
+          treeScene.setFirstPersonInput('forward', false);
+        } else if (e.key === 'ArrowDown' || lower === 's') {
+          treeScene.setFirstPersonInput('backward', false);
+        } else if (e.key === 'ArrowLeft' || lower === 'a') {
+          treeScene.setFirstPersonInput('left', false);
+        } else if (e.key === 'ArrowRight' || lower === 'd') {
+          treeScene.setFirstPersonInput('right', false);
+        } else if (e.key === 'Shift') {
+          treeScene.setFirstPersonInput('sprint', false);
+        }
         if (snowcatchState) {
           if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
             snowcatchState.moveLeft = false;
