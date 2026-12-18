@@ -231,6 +231,23 @@ export const doorsContent: Record<number, DoorContent> = {
     message: 'Ab heute werden die Tage wieder länger. Ein goldenes Glöckchen begrüßt das neue Licht.',
     surpriseType: 'bell',
     theme: 'crimson',
+    reward: {
+      title: 'Wintersonnenwende · Lieder & Video für Türchen 21',
+      greeting:
+        '21. Dezember — heute ist Wintersonnenwende, die längste Nacht weicht langsam dem neuen Licht. Hier warten zwei strahlende Versionen deines heutigen Liedes und ein besonderes Wintersonnenwende-Video mit Zausel, Elmo, Krümelmonster und dem kleinen grauen Häschen auf dich, liebe Andrea!',
+      audioTracks: [
+        {
+          label: 'Version 1 · 21. Dezember (Männerstimme)',
+          url: 'assets/aistudio/21-12-2026-b_9a3a905e.mp3',
+        },
+        {
+          label: 'Version 2 · 21. Dezember (Duett / Frauenstimme)',
+          url: 'assets/aistudio/21-12-2026-a_d0283c30.mp3',
+        },
+      ],
+      videoLabel: 'Wintersonnenwende-Video für Tag 21',
+      videoUrl: 'assets/aistudio/gemini_generated_video_89786d04_054313ba.mp4',
+    },
   },
   22: {
     day: 22,
