@@ -9355,6 +9355,86 @@
         return texture;
       }
 
+      function createMoonCratersTexture() {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return new THREE.CanvasTexture(canvas);
+
+        const grad = ctx.createRadialGradient(
+          size * 0.45,
+          size * 0.42,
+          size * 0.08,
+          size * 0.5,
+          size * 0.5,
+          size * 0.65,
+        );
+        grad.addColorStop(0, '#fff7cc');
+        grad.addColorStop(0.55, '#ffe794');
+        grad.addColorStop(1, '#f3ca68');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Dezente Mondkrater-Flecken auf der Oberfläche
+        const craters = [
+          [42, 68, 18],
+          [198, 56, 22],
+          [82, 194, 16],
+          [176, 182, 24],
+          [24, 146, 14],
+          [224, 134, 15],
+          [128, 38, 14],
+        ];
+        for (const [cx, cy, cr] of craters) {
+          const cg = ctx.createRadialGradient(cx, cy, cr * 0.2, cx, cy, cr);
+          cg.addColorStop(0, 'rgba(209, 156, 62, 0.36)');
+          cg.addColorStop(0.8, 'rgba(224, 174, 78, 0.22)');
+          cg.addColorStop(1, 'rgba(224, 174, 78, 0)');
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        return texture;
+      }
+
+      function createShootingStarTailTexture() {
+        const w = 256;
+        const h = 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return new THREE.CanvasTexture(canvas);
+
+        ctx.clearRect(0, 0, w, h);
+        const lenGrad = ctx.createLinearGradient(0, 0, w, 0);
+        lenGrad.addColorStop(0, 'rgba(130, 190, 255, 0)');
+        lenGrad.addColorStop(0.45, 'rgba(190, 224, 255, 0.28)');
+        lenGrad.addColorStop(0.82, 'rgba(255, 242, 190, 0.78)');
+        lenGrad.addColorStop(1, 'rgba(255, 255, 245, 1)');
+        ctx.fillStyle = lenGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Vertikal weich auslaufen lassen
+        ctx.globalCompositeOperation = 'destination-in';
+        const vGrad = ctx.createLinearGradient(0, 0, 0, h);
+        vGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        vGrad.addColorStop(0.5, 'rgba(0,0,0,1)');
+        vGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = vGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        return texture;
+      }
+
       function createWoodBumpTexture(maxAnisotropy) {
         const size = 128;
         const canvas = document.createElement('canvas');
@@ -9708,12 +9788,19 @@
 
       function getSnowGroundHeight(x, z) {
         const r = Math.hypot(x, z);
-        if (r <= 2.6) return 0;
-        const blend = Math.min(1, (r - 2.6) / 1.6);
-        return (
-          (Math.sin(r * 0.45) * 0.18 + Math.cos(x * 0.35 + z * 0.25) * 0.14) *
-          blend
-        );
+        if (r <= 2.55) return 0;
+        const u = Math.min(1, (r - 2.55) / 2.25);
+        const blend = u * u * (3 - 2 * u);
+        // Abwechslungsreiche, hügeligere Winterlandschaft mit sanften Verwehungen rund um die Lichtung
+        const dunes =
+          0.22 +
+          Math.sin(x * 0.25 + 0.45) * Math.cos(z * 0.24 - 0.35) * 0.56 +
+          Math.sin(r * 0.38 - 0.5) * 0.26 +
+          Math.cos(x * 0.48 - z * 0.42) * 0.16;
+        // Außen zu den fernen Bergausläufern sanft ansteigend (vorne etwas flacher für freien Blick)
+        const backWeight = Math.min(1, Math.max(0.28, (2.4 - z) / 14));
+        const outerHills = Math.max(0, r - 5.4) * 0.125 * backWeight;
+        return (dunes + outerHills) * blend;
       }
 
       function getCritterCountForDate(referenceDate) {
@@ -10859,6 +10946,10 @@
       const _snowballPos = new THREE.Vector3();
       const _snowballScale = new THREE.Vector3();
       const _zeroQuat = new THREE.Quaternion();
+      const _shootDir = new THREE.Vector3();
+      const _shootBaseAxis = new THREE.Vector3(1, 0, 0);
+      const _shootPos = new THREE.Vector3();
+      const _shootQuat = new THREE.Quaternion();
 
       // Feste harmonische Spiral-Verteilung der Zahlen 1–24 (1, 6, 15, 24 vorne sichtbar)
       const SPIRAL_DAY_ORDER = [
@@ -10925,6 +11016,8 @@
           this.smokePuffs = [];
           this.magicSparkles = null;
           this.magicSparkleSeeds = null;
+          this.moonRig = null;
+          this.shootingStars = [];
 
           this.frameId = 0;
           this.disposed = false;
@@ -10968,7 +11061,7 @@
           this.scene = new THREE.Scene();
           const skyColor = new THREE.Color(0x091326);
           this.scene.background = skyColor;
-          this.scene.fog = new THREE.FogExp2(0x091326, 0.036);
+          this.scene.fog = new THREE.FogExp2(0x091326, 0.0155);
 
           // Studio-Umgebungsreflexion für realistisches Gold, Messing & Glas
           const pmrem = new THREE.PMREMGenerator(this.renderer);
@@ -10977,7 +11070,7 @@
           this.disposables.push(envTex);
           pmrem.dispose();
 
-          this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
+          this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 155);
           this.camera.position.copy(this.defaultCamPos);
 
           this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -11046,33 +11139,34 @@
         buildEnvironment() {
           const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
 
-          // Sternenklarer Winterhimmel als ruhige Kuppel
-          const starCount = 260;
+          // Sternenklarer Winterhimmel als ruhige Kuppel (hinter der Bergkulisse)
+          const starCount = 340;
           const skyStarPos = new Float32Array(starCount * 3);
           for (let i = 0; i < starCount; i++) {
             const theta = Math.random() * Math.PI * 2;
             const phi = 0.14 + Math.random() * (Math.PI * 0.36);
-            const r = 26 + (i % 5) * 1.4;
+            const r = 62 + (i % 6) * 2.2;
             skyStarPos[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
-            skyStarPos[i * 3 + 1] = Math.sin(phi) * r + 1.5;
+            skyStarPos[i * 3 + 1] = Math.sin(phi) * r + 2.5;
             skyStarPos[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r;
           }
           const skyStarGeo = new THREE.BufferGeometry();
           skyStarGeo.setAttribute('position', new THREE.BufferAttribute(skyStarPos, 3));
           const skyStarMat = new THREE.PointsMaterial({
-            size: 0.16,
+            size: 0.34,
             color: 0xfff0c8,
             transparent: true,
-            opacity: 0.78,
+            opacity: 0.84,
             depthWrite: false,
+            fog: false,
           });
           this.scene.add(new THREE.Points(skyStarGeo, skyStarMat));
           this.disposables.push(skyStarGeo, skyStarMat);
 
-          // Verschneite Lichtung (radial unterteilt, damit die Schneeverwehungen exakt getSnowGroundHeight entsprechen)
-          const groundRadius = 28;
-          const radialSegs = 40;
-          const angularSegs = 64;
+          // Verschneite, hügelige Winterlandschaft (radial unterteilt bis zur Bergkette)
+          const groundRadius = 44;
+          const radialSegs = 56;
+          const angularSegs = 84;
           const groundVertCount = 1 + radialSegs * angularSegs;
           const groundPositions = new Float32Array(groundVertCount * 3);
           const groundUvs = new Float32Array(groundVertCount * 2);
@@ -11124,6 +11218,7 @@
           groundGeo.computeVertexNormals();
 
           const snowGroundTex = createSnowGroundTexture(maxAniso);
+          snowGroundTex.repeat.set(9, 9);
           const snowGroundMat = new THREE.MeshStandardMaterial({
             map: snowGroundTex,
             color: 0xe3ecfa,
@@ -11134,6 +11229,115 @@
           ground.receiveShadow = true;
           this.scene.add(ground);
           this.disposables.push(groundGeo, snowGroundTex, snowGroundMat);
+
+          // Zweistufige schneebedeckte Bergkulisse am Horizont (360°-Panorama mit Alpenpass für den Mond)
+          const mountainMat = new THREE.MeshStandardMaterial({
+            vertexColors: true,
+            roughness: 0.88,
+            metalness: 0.05,
+            emissive: 0x0f2042,
+            emissiveIntensity: 0.36,
+            flatShading: true,
+          });
+          this.disposables.push(mountainMat);
+
+          const moonAngle = Math.atan2(-25.5, -11.4);
+          const angularDist = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+          const buildMountainRangeRing = (
+            segs,
+            innerR,
+            ridgeR,
+            outerR,
+            minH,
+            maxH,
+            phaseShift,
+            snowThreshold,
+          ) => {
+            const verts = [];
+            const cols = [];
+            const idx = [];
+            const rockCol = new THREE.Color(0x162544);
+            const midCol = new THREE.Color(0x36507d);
+            const snowCol = new THREE.Color(0xdceaff);
+            const tmpCol = new THREE.Color();
+
+            const heights = new Float32Array(segs);
+            const ridgeRadii = new Float32Array(segs);
+            for (let i = 0; i < segs; i++) {
+              const a = (i / segs) * Math.PI * 2;
+              const shape =
+                0.5 +
+                0.32 * Math.sin(a * 5 + phaseShift) +
+                0.24 * Math.cos(a * 11 - phaseShift * 1.3) +
+                0.16 * Math.sin(a * 19 + phaseShift * 0.7) +
+                0.08 * Math.cos(a * 29 + phaseShift * 2.1);
+              let norm = THREE.MathUtils.clamp(shape, 0.08, 1.0);
+              // Sanfter Bergsattel hinter dem lustigen Mond, damit sein Gesicht frei über den Gipfeln strahlt
+              const dMoon = angularDist(a, moonAngle);
+              if (dMoon < 0.32) {
+                const saddle = 0.42 + 0.58 * (dMoon / 0.32);
+                norm *= saddle;
+              }
+              heights[i] = THREE.MathUtils.lerp(minH, maxH, norm);
+              ridgeRadii[i] = ridgeR + Math.sin(a * 7 + phaseShift) * 2.2;
+            }
+
+            // 3 Ringe pro Segment: innerer Fuß -> Gipfelgrat -> äußerer Fuß
+            for (let i = 0; i < segs; i++) {
+              const a = (i / segs) * Math.PI * 2;
+              const ca = Math.cos(a);
+              const sa = Math.sin(a);
+              const baseY = -1.8;
+              const h = heights[i];
+              const rr = ridgeRadii[i];
+
+              // 0: Innenfuß
+              verts.push(ca * innerR, baseY, sa * innerR);
+              cols.push(rockCol.r, rockCol.g, rockCol.b);
+
+              // 1: Gipfelgrat
+              verts.push(ca * rr, h, sa * rr);
+              const snowAmt = THREE.MathUtils.clamp((h - snowThreshold) / 3.8, 0, 1);
+              if (snowAmt > 0.35) {
+                tmpCol.copy(midCol).lerp(snowCol, snowAmt);
+              } else {
+                tmpCol.copy(rockCol).lerp(midCol, snowAmt * 2.5);
+              }
+              cols.push(tmpCol.r, tmpCol.g, tmpCol.b);
+
+              // 2: Außenfuß
+              verts.push(ca * outerR, baseY - 0.5, sa * outerR);
+              cols.push(rockCol.r, rockCol.g, rockCol.b);
+            }
+
+            for (let i = 0; i < segs; i++) {
+              const next = (i + 1) % segs;
+              const a0 = i * 3;
+              const a1 = i * 3 + 1;
+              const a2 = i * 3 + 2;
+              const b0 = next * 3;
+              const b1 = next * 3 + 1;
+              const b2 = next * 3 + 2;
+
+              // Innere Bergflanke (Richtung Lichtung)
+              idx.push(a0, a1, b0, a1, b1, b0);
+              // Äußere Bergflanke
+              idx.push(a1, a2, b1, a2, b2, b1);
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+            geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+            geo.setIndex(idx);
+            geo.computeVertexNormals();
+            const mesh = new THREE.Mesh(geo, mountainMat);
+            this.scene.add(mesh);
+            this.disposables.push(geo);
+          };
+
+          // Vordere Bergausläufer + hintere hohe Schneegipfel
+          buildMountainRangeRing(108, 34, 39.5, 46, 3.8, 10.2, 0.4, 5.2);
+          buildMountainRangeRing(124, 42, 49.5, 58, 7.6, 17.5, 2.1, 9.2);
 
           // Weicher Kontaktschatten direkt unter dem Baumständer
           const shadowTex = createContactShadowTexture();
@@ -11264,7 +11468,7 @@
               }
             }
 
-            bgTree.position.set(tx, getSnowGroundHeight(tx, tz) - 0.06, tz);
+            bgTree.position.set(tx, getSnowGroundHeight(tx, tz) - 0.14, tz);
             this.scene.add(bgTree);
           }
 
@@ -11301,10 +11505,13 @@
             { x: 10.2, z: -10.8, rotY: -0.68, scale: 0.95 },
           ];
           for (const c of cabinCoords) {
-            const cabinY = Math.max(0.02, getSnowGroundHeight(c.x, c.z) - 0.03);
+            const cabinY = getSnowGroundHeight(c.x, c.z) - 0.04;
             const cabin = new THREE.Group();
+            const foundation = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.55, 1.44), cabinFrameMat);
+            foundation.position.y = -0.22;
             const body = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.15, 1.35), cabinWallMat);
             body.position.y = 0.575;
+            cabin.add(foundation);
             const roof = new THREE.Mesh(new THREE.ConeGeometry(1.42, 0.95, 4), cabinRoofMat);
             roof.position.y = 1.6;
             roof.rotation.y = Math.PI / 4;
@@ -11423,27 +11630,212 @@
             bounce.position.y = 0.03;
 
             post.add(base, pole, collar, head, roof, snowTop, halo, bounce);
-            post.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+            const lx = Math.cos(a) * r;
+            const lz = Math.sin(a) * r;
+            post.position.set(lx, getSnowGroundHeight(lx, lz) - 0.02, lz);
             this.scene.add(post);
           }
 
-          // Mond am Winterhimmel mit sanftem Halo
-          const moonMat = new THREE.MeshBasicMaterial({ color: 0xfff3cf });
-          const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.92, 18, 16), moonMat);
-          moonMesh.position.set(-10.8, 10.6, -18.5);
+          // Lustiger Cartoon-Mond mit Kulleraugen, dicker Nase, Grinsen, Zähnchen & Zipfelmütze
+          const moonCratersTex = createMoonCratersTexture();
+          const moonBodyMat = new THREE.MeshBasicMaterial({
+            map: moonCratersTex,
+            color: 0xfff5d4,
+            fog: false,
+          });
+          const moonEyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
+          const moonPupilMat = new THREE.MeshBasicMaterial({ color: 0x161d2e, fog: false });
+          const moonBrowMat = new THREE.MeshBasicMaterial({ color: 0xa6691e, fog: false });
+          const moonNoseMat = new THREE.MeshBasicMaterial({ color: 0xff9b54, fog: false });
+          const moonCheekMat = new THREE.MeshBasicMaterial({ color: 0xff758f, fog: false });
+          const moonMouthMat = new THREE.MeshBasicMaterial({ color: 0x7a3412, fog: false });
+          const moonHatRedMat = new THREE.MeshBasicMaterial({ color: 0xd62839, fog: false });
+          const moonHatTrimMat = new THREE.MeshBasicMaterial({ color: 0xf8fbff, fog: false });
+
+          const moonGroup = new THREE.Group();
+          moonGroup.position.set(-11.4, 10.9, -25.5);
+          moonGroup.lookAt(0, 3.2, 2.0);
+
+          const moonFacePivot = new THREE.Group();
+          const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(1.52, 26, 20), moonBodyMat);
+          moonFacePivot.add(moonMesh);
+
+          // Kulleraugen + schielende Pupillen + Glanzpunkte
+          const moonEyesPivot = new THREE.Group();
+          moonEyesPivot.position.set(0, 0.28, 1.38);
+          const eyeConfigs = [
+            { x: -0.46, y: -0.02, scl: 0.34, pupX: 0.08, pupY: -0.03, browRot: 0.24, browY: 0.42 },
+            { x: 0.44, y: 0.05, scl: 0.30, pupX: -0.07, pupY: 0.05, browRot: -0.34, browY: 0.47 },
+          ];
+          for (const ec of eyeConfigs) {
+            const sclera = new THREE.Mesh(new THREE.SphereGeometry(ec.scl, 14, 12), moonEyeWhiteMat);
+            sclera.scale.set(0.95, 1.12, 0.65);
+            sclera.position.set(ec.x, ec.y, 0);
+
+            const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.145, 12, 10), moonPupilMat);
+            pupil.position.set(ec.x + ec.pupX, ec.y + ec.pupY, 0.16);
+
+            const glint = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 8), moonEyeWhiteMat);
+            glint.position.set(ec.x + ec.pupX + 0.055, ec.y + ec.pupY + 0.06, 0.26);
+
+            const brow = new THREE.Mesh(
+              new THREE.TorusGeometry(0.24, 0.052, 8, 14, Math.PI * 0.72),
+              moonBrowMat,
+            );
+            brow.position.set(ec.x, ec.y + ec.browY, 0.08);
+            brow.rotation.z = Math.PI * 0.14 + ec.browRot;
+
+            moonEyesPivot.add(sclera, pupil, glint, brow);
+          }
+          moonFacePivot.add(moonEyesPivot);
+
+          // Knubbelige Mondnase
+          const moonNose = new THREE.Mesh(new THREE.SphereGeometry(0.25, 14, 12), moonNoseMat);
+          moonNose.scale.set(1.05, 0.92, 1.18);
+          moonNose.position.set(0, -0.02, 1.58);
+          moonFacePivot.add(moonNose);
+
+          // Rosige Bäckchen
+          for (const side of [-1, 1]) {
+            const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), moonCheekMat);
+            cheek.scale.set(1.2, 0.85, 0.45);
+            cheek.position.set(side * 0.84, -0.24, 1.24);
+            moonFacePivot.add(cheek);
+          }
+
+          // Breites Grinsen mit zwei frechen Hasenzähnchen
+          const moonGrin = new THREE.Mesh(
+            new THREE.TorusGeometry(0.56, 0.068, 10, 20, Math.PI * 0.78),
+            moonMouthMat,
+          );
+          moonGrin.position.set(0, -0.28, 1.36);
+          moonGrin.rotation.z = Math.PI * 1.11;
+          moonFacePivot.add(moonGrin);
+
+          for (const tx of [-0.11, 0.11]) {
+            const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.15, 0.08), moonEyeWhiteMat);
+            tooth.position.set(tx, -0.66, 1.37);
+            tooth.rotation.z = tx < 0 ? 0.08 : -0.08;
+            moonFacePivot.add(tooth);
+          }
+
+          // Schiefe rote Weihnachtsmann-Zipfelmütze auf dem Mondkopf
+          const moonHat = new THREE.Group();
+          moonHat.position.set(0.24, 1.12, 0.08);
+          moonHat.rotation.z = -0.32;
+          moonHat.rotation.x = 0.12;
+          const hatBrim = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.21, 12, 24), moonHatTrimMat);
+          hatBrim.rotation.x = Math.PI / 2;
+          const hatCone = new THREE.Mesh(new THREE.ConeGeometry(1.02, 1.55, 18), moonHatRedMat);
+          hatCone.position.set(0.1, 0.78, 0);
+          hatCone.rotation.z = -0.18;
+          const hatPomPivot = new THREE.Group();
+          hatPomPivot.position.set(0.32, 1.5, 0);
+          const hatPom = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), moonHatTrimMat);
+          hatPomPivot.add(hatPom);
+          moonHat.add(hatBrim, hatCone, hatPomPivot);
+          moonFacePivot.add(moonHat);
+
+          moonGroup.add(moonFacePivot);
+
           const moonHaloMat = new THREE.SpriteMaterial({
             map: warmGlowTex,
             color: 0xdbeafe,
             transparent: true,
-            opacity: 0.48,
+            opacity: 0.46,
             blending: THREE.AdditiveBlending,
             depthWrite: false,
+            fog: false,
           });
           const moonHalo = new THREE.Sprite(moonHaloMat);
-          moonHalo.position.copy(moonMesh.position);
-          moonHalo.scale.set(4.6, 4.6, 1);
-          this.scene.add(moonMesh, moonHalo);
-          this.disposables.push(moonMat, moonMesh.geometry, moonHaloMat);
+          moonHalo.position.set(0, 0, -0.4);
+          moonHalo.scale.set(6.8, 6.8, 1);
+          moonGroup.add(moonHalo);
+
+          this.scene.add(moonGroup);
+          this.moonRig = {
+            group: moonGroup,
+            facePivot: moonFacePivot,
+            eyesPivot: moonEyesPivot,
+            hatPomPivot,
+            nextBlinkTime: 3.2,
+            blinkTimer: 0,
+          };
+          this.disposables.push(
+            moonCratersTex,
+            moonMesh.geometry,
+            moonBodyMat,
+            moonEyeWhiteMat,
+            moonPupilMat,
+            moonBrowMat,
+            moonNoseMat,
+            moonCheekMat,
+            moonMouthMat,
+            moonHatRedMat,
+            moonHatTrimMat,
+            moonHaloMat,
+          );
+
+          // Sternschnuppen-Pool am Nachthimmel (gekreuzte Leuchtschweife + strahlender Kopf)
+          const shootTailTex = createShootingStarTailTexture();
+          const shootTailPlane1 = new THREE.PlaneGeometry(4.8, 0.28);
+          shootTailPlane1.translate(-2.4, 0, 0);
+          const shootTailPlane2 = new THREE.PlaneGeometry(4.8, 0.28);
+          shootTailPlane2.rotateX(Math.PI / 2);
+          shootTailPlane2.translate(-2.4, 0, 0);
+          this.disposables.push(shootTailTex, shootTailPlane1, shootTailPlane2);
+
+          const shootStarCount = 5;
+          for (let i = 0; i < shootStarCount; i++) {
+            const tailMat = new THREE.MeshBasicMaterial({
+              map: shootTailTex,
+              color: i % 2 === 0 ? 0xfff3c4 : 0xdbeafe,
+              transparent: true,
+              opacity: 0,
+              side: THREE.DoubleSide,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false,
+              fog: false,
+            });
+            const headMat = new THREE.SpriteMaterial({
+              map: warmGlowTex,
+              color: 0xffffff,
+              transparent: true,
+              opacity: 0,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false,
+              fog: false,
+            });
+            const starGroup = new THREE.Group();
+            const tailGroup = new THREE.Group();
+            const tailMeshA = new THREE.Mesh(shootTailPlane1, tailMat);
+            const tailMeshB = new THREE.Mesh(shootTailPlane2, tailMat);
+            tailGroup.add(tailMeshA, tailMeshB);
+            const headSprite = new THREE.Sprite(headMat);
+            headSprite.scale.set(0.9, 0.9, 1);
+            starGroup.add(tailGroup, headSprite);
+            starGroup.visible = false;
+            this.scene.add(starGroup);
+            this.disposables.push(tailMat, headMat);
+            this.shootingStars.push({
+              group: starGroup,
+              tailGroup,
+              tailMat,
+              headMat,
+              headSprite,
+              active: false,
+              age: 0,
+              duration: 1.1,
+              cooldown: 0.7 + i * 1.45,
+              sx: 0,
+              sy: 0,
+              sz: 0,
+              vx: 0,
+              vy: 0,
+              vz: 0,
+              tailScale: 1,
+            });
+          }
 
           // Festliche Kränze, Tannengirlanden, bunte Dach-Lichterketten, Mini-Bäumchen & Schornstein-Rauch für beide Hütten
           const wreathPineMat = new THREE.MeshStandardMaterial({ color: 0x165232, roughness: 0.78 });
@@ -11501,7 +11893,7 @@
           const _cabinOffset = new THREE.Vector3();
 
           for (const c of cabinCoords) {
-            const cabinY = Math.max(0.02, getSnowGroundHeight(c.x, c.z) - 0.03);
+            const cabinY = getSnowGroundHeight(c.x, c.z) - 0.04;
             const decoGroup = new THREE.Group();
 
             // Großer Tür-Adventskranz mit Schleife & Beeren
@@ -11656,7 +12048,7 @@
           const stickMat = new THREE.MeshStandardMaterial({ color: 0x5d391e, roughness: 0.85 });
           this.disposables.push(snowmanMat, coalMat, carrotMat, stickMat);
 
-          const snowmanBaseY = getSnowGroundHeight(-5.7, -3.9) + 0.02;
+          const snowmanBaseY = getSnowGroundHeight(-5.7, -3.9) - 0.03;
           const bigSnowman = new THREE.Group();
           const sBot = new THREE.Mesh(new THREE.SphereGeometry(0.44, 14, 12), snowmanMat);
           sBot.position.y = 0.4;
@@ -11765,7 +12157,7 @@
           const sleighGift = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.24, 0.28), wreathPineMat);
           sleighGift.position.set(0.16, 0.5, 0.22);
           sleighGroup.add(sleighBed, sleighBack, sack, sleighGift);
-          sleighGroup.position.set(5.85, 0.02, -3.55);
+          sleighGroup.position.set(5.85, getSnowGroundHeight(5.85, -3.55) - 0.01, -3.55);
           sleighGroup.rotation.y = -0.78;
           this.scene.add(sleighGroup);
 
@@ -11801,7 +12193,7 @@
             holly.rotation.x = Math.PI / 2;
             holly.position.y = 0.04;
             caneGroup.add(cane, holly);
-            caneGroup.position.set(cs.x, getSnowGroundHeight(cs.x, cs.z), cs.z);
+            caneGroup.position.set(cs.x, getSnowGroundHeight(cs.x, cs.z) - 0.03, cs.z);
             caneGroup.rotation.y = cs.rotY;
             this.scene.add(caneGroup);
           }
@@ -11820,7 +12212,7 @@
           signSnow.position.set(0.06, 1.09, 0);
           signSnow.rotation.z = 0.08;
           signGroup.add(signPost, boardA, boardB, signSnow);
-          signGroup.position.set(4.8, getSnowGroundHeight(4.8, 4.6), 4.6);
+          signGroup.position.set(4.8, getSnowGroundHeight(4.8, 4.6) - 0.03, 4.6);
           signGroup.rotation.y = -0.55;
           this.scene.add(signGroup);
 
@@ -12703,6 +13095,8 @@
               y: 0,
               z: 0,
               heading: 0,
+              pitch: 0,
+              roll: 0,
               baseScale: 1,
               age: 0,
               maxAge: 11,
@@ -12787,11 +13181,17 @@
           if (!this.snowTracksInstanced || this.snowTracks.length === 0) return;
           const slot = this.snowTracks[this.snowTrackCursor];
           this.snowTrackCursor = (this.snowTrackCursor + 1) % this.maxSnowTracks;
+          const hL = getSnowGroundHeight(x - 0.16, z);
+          const hR = getSnowGroundHeight(x + 0.16, z);
+          const hB = getSnowGroundHeight(x, z - 0.16);
+          const hF = getSnowGroundHeight(x, z + 0.16);
           slot.active = true;
           slot.x = x;
-          slot.y = getSnowGroundHeight(x, z) + 0.042;
+          slot.y = getSnowGroundHeight(x, z) + 0.05;
           slot.z = z;
           slot.heading = heading;
+          slot.pitch = Math.atan2(hB - hF, 0.32) * 0.85;
+          slot.roll = Math.atan2(hL - hR, 0.32) * 0.85;
           slot.baseScale = sizeScale;
           slot.age = 0;
           slot.maxAge = 10.5 + Math.random() * 2.0;
@@ -13625,6 +14025,90 @@
             this.magicSparkles.geometry.attributes.position.needsUpdate = true;
           }
 
+          // Lustigen Mond mit sanftem Schaukeln, Bommel-Wippen & Zwinkern animieren
+          if (this.moonRig) {
+            const mr = this.moonRig;
+            mr.facePivot.rotation.z = Math.sin(elapsed * 0.85) * 0.095;
+            mr.facePivot.rotation.x = Math.sin(elapsed * 0.52) * 0.05;
+            mr.hatPomPivot.rotation.z = Math.sin(elapsed * 2.2) * 0.16;
+            if (mr.blinkTimer > 0) {
+              mr.blinkTimer = Math.max(0, mr.blinkTimer - dt);
+              const blinkPhase = Math.sin((mr.blinkTimer / 0.2) * Math.PI);
+              mr.eyesPivot.scale.y = Math.max(0.08, 1 - blinkPhase * 0.92);
+            } else {
+              mr.eyesPivot.scale.y = 1;
+              if (elapsed >= mr.nextBlinkTime) {
+                mr.blinkTimer = 0.2;
+                mr.nextBlinkTime = elapsed + 3.2 + Math.random() * 2.6;
+              }
+            }
+          }
+
+          // Sternschnuppen über den Nachthimmel ziehen lassen
+          for (let i = 0; i < this.shootingStars.length; i++) {
+            const ss = this.shootingStars[i];
+            if (!ss.active) {
+              ss.cooldown -= dt;
+              if (ss.cooldown <= 0) {
+                // Bevorzugt im sichtbaren oberen Nachthimmel (und rundherum beim Drehen)
+                const baseAngle =
+                  Math.random() < 0.72
+                    ? -Math.PI * 0.5 + (Math.random() - 0.5) * (Math.PI * 0.85)
+                    : Math.random() * Math.PI * 2;
+                const dist = 34 + Math.random() * 14;
+                ss.sx = Math.cos(baseAngle) * dist;
+                ss.sy = 14 + Math.random() * 9.5;
+                ss.sz = Math.sin(baseAngle) * dist;
+
+                const dirSign = Math.random() < 0.5 ? 1 : -1;
+                const tangentX = -Math.sin(baseAngle) * dirSign;
+                const tangentZ = Math.cos(baseAngle) * dirSign;
+                const speed = 22 + Math.random() * 11;
+                _shootDir
+                  .set(
+                    tangentX * 0.9 + (Math.random() - 0.5) * 0.25,
+                    -(0.32 + Math.random() * 0.26),
+                    tangentZ * 0.9 + (Math.random() - 0.5) * 0.25,
+                  )
+                  .normalize();
+                ss.vx = _shootDir.x * speed;
+                ss.vy = _shootDir.y * speed;
+                ss.vz = _shootDir.z * speed;
+                ss.duration = 0.85 + Math.random() * 0.55;
+                ss.age = 0;
+                ss.tailScale = 0.85 + Math.random() * 0.7;
+                ss.active = true;
+                ss.group.visible = true;
+                _shootQuat.setFromUnitVectors(_shootBaseAxis, _shootDir);
+                ss.group.quaternion.copy(_shootQuat);
+                ss.group.position.set(ss.sx, ss.sy, ss.sz);
+              }
+            } else {
+              ss.age += dt;
+              const u = ss.age / ss.duration;
+              if (u >= 1) {
+                ss.active = false;
+                ss.group.visible = false;
+                ss.cooldown = 2.0 + Math.random() * 3.8;
+              } else {
+                const fadeIn = Math.min(1, u / 0.16);
+                const fadeOut = u > 0.58 ? Math.max(0, 1 - (u - 0.58) / 0.42) : 1;
+                const alpha = fadeIn * fadeOut;
+                _shootPos.set(
+                  ss.sx + ss.vx * ss.age,
+                  ss.sy + ss.vy * ss.age,
+                  ss.sz + ss.vz * ss.age,
+                );
+                ss.group.position.copy(_shootPos);
+                ss.tailGroup.scale.set(ss.tailScale * (0.45 + 0.55 * fadeIn), 1, 1);
+                ss.tailMat.opacity = alpha * 0.92;
+                ss.headMat.opacity = alpha;
+                const flare = 0.75 + 0.45 * Math.sin(u * Math.PI);
+                ss.headSprite.scale.set(flare, flare, 1);
+              }
+            }
+          }
+
           // Wandernde 3D-Tierchen & Sprechblasen mit Zielorten & Hindernisvermeidung aktualisieren
           const critterObstacles = AdventTreeScene.getCritterObstacles();
           for (let i = 0; i < this.critters.length; i++) {
@@ -14013,7 +14497,7 @@
                     : Math.max(0.001, 1 - (lifeNorm - holdRatio) / (1 - holdRatio));
                 const s = tr.baseScale * fade;
                 _trackPos.set(tr.x, tr.y, tr.z);
-                _trackEuler.set(0, tr.heading, 0);
+                _trackEuler.set(tr.pitch, tr.heading, tr.roll, 'YXZ');
                 _trackQuat.setFromEuler(_trackEuler);
                 _trackScale.set(s, 1, s);
                 _trackMat4.compose(_trackPos, _trackQuat, _trackScale);
