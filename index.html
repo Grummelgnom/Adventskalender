@@ -10348,6 +10348,173 @@
         return tex;
       }
 
+      const MOON_QUOTES = [
+        'Ho ho... huch, meine Zipfelmütze kitzelt schon wieder!',
+        'Von hier oben funkelt euer Weihnachtsbaum einfach zauberhaft!',
+        'Hast du schon die neue Tier-Sicht ausprobiert? Klein sein macht Spaß!',
+        'Keine Sorge, ich bin aus reinem Sternenstaub – nicht aus Käse!',
+        'Ich zähle gerade alle Schneeflocken... bin bei vier Millionen sieben!',
+        'Pssst... halt mal nach meinen Sternschnuppen Ausschau!',
+        'Wer wohl beim Schneeballwerfen hier unten heute gewinnt?',
+        'Schöne Grüße aus der Umlaufbahn – und gemütliche Adventszeit!',
+      ];
+
+      function createMoonSpeechBubbleTexture(quote, maxAnisotropy = 4) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 320;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return new THREE.CanvasTexture(canvas);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const leftX = 52;
+        const topY = 20;
+        const boxW = canvas.width - leftX - 20;
+        const boxH = 264;
+        const radius = 34;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(4, 10, 26, 0.58)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 6;
+
+        ctx.beginPath();
+        ctx.moveTo(leftX + radius, topY);
+        ctx.lineTo(leftX + boxW - radius, topY);
+        ctx.quadraticCurveTo(leftX + boxW, topY, leftX + boxW, topY + radius);
+        ctx.lineTo(leftX + boxW, topY + boxH - radius);
+        ctx.quadraticCurveTo(
+          leftX + boxW,
+          topY + boxH,
+          leftX + boxW - radius,
+          topY + boxH,
+        );
+        ctx.lineTo(leftX + radius, topY + boxH);
+        ctx.quadraticCurveTo(leftX, topY + boxH, leftX, topY + boxH - radius);
+        ctx.lineTo(leftX, topY + boxH * 0.62);
+        ctx.lineTo(12, topY + boxH * 0.52);
+        ctx.lineTo(leftX, topY + boxH * 0.40);
+        ctx.lineTo(leftX, topY + radius);
+        ctx.quadraticCurveTo(leftX, topY, leftX + radius, topY);
+        ctx.closePath();
+
+        const bgGrad = ctx.createLinearGradient(0, topY, 0, topY + boxH);
+        bgGrad.addColorStop(0, '#fffef7');
+        bgGrad.addColorStop(1, '#eaf2ff');
+        ctx.fillStyle = bgGrad;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#e5b856';
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#9a5b13';
+        ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText('Der Mond', leftX + boxW / 2, topY + 36);
+
+        ctx.strokeStyle = 'rgba(229, 184, 86, 0.48)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(leftX + 56, topY + 58);
+        ctx.lineTo(leftX + boxW - 56, topY + 58);
+        ctx.stroke();
+
+        ctx.fillStyle = '#12213d';
+        ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif';
+        const lines = wrapCanvasLines(ctx, quote, boxW - 52);
+        const lineHeight = 36;
+        const blockTop =
+          topY + 68 + (boxH - 68 - lines.length * lineHeight) / 2 + lineHeight / 2;
+        lines.slice(0, 4).forEach((line, idx) => {
+          ctx.fillText(line, leftX + boxW / 2, blockTop + idx * lineHeight);
+        });
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAnisotropy;
+        return tex;
+      }
+
+      function createWoodenTipSignTexture(maxAnisotropy = 4) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 280;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return new THREE.CanvasTexture(canvas);
+
+        // Warmer Holzplanken-Hintergrund
+        const woodGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        woodGrad.addColorStop(0, '#784725');
+        woodGrad.addColorStop(0.5, '#693c1e');
+        woodGrad.addColorStop(1, '#583016');
+        ctx.fillStyle = woodGrad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Holzmaserung & Plankenfuge
+        ctx.strokeStyle = 'rgba(42, 20, 8, 0.34)';
+        ctx.lineWidth = 3;
+        for (let y = 18; y < canvas.height; y += 26) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.bezierCurveTo(170, y + ((y % 52) ? 4 : -4), 340, y - ((y % 52) ? 3 : -3), canvas.width, y);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(32, 14, 5, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height * 0.5);
+        ctx.lineTo(canvas.width, canvas.height * 0.5);
+        ctx.stroke();
+
+        // Heller Holzrahmen innen
+        ctx.strokeStyle = '#d7aa58';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+
+        // Kleines grünes Hinweis-Band oben
+        ctx.fillStyle = 'rgba(18, 62, 50, 0.92)';
+        ctx.beginPath();
+        ctx.roundRect(86, 28, canvas.width - 172, 46, 14);
+        ctx.fill();
+        ctx.strokeStyle = '#9bf0c6';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#c8ffe5';
+        ctx.font = '800 25px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText('NEU: TIER-SICHT', canvas.width / 2, 52);
+
+        // Haupttext gut lesbar eingebrannt/aufgemalt
+        ctx.save();
+        ctx.shadowColor = 'rgba(18, 8, 2, 0.85)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+
+        ctx.fillStyle = '#fff5dc';
+        ctx.font = '700 35px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText('Probier mal die', canvas.width / 2, 126);
+
+        ctx.fillStyle = '#ffd977';
+        ctx.font = '800 37px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText('neue Tier-Sicht aus!', canvas.width / 2, 178);
+
+        ctx.fillStyle = '#a8f2cf';
+        ctx.font = '700 22px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText('Unten Button oder Schild klicken', canvas.width / 2, 232);
+        ctx.restore();
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAnisotropy;
+        return tex;
+      }
+
       function createCritterMesh(spec, contactShadowTex) {
         const root = new THREE.Group();
         const bodyGroup = new THREE.Group();
@@ -11099,11 +11266,15 @@
           this.critterHitboxes = [];
           this.critterCount = Math.max(0, callbacks.critterCount || 0);
           this.starHitbox = null;
+          this.tipSignHitbox = null;
+          this.moonHitbox = null;
           this.starMat = null;
           this.starHaloMat = null;
           this.adminMode = false;
           this.hoveredDay = null;
           this.hoveredStar = false;
+          this.hoveredTipSign = false;
+          this.hoveredMoon = false;
           this.hoveredCritter = null;
           this.fairyColors = [];
           this.fairyLightCount = 0;
@@ -11150,6 +11321,7 @@
             { x: -5.7, z: -3.9, r: 0.72 },
             { x: 5.85, z: -3.55, r: 0.95 },
             { x: 4.8, z: 4.6, r: 0.35 },
+            { x: -2.32, z: 4.12, r: 0.68 },
           ];
           this.firstPerson = {
             active: false,
@@ -11895,12 +12067,41 @@
           moonHalo.scale.set(6.8, 6.8, 1);
           moonGroup.add(moonHalo);
 
+          // Sprechblase rechts neben dem Mond (deutlich sichtbar ohne Nebel)
+          const moonBubbleMat = new THREE.SpriteMaterial({
+            transparent: true,
+            opacity: 0,
+            depthTest: false,
+            depthWrite: false,
+            fog: false,
+          });
+          const moonBubbleSprite = new THREE.Sprite(moonBubbleMat);
+          moonBubbleSprite.position.set(4.85, 0.35, 1.35);
+          moonBubbleSprite.scale.set(6.3, 3.15, 1);
+          moonBubbleSprite.renderOrder = 29;
+          moonBubbleSprite.visible = false;
+          moonGroup.add(moonBubbleSprite);
+
+          const moonHitGeo = new THREE.SphereGeometry(1.75, 10, 8);
+          const moonHitMat = new THREE.MeshBasicMaterial({ visible: false });
+          this.moonHitbox = new THREE.Mesh(moonHitGeo, moonHitMat);
+          this.moonHitbox.layers.set(1);
+          this.moonHitbox.userData.isMoon = true;
+          moonGroup.add(this.moonHitbox);
+
           this.scene.add(moonGroup);
           this.moonRig = {
             group: moonGroup,
             facePivot: moonFacePivot,
             eyesPivot: moonEyesPivot,
             hatPomPivot,
+            bubbleSprite: moonBubbleSprite,
+            bubbleMat: moonBubbleMat,
+            bubbleTex: null,
+            bubbleTimer: 0,
+            bubblePop: 0,
+            nextQuoteTime: 11.0,
+            quoteIndex: Math.floor(Math.random() * MOON_QUOTES.length),
             nextBlinkTime: 3.2,
             blinkTimer: 0,
           };
@@ -11917,6 +12118,17 @@
             moonHatRedMat,
             moonHatTrimMat,
             moonHaloMat,
+            moonBubbleMat,
+            moonHitGeo,
+            moonHitMat,
+            {
+              dispose: () => {
+                if (this.moonRig && this.moonRig.bubbleTex) {
+                  this.moonRig.bubbleTex.dispose();
+                  this.moonRig.bubbleTex = null;
+                }
+              },
+            },
           );
 
           // Sternschnuppen-Pool am Nachthimmel (gekreuzte Leuchtschweife + strahlender Kopf)
@@ -12469,6 +12681,72 @@
           plaqueGroup.add(panelTilt);
           plaqueGroup.position.set(0, getSnowGroundHeight(0, 2.28), 2.28);
           this.scene.add(plaqueGroup);
+
+          // Direkt sichtbares Holzschild vorne links mit Hinweis auf die neue Tier-Sicht
+          const tipSignGroup = new THREE.Group();
+          const tipPostGeo = new THREE.CylinderGeometry(0.055, 0.068, 1.38, 10);
+          const tipFrameGeo = new THREE.BoxGeometry(1.26, 0.68, 0.065);
+          const tipFaceGeo = new THREE.PlaneGeometry(1.18, 0.60);
+          const tipSnowGeo = new THREE.BoxGeometry(1.30, 0.065, 0.095);
+          const tipWoodMat = new THREE.MeshStandardMaterial({
+            color: 0x52301b,
+            roughness: 0.78,
+            metalness: 0.04,
+          });
+          const tipSignTex = createWoodenTipSignTexture(maxAniso);
+          const tipFaceMat = new THREE.MeshStandardMaterial({
+            map: tipSignTex,
+            roughness: 0.56,
+            metalness: 0.04,
+          });
+          const tipHitGeo = new THREE.BoxGeometry(1.32, 0.76, 0.24);
+          const tipHitMat = new THREE.MeshBasicMaterial({ visible: false });
+          this.disposables.push(
+            tipPostGeo,
+            tipFrameGeo,
+            tipFaceGeo,
+            tipSnowGeo,
+            tipWoodMat,
+            tipSignTex,
+            tipFaceMat,
+            tipHitGeo,
+            tipHitMat,
+          );
+
+          const tipPost = new THREE.Mesh(tipPostGeo, tipWoodMat);
+          tipPost.position.y = 0.68;
+          tipPost.castShadow = true;
+
+          const tipBoardTilt = new THREE.Group();
+          tipBoardTilt.position.set(0, 1.24, 0.02);
+          tipBoardTilt.rotation.x = -0.14;
+
+          const tipBackBoard = new THREE.Mesh(tipFrameGeo, tipWoodMat);
+          tipBackBoard.castShadow = true;
+          tipBackBoard.receiveShadow = true;
+
+          const tipFace = new THREE.Mesh(tipFaceGeo, tipFaceMat);
+          tipFace.position.z = 0.036;
+
+          const tipTopSnow = new THREE.Mesh(tipSnowGeo, bgSnowMat);
+          tipTopSnow.position.y = 0.365;
+
+          const tipSprig = new THREE.Mesh(sprigGeo, wreathPineMat);
+          tipSprig.position.set(-0.56, 0.31, 0.046);
+          const tipBerry = new THREE.Mesh(berryGeo, festiveRedMat);
+          tipBerry.position.set(-0.56, 0.31, 0.068);
+
+          tipBoardTilt.add(tipBackBoard, tipFace, tipTopSnow, tipSprig, tipBerry);
+
+          this.tipSignHitbox = new THREE.Mesh(tipHitGeo, tipHitMat);
+          this.tipSignHitbox.position.set(0, 1.24, 0.04);
+          this.tipSignHitbox.layers.set(1);
+          this.tipSignHitbox.userData.isTierSichtSign = true;
+
+          tipSignGroup.add(tipPost, tipBoardTilt, this.tipSignHitbox);
+          tipSignGroup.position.set(-2.32, getSnowGroundHeight(-2.32, 4.12) - 0.03, 4.12);
+          tipSignGroup.rotation.y = 0.24;
+          this.scene.add(tipSignGroup);
         }
 
         buildAdventTree() {
@@ -13701,6 +13979,28 @@
           return { critter, quote };
         }
 
+        triggerMoonSpeak(elapsedSec = null) {
+          const mr = this.moonRig;
+          if (!mr) return;
+          const quote = MOON_QUOTES[mr.quoteIndex % MOON_QUOTES.length];
+          mr.quoteIndex += 1;
+          if (mr.bubbleTex) {
+            mr.bubbleTex.dispose();
+          }
+          mr.bubbleTex = createMoonSpeechBubbleTexture(
+            quote,
+            Math.min(4, this.renderer.capabilities.getMaxAnisotropy()),
+          );
+          mr.bubbleMat.map = mr.bubbleTex;
+          mr.bubbleMat.opacity = 1;
+          mr.bubbleMat.needsUpdate = true;
+          mr.bubbleSprite.visible = true;
+          mr.bubbleTimer = 8.5;
+          mr.bubblePop = 0.05;
+          const nowElapsed = elapsedSec !== null ? elapsedSec : this.timer.getElapsed();
+          mr.nextQuoteTime = nowElapsed + 28 + Math.random() * 14;
+        }
+
         followCritter(critterId) {
           const critter = this.critters.find((c) => c.id === critterId);
           if (!critter) return null;
@@ -13821,6 +14121,10 @@
               if (this.callbacks.onStarClick) {
                 this.callbacks.onStarClick();
               }
+            } else if (target.type === 'tipSign') {
+              this.enterFirstPerson();
+            } else if (target.type === 'moon') {
+              this.triggerMoonSpeak();
             } else if (target.type === 'critter') {
               const spoken = this.triggerCritterSpeak(target.id);
               if (!this.firstPerson.active) {
@@ -13868,12 +14172,20 @@
           const onPointerLeave = () => {
             this.lastPointerClient = null;
             this.isPointerDragging = false;
-            if (this.hoveredDay !== null || this.hoveredStar || this.hoveredCritter) {
+            if (
+              this.hoveredDay !== null ||
+              this.hoveredStar ||
+              this.hoveredTipSign ||
+              this.hoveredMoon ||
+              this.hoveredCritter
+            ) {
               this.hoveredDay = null;
               this.hoveredStar = false;
+              this.hoveredTipSign = false;
+              this.hoveredMoon = false;
               this.hoveredCritter = null;
               this.renderer.domElement.style.cursor = 'grab';
-              this.callbacks.onDoorHover(null, null);
+              this.callbacks.onDoorHover(null, null, null);
             }
           };
 
@@ -13902,6 +14214,8 @@
           const target = this.pickTargetAt(clientX, clientY);
           const nextDay = target && target.type === 'door' ? target.day : null;
           const nextStar = Boolean(target && target.type === 'star');
+          const nextTipSign = Boolean(target && target.type === 'tipSign');
+          const nextMoon = Boolean(target && target.type === 'moon');
           const nextCritter =
             target && target.type === 'critter'
               ? this.critters.find((c) => c.id === target.id)?.spec || null
@@ -13910,14 +14224,24 @@
           if (
             nextDay !== this.hoveredDay ||
             nextStar !== this.hoveredStar ||
+            nextTipSign !== this.hoveredTipSign ||
+            nextMoon !== this.hoveredMoon ||
             nextCritter !== this.hoveredCritter
           ) {
             this.hoveredDay = nextDay;
             this.hoveredStar = nextStar;
+            this.hoveredTipSign = nextTipSign;
+            this.hoveredMoon = nextMoon;
             this.hoveredCritter = nextCritter;
             this.renderer.domElement.style.cursor =
-              nextDay !== null || nextStar || nextCritter ? 'pointer' : 'grab';
-            this.callbacks.onDoorHover(nextDay, nextCritter);
+              nextDay !== null || nextStar || nextTipSign || nextMoon || nextCritter
+                ? 'pointer'
+                : 'grab';
+            this.callbacks.onDoorHover(
+              nextDay,
+              nextCritter,
+              nextTipSign ? 'tipSign' : nextMoon ? 'moon' : null,
+            );
           }
         }
 
@@ -13930,12 +14254,20 @@
             ...this.doorHitboxes,
             ...this.critterHitboxes,
             ...(this.starHitbox ? [this.starHitbox] : []),
+            ...(this.tipSignHitbox ? [this.tipSignHitbox] : []),
+            ...(this.moonHitbox ? [this.moonHitbox] : []),
           ];
           const hits = this.raycaster.intersectObjects(targets, false);
           if (hits.length === 0) return null;
           const hitObj = hits[0].object;
           if (hitObj.userData.isStar) {
             return { type: 'star' };
+          }
+          if (hitObj.userData.isTierSichtSign) {
+            return { type: 'tipSign' };
+          }
+          if (hitObj.userData.isMoon) {
+            return { type: 'moon' };
           }
           if (typeof hitObj.userData.critterId === 'number') {
             return { type: 'critter', id: hitObj.userData.critterId };
@@ -14358,6 +14690,20 @@
                 mr.blinkTimer = 0.2;
                 mr.nextBlinkTime = elapsed + 3.2 + Math.random() * 2.6;
               }
+            }
+
+            // Mond-Sprechblase in längeren Intervallen anzeigen
+            if (mr.bubbleTimer > 0) {
+              mr.bubbleTimer = Math.max(0, mr.bubbleTimer - dt);
+              mr.bubblePop = Math.min(1, mr.bubblePop + dt * 5.2);
+              const s = 0.78 + 0.22 * Math.sin(mr.bubblePop * Math.PI * 0.5);
+              mr.bubbleSprite.scale.set(6.3 * s, 3.15 * s, 1);
+              mr.bubbleMat.opacity = mr.bubbleTimer < 0.6 ? mr.bubbleTimer / 0.6 : 1;
+              if (mr.bubbleTimer <= 0) {
+                mr.bubbleSprite.visible = false;
+              }
+            } else if (elapsed >= mr.nextQuoteTime) {
+              this.triggerMoonSpeak(elapsed);
             }
           }
 
@@ -14918,6 +15264,7 @@
       let activeDoor = null;
       let hoveredDay = null;
       let hoveredCritter = null;
+      let hoveredSceneHint = null;
       let followedCritter = null;
       let firstPersonMode = false;
       let muted = false;
@@ -15435,9 +15782,10 @@
           music.playCritterChirp(spec.pitch);
           el.root.dataset.lastCritterQuote = `${spec.name}: ${quote}`;
         },
-        onDoorHover: (day, critterSpec) => {
+        onDoorHover: (day, critterSpec, sceneHint = null) => {
           hoveredDay = day;
           hoveredCritter = critterSpec || null;
+          hoveredSceneHint = sceneHint || null;
           renderHoverBadge();
         },
         onFollowCritterChange: (critterSpec) => {
@@ -15504,6 +15852,20 @@
       }
 
       function renderHoverBadge() {
+        if (hoveredSceneHint === 'tipSign') {
+          el.hoverBadgeDay.textContent = 'Holzschild';
+          el.hoverBadgeState.textContent = firstPersonMode
+            ? 'Tier-Sicht bereits aktiv'
+            : 'Klick: Tier-Sicht starten';
+          el.hoverBadge.classList.remove('hidden');
+          return;
+        }
+        if (hoveredSceneHint === 'moon') {
+          el.hoverBadgeDay.textContent = 'Der Mond';
+          el.hoverBadgeState.textContent = 'Klick für einen Mond-Spruch';
+          el.hoverBadge.classList.remove('hidden');
+          return;
+        }
         if (hoveredCritter) {
           el.hoverBadgeDay.textContent = hoveredCritter.name;
           el.hoverBadgeState.textContent = firstPersonMode
