@@ -265,23 +265,36 @@
 
       .hover-badge {
         pointer-events: none;
-        border-radius: 0.5rem;
-        border: 1px solid rgba(231, 193, 114, 0.3);
-        background-color: rgba(11, 21, 41, 0.9);
-        padding: 0.48rem 0.85rem;
-        font-size: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        border-radius: 0.65rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.56);
+        background: linear-gradient(135deg, rgba(20, 46, 40, 0.94), rgba(14, 24, 46, 0.95));
+        padding: 0.46rem 0.85rem;
+        font-size: 0.76rem;
         color: var(--text-main);
         white-space: nowrap;
+        box-shadow:
+          0 10px 24px rgba(0, 0, 0, 0.44),
+          inset 0 1px 0 rgba(255, 229, 160, 0.22);
+      }
+
+      .hover-badge::before {
+        content: '✦';
+        color: #ff7f8d;
+        font-size: 0.75rem;
+        margin-right: 0.15rem;
       }
 
       .hover-badge-day {
         font-weight: 600;
-        color: var(--gold);
+        color: #ffe294;
       }
 
       .hover-badge-sep {
         margin: 0 0.35rem;
-        color: #7f93b8;
+        color: rgba(244, 199, 103, 0.68);
       }
 
       .header-badges {
@@ -300,36 +313,45 @@
         display: inline-flex;
         align-items: center;
         gap: 0.55rem;
-        border-radius: 0.5rem;
-        border: 1px solid rgba(244, 199, 103, 0.5);
-        background-color: rgba(11, 21, 41, 0.92);
-        padding: 0.42rem 0.75rem;
+        border-radius: 0.65rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.62);
+        background: linear-gradient(135deg, rgba(64, 22, 34, 0.93), rgba(16, 38, 36, 0.94));
+        padding: 0.45rem 0.8rem;
         font-size: 0.78rem;
         color: var(--text-main);
         white-space: nowrap;
+        box-shadow:
+          0 10px 24px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 229, 160, 0.22);
+      }
+
+      .follow-badge::before {
+        content: '❄';
+        color: #ffe294;
+        font-size: 0.82rem;
       }
 
       .follow-badge-name {
         font-weight: 600;
-        color: var(--gold);
+        color: #ffe294;
       }
 
       .follow-exit-btn {
-        border: 1px solid rgba(244, 199, 103, 0.45);
-        border-radius: 0.35rem;
-        background-color: rgba(244, 199, 103, 0.14);
-        padding: 0.2rem 0.55rem;
+        border: 1px solid rgba(244, 199, 103, 0.6);
+        border-radius: 0.4rem;
+        background: linear-gradient(180deg, rgba(165, 36, 52, 0.75), rgba(112, 20, 34, 0.82));
+        padding: 0.22rem 0.6rem;
         font-family: inherit;
         font-size: 0.74rem;
         font-weight: 600;
-        color: #ffe7a8;
+        color: #fff3cf;
         cursor: pointer;
-        transition: background-color 0.14s ease, border-color 0.14s ease;
+        transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
       }
 
       .follow-exit-btn:hover {
-        border-color: var(--gold);
-        background-color: rgba(244, 199, 103, 0.28);
+        border-color: #ffe294;
+        background: linear-gradient(180deg, rgba(192, 45, 63, 0.9), rgba(132, 24, 41, 0.92));
       }
 
       .fp-badge {
@@ -339,14 +361,16 @@
         align-items: center;
         justify-content: flex-end;
         gap: 0.45rem 0.6rem;
-        max-width: min(560px, 92vw);
-        border-radius: 0.6rem;
-        border: 1px solid rgba(136, 224, 184, 0.52);
-        background-color: rgba(10, 23, 40, 0.94);
-        padding: 0.45rem 0.72rem;
+        max-width: min(580px, 92vw);
+        border-radius: 0.7rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.64);
+        background: linear-gradient(135deg, rgba(18, 50, 42, 0.95), rgba(16, 28, 48, 0.95));
+        padding: 0.48rem 0.78rem;
         font-size: 0.76rem;
         color: var(--text-main);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.46),
+          inset 0 1px 0 rgba(255, 232, 168, 0.22);
       }
 
       .fp-badge-title {
@@ -354,11 +378,11 @@
         align-items: center;
         gap: 0.35rem;
         font-weight: 600;
-        color: #9bf0c6;
+        color: #ffe294;
       }
 
       .fp-badge-hint {
-        color: #c7d5ec;
+        color: #d7e5f8;
         font-size: 0.72rem;
       }
 
@@ -374,10 +398,10 @@
         justify-content: center;
         width: 1.55rem;
         height: 1.45rem;
-        border-radius: 0.32rem;
-        border: 1px solid rgba(155, 240, 198, 0.35);
-        background-color: rgba(155, 240, 198, 0.12);
-        color: #dffcf0;
+        border-radius: 0.35rem;
+        border: 1px solid rgba(244, 199, 103, 0.45);
+        background-color: rgba(244, 199, 103, 0.14);
+        color: #fff2cf;
         font-family: inherit;
         font-size: 0.7rem;
         font-weight: 600;
@@ -389,11 +413,11 @@
 
       .fp-pad-btn:hover,
       .fp-pad-btn:active {
-        border-color: #9bf0c6;
-        background-color: rgba(155, 240, 198, 0.26);
+        border-color: #ffe294;
+        background-color: rgba(244, 199, 103, 0.3);
       }
 
-      /* Hinweisbanner ("Noch ein bisschen Geduld!") */
+      /* Weihnachtlich geschmücktes Hinweisbanner ("Noch ein bisschen Geduld!") */
       .door-notice {
         pointer-events: none;
         position: absolute;
@@ -401,16 +425,35 @@
         left: 50%;
         z-index: 20;
         transform: translateX(-50%);
-        border-radius: 0.55rem;
-        border: 1px solid var(--border-gold);
-        background-color: rgba(17, 30, 56, 0.95);
-        padding: 0.62rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        border-radius: 0.75rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.78);
+        background:
+          radial-gradient(circle at top left, rgba(244, 199, 103, 0.18), transparent 45%),
+          radial-gradient(circle at bottom right, rgba(35, 118, 76, 0.28), transparent 50%),
+          linear-gradient(135deg, rgba(112, 22, 38, 0.96), rgba(19, 44, 44, 0.96));
+        padding: 0.7rem 1.25rem;
         text-align: center;
-        font-size: 0.875rem;
-        font-weight: 500;
-        color: var(--text-main);
-        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-        max-width: min(460px, 90vw);
+        font-size: 0.89rem;
+        font-weight: 600;
+        color: #fff7e2;
+        box-shadow:
+          0 16px 34px rgba(0, 0, 0, 0.52),
+          0 0 22px rgba(244, 199, 103, 0.18),
+          inset 0 1px 0 rgba(255, 236, 178, 0.35);
+        max-width: min(490px, 90vw);
+      }
+
+      .door-notice::before,
+      .door-notice::after {
+        content: '✦';
+        color: #ffd978;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+        text-shadow: 0 0 8px rgba(255, 217, 120, 0.65);
       }
 
       /* Modals (kein backdrop-filter über WebGL-Canvas) */
@@ -422,18 +465,24 @@
         align-items: center;
         justify-content: center;
         padding: 1rem;
-        background-color: rgba(4, 9, 20, 0.75);
+        background-color: rgba(4, 9, 20, 0.76);
       }
 
       .modal-card {
+        position: relative;
         width: min(465px, 94vw);
         max-height: calc(100vh - 2rem);
         overflow-y: auto;
-        border-radius: 0.8rem;
-        border: 1px solid rgba(231, 193, 114, 0.52);
-        background-color: #0b1529;
+        border-radius: 0.9rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.62);
+        background:
+          radial-gradient(circle at top right, rgba(164, 34, 52, 0.22), transparent 44%),
+          radial-gradient(circle at bottom left, rgba(31, 96, 65, 0.24), transparent 48%),
+          linear-gradient(170deg, #102437, #0a1426);
         padding: 1.5rem;
-        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+        box-shadow:
+          0 24px 55px rgba(0, 0, 0, 0.68),
+          inset 0 1px 0 rgba(255, 232, 168, 0.22);
       }
 
       .modal-card--reward {
@@ -812,52 +861,77 @@
 
       .surprise-card {
         pointer-events: auto;
-        width: min(460px, 94vw);
-        border-radius: 0.75rem;
-        border: 1px solid var(--border-gold);
-        background-color: rgba(12, 23, 46, 0.95);
-        padding: 0.8rem 1rem;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+        position: relative;
+        width: min(470px, 94vw);
+        border-radius: 0.85rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.68);
+        background:
+          radial-gradient(circle at top right, rgba(164, 34, 52, 0.24), transparent 45%),
+          radial-gradient(circle at bottom left, rgba(28, 92, 62, 0.26), transparent 50%),
+          linear-gradient(165deg, rgba(18, 40, 44, 0.96), rgba(11, 21, 41, 0.97));
+        padding: 0.9rem 1.05rem;
+        box-shadow:
+          0 20px 45px rgba(0, 0, 0, 0.58),
+          inset 0 1px 0 rgba(255, 232, 168, 0.26);
       }
 
       .surprise-title {
         margin: 0.15rem 0 0;
         font-family: var(--font-display);
-        font-size: 1.2rem;
+        font-size: 1.24rem;
         font-weight: 600;
-        color: var(--text-main);
+        color: #ffe5a3;
       }
 
       .surprise-message {
         margin: 0.35rem 0 0;
         font-size: 0.82rem;
         line-height: 1.55;
-        color: #dbe5f5;
+        color: #e6eefb;
       }
 
       .door-grid-popover {
         pointer-events: auto;
-        width: min(420px, 94vw);
-        border-radius: 0.75rem;
-        border: 1px solid var(--border-subtle);
-        background-color: rgba(11, 21, 41, 0.95);
-        padding: 1rem;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        position: relative;
+        width: min(430px, 94vw);
+        border-radius: 0.85rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.62);
+        background:
+          radial-gradient(circle at top right, rgba(156, 32, 48, 0.22), transparent 42%),
+          radial-gradient(circle at bottom left, rgba(28, 92, 62, 0.24), transparent 46%),
+          linear-gradient(165deg, rgba(18, 39, 44, 0.97), rgba(11, 21, 41, 0.98));
+        padding: 1rem 1.05rem;
+        box-shadow:
+          0 22px 48px rgba(0, 0, 0, 0.62),
+          inset 0 1px 0 rgba(255, 232, 168, 0.24);
       }
 
       .door-grid-header {
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.7rem;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid rgba(244, 199, 103, 0.22);
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 0.6rem;
       }
 
       .door-grid-title {
         margin: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
         font-family: var(--font-display);
-        font-size: 1.15rem;
-        font-weight: 600;
-        color: var(--text-main);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #ffe5a3;
+      }
+
+      .festive-holly-badge {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
       }
 
       .door-grid {
@@ -1030,31 +1104,32 @@
         display: inline-flex;
         align-items: center;
         gap: 0.375rem;
-        border-radius: 0.4rem;
-        border: 1px solid var(--border-subtle);
-        background-color: rgba(11, 21, 41, 0.92);
-        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid rgba(244, 199, 103, 0.45);
+        background: linear-gradient(180deg, rgba(22, 48, 44, 0.92), rgba(13, 25, 45, 0.94));
+        padding: 0.3rem 0.85rem;
         font-family: inherit;
         font-size: 0.75rem;
         font-weight: 500;
-        color: #d8e2f3;
+        color: #ffe8b0;
         cursor: pointer;
         white-space: nowrap;
         flex-shrink: 0;
-        transition: border-color 0.15s ease, color 0.15s ease;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
       }
 
       .collapse-btn:hover {
-        border-color: rgba(231, 193, 114, 0.5);
+        border-color: rgba(244, 199, 103, 0.82);
         color: #ffffff;
       }
 
       .reset-btn {
         display: inline-flex;
         align-items: center;
-        border-radius: 0.4rem;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background-color: rgba(11, 21, 41, 0.75);
+        border-radius: 0.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: rgba(11, 21, 41, 0.78);
         padding: 0.28rem 0.625rem;
         font-family: inherit;
         font-size: 11px;
@@ -1073,17 +1148,35 @@
 
       .control-dock {
         pointer-events: auto;
+        position: relative;
         display: flex;
         width: 100%;
         flex-wrap: wrap;
         align-items: center;
         justify-content: center;
         gap: 0.45rem;
-        border-radius: 0.75rem;
-        border: 1px solid var(--border-subtle);
-        background-color: rgba(11, 21, 41, 0.92);
-        padding: 0.55rem 0.75rem;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.58);
+        border-radius: 0.9rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.6);
+        background:
+          radial-gradient(circle at 8% 12%, rgba(164, 34, 52, 0.26), transparent 34%),
+          radial-gradient(circle at 92% 12%, rgba(28, 96, 64, 0.28), transparent 36%),
+          linear-gradient(180deg, rgba(16, 36, 40, 0.95), rgba(10, 20, 40, 0.97));
+        padding: 0.72rem 0.85rem 0.6rem;
+        box-shadow:
+          0 20px 45px rgba(0, 0, 0, 0.62),
+          inset 0 1px 0 rgba(255, 232, 168, 0.28);
+      }
+
+      .dock-garland {
+        position: absolute;
+        top: -9px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(760px, 92%);
+        height: 18px;
+        pointer-events: none;
+        overflow: visible;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
       }
 
       .dock-btn {
@@ -1091,36 +1184,45 @@
         height: 2.35rem;
         align-items: center;
         gap: 0.4rem;
-        border-radius: 0.5rem;
-        border: 1px solid var(--border-subtle);
-        background-color: var(--bg-btn);
-        padding: 0 0.75rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(244, 199, 103, 0.34);
+        background: linear-gradient(180deg, #182b4d, #11203b);
+        padding: 0 0.78rem;
         font-family: inherit;
         font-size: 0.75rem;
         font-weight: 500;
-        color: var(--text-main);
+        color: #fdf6e7;
         cursor: pointer;
         white-space: nowrap;
         flex-shrink: 0;
-        transition: border-color 0.15s ease, color 0.15s ease;
+        box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.1);
+        transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
       }
 
       .dock-btn:hover {
-        border-color: rgba(231, 193, 114, 0.6);
+        border-color: rgba(244, 199, 103, 0.85);
+        background: linear-gradient(180deg, #27385f, #182848);
+        box-shadow:
+          0 0 14px rgba(244, 199, 103, 0.2),
+          inset 0 1px 0 rgba(255, 232, 168, 0.22);
       }
 
       .dock-btn--soft {
-        color: #d8e2f3;
+        border-color: rgba(224, 123, 123, 0.42);
+        background: linear-gradient(180deg, #3c1824, #26111b);
+        color: #ffe2e2;
       }
 
       .dock-btn--soft:hover {
+        border-color: rgba(244, 199, 103, 0.75);
         color: #ffffff;
       }
 
       .dock-btn--active {
-        border-color: rgba(155, 240, 198, 0.78);
-        background-color: rgba(22, 58, 52, 0.92);
-        color: #d9ffec;
+        border-color: rgba(244, 199, 103, 0.9);
+        background: linear-gradient(180deg, #1f5448, #143933);
+        color: #fff3cb;
+        box-shadow: 0 0 14px rgba(155, 240, 198, 0.24);
       }
 
       button:focus-visible {
@@ -1181,7 +1283,7 @@
         }
         .control-dock {
           gap: 0.5rem;
-          padding: 0.625rem 0.9rem;
+          padding: 0.82rem 0.95rem 0.65rem;
         }
         .dock-btn {
           height: 2.5rem;
@@ -1409,12 +1511,18 @@
 
       .melody-popover {
         pointer-events: auto;
-        width: min(410px, 94vw);
-        border-radius: 0.75rem;
-        border: 1px solid var(--border-subtle);
-        background-color: rgba(11, 21, 41, 0.96);
-        padding: 0.9rem 1rem;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.62);
+        position: relative;
+        width: min(420px, 94vw);
+        border-radius: 0.85rem;
+        border: 1.5px solid rgba(244, 199, 103, 0.62);
+        background:
+          radial-gradient(circle at top right, rgba(156, 32, 48, 0.22), transparent 42%),
+          radial-gradient(circle at bottom left, rgba(28, 92, 62, 0.24), transparent 46%),
+          linear-gradient(165deg, rgba(18, 39, 44, 0.97), rgba(11, 21, 41, 0.98));
+        padding: 0.95rem 1.05rem;
+        box-shadow:
+          0 22px 48px rgba(0, 0, 0, 0.64),
+          inset 0 1px 0 rgba(255, 232, 168, 0.24);
       }
 
       .melody-list {
@@ -6740,7 +6848,16 @@
           class="door-grid-popover hidden"
         >
           <div class="door-grid-header">
-            <h2 class="door-grid-title">Türchen-Übersicht (1–24)</h2>
+            <h2 class="door-grid-title">
+              <svg class="festive-holly-badge" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 11 C8 6 3 7 3 11 C5 12 6 14 4 16 C8 16 10 14 12 11 Z" fill="#237548" stroke="#64c88c" stroke-width="0.9" />
+                <path d="M12 11 C16 6 21 7 21 11 C19 12 18 14 20 16 C16 16 14 14 12 11 Z" fill="#1b5e39" stroke="#64c88c" stroke-width="0.9" />
+                <circle cx="10.5" cy="13.5" r="2.1" fill="#d93243" />
+                <circle cx="13.5" cy="13.5" r="2.1" fill="#e64856" />
+                <circle cx="12" cy="11.2" r="2.1" fill="#ff5a68" />
+              </svg>
+              <span>Türchen-Übersicht (1–24)</span>
+            </h2>
             <button
               id="door-grid-close-btn"
               type="button"
@@ -6765,7 +6882,16 @@
           class="melody-popover hidden"
         >
           <div class="door-grid-header">
-            <h2 class="door-grid-title">Hintergrundmusik wählen</h2>
+            <h2 class="door-grid-title">
+              <svg class="festive-holly-badge" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 11 C8 6 3 7 3 11 C5 12 6 14 4 16 C8 16 10 14 12 11 Z" fill="#237548" stroke="#64c88c" stroke-width="0.9" />
+                <path d="M12 11 C16 6 21 7 21 11 C19 12 18 14 20 16 C16 16 14 14 12 11 Z" fill="#1b5e39" stroke="#64c88c" stroke-width="0.9" />
+                <circle cx="10.5" cy="13.5" r="2.1" fill="#d93243" />
+                <circle cx="13.5" cy="13.5" r="2.1" fill="#e64856" />
+                <circle cx="12" cy="11.2" r="2.1" fill="#ff5a68" />
+              </svg>
+              <span>Hintergrundmusik wählen</span>
+            </h2>
             <button
               id="melody-popover-close-btn"
               type="button"
@@ -6817,12 +6943,26 @@
           </button>
         </div>
 
-        <!-- Haupt-Steuerleiste unten -->
+        <!-- Haupt-Steuerleiste unten mit weihnachtlicher Tannengirlande & Lichterkette -->
         <nav
           id="control-dock"
           aria-label="Kalender-Steuerung"
           class="control-dock"
         >
+          <svg class="dock-garland" viewBox="0 0 760 18" fill="none" aria-hidden="true">
+            <path d="M 10 10 Q 190 2 380 10 Q 570 18 750 10" stroke="#1b613b" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 10 10 Q 190 2 380 10 Q 570 18 750 10" stroke="#2d8a56" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round" />
+            <path d="M 16 11 Q 190 3 380 11 Q 570 18 744 11" stroke="#f4c767" stroke-width="1.2" stroke-opacity="0.78" stroke-linecap="round" />
+            <circle cx="34" cy="9" r="3.1" fill="#e64856" />
+            <circle cx="115" cy="6" r="2.7" fill="#ffe184" />
+            <circle cx="205" cy="6" r="2.8" fill="#5ce09e" />
+            <circle cx="295" cy="8" r="2.8" fill="#e64856" />
+            <path d="M 380 2 L 382 7 L 387 9 L 382 11 L 380 16 L 378 11 L 373 9 L 378 7 Z" fill="#ffe794" />
+            <circle cx="465" cy="12" r="2.8" fill="#e64856" />
+            <circle cx="555" cy="14" r="2.8" fill="#5ce09e" />
+            <circle cx="645" cy="13" r="2.7" fill="#ffe184" />
+            <circle cx="726" cy="10" r="3.1" fill="#e64856" />
+          </svg>
           <div class="dock-music-group">
             <button
               id="mute-btn"
